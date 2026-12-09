@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DnD-Lite · testy silnika</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        body { max-width: 900px; margin: 0 auto; padding: 24px; }
+        h1 { margin-bottom: 12px; }
+        #test-results { display: grid; gap: 8px; padding: 0; list-style: none; }
+        #test-results li { padding: 12px; border: 1px solid var(--border); background: var(--panel); }
+        .test-pass { color: var(--success); }
+        .test-fail { color: var(--danger); }
+        #test-summary { margin: 16px 0; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Testy silnika kreatora</h1>
+        <p>Uruchomione testy katalogów i logiki bez dodatkowych bibliotek.</p>
+        <p id="test-summary" role="status">Testowanie…</p>
+        <ol id="test-results"></ol>
+    </main>
+    <script type="module" src="./browser.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+[
+  {"id":"what-is-rpg","title":"Czym jest RPG?","text":"RPG to wspólne opowiadanie historii. Każda osoba odgrywa bohatera, a prowadzący przedstawia świat i sytuacje, na które drużyna odpowiada."},
+  {"id":"gameplay","title":"Jak wygląda rozgrywka?","text":"Prowadzący opisuje miejsce lub problem, a gracze mówią, co robią ich postacie. Historia rozwija się dzięki ich decyzjom i rozmowie przy stole."},
+  {"id":"dice-tests","title":"Kości i wykonywanie testów","text":"Gdy wynik działania jest niepewny, grupa może skorzystać z testu i kości. Konkretne rodzaje testów oraz ich rozstrzyganie pozostają do ustalenia."},
+  {"id":"advantage","title":"Przewaga i utrudnienie","text":"Te pojęcia opisują sytuację, która sprzyja działaniu bohatera albo je komplikuje. Szczegółowy sposób ich stosowania jest roboczy."},
+  {"id":"attributes-skills","title":"Cechy i umiejętności","text":"Cechy i umiejętności pomagają opisać mocne strony postaci. Ich zakres i wpływ na testy zostaną ustalone w dalszym projektowaniu."},
+  {"id":"combat","title":"Walka i kolejność działania","text":"Walka to scena, w której bohaterowie mierzą się z zagrożeniem. Kolejność i szczegółowy przebieg działań pozostają do zaprojektowania."},
+  {"id":"health","title":"Zdrowie i leczenie","text":"Zdrowie obrazuje, jak postać znosi niebezpieczeństwa. Sposoby utraty zdrowia, odpoczynku i leczenia są na tym etapie robocze."},
+  {"id":"magic","title":"Magia i zdolności specjalne","text":"Magia i zdolności specjalne pozwalają bohaterom robić niezwykłe rzeczy. Ich rodzaje i ograniczenia nie zostały jeszcze ustalone."},
+  {"id":"equipment","title":"Korzystanie z wyposażenia","text":"Wyposażenie opisuje przedmioty, które bohater ma przy sobie i może wykorzystywać w opowieści. Zasady jego używania pozostają do dopracowania."},
+  {"id":"narration","title":"Najważniejsza zasada – narracja i zdrowy rozsądek","text":"Opisujcie pomysły jasno, słuchajcie siebie nawzajem i wybierajcie rozwiązania, które pasują do opowieści. Zasady mają wspierać wspólną zabawę."}
+]

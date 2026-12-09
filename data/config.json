@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "requiredStats": ["maxHp", "armorClass", "initiative"],
+  "level": 1,
+  "steps": [
+    {"id":"race","label":"Rasa","renderer":"catalog","catalog":"races","selectionField":"race","sourceType":"race","grantFields":["abilityIds"],"title":"Wybierz rasę","description":"Wybierz pochodzenie bohatera.","required":true},
+    {"id":"class","label":"Klasa","renderer":"catalog","catalog":"classes","selectionField":"class","sourceType":"class","grantFields":["automaticAbilityIds"],"title":"Wybierz klasę","description":"Zdecyduj, w czym bohater będzie najlepszy.","required":true},
+    {"id":"abilities","label":"Zdolności","renderer":"choices","title":"Zdolności i zaklęcia","description":"Wybory wynikają z wybranej rasy i klasy.","required":false},
+    {"id":"skills","label":"Umiejętności","renderer":"skills","title":"Umiejętności","description":"Wybierz biegłości dostępne dla bohatera.","required":false},
+    {"id":"background","label":"Pochodzenie","renderer":"catalog","catalog":"backgrounds","selectionField":"background","sourceType":"background","grantFields":["abilityIds","skillIds","itemIds","statModifiers","pendingChoices"],"title":"Pochodzenie","description":"Wybierz punkt wyjścia historii.","required":true},
+    {"id":"attributes","label":"Cechy","renderer":"attributes","title":"Cechy","description":"Przydziel wartości sześciu cech.","required":true},
+    {"id":"perk","label":"Talent","renderer":"perks","catalog":"perks","selectionField":"perks","sourceType":"perk","grantFields":["abilityIds","skillIds","spellIds","statModifiers","resourceGrants","pendingChoices"],"title":"Talent","description":"Wybierz talent, jeśli konfiguracja przewiduje taki wybór.","required":false},
+    {"id":"equipment","label":"Wyposażenie","renderer":"equipment","title":"Wyposażenie","description":"Wybierz zestaw dostępny dla klasy.","required":true},
+    {"id":"identity","label":"Tożsamość","renderer":"identity","title":"Tożsamość","description":"Nadaj bohaterowi imię i dodatkowe informacje.","required":true},
+    {"id":"summary","label":"Podsumowanie","renderer":"summary","title":"Podsumowanie postaci","description":"Sprawdź dane, popraw braki, eksportuj lub wydrukuj kartę.","required":false}
+  ],
+  "attributeMethods": [{"id":"standard-array","label":"Tablica standardowa","values":[15,14,13,12,10,8],"status":"robocza"}],
+  "choiceCounts": {"perks":1},
+  "proficiencyBonus": {"value":2,"status":"robocza"},
+  "formulas": {
+    "attributeModifier":{"kind":"dnd_modifier","status":"roboczy"},
+    "maxHp":{"basePath":"class.baseHealth","attributeId":"constitution","status":"roboczy"},
+    "armorClass":{"base":10,"attributeId":"dexterity","equipmentTarget":"stats.armorClass","status":"roboczy"},
+    "initiative":{"attributeId":"dexterity","status":"roboczy"},
+    "maxMana":{"basePath":"class.baseMana","status":"roboczy"},
+    "skillBonus":{"proficiencyBonusKey":"proficiencyBonus","status":"roboczy"}
+  },
+  "storageKey":"dnd-lite-character-v5"
+}

@@ -1,0 +1,17 @@
+{
+  "config": "config.json",
+  "catalogs": {
+    "races": "races.json",
+    "classes": "classes.json",
+    "abilities": "abilities.json",
+    "skills": "skills.json",
+    "backgrounds": "backgrounds.json",
+    "attributes": "attributes.json",
+    "perks": "perks.json",
+    "spells": "spells.json",
+    "equipment": "equipment.json",
+    "equipment-sets": "equipment-sets.json",
+    "tutorials": "tutorials.json",
+    "rules": "rules.json"
+  }
+}

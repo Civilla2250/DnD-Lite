@@ -1,0 +1,8 @@
+[
+  {"id":"strength","name":"Siła","abbreviation":"SIŁ","description":"Opisuje sprawność fizyczną i zdolność używania siły.","examples":["podnoszenie ciężkich przedmiotów","wspinaczka","siłowanie się"]},
+  {"id":"dexterity","name":"Zręczność","abbreviation":"ZRĘ","description":"Opisuje szybkość, koordynację i precyzję ruchów.","examples":["skradanie się","utrzymanie równowagi","celne rzuty"]},
+  {"id":"constitution","name":"Kondycja","abbreviation":"KON","description":"Opisuje wytrzymałość i odporność organizmu.","examples":["długi marsz","przetrwanie trudnych warunków","opieranie się zmęczeniu"]},
+  {"id":"intelligence","name":"Inteligencja","abbreviation":"INT","description":"Opisuje pamięć, wiedzę i logiczne wnioskowanie.","examples":["przypominanie sobie wiedzy","analiza wskazówek","rozwiązywanie zagadek"]},
+  {"id":"wisdom","name":"Mądrość","abbreviation":"MĄD","description":"Opisuje spostrzegawczość i rozumienie otoczenia.","examples":["dostrzeganie szczegółów","wyczuwanie nastroju","orientacja w terenie"]},
+  {"id":"charisma","name":"Charyzma","abbreviation":"CHA","description":"Opisuje siłę osobowości i sposób komunikowania się.","examples":["przekonywanie rozmówcy","występowanie przed grupą","budowanie zaufania"]}
+]

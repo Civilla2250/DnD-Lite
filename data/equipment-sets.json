@@ -1,0 +1,6 @@
+[
+  {"id":"fighter-kit","name":"Zestaw Wojownika","classIds":["fighter"],"itemIds":["sword","leather-armor","shield"],"description":"Roboczy zestaw do testowania wyboru wyposażenia.","mechanicsStatus":"robocza"},
+  {"id":"wizard-kit","name":"Zestaw Czarodzieja","classIds":["wizard"],"itemIds":["staff","spellbook","leather-armor"],"description":"Roboczy zestaw do testowania klasy magicznej.","mechanicsStatus":"robocza"},
+  {"id":"bard-kit","name":"Zestaw Barda","classIds":["bard"],"itemIds":["sword","travel-pack"],"description":"Roboczy zestaw klasy hybrydowej.","mechanicsStatus":"robocza"},
+  {"id":"warlock-kit","name":"Zestaw Czarnoksiężnika","classIds":["warlock"],"itemIds":["staff","notebook"],"description":"Roboczy zestaw klasy z zasobem specjalnym.","mechanicsStatus":"robocza"}
+]

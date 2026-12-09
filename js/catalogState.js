@@ -1,0 +1,142 @@
+import {createCharacter} from "./character.js";
+import {addAbilitySource, grantSourcedItem} from "./abilities.js";
+import {installClassChoices, getChoiceOptions, applyChoiceSelection, meetsRequirements} from "./choiceEngine.js";
+import {calculateCharacterStats} from "./statCalculator.js";
+
+const clone = value => structuredClone(value);
+const idOf = value => typeof value === "string" ? value : value?.id;
+export function contentStatus(item) {
+    return item?.creationStatus ?? (item?.mechanicsStatus === "szkielet" ? "preview" :
+        /robocz/.test(item?.mechanicsStatus ?? item?.descriptionStatus ?? "") ? "playtest" : "ready");
+}
+export function selectionProblem(item, character, kind) {
+    if (!item) return "Ten element nie istnieje już w katalogu. Wybierz ponownie.";
+    if (contentStatus(item) === "preview") return "Mechanika w przygotowaniu. Możesz obejrzeć opis, ale nie wybrać tego elementu.";
+    if (kind === "class" && !Number.isFinite(item.baseHealth)) return "Brakuje zasad zdrowia tej klasy. Wybierz inny profil.";
+    if (kind === "equipment" && item.classIds?.length && !item.classIds.includes(character.class?.id)) return "Ten zestaw jest przeznaczony dla innej klasy. Możesz obejrzeć jego zawartość.";
+    if (!meetsRequirements(item, character)) return "Postać nie spełnia wymagań tego wyboru. Zmień wybór lub wcześniejsze decyzje.";
+    return "";
+}
+export const statusLabel = item => ({ready: "Gotowe", playtest: "Zasady testowe", preview: "Tylko podgląd — w przygotowaniu"})[contentStatus(item)];
+
+// Rebuild only derived grants using existing engines. Identity, base scores,
+// selections and unknown user fields remain intact. Missing choices are retained
+// for recovery, never silently replaced by the first available option.
+export function reconcileCharacter(saved, catalogs) {
+    const model = {...createCharacter(), ...clone(saved)};
+    const notices = [];
+    model.recoveryEntries = [];
+    const recovered = field => (saved.recoveryEntries ?? []).filter(r => r.field === field).map(r => r.entry);
+    const retainMissing = (field, entry) => {
+        if (!model.recoveryEntries.some(r => r.field === field && idOf(r.entry) === idOf(entry))) model.recoveryEntries.push({field, entry: clone(entry)});
+        notices.push("Dawny ręczny wpis nie istnieje w katalogu. Zachowano go w zapisie do odzyskania po przywróceniu definicji.");
+    };
+    const lookup = (catalog, value) => (catalogs[catalog] ?? []).find(i => i.id === idOf(value));
+    const previousChoices = new Map((saved.recoveryChoices ?? []).map(c => [c.id, clone(c)]));
+    (saved.pendingChoices ?? []).forEach(c => previousChoices.set(c.id, clone(c)));
+    (saved.choiceSelections ?? []).forEach(c => {
+        if (!previousChoices.has(c.id)) previousChoices.set(c.id, {...clone(c), selection: c.selectedIds});
+    });
+    model.abilities = {actions: [], bonusActions: [], reactions: [], passives: []};
+    model.statModifiers = []; model.skills = []; model.spells = []; model.resources = [];
+    model.pendingChoices = []; model.choiceSelections = [];
+    model.equipment = {setId: saved.equipment?.setId ?? null, items: []};
+    const owners = [];
+    for (const [field, catalog] of [["race", "races"], ["class", "classes"], ["background", "backgrounds"]]) {
+        const current = lookup(catalog, saved[field]);
+        model[field] = current ? clone(current) : saved[field] ?? null;
+        if (saved[field] && !current) notices.push(`Usunięto z katalogu: ${saved[field].name || "wcześniejszy wybór"}. Wybierz ponownie.`);
+        if (current && !selectionProblem(current, model, field)) owners.push([current, field]);
+    }
+    model.perks = (saved.perks ?? []).map(p => clone(lookup("perks", p) ?? p));
+    model.perk = model.perks[0] ?? null;
+    const set = lookup("equipment-sets", model.equipment.setId);
+    if (set && (!set.classIds?.length || set.classIds.includes(model.class?.id)) && !selectionProblem(set, model)) owners.push([set, "equipment"]);
+    else if (model.equipment.setId) notices.push("Poprzedni zestaw wyposażenia nie jest dostępny. Wybierz nowy zestaw.");
+
+    const grant = (item, type, ownerId = item.id, includeItems = true) => {
+        const source = {type, id: ownerId};
+        addAbilitySource(model, catalogs.abilities, type, ownerId, item.automaticAbilityIds ?? item.abilityIds ?? []);
+        for (const id of item.skillIds ?? []) if (lookup("skills", id)) grantSourcedItem(model.skills, id, source, {proficient: true});
+        for (const id of item.spellIds ?? []) if (lookup("spells", id)) grantSourcedItem(model.spells, id, source);
+        (item.statModifiers ?? []).forEach((m, index) => model.statModifiers.push({...clone(m), id: `${type}:${ownerId}:${item.id}:${index}`, sources: [source]}));
+        for (const resource of item.resourceGrants ?? []) grantSourcedItem(model.resources, resource.id, source, resource);
+        for (const choice of item.pendingChoices ?? []) {
+            const id = `${type}:${ownerId}:${choice.id}`;
+            grantSourcedItem(model.pendingChoices, id, source, {...clone(choice), id,
+                requiredCount: choice.requiredCount ?? choice.count ?? 0, maximumCount: choice.maximumCount ?? choice.requiredCount ?? choice.count ?? 0});
+        }
+        if (includeItems) for (const id of item.itemIds ?? []) {
+            const equipment = lookup("equipment", id);
+            if (!equipment) continue;
+            grantSourcedItem(model.equipment.items, id, source);
+            grant(equipment, type, ownerId, false);
+        }
+    };
+    owners.forEach(([item, type]) => grant(item, type));
+    if (owners.some(([, type]) => type === "class")) installClassChoices(model, model.class);
+
+    const manual = entry => typeof entry === "string" || !entry?.sources?.length || entry.sources.some(s => s.type === "legacy");
+    for (const entry of [...Object.values(saved.abilities ?? {}).flat().filter(manual), ...recovered("abilities")]) {
+        if (lookup("abilities", entry)) addAbilitySource(model, catalogs.abilities, "legacy", idOf(entry), [idOf(entry)]);
+        else retainMissing("abilities", entry);
+    }
+    for (const entry of [...(saved.equipment?.items ?? []).filter(manual), ...recovered("equipment")]) {
+        const item = lookup("equipment", entry);
+        if (!item) { retainMissing("equipment", entry); continue; }
+        const alreadyGranted = model.equipment.items.some(i => idOf(i) === item.id);
+        grantSourcedItem(model.equipment.items, item.id, {type: "legacy", id: item.id});
+        if (!alreadyGranted) grant(item, "legacy");
+    }
+    for (const entry of (saved.resources ?? []).filter(manual)) grantSourcedItem(model.resources, entry.id, {type: "legacy", id: entry.id}, entry);
+    for (const entry of (saved.statModifiers ?? []).filter(m => !m.abilityId && !m.sources?.length)) model.statModifiers.push(clone(entry));
+
+    // Older manually assigned, source-free entries are preserved when valid.
+    for (const field of ["skills", "spells"]) for (const entry of [...(saved[field] ?? []), ...recovered(field)]) {
+        if (!entry?.sources?.length && lookup(field, entry)) grantSourcedItem(model[field], idOf(entry), {type: "legacy", id: idOf(entry)}, {proficient: field === "skills"});
+        else if (entry?.sources?.some(s => s.type === "legacy") && lookup(field, entry)) grantSourcedItem(model[field], idOf(entry), {type: "legacy", id: idOf(entry)}, {proficient: field === "skills"});
+        else if (manual(entry) && !lookup(field, entry)) retainMissing(field, entry);
+    }
+    const grantedPerks = new Set(), applied = new Map();
+    // Monotone passes allow prerequisite choices and nested ability pools to be
+    // restored independently of their order. Cycles cannot grant themselves.
+    const limit = (catalogs.abilities?.length ?? 0) + (catalogs.perks?.length ?? 0) + previousChoices.size + 2;
+    for (let pass = 0; pass < limit; pass++) {
+        let changed = false;
+        for (const perk of model.perks) {
+            const current = lookup("perks", perk);
+            if (!current || grantedPerks.has(perk.id) || selectionProblem(current, model)) continue;
+            grant(current, "perk"); grantedPerks.add(perk.id); changed = true;
+        }
+        for (const choice of [...model.pendingChoices]) {
+            const wanted = previousChoices.get(choice.id)?.selection ?? [];
+            const available = new Set(getChoiceOptions(choice, catalogs, model).filter(i => contentStatus(i) !== "preview").map(i => i.id));
+            const valid = [...new Set(wanted)].filter(id => available.has(id)).slice(0, choice.maximumCount ?? choice.requiredCount ?? 0);
+            const signature = JSON.stringify(valid);
+            if (applied.get(choice.id) === signature) continue;
+            const temporary = {...choice, requiredCount: 0};
+            applyChoiceSelection(model, catalogs.abilities, temporary, valid, catalogs);
+            const live = model.pendingChoices.find(c => c.id === choice.id);
+            if (live) { live.selection = [...wanted]; live.status = "pending"; }
+            applied.set(choice.id, signature); changed = true;
+        }
+        if (!changed) break;
+    }
+    for (const choice of model.pendingChoices) {
+        choice.selection = previousChoices.get(choice.id)?.selection ?? [];
+        const allowed = new Set(getChoiceOptions(choice, catalogs, model).filter(i => contentStatus(i) !== "preview").map(i => i.id));
+        const count = new Set(choice.selection).size;
+        const invalid = choice.selection.filter(id => !allowed.has(id));
+        choice.status = invalid.length || count < choice.requiredCount || count > choice.maximumCount ? "pending" : "selected";
+        if (invalid.length || count > choice.maximumCount) notices.push(`${choice.label}: wcześniejszy wybór nie jest już dozwolony. Wybierz ponownie.`);
+    }
+    model.recoveryChoices = [...previousChoices.values()].filter(c => !model.pendingChoices.some(live => live.id === c.id));
+    for (const perk of model.perks) {
+        const problem = selectionProblem(lookup("perks", perk), model);
+        if (problem) notices.push(`${perk.name || "Talent"}: ${problem}`);
+    }
+    if (model.recoveryChoices.some(c => c.selection?.length)) notices.push("Część dawnych wyborów nie dotyczy obecnego profilu. Zachowano je w zapisie na wypadek powrotu do wcześniejszych wyborów.");
+    model.catalogNotices = [...new Set(notices)];
+    model.stats = calculateCharacterStats(model, catalogs).stats;
+    return model;
+}

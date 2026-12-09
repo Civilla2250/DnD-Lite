@@ -1,0 +1,64 @@
+// Formularze zapisują dokładnie format katalogów używany przez kreator.
+export const labels = {races:'Rasy',classes:'Klasy',abilities:'Zdolności',spells:'Zaklęcia',skills:'Umiejętności',backgrounds:'Pochodzenia',perks:'Talenty',equipment:'Przedmioty','equipment-sets':'Zestawy wyposażenia',config:'Konfiguracja mechanik',tutorials:'Samouczki',rules:'Instrukcja gry',attributes:'Atrybuty'};
+export const fieldLabels = {id:'Identyfikator',name:'Nazwa',description:'Opis',storyDescription:'Opis fabularny',beginnerDescription:'Wskazówki dla początkujących',shortDescription:'Krótki opis',creationStatus:'Gotowość',mechanicsStatus:'Stan opracowania zasad',baseHealth:'Bazowe zdrowie',baseMana:'Bazowa mana',baseSpeed:'Bazowy ruch',suggestedAttributes:'Sugerowane atrybuty (kolejność ma znaczenie)',automaticAbilityIds:'Zdolności automatyczne',selectableAbilityPools:'Pule zdolności',spellChoicePools:'Pule zaklęć',availableSpellIds:'Dostępne zaklęcia',availableSkillIds:'Dostępne umiejętności',skillChoiceCount:'Liczba biegłości do wyboru',equipmentSetIds:'Zestawy wyposażenia',resources:'Zasoby klasowe',resourceGrants:'Przyznane zasoby',requirements:'Wymagania',statModifiers:'Modyfikatory statystyk',source:'Źródła',resourceCost:'Koszt zasobu',uses:'Limit użyć',recharge:'Odnawianie',images:'Ilustracje 2:3',male:'Wariant męski',female:'Wariant żeński',image:'Starsza ilustracja',requiredCount:'Wymagana liczba',maximumCount:'Maksymalna liczba',optionIds:'Dozwolone opcje',abilityIds:'Zdolności',spellIds:'Zaklęcia',skillIds:'Biegłości',itemIds:'Przedmioty',classIds:'Klasy',attributeId:'Atrybut',skillId:'Umiejętność',pendingChoice:'Dodatkowy wybór',pendingChoices:'Dodatkowe wybory',type:'Typ',kind:'Rodzaj',level:'Poziom',label:'Etykieta',title:'Tytuł',text:'Treść',intro:'Wprowadzenie',help:'Pomoc',playStyle:'Styl gry',difficulty:'Trudność',operation:'Działanie',target:'Cel modyfikatora',value:'Wartość',maximum:'Maksimum',status:'Status',optionsSource:'Katalog opcji',step:'Etap',count:'Liczba',school:'Szkoła',abilityType:'Rodzaj akcji',armorValue:'Wartość pancerza',damage:'Obrażenia',properties:'Właściwości'};
+export const refs = {automaticAbilityIds:'abilities',abilityIds:'abilities',availableSpellIds:'spells',spellIds:'spells',availableSkillIds:'skills',skillIds:'skills',skillId:'skills',suggestedAttributes:'attributes',attributeId:'attributes',equipmentSetIds:'equipment-sets',itemIds:'equipment',classIds:'classes'};
+export const sourceRefs = {race:'races',class:'classes',ability:'abilities',background:'backgrounds',perk:'perks',equipment:'equipment',spell:'spells'};
+export const actions = ['main_action','bonus_action','reaction','passive'];
+export const optionLabels={ready:'Gotowe',playtest:'Zasady testowe',preview:'Tylko podgląd',main_action:'Akcja główna',bonus_action:'Akcja dodatkowa',reaction:'Reakcja',passive:'Pasywna',add:'Dodaj',multiply:'Pomnóż',setBase:'Ustaw wartość bazową',cantrip:'Sztuczka',spell:'Zaklęcie',class:'Klasa',race:'Rasa',ability:'Zdolność',background:'Pochodzenie',perk:'Talent',equipment:'Przedmiot',level_min:'Minimalny poziom',attribute_min:'Minimalna cecha',skill_proficiency:'Biegłość w umiejętności','stats.maxHp':'Maksymalne zdrowie','stats.maxMana':'Maksymalna mana','stats.armorClass':'Klasa pancerza','stats.initiative':'Inicjatywa','stats.speed':'Ruch'};
+export const help={creationStatus:'Gotowe i testowe wpisy można wybierać w kreatorze. „Tylko podgląd” blokuje wybór, ale zachowuje opis.',baseHealth:'Bazowe zdrowie klasy przed premiami. Wymagane dla klasy gotowej lub testowej.',baseMana:'Pozostaw puste, jeśli zasady many nie są ustalone. Studio nie dopisuje mechaniki.',automaticAbilityIds:'Przyznawane automatycznie po wyborze klasy.',source:'Informacja, skąd pochodzi zdolność. Sam wpis źródła nie przyznaje zdolności — dodaj jej ID także do klasy, rasy lub odpowiedniej puli.',requirements:'Wszystkie wymagania muszą być spełnione jednocześnie. Po zmianie rodzaju dodaj odpowiednie pole: ID, atrybut i wartość albo umiejętność.',selectableAbilityPools:'Każda pula ma własny, unikalny identyfikator oraz minimalną i maksymalną liczbę wyborów.',spellChoicePools:'Opcje muszą pasować do rodzaju puli: sztuczki albo zaklęcia.',statModifiers:'Działają na istniejących statystykach silnika. Studio nie obsługuje dowolnych wzorów JavaScript.',images:'Ścieżki względem strony gry, np. assets/images/classes/fighter-male.webp. Pełna sylwetka 2:3.',resourceCost:'Koszt opisowy liczbowy lub koszt nazwanego zasobu. Nie tworzy automatycznie nowego rodzaju mechaniki.',storageKey:'Klucz zapisu postaci w kreatorze. Jego zmiana odłączy wcześniejsze zapisy graczy; Studio używa osobnego, stałego klucza.'};
+export const templates = {
+ images:{male:null,female:null}, requirements:{type:'class',id:''}, source:{type:'class',id:''},
+ statModifiers:{target:'stats.maxHp',operation:'add',value:0},
+ selectableAbilityPools:{id:'nowa-pula',label:'Nowa pula',abilityIds:[],requiredCount:1,maximumCount:1,requirements:[]},
+ spellChoicePools:{id:'nowa-pula',label:'Nowa pula',spellIds:[],kind:'spell',requiredCount:1,maximumCount:1,requirements:[]},
+ resources:{id:'nowy-zasob',name:'Nowy zasób',maximum:1,recharge:'long_rest',status:'roboczy'},
+ resourceGrants:{id:'nowy-zasob',name:'Nowy zasób',maximum:1,recharge:'long_rest',status:'roboczy'},
+ pendingChoice:{type:'skill_proficiency',count:1,step:'skills',optionsSource:'skills',label:'Wybierz umiejętność'},
+ pendingChoices:{id:'nowy-wybor',type:'skill_proficiency',count:1,step:'skills',optionsSource:'skills',label:'Wybierz umiejętność'},
+ damage:{dice:'',type:'',status:'roboczy'}
+};
+export const optional = {
+ classes:{creationStatus:'preview',images:templates.images,baseSpeed:null,requirements:[]},
+ races:{creationStatus:'preview',images:templates.images},
+ abilities:{creationStatus:'preview',requirements:[],pendingChoice:templates.pendingChoice},
+ spells:{creationStatus:'preview',uses:null,recharge:null,parameters:{}},
+ perks:{requirements:[],pendingChoices:[],resourceGrants:[]}, backgrounds:{pendingChoices:[]}
+};
+export const numeric = new Set(['baseHealth','baseMana','baseSpeed','resourceCost','uses','maximum','value','requiredCount','maximumCount','count','level','skillChoiceCount','armorValue','amount']);
+export function referenceFor(key,parent,ancestors=[]) {
+ if(refs[key]) return refs[key];
+ if(key==='optionIds') return parent.optionsSource;
+ if(key==='id' && (ancestors.includes('source') || ancestors.includes('requirements'))) return sourceRefs[parent.type];
+ return null;
+}
+export function enumFor(key,parent,ancestors,catalogs) {
+ const list=value=>Array.isArray(value)?value:[];
+ const resources=[...list(catalogs.classes).flatMap(x=>list(x.resources)),...list(catalogs.perks).flatMap(x=>list(x.resourceGrants))].filter(x=>x&&typeof x.id==='string');
+ if(key==='resourceId')return [...new Set(resources.map(x=>x.id))];
+ if(key==='catalog')return Object.keys(catalogs).filter(k=>k!=='config');
+ if(key==='step')return list(catalogs.config?.steps).map(x=>x?.id).filter(Boolean);
+ if(key==='creationStatus') return ['ready','playtest','preview'];
+ if(key==='operation') return ['add','multiply','setBase'];
+ if(key==='kind'||key==='spellKind') return ['cantrip','spell'];
+ if(key==='optionsSource') return ['skills','abilities','spells'];
+ if(key==='abilityType') return actions;
+ if(key==='target') return ['stats.maxHp','stats.armorClass','stats.maxMana','stats.initiative','stats.speed',...list(catalogs.skills).map(x=>'skills.'+x.id),...new Set(resources.map(x=>'resources.'+x.id))];
+ if(key==='type') {
+  if(ancestors.includes('requirements')) return ['class','race','ability','level_min','attribute_min','skill_proficiency'];
+  if(ancestors.includes('source')) return ['race','class','background','perk','equipment','spell'];
+  if(ancestors.some(x=>x==='pendingChoice'||x==='pendingChoices')) return ['skill_proficiency','ability','cantrip','spell'];
+  if(ancestors[0]==='abilities') return actions;
+ }
+ return null;
+}
+export function newEntry(catalog,catalogs) {
+ // Nowe wpisy korzystają z kształtu istniejącego katalogu.
+ const first=catalogs[catalog]?.[0]??{id:'',name:''};
+ const blank=v=>Array.isArray(v)?[]:v===null?null:typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,blank(x)])):typeof v==='number'?0:typeof v==='boolean'?false:'';
+ const result=blank(first);result.id='nowy-wpis';if('name' in result)result.name='Nowy wpis';
+ if(catalog==='classes') Object.assign(result,{creationStatus:'preview',baseHealth:null,baseMana:null});
+ if(catalog==='abilities'){Object.assign(result,{type:'passive',resourceCost:null,uses:null,recharge:null});delete result.pendingChoice;}
+ if(catalog==='spells')Object.assign(result,{kind:'spell',level:1,abilityType:'main_action',resourceCost:null});
+ if(catalog==='equipment')result.type='gear';
+ return result;
+}

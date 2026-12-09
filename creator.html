@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#131512">
+    <title>D&amp;D Lite - Kreator postaci</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/creator.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="creator-page">
+    <a class="skip-link" href="#section-title">Przejdź do bieżącego etapu</a>
+    <header class="topbar creator-topbar">
+        <a class="logo" href="index.html">D&amp;D LITE</a>
+        <span>Kreator postaci</span>
+        <span class="version">v0.8</span>
+        <span class="save-status" id="save-status" role="status">Gotowy</span>
+        <a class="home-link" href="index.html">Strona główna</a>
+        <div class="file-actions" aria-label="Plik postaci">
+            <button type="button" id="export-character">Eksportuj JSON</button>
+            <button type="button" id="import-character">Importuj JSON</button>
+            <button type="button" id="new-character">Nowa postać</button>
+            <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </div>
+    </header>
+
+    <div class="creator-layout">
+        <aside class="navigation-panel">
+            <h2>Tworzenie postaci</h2>
+            <nav id="creator-navigation" aria-label="Etapy tworzenia postaci"></nav>
+        </aside>
+
+        <div class="mobile-step-nav">
+            <label for="mobile-step-select">Etap tworzenia</label>
+            <select id="mobile-step-select" aria-label="Wybierz etap"></select>
+            <div class="step-progress">
+                <span id="step-progress-text"></span>
+                <progress id="step-progress" max="1" value="0"></progress>
+            </div>
+        </div>
+
+        <main class="main-panel">
+            <div class="section-header">
+                <div class="section-heading-row">
+                    <h1 id="section-title" tabindex="-1"></h1>
+                    <button class="info-button" id="info-toggle" type="button" aria-label="Wyjaśnienie etapu" aria-expanded="false" aria-controls="step-explanation">i</button>
+                </div>
+                <p id="section-description"></p><p id="step-requirements"></p>
+                <div class="step-intro" id="step-intro" aria-live="polite"></div>
+                <div class="step-explanation" id="step-explanation" hidden></div>
+            </div>
+
+            <div id="step-message" class="step-message" role="status" hidden></div>
+            <section id="catalog-notices" class="catalog-notices" aria-label="Zmiany wcześniejszych wyborów" role="status" hidden></section>
+            <div id="options-container" class="options-grid"></div>
+            <dialog id="selection-preview" class="selection-preview" aria-labelledby="preview-title"></dialog>
+
+            <div class="navigation-buttons">
+                <button id="previous-button" type="button">Wstecz</button>
+                <button id="jump-summary" type="button">Moja postać</button>
+                <button id="next-button" type="button">Dalej</button>
+            </div>
+        </main>
+
+        <details class="summary-panel" id="summary-panel" open>
+            <summary class="summary-heading">Twoja postać <span class="summary-hint">Rozwiń podsumowanie</span></summary>
+            <div class="summary-content">
+                <button id="back-to-step" type="button">Wróć do bieżącego etapu</button>
+                <div class="character-portrait" id="summary-portrait" aria-hidden="true">?</div>
+                <div class="character-identity">
+                    <h2 id="summary-name">Bez imienia</h2>
+                    <p id="summary-race">Nie wybrano rasy</p>
+                    <p id="summary-class">Nie wybrano klasy</p>
+                    <p id="summary-background">Nie wybrano pochodzenia</p>
+                    <span>Poziom 1</span>
+                </div>
+                <section class="summary-section"><h3>Informacje o bohaterze</h3><dl id="summary-identity" class="identity-summary"></dl></section>
+                <div class="character-stats" id="summary-stats"></div>
+                <section class="summary-section"><h3>Cechy</h3><div id="summary-attributes"></div></section>
+                <section class="summary-section"><h3>Umiejętności</h3><ul id="summary-skills" class="ability-list"></ul></section>
+                <section class="summary-section"><h3>Zaklęcia i sztuczki</h3><ul id="summary-spells" class="ability-list"></ul></section>
+                <section class="summary-section"><h3>Talenty</h3><ul id="summary-perks" class="ability-list"></ul></section>
+                <div id="summary-abilities"></div>
+                <section class="summary-section"><h3>Wyposażenie</h3><ul id="summary-equipment" class="ability-list"></ul></section>
+                <section class="summary-section" id="summary-resources-section" hidden><h3>Zasoby klasy</h3><ul id="summary-resources" class="ability-list"></ul></section>
+                <section class="summary-section" id="summary-choices-section" hidden><h3>Wybory</h3><ul id="summary-choices" class="ability-list"></ul></section>
+                <section class="summary-section"><h3>Kompletność</h3><ul id="summary-validation" class="validation-list"></ul></section>
+                <button type="button" id="print-character" class="print-button">Wydrukuj kartę postaci</button>
+                <button type="button" id="back-to-step-bottom" class="summary-return-button">Wróć do bieżącego etapu</button>
+            </div>
+        </details>
+    </div>
+
+    <section class="print-sheet" id="print-sheet" aria-label="Karta postaci do druku"></section>
+    <div id="app-alert" class="app-alert" role="alert" hidden></div>
+    <script type="module" src="js/creatorApp.js"></script>
+</body>
+</html>

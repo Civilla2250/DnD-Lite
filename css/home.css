@@ -1,0 +1,268 @@
+.home-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 12% 12%, #344032 0, transparent 34%),
+        radial-gradient(ellipse at 88% 55%, #30291f 0, transparent 36%),
+        var(--background);
+}
+
+.home-topbar {
+    height: 72px;
+    justify-content: space-between;
+}
+
+.home-topbar .logo {
+    text-decoration: none;
+}
+
+.home-main {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 48px 0 34px;
+}
+
+.welcome-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+    align-items: center;
+    gap: 42px;
+    margin-bottom: 42px;
+}
+
+.welcome-copy {
+    padding: 14px 0;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.welcome-copy h1 {
+    max-width: 620px;
+    margin: 12px 0;
+    font-family: Georgia, serif;
+    font-size: 56px;
+    line-height: 1.05;
+}
+
+.welcome-text {
+    max-width: 540px;
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.welcome-art,
+.tile-art {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid #736347;
+    background-color: #293128;
+    background-image:
+        linear-gradient(145deg, transparent 42%, #11140f 42.5% 56%, transparent 56.5%),
+        linear-gradient(35deg, #27342c 0 28%, transparent 28.5%),
+        radial-gradient(ellipse at 66% 38%, #9a8050 0 2%, transparent 2.7%),
+        linear-gradient(125deg, #55614a, #252b25 58%, #382f22);
+}
+
+.welcome-art {
+    min-height: 230px;
+    padding: 20px;
+    border-radius: var(--radius);
+}
+
+.welcome-art::before,
+.tile-art::before {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid #d5bd85;
+    content: "";
+    opacity: 0.42;
+    pointer-events: none;
+}
+
+.art-label,
+.art-mark {
+    position: relative;
+    z-index: 1;
+}
+
+.art-label {
+    max-width: 210px;
+    padding: 6px 9px;
+    background: #131512cc;
+    color: var(--gold-light);
+    font-size: 12px;
+}
+
+.art-mark {
+    color: #e4cfa6a8;
+    font-family: Georgia, serif;
+    font-size: 44px;
+}
+
+.entry-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.entry-tile {
+    display: grid;
+    grid-template-columns: minmax(150px, 0.78fr) minmax(0, 1.22fr);
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--panel);
+}
+
+.tile-art {
+    min-height: 280px;
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    border: 0;
+    border-right: 1px solid var(--border);
+}
+
+.rules-art {
+    background-image:
+        linear-gradient(150deg, transparent 48%, #11140f 48.5% 65%, transparent 65.5%),
+        radial-gradient(ellipse at 70% 30%, #b39a67 0 4%, transparent 4.7%),
+        linear-gradient(125deg, #4b5746, #222821 62%, #383126);
+}
+
+.creator-art {
+    background-image:
+        linear-gradient(35deg, #252e25 0 30%, transparent 30.5%),
+        linear-gradient(140deg, transparent 42%, #151812 42.5% 58%, transparent 58.5%),
+        radial-gradient(ellipse at 58% 36%, #ba9b5b 0 3%, transparent 3.7%),
+        linear-gradient(125deg, #596047, #242b26 60%, #493426);
+}
+
+.tile-art .art-mark {
+    align-self: flex-end;
+    font-size: 56px;
+}
+
+.tile-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+}
+
+.tile-content h2 {
+    margin: 8px 0 12px;
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.tile-content > p:not(.eyebrow) {
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+.primary-link {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+    padding: 10px 18px;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    background: var(--gold);
+    color: var(--background);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.primary-link:hover,
+.primary-link:focus-visible {
+    background: var(--gold-light);
+}
+
+.home-footer {
+    padding: 20px 24px 28px;
+    color: var(--text-muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+.home-footer span {
+    padding: 0 6px;
+    color: var(--gold);
+}
+
+@media (max-width: 820px) {
+    .home-main {
+        width: min(640px, calc(100% - 32px));
+        padding-top: 30px;
+    }
+
+    .welcome-section {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        margin-bottom: 28px;
+    }
+
+    .welcome-art {
+        min-height: 180px;
+    }
+
+    .entry-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .entry-tile {
+        grid-template-columns: minmax(130px, 0.72fr) minmax(0, 1.28fr);
+    }
+
+    .tile-art {
+        min-height: 230px;
+    }
+}
+
+@media (max-width: 480px) {
+    .home-topbar {
+        height: 62px;
+        padding: 0 16px;
+    }
+
+    .home-main {
+        width: calc(100% - 28px);
+        padding-top: 24px;
+    }
+
+    .welcome-copy h1 {
+        font-size: 39px;
+    }
+
+    .welcome-text {
+        font-size: 16px;
+    }
+
+    .entry-tile {
+        grid-template-columns: 1fr;
+    }
+
+    .tile-art {
+        min-height: 150px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .tile-content {
+        min-height: 220px;
+        padding: 20px;
+    }
+}

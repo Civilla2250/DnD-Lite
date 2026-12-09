@@ -1,0 +1,9 @@
+[
+  {"id":"sword","name":"Miecz","description":"Prosta broń do walki w zwarciu.","type":"weapon","image":null,"damage":{"dice":"1k6","type":"cięte","status":"robocze"},"properties":[],"statModifiers":[],"abilityIds":[],"mechanicsStatus":"robocza"},
+  {"id":"staff","name":"Kostur","description":"Solidny kostur, który może służyć jako broń lub narzędzie.","type":"weapon","image":null,"damage":{"dice":"1k4","type":"obuchowe","status":"robocze"},"properties":[],"statModifiers":[],"abilityIds":[],"mechanicsStatus":"robocza"},
+  {"id":"leather-armor","name":"Skórzana zbroja","description":"Lekka zbroja wykonana ze skóry.","type":"armor","image":null,"armorValue":11,"properties":[],"statModifiers":[{"target":"stats.armorClass","operation":"setBase","value":11}],"abilityIds":[],"mechanicsStatus":"robocza"},
+  {"id":"shield","name":"Tarcza","description":"Przenośna osłona do obrony.","type":"armor","image":null,"armorValue":null,"properties":[],"statModifiers":[{"target":"stats.armorClass","operation":"add","value":2}],"abilityIds":[],"mechanicsStatus":"robocza"},
+  {"id":"spellbook","name":"Księga notatek","description":"Miejsce na zapiski i symbole.","type":"gear","image":null,"damage":null,"properties":[],"statModifiers":[],"abilityIds":[],"mechanicsStatus":"robocza"},
+  {"id":"travel-pack","name":"Pakiet podróżny","description":"Podstawowe drobiazgi przydatne w podróży.","type":"gear","image":null,"damage":null,"properties":["zawartość poglądowa"],"statModifiers":[],"abilityIds":[],"mechanicsStatus":"robocza"},
+  {"id":"notebook","name":"Notatnik","description":"Miejsce na zapiski bohatera.","type":"gear","image":null,"damage":null,"properties":[],"statModifiers":[],"abilityIds":[],"mechanicsStatus":"robocza"}
+]

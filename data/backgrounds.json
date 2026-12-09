@@ -1,0 +1,4 @@
+[
+  {"id":"traveler","name":"Wędrowiec","image":null,"storyDescription":"Długo podróżowałeś i nauczyłeś się odnajdywać w nowych miejscach.","beginnerDescription":"Dobre pochodzenie dla postaci, która lubi odkrywać świat.","skillIds":["survival"],"abilityIds":[],"itemIds":["travel-pack"],"statModifiers":[],"pendingChoices":[],"mechanicsStatus":"robocza"},
+  {"id":"apprentice","name":"Uczeń","image":null,"storyDescription":"Zdobywałeś wiedzę pod okiem nauczyciela lub wśród ksiąg.","beginnerDescription":"Dobre pochodzenie dla postaci ciekawej wiedzy i zagadek.","skillIds":["investigation"],"abilityIds":[],"itemIds":["notebook"],"statModifiers":[],"pendingChoices":[],"mechanicsStatus":"robocza"}
+]

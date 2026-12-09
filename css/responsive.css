@@ -1,0 +1,213 @@
+
+@media (max-width: 1200px) {
+    .creator-layout {
+        grid-template-columns: 180px minmax(0, 1fr) 250px;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .navigation-panel,
+    .main-panel,
+    .summary-panel {
+        padding: 14px;
+    }
+}
+
+.mobile-step-nav {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .creator-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .navigation-panel {
+        display: none;
+    }
+
+    .mobile-step-nav {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(120px, 0.75fr);
+        align-items: center;
+        gap: 6px 12px;
+        min-width: 0;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--panel);
+    }
+
+    .mobile-step-nav label,
+    #step-progress-text {
+        color: var(--text-muted);
+        font-size: 13px;
+    }
+
+    #mobile-step-select {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 48px;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: 5px;
+        background: var(--card);
+        color: var(--text);
+        font: inherit;
+    }
+
+    .step-progress {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    #step-progress {
+        width: 88px;
+        height: 8px;
+        accent-color: var(--gold);
+    }
+
+    .main-panel {
+        width: 100%;
+        min-height: 0;
+    }
+
+    .summary-panel {
+        position: static;
+        width: 100%;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .summary-panel > .summary-heading {
+        display: flex;
+        min-height: 54px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 0;
+        padding: 12px 16px;
+        cursor: pointer;
+    }
+
+    .summary-panel > .summary-heading::after {
+        content: "+";
+        color: var(--gold);
+        font-size: 23px;
+        font-weight: 400;
+    }
+
+    .summary-panel[open] > .summary-heading::after {
+        content: "−";
+    }
+
+    .summary-hint {
+        display: inline;
+        margin-left: auto;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+    .summary-content {
+        padding: 0 14px 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar {
+        min-height: 58px;
+        height: auto;
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .topbar > span:not(.version) {
+        display: none;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .home-link {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        margin-left: auto;
+        color: var(--gold-light);
+        font-size: 13px;
+        text-decoration: none;
+    }
+
+    .creator-layout {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .navigation-panel,
+    .main-panel {
+        width: 100%;
+        position: static;
+    }
+
+    .main-panel {
+        padding: 14px;
+    }
+
+    .mobile-step-nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .step-progress {
+        justify-content: space-between;
+    }
+
+    #step-progress {
+        width: min(45%, 180px);
+    }
+
+    .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .section-header h1 {
+        font-size: 26px;
+    }
+
+    .section-header {
+        margin-bottom: 18px;
+    }
+
+    .step-intro,
+    .step-explanation {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .navigation-buttons {
+        position: sticky;
+        bottom: 0;
+        z-index: 3;
+        gap: 12px;
+        padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+        border-top: 1px solid var(--border);
+        background: var(--panel);
+        box-shadow: 0 -8px 18px #131512a8;
+    }
+
+    .navigation-buttons button {
+        flex: 1;
+        padding: 10px 6px;
+    }
+
+    .main-panel { padding-bottom: 24px; }
+    .navigation-buttons { gap: 6px; }
+    .keyboard-open .navigation-buttons { position: static; box-shadow: none; }
+    .keyboard-open .app-alert { position: static; margin: 10px; max-height: none; }
+    .topbar > .save-status { display: inline !important; }
+}

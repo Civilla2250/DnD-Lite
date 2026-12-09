@@ -1,0 +1,236 @@
+.rules-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 88% 6%, #354032 0, transparent 32%),
+        var(--background);
+}
+
+.rules-topbar .logo {
+    text-decoration: none;
+}
+
+.rules-topbar > span {
+    color: var(--text-muted);
+}
+
+.rules-links {
+    display: flex;
+    gap: 20px;
+    margin-left: auto;
+}
+
+.rules-links a,
+.secondary-link {
+    color: var(--gold-light);
+    text-decoration: none;
+}
+
+.rules-links a:hover,
+.secondary-link:hover {
+    color: var(--gold);
+}
+
+.rules-main {
+    width: min(920px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 48px 0 56px;
+}
+
+.rules-intro {
+    max-width: 700px;
+    margin-bottom: 28px;
+}
+
+.rules-intro h1 {
+    margin: 10px 0 12px;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    line-height: 1.12;
+}
+
+.rules-intro > p:last-child {
+    color: var(--text-muted);
+    line-height: 1.65;
+}
+
+.rules-list {
+    border-top: 1px solid var(--border);
+}
+
+.rule-item {
+    border-bottom: 1px solid var(--border);
+    background: #1c201b99;
+}
+
+.rule-item summary {
+    position: relative;
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    padding: 14px 48px 14px 16px;
+    color: var(--gold-light);
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 700;
+    list-style: none;
+}
+
+.rule-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.rule-item summary::after {
+    position: absolute;
+    right: 18px;
+    color: var(--gold);
+    content: "+";
+    font-size: 24px;
+    font-weight: 400;
+}
+
+.rule-item[open] summary::after {
+    content: "−";
+}
+
+.rule-item p {
+    max-width: 760px;
+    padding: 0 48px 18px 16px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.rule-item summary:focus-visible,
+.rules-links a:focus-visible,
+.secondary-link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.rules-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-top: 26px;
+}
+
+.rules-actions .primary-link {
+    margin-top: 0;
+}
+
+@media (max-width: 600px) {
+    .rules-topbar {
+        height: auto;
+        min-height: 62px;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        padding: 10px 14px;
+    }
+
+    .rules-topbar .logo {
+        font-size: 21px;
+    }
+
+    .rules-topbar > span {
+        display: none;
+    }
+
+    .rules-links {
+        gap: 14px;
+        font-size: 14px;
+    }
+
+    .rules-main {
+        width: calc(100% - 28px);
+        padding: 30px 0 40px;
+    }
+
+    .rules-intro h1 {
+        font-size: 34px;
+    }
+
+    .rule-item summary {
+        min-height: 56px;
+        font-size: 16px;
+    }
+
+    .rule-item p {
+        padding-right: 18px;
+    }
+
+    .rules-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .rules-actions a {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body.rules-page {
+        background: #fff;
+        color: #222;
+        font-size: 9pt;
+    }
+
+    .rules-topbar,
+    .rules-actions {
+        display: none;
+    }
+
+    .rules-main {
+        width: 100%;
+        padding: 0;
+    }
+
+    .rules-intro {
+        margin-bottom: 12px;
+    }
+
+    .rules-intro h1,
+    .rule-item summary {
+        color: #222;
+    }
+
+    .rules-intro h1 {
+        font-size: 20pt;
+    }
+
+    .rules-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 14px;
+    }
+
+    .rule-item {
+        break-inside: avoid;
+        background: transparent;
+    }
+
+    .rule-item summary {
+        min-height: 0;
+        padding: 7px 0 3px;
+        font-size: 10pt;
+    }
+
+    .rule-item summary::after {
+        display: none;
+    }
+
+    .rule-item p,
+    .rule-item:not([open]) > p {
+        display: block;
+        padding: 0 0 7px;
+        color: #444;
+        font-size: 8.5pt;
+        line-height: 1.35;
+    }
+}

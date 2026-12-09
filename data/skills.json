@@ -1,0 +1,8 @@
+[
+  {"id":"athletics","name":"Atletyka","attributeId":"strength","description":"Wykorzystujesz siłę i sprawność fizyczną.","examples":["wspinanie się","pływanie","przeskakiwanie przeszkód"]},
+  {"id":"stealth","name":"Skradanie","attributeId":"dexterity","description":"Poruszasz się tak, by nie zwrócić na siebie uwagi.","examples":["przekradanie się obok strażnika","ukrywanie się","ciche przemieszczanie"]},
+  {"id":"survival","name":"Przetrwanie","attributeId":"wisdom","description":"Radzenie sobie w dziczy i odczytywanie śladów.","examples":["odnajdywanie drogi","tropienie","szukanie schronienia"]},
+  {"id":"investigation","name":"Śledztwo","attributeId":"intelligence","description":"Łączysz wskazówki i szukasz ukrytych informacji.","examples":["badanie miejsca zdarzenia","szukanie ukrytej skrytki","analiza dokumentów"]},
+  {"id":"perception","name":"Spostrzegawczość","attributeId":"wisdom","description":"Zauważasz to, co dzieje się wokół Ciebie.","examples":["wypatrzenie zasadzki","usłyszenie odgłosu","dostrzeżenie drobnego szczegółu"]},
+  {"id":"persuasion","name":"Perswazja","attributeId":"charisma","description":"Przekonujesz innych spokojną rozmową i argumentami.","examples":["negocjowanie ceny","prośba o pomoc","uzyskanie zgody"]}
+]

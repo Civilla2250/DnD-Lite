@@ -1,0 +1,93 @@
+
+[
+    {
+        "id": "human",
+        "name": "Człowiek",
+        "storyDescription": "Wszechstronny, ambitny i zdolny do przystosowania się do niemal każdych warunków.",
+        "beginnerDescription": "Bohater o ludzkim pochodzeniu, którego historia może rozwinąć się w wielu kierunkach.",
+        "image": "assets/races/human.webp",
+        "descriptionStatus": "roboczy",
+        "abilityIds": ["human-versatility", "human-determination"]
+    },
+    {
+        "id": "elf",
+        "name": "Elf",
+        "storyDescription": "Długowieczna istota posiadająca naturalną więź z magią i wyostrzone zmysły.",
+        "beginnerDescription": "Długowieczna postać, której opowieść może być związana z magią i wyostrzonymi zmysłami.",
+        "image": "assets/races/elf.webp",
+        "descriptionStatus": "roboczy",
+        "abilityIds": ["darkvision", "elf-sharp-senses"]
+    },
+    {
+        "id": "dwarf",
+        "name": "Krasnolud",
+        "storyDescription": "Wytrzymały i odporny lud słynący z odwagi, rzemiosła i przywiązania do tradycji.",
+        "beginnerDescription": "Postać związana z odwagą, rzemiosłem i tradycją; szczegóły pozostają robocze.",
+        "image": "assets/races/dwarf.webp",
+        "descriptionStatus": "roboczy",
+        "abilityIds": ["dwarf-endurance", "dwarf-poison-resistance"]
+    },
+    {
+        "id": "tiefling",
+        "name": "Diabelstwo",
+        "storyDescription": "Istota o piekielskim dziedzictwie, charakterystycznych rogach i naturalnym talencie magicznym.",
+        "beginnerDescription": "Postać o piekielnym dziedzictwie, rozpoznawalnym wyglądzie i związku z magią.",
+        "image": "assets/races/tiefling.webp",
+        "descriptionStatus": "roboczy",
+        "abilityIds": ["tiefling-fire-resistance", "tiefling-hellish-legacy"]
+    },
+    {
+        "id": "half-orc",
+        "name": "Półork",
+        "storyDescription": "Silny i wytrzymały bohater, który potrafi przetrwać nawet najtrudniejsze sytuacje.",
+        "beginnerDescription": "Bohater przedstawiany jako silny i wytrzymały; jego zdolności są na razie robocze.",
+        "image": "assets/races/half-orc.webp",
+        "descriptionStatus": "roboczy",
+        "abilityIds": ["half-orc-relentless", "half-orc-powerful-strike"]
+    },
+    {
+        "id": "halfling",
+        "name": "Niziołek",
+        "storyDescription": "Niewielki, zwinny i odważny podróżnik, któremu często sprzyja szczęście.",
+        "beginnerDescription": "Niewielki podróżnik kojarzony ze zwinnością, odwagą i szczęściem.",
+        "image": "assets/races/halfling.webp",
+        "descriptionStatus": "roboczy",
+        "abilityIds": ["halfling-luck", "halfling-bravery"]
+    },
+    {
+        "id": "half-elf",
+        "name": "Półelf",
+        "storyDescription": "Łączy ludzką wszechstronność z elfim dziedzictwem i często odnajduje się pomiędzy różnymi społecznościami.",
+        "beginnerDescription": "Postać łącząca ludzkie i elfie pochodzenie, odnajdująca własne miejsce w świecie.",
+        "image": "assets/races/half-elf.webp",
+        "descriptionStatus": "roboczy",
+        "abilityIds": ["half-elf-natural-charm", "darkvision"]
+    },
+    {
+        "id": "gnome",
+        "name": "Gnom",
+        "storyDescription": "Pomysłowy i ciekawy świata podróżnik, który lubi odkrywać, jak działają rzeczy wokół niego.",
+        "beginnerDescription": "Pomysłowy podróżnik, którego ciekawość kieruje ku odkrywaniu otaczającego świata.",
+        "image": "assets/races/gnome.webp",
+        "descriptionStatus": "roboczy",
+        "abilityIds": ["gnome-cunning", "gnome-strong-mind"]
+    },
+    {
+        "id": "dragonborn",
+        "name": "Drakon",
+        "storyDescription": "Postać o smoczym wyglądzie i dziedzictwie, które wyróżnia ją wśród innych mieszkańców świata.",
+        "beginnerDescription": "Bohater o smoczym wyglądzie i dziedzictwie, które wyróżnia go w opowieści.",
+        "image": "assets/races/dragonborn.webp",
+        "descriptionStatus": "roboczy",
+        "abilityIds": ["dragonborn-breath", "dragonborn-resistance"]
+    },
+    {
+        "id": "aasimar",
+        "name": "Aasimar",
+        "storyDescription": "Bohater o niebiańskim dziedzictwie, często kojarzonym ze światłem i opieką.",
+        "beginnerDescription": "Bohater o niebiańskim pochodzeniu, kojarzonym ze światłem i opieką.",
+        "image": "assets/races/aasimar.webp",
+        "descriptionStatus": "roboczy",
+        "abilityIds": ["aasimar-healing-touch", "aasimar-celestial-resistance"]
+    }
+]

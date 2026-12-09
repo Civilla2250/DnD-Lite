@@ -1,0 +1,90 @@
+
+:root {
+    --background: #131512;
+    --panel: #1c201b;
+    --card: #252a23;
+    --card-hover: #30362c;
+
+    --gold: #c9ab74;
+    --gold-light: #e4cfa6;
+
+    --text: #e8e5dd;
+    --text-muted: #9da399;
+    --border: #3d4439;
+
+    --success: #81ad80;
+    --danger: #f08e8e;
+
+    --radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+h1, h2, h3 {
+    color: var(--gold-light);
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+:is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+[hidden] { display: none !important; }
+html { scroll-padding-block: 16px 100px; }
+body { line-height: 1.5; }
+button, input, select, textarea, summary { touch-action: manipulation; }
+button, input, select, textarea { scroll-margin-block: 16px 100px; }
+.skip-link { position: fixed; top: -100px; left: 12px; z-index: 100; padding: 12px; background: var(--gold-light); color: #131512; }
+.skip-link:focus { top: 8px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 65px;
+    padding: 0 24px;
+
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--gold);
+}
+
+.version {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--text-muted);
+}
