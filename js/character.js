@@ -25,6 +25,8 @@ export function createCharacter() {
         pendingChoices: [],
         choiceSelections: [],
         skills: [],
+        expertise: [],
+        playState: {resources: {}, currentHp: null, temporaryHp: 0, activeFormId: null, companions: {}, notes: ""},
         spells: [],
         resources: [],
         attributes: {

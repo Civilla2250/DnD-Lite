@@ -1,4 +1,37 @@
-# Schematy danych D&D Lite 0.8
+# Schematy danych D&D Lite 0.9
+
+## Raport klas 0.3 — rozszerzenia 0.9
+
+Nie zmieniono formatu katalogów ani identyfikatorów klas. `wizard` wyświetla nazwę Mag, `sorcerer` — Zaklinacz. Nowe pola są opcjonalne, dzięki czemu stare katalogi nadal działają. Zakres wdrożenia i ograniczenia: [RAPORT-0.9.md](RAPORT-0.9.md).
+
+| Pole | Znaczenie |
+| --- | --- |
+| `classes.healthAttributeMultiplier` | Mnożnik modyfikatora Kondycji; dla raportu 3, bez pola dotychczasowe 1. |
+| `savingThrowProficiencies` | Lista ID atrybutów z biegłością w rzutach obronnych. |
+| `rulesVersion`, `rulesPages`, `rulesText` | Pochodzenie reguł i pełny opis rozdziału klasy. |
+| `completionIssues` | Lista jawnych braków blokujących finalny PDF; nie blokuje podglądu ani PDF roboczego. Może występować w klasie i zdolności. |
+| `skillsPending` | Lista klasowych biegłości nie została zatwierdzona. Liczba pozostaje w `skillChoiceCount`; zamiast losowej listy stosuje się komunikat w `completionIssues`. |
+| `spellcasting` | Atrybut, liczby sztuczek/zaklęć, dozwolone kręgi i `catalogPending`. Jest planem katalogu; nie tworzy brakujących zaklęć. |
+| `abilities.role` | Np. `specialization`, `form`, `scheme`, `active-scheme`, `companion`, `armor-model`. Specjalizacja jest wyborem jednej zdolności z istniejącej puli. |
+| `abilities.abilityIds`, `spellIds`, `resourceGrants`, `pendingChoices` | Przyznania wybranej zdolności, paktu lub specjalizacji. Odtwarzane z katalogów po każdej zmianie. |
+| `pendingChoices.type: skill_expertise` | `optionsSource: skills`; wybór tylko spośród posiadanych biegłości. Wynik trafia do osobnej listy `expertise`, nie przyznaje nowej biegłości. |
+| `pendingChoices.countOverrides` | Mapa ID aktywnej zdolności na wymaganą i maksymalną liczbę wyborów. Np. 6/3 schematy Technomaga, 0 ręcznych wyborów form dla Kręgu dzikości. |
+| `allowedLevels`, `schools` w puli | Filtry kręgów i szkół w `getChoiceOptions`; muszą odpowiadać wartościom w katalogu zaklęć. Nie służą zgadywaniu brakujących list. |
+| `resources.maximumAttribute`, `minimum` | Maksimum z modyfikatora atrybutu, np. inspiracja z Charyzmy, minimum 1. Bazowe `maximum` może być wtedy `null`. |
+| `shortRestRecovery` | Nieujemna liczba odzyskiwanych użyć albo `all`. Długi odpoczynek odnawia pulę. |
+| `abilities.resourceOverrides` | Mapa ID zasobu na nowe maksimum, np. 2 improwizacje Arkanisty. Nie tworzy drugiej puli. |
+| `unarmoredDefense` | `attributes` i `allowShield`; obrona bez założonego pancerza. |
+| `unarmoredSpeedBonus`, `shieldArmorBonus`, `untrainedSkillBonus`, `skillAttributeBonuses` | Wąskie, deklaratywne premie z zatwierdzonych reguł; nie wykonują kodu z JSON. |
+| `formStats`, `formResource`, `formTemporaryHp`, `formArmorMinimum` | Statystyki i koszt formy. Pusta tabela oznacza zachowanie statystyk; własne HP nie są zastępowane. |
+| `companionStats`, `companionModifier` | Ustalone statystyki towarzysza i modułu; `compactMode` wskazuje automat z trybem bez ataku. |
+| `recipes`, `armorModel` | Receptury mikstur i wybrany model technomaga, wykorzystywane przez kartę podczas gry. |
+| `config.progressionEnabled: false` | Brak pokazywania poziomu na PDF; zachowane wewnętrzne `level` służy zgodności starych zapisów. |
+
+Wpis zaklęcia do podglądu może mieć `school: null` i `abilityType: null`, jeśli dokument nie ustala tych parametrów. Jest drukowany w osobnej sekcji „parametry do ustalenia”, nie przypisywany do zgadniętego rodzaju akcji.
+
+Opcjonalne pola zapisu postaci (schemat 5): `expertise`, `loadout: {armorId, shieldId}`, `playState: {resources, currentHp, temporaryHp, activeFormId, companions, notes, armorMode?, mixtures?}`. Liczniki zasobów są rozdzielone kluczem `klasa:zasób`. Odczyt i import sprawdzają typy tych pól. Nowe maksimum ogranicza użyteczną wartość licznika, ale nie powoduje nadpisania plików katalogowych.
+
+Stan wyposażenia to rozróżnienie noszenia pancerza od posiadania go w plecaku. Dla profili raportu 0.3 premie pancerza z przedmiotów wymagają wyboru w `loadout`; starsze profile zachowują dawny sposób liczenia. Pełne nowe reguły pancerzy pozostają do ustalenia.
 
 ## Studio 0.8
 

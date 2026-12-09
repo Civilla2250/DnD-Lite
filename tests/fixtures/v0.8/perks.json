@@ -1,0 +1,4 @@
+[
+  {"id":"toughness","name":"Hart ducha","description":"Robocza propozycja: zwiększa maksymalne zdrowie o 2.","abilityIds":[],"skillIds":[],"statModifiers":[{"target":"stats.maxHp","operation":"add","value":2}],"resourceGrants":[],"spellIds":[],"pendingChoices":[],"mechanicsStatus":"robocza"},
+  {"id":"keen-study","name":"Uważny badacz","description":"Robocza propozycja: zapewnia biegłość w Śledztwie.","abilityIds":[],"skillIds":["investigation"],"statModifiers":[],"resourceGrants":[],"spellIds":[],"pendingChoices":[],"mechanicsStatus":"robocza"}
+]

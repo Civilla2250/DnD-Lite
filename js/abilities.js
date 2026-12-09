@@ -137,6 +137,7 @@ function syncDerivedCharacterData(character, abilityDefinitions, assignmentsById
             character.statModifiers.push({
                 id: key,
                 abilityId,
+                ...modifier,
                 target: modifier.target,
                 operation: modifier.operation,
                 value: modifier.value,
@@ -208,6 +209,7 @@ export function replaceAbilitySource(
 
         [
             character.skills,
+            character.expertise,
             character.spells,
             character.choiceSelections,
             character.resources,
@@ -273,6 +275,7 @@ export function clearChoiceAssignment(character, abilityDefinitions, choiceId) {
 
     [
         character.skills,
+        character.expertise,
         character.spells,
         character.resources,
         character.choiceSelections,

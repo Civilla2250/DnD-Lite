@@ -11,16 +11,21 @@ function validate(catalogs) {
  function walk(v,path,key='',parent={}) {
   if(arrays.has(key)&&!Array.isArray(v)){add(path,'Wymagana tablica.');return;}
   if(numeric.has(key)&&v!==null&&!(key==='resourceCost'&&object(v))&&!Number.isFinite(v))add(path,'Wymagana liczba lub null.');
-  if(['name','description','shortDescription','storyDescription','beginnerDescription','title','text','intro','help','playStyle','difficulty','mechanicsStatus','school','label'].includes(key)&&typeof v!=='string')add(path,'Wymagany tekst.');
+  if(['name','description','shortDescription','storyDescription','beginnerDescription','title','text','intro','help','playStyle','difficulty','mechanicsStatus','school','label'].includes(key)&&!(key==='school'&&v===null)&&typeof v!=='string')add(path,'Wymagany tekst.');
   if(['image','male','female','recharge'].includes(key)&&v!==null&&typeof v!=='string')add(path,'Wymagany tekst lub null.');
-  if(['images','pendingChoice','damage'].includes(key)&&v!==null&&!object(v))add(path,'Wymagany obiekt lub null.');
+  if(['images','pendingChoice','damage'].includes(key)&&v!==null&&!object(v)&&!(key==='damage'&&typeof v==='string'&&/\.(companionStats|formStats)\./.test(path)))add(path,'Wymagany obiekt lub null.');
   if(key==='resourceCost'&&object(v)&&(!Number.isFinite(v.amount)||typeof v.resourceId!=='string'||!v.resourceId))add(path,'Koszt wymaga amount (liczba) oraz resourceId.');
-  if(['requiredCount','maximumCount','count','skillChoiceCount','level','maximum'].includes(key)&&(!Number.isInteger(v)||v<0))add(path,'Wymagana nieujemna liczba całkowita.');
+  if(['requiredCount','maximumCount','count','skillChoiceCount','level','maximum'].includes(key)&&!(key==='maximum'&&v===null&&parent.maximumAttribute)&&(!Number.isInteger(v)||v<0))add(path,'Wymagana nieujemna liczba całkowita.');
   if(refs[key])for(const id of Array.isArray(v)?v:[v])ref(refs[key],id,path);
-  if(key==='resourceId'&&![...(catalogs.classes??[]).flatMap(x=>Array.isArray(x.resources)?x.resources:[]),...(catalogs.perks??[]).flatMap(x=>Array.isArray(x.resourceGrants)?x.resourceGrants:[])].some(x=>x.id===v))add(path,'Brak zasobu o tym identyfikatorze.');
+  if(key==='resourceId'&&![...(catalogs.classes??[]).flatMap(x=>Array.isArray(x.resources)?x.resources:[]),...(catalogs.abilities??[]).flatMap(x=>Array.isArray(x.resourceGrants)?x.resourceGrants:[]),...(catalogs.perks??[]).flatMap(x=>Array.isArray(x.resourceGrants)?x.resourceGrants:[])].some(x=>x.id===v))add(path,'Brak zasobu o tym identyfikatorze.');
   if(key==='optionIds')for(const id of v??[])ref(parent.optionsSource,id,path);
   if(Array.isArray(v)){if(['requirements','statModifiers','source','resources','resourceGrants','selectableAbilityPools','spellChoicePools','pendingChoices'].includes(key)&&v.some(x=>!object(x)))add(path,'Elementy listy muszą być obiektami.');v.forEach((x,i)=>walk(x,`${path}[${i}]`,'',v));return;}
   if(!object(v))return;
+  if(v.healthAttributeMultiplier!==undefined&&(!Number.isInteger(v.healthAttributeMultiplier)||v.healthAttributeMultiplier<1))add(path+'.healthAttributeMultiplier','Mnożnik zdrowia musi być dodatnią liczbą całkowitą.');
+  if(v.shortRestRecovery!==undefined&&v.shortRestRecovery!=='all'&&(!Number.isInteger(v.shortRestRecovery)||v.shortRestRecovery<0))add(path+'.shortRestRecovery','Odnowienie musi być nieujemną liczbą całkowitą albo all.');
+  if(v.maximumAttribute)ref('attributes',v.maximumAttribute,path+'.maximumAttribute');
+  for(const id of v.savingThrowProficiencies??[])ref('attributes',id,path+'.savingThrowProficiencies');
+  for(const [id,count] of Object.entries(v.countOverrides??{})){ref('abilities',id,path+'.countOverrides');if(!Number.isInteger(count)||count<0)add(path+'.countOverrides','Liczba wyborów musi być nieujemną liczbą całkowitą.');}
   if('requiredCount' in v||'maximumCount' in v||'count' in v){const min=v.requiredCount??v.count??0,max=v.maximumCount??min;const options=v.abilityIds??v.spellIds??v.optionIds;if(max<min)add(path,'Maksimum jest mniejsze od wymaganej liczby.');if(options&&min>new Set(options).size)add(path,'Pula ma za mało opcji.');}
   for(const [k,x] of Object.entries(v))walk(x,`${path}.${k}`,k,v);
   for(const [i,r] of (Array.isArray(v.requirements)?v.requirements:[]).entries()){
@@ -38,7 +43,7 @@ function validate(catalogs) {
    if(!['add','multiply','setBase'].includes(m.operation)||!Number.isFinite(m.value))add(p,'Nieobsługiwane działanie lub wartość modyfikatora.');
    if(typeof m.target!=='string')add(p,'Brak celu modyfikatora.');
    else if(m.target.startsWith('skills.'))ref('skills',m.target.slice(7),p);
-   else if(m.target.startsWith('resources.')){if(![...(catalogs.classes??[]).flatMap(x=>Array.isArray(x.resources)?x.resources:[]),...(catalogs.perks??[]).flatMap(x=>Array.isArray(x.resourceGrants)?x.resourceGrants:[])].some(x=>x.id===m.target.slice(10)))add(p,'Nieznany zasób.');}
+   else if(m.target.startsWith('resources.')){if(![...(catalogs.classes??[]).flatMap(x=>Array.isArray(x.resources)?x.resources:[]),...(catalogs.abilities??[]).flatMap(x=>Array.isArray(x.resourceGrants)?x.resourceGrants:[]),...(catalogs.perks??[]).flatMap(x=>Array.isArray(x.resourceGrants)?x.resourceGrants:[])].some(x=>x.id===m.target.slice(10)))add(p,'Nieznany zasób.');}
    else if(!['stats.maxHp','stats.armorClass','stats.maxMana','stats.initiative','stats.speed'].includes(m.target))add(p,'Nieobsługiwany cel modyfikatora.');
   }
   for(const k of ['selectableAbilityPools','spellChoicePools','resources','resourceGrants'])if(Array.isArray(v[k])){const ids=new Set();v[k].forEach((x,i)=>{if(!object(x)||!x.id||ids.has(x.id))add(`${path}.${k}[${i}]`,'Brak lub powielony identyfikator.');ids.add(x?.id);});}
@@ -49,7 +54,7 @@ function validate(catalogs) {
     if(pool[idsKey].filter(id=>catalogs.spells?.some(s=>s.id===id&&s.kind===kind)).length<(pool.requiredCount??0))add(path+'.'+key,'Za mało zaklęć pasujących do rodzaju puli.');
    }
   }
-  for(const choice of [v.pendingChoice,...(Array.isArray(v.pendingChoices)?v.pendingChoices:[])].filter(Boolean))if(!object(choice)||!['skills','abilities','spells'].includes(choice.optionsSource)||!['skill_proficiency','ability','cantrip','spell'].includes(choice.type))add(path,'Nieprawidłowa definicja dodatkowego wyboru.');
+  for(const choice of [v.pendingChoice,...(Array.isArray(v.pendingChoices)?v.pendingChoices:[])].filter(Boolean))if(!object(choice)||!['skills','abilities','spells'].includes(choice.optionsSource)||!['skill_proficiency','skill_expertise','ability','cantrip','spell'].includes(choice.type))add(path,'Nieprawidłowa definicja dodatkowego wyboru.');
  }
  for(const [name,items] of Object.entries(catalogs)){
   if(name==='config'){if(!object(items))add(name,'Konfiguracja musi być obiektem.');else {
@@ -68,13 +73,13 @@ function validate(catalogs) {
    const title=['tutorials','rules'].includes(name)?'title':'name';if(typeof item[title]!=='string'||!item[title].trim())add(p+'.'+title,'Nazwa lub tytuł jest wymagany.');
    if(name==='classes'&&item.creationStatus!=='preview'&&(!Number.isFinite(item.baseHealth)||item.baseHealth<=0))add(p+'.baseHealth','Klasa gotowa lub testowa wymaga dodatniego zdrowia.');
    if(name==='classes'){
-    if((item.skillChoiceCount??0)>new Set(Array.isArray(item.availableSkillIds)?item.availableSkillIds:[]).size)add(p+'.skillChoiceCount','Za mało dostępnych umiejętności.');
+    if(!item.skillsPending&&(item.skillChoiceCount??0)>new Set(Array.isArray(item.availableSkillIds)?item.availableSkillIds:[]).size)add(p+'.skillChoiceCount','Za mało dostępnych umiejętności.');
     const pools=[...(Array.isArray(item.selectableAbilityPools)?item.selectableAbilityPools:[]),...(Array.isArray(item.spellChoicePools)?item.spellChoicePools:[])];
     if(new Set(pools.map(x=>x?.id)).size!==pools.length)add(p,'Identyfikatory pul zdolności i zaklęć muszą być różne.');
    }
    if(['abilities','spells'].includes(name)&&typeof item.description!=='string')add(p+'.description','Opis jest wymagany (może być pusty w szkicu).');
    if(name==='spells'&&(!Number.isInteger(item.level)||item.level<0))add(p+'.level','Wymagany nieujemny poziom zaklęcia.');
-   if(name==='spells'&&(!['cantrip','spell'].includes(item.kind)||!actions.includes(item.abilityType)))add(p,'Nieprawidłowy rodzaj zaklęcia lub akcji.');
+   if(name==='spells'&&(!['cantrip','spell'].includes(item.kind)||(!actions.includes(item.abilityType)&&!(item.creationStatus==='preview'&&item.abilityType===null))))add(p,'Nieprawidłowy rodzaj zaklęcia lub akcji.');
    walk(item,p);
   });
  }

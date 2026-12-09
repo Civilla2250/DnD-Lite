@@ -6,6 +6,7 @@ import {character, createCharacter} from "./character.js";
 import {ABILITY_CATEGORIES} from "./abilities.js";
 import {applyChoiceSelection, getChoiceOptions} from "./choiceEngine.js";
 import {calculateCharacterStats} from "./statCalculator.js";
+import {renderClassPlay} from "./classPlayView.js";
 import {validateCatalogs} from "./dataValidator.js";
 import {readCatalogs} from "./dataLoader.js";
 import {DEFAULT_STORAGE_KEY, loadCharacter, parseCharacterFile, saveCharacter, serializeCharacter} from "./storage.js";
@@ -258,11 +259,19 @@ function showPreview(step, item) {
     (item.selectableAbilityPools ?? []).forEach(pool => appendText(body, "p", `${pool.label}: ${pool.requiredCount ?? 0} wymaganych / maks. ${pool.maximumCount ?? pool.requiredCount ?? 0}`));
     (item.spellChoicePools ?? []).forEach(pool => appendText(body, "p", `${pool.label}: ${pool.requiredCount ?? 0} wymaganych / maks. ${pool.maximumCount ?? pool.requiredCount ?? 0}`));
     if (item.skillChoiceCount) appendText(body, "p", `Liczba biegłości do wyboru: ${item.skillChoiceCount}`);
+    if (item.equipmentProficiencies) appendText(body,"p",`Biegłości w wyposażeniu: ${item.equipmentProficiencies}`);
     if (item.equipmentSetIds?.length) {
         const names = item.equipmentSetIds.map(id => itemName(catalogs["equipment-sets"].find(set => set.id === id)));
         appendText(body, "p", `Dostępne zestawy: ${names.join(", ")}`);
     }
     (item.resources ?? []).forEach(resource => appendText(body, "p", `Zasób: ${resource.name} · maksimum ${resource.maximum ?? "—"} (roboczo)`));
+    if (item.healthAttributeMultiplier) appendText(body, "p", `Zdrowie: ${item.baseHealth} + ${item.healthAttributeMultiplier} × modyfikator Kondycji.`);
+    if (item.rulesText) {
+        const rules = appendText(body, "details", "");
+        appendText(rules, "summary", "Pełne ustalenia klasy i kwestie otwarte");
+        appendText(rules, "p", item.rulesText);
+    }
+    for (const issue of item.completionIssues ?? []) appendText(body, "p", `Do ustalenia: ${issue}`, "selection-problem");
 
     const details = document.createElement("details");
     const summary = document.createElement("summary");
@@ -390,9 +399,14 @@ function renderChoiceGroup(choice) {
         label.append(input, text);
         if (!allowed) appendText(label, "small", contentStatus(option) === "preview" ? "Tylko podgląd — mechanika w przygotowaniu." : "Niedostępne: nie spełniasz wymagań tego wyboru.", "selection-problem");
         if (option.description || option.shortDescription) {
-            appendText(label, "small", option.description ?? option.shortDescription);
+            appendText(label, "small", option.shortDescription ?? option.description);
         }
         optionList.appendChild(label);
+        if (option.rulesVersion) {
+            const info = appendText(optionList, "details", "", "choice-rule-details");
+            appendText(info, "summary", `Pełne zasady: ${itemName(option)}`);
+            appendText(info, "p", option.description);
+        }
     });
     const updateCount = () => {
         const selected = optionList.querySelectorAll("input:checked").length;
@@ -646,6 +660,17 @@ function renderSummaryStep() {
     jsonButton.type = "button";
     jsonButton.addEventListener("click", exportCharacter);
     optionsContainer.appendChild(actions);
+    if (character.class?.rulesVersion) {
+        const draftButton = appendText(actions, "button", "Pobierz PDF roboczy — z listą braków");
+        draftButton.type = "button";
+        draftButton.addEventListener("click", async () => {
+            draftButton.disabled = true;
+            try { downloadPdfBlob(await generateCharacterPdf(character, {...catalogs,config}, {draft:true}), pdfFilename(character.name,true)); }
+            catch(error) { notify(error.message,true); }
+            finally { draftButton.disabled = false; }
+        });
+        renderClassPlay(optionsContainer,character,{...catalogs,config},()=>{updateSummary();persistCharacter();});
+    }
 }
 
 function renderSummaryStepError() {
@@ -805,9 +830,10 @@ function updateSummary() {
         attributesContainer.appendChild(row);
     });
 
-    renderList(document.getElementById("summary-skills"), character.skills, (row, assignment) => {
+    renderList(document.getElementById("summary-skills"), character.class?.rulesVersion ? catalogs.skills : character.skills, (row, assignment) => {
         const skill = catalogs.skills.find(item => item.id === (typeof assignment === "string" ? assignment : assignment.id));
         appendText(row, "strong", skill?.name ?? assignment.id);
+        if (character.expertise?.some(e=>e.id===skill?.id)) appendText(row,"small","Ekspertyza — podwójna premia z biegłości");
         const bonus = currentStats.skills[skill?.id];
         appendText(row, "span", bonus === null || bonus === undefined ? "Premia: —" : `Premia robocza: ${bonus}`);
     });
@@ -856,7 +882,7 @@ function updateSummary() {
 
     const resourcesSection = document.getElementById("summary-resources-section");
     resourcesSection.hidden = !(character.resources?.length);
-    renderList(document.getElementById("summary-resources"), character.resources ?? [], (row, resource) => {
+    renderList(document.getElementById("summary-resources"), currentStats.resources ?? [], (row, resource) => {
         appendText(row, "strong", resource.name ?? resource.id);
         appendText(row, "span", `Maksimum: ${resource.maximum ?? "—"} · robocze`);
     });

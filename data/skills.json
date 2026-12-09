@@ -1,8 +1,152 @@
 [
-  {"id":"athletics","name":"Atletyka","attributeId":"strength","description":"Wykorzystujesz siłę i sprawność fizyczną.","examples":["wspinanie się","pływanie","przeskakiwanie przeszkód"]},
-  {"id":"stealth","name":"Skradanie","attributeId":"dexterity","description":"Poruszasz się tak, by nie zwrócić na siebie uwagi.","examples":["przekradanie się obok strażnika","ukrywanie się","ciche przemieszczanie"]},
-  {"id":"survival","name":"Przetrwanie","attributeId":"wisdom","description":"Radzenie sobie w dziczy i odczytywanie śladów.","examples":["odnajdywanie drogi","tropienie","szukanie schronienia"]},
-  {"id":"investigation","name":"Śledztwo","attributeId":"intelligence","description":"Łączysz wskazówki i szukasz ukrytych informacji.","examples":["badanie miejsca zdarzenia","szukanie ukrytej skrytki","analiza dokumentów"]},
-  {"id":"perception","name":"Spostrzegawczość","attributeId":"wisdom","description":"Zauważasz to, co dzieje się wokół Ciebie.","examples":["wypatrzenie zasadzki","usłyszenie odgłosu","dostrzeżenie drobnego szczegółu"]},
-  {"id":"persuasion","name":"Perswazja","attributeId":"charisma","description":"Przekonujesz innych spokojną rozmową i argumentami.","examples":["negocjowanie ceny","prośba o pomoc","uzyskanie zgody"]}
+  {
+    "id": "athletics",
+    "name": "Atletyka",
+    "attributeId": "strength",
+    "description": "Wykorzystujesz siłę i sprawność fizyczną.",
+    "examples": [
+      "wspinanie się",
+      "pływanie",
+      "przeskakiwanie przeszkód"
+    ]
+  },
+  {
+    "id": "stealth",
+    "name": "Skradanie",
+    "attributeId": "dexterity",
+    "description": "Poruszasz się tak, by nie zwrócić na siebie uwagi.",
+    "examples": [
+      "przekradanie się obok strażnika",
+      "ukrywanie się",
+      "ciche przemieszczanie"
+    ]
+  },
+  {
+    "id": "survival",
+    "name": "Przetrwanie",
+    "attributeId": "wisdom",
+    "description": "Radzenie sobie w dziczy i odczytywanie śladów.",
+    "examples": [
+      "odnajdywanie drogi",
+      "tropienie",
+      "szukanie schronienia"
+    ]
+  },
+  {
+    "id": "investigation",
+    "name": "Śledztwo",
+    "attributeId": "intelligence",
+    "description": "Łączysz wskazówki i szukasz ukrytych informacji.",
+    "examples": [
+      "badanie miejsca zdarzenia",
+      "szukanie ukrytej skrytki",
+      "analiza dokumentów"
+    ]
+  },
+  {
+    "id": "perception",
+    "name": "Spostrzegawczość",
+    "attributeId": "wisdom",
+    "description": "Zauważasz to, co dzieje się wokół Ciebie.",
+    "examples": [
+      "wypatrzenie zasadzki",
+      "usłyszenie odgłosu",
+      "dostrzeżenie drobnego szczegółu"
+    ]
+  },
+  {
+    "id": "persuasion",
+    "name": "Perswazja",
+    "attributeId": "charisma",
+    "description": "Przekonujesz innych spokojną rozmową i argumentami.",
+    "examples": [
+      "negocjowanie ceny",
+      "prośba o pomoc",
+      "uzyskanie zgody"
+    ]
+  },
+  {
+    "id": "acrobatics",
+    "name": "Akrobatyka",
+    "attributeId": "dexterity",
+    "description": "Umiejętność używana w testach akrobatyka.",
+    "examples": []
+  },
+  {
+    "id": "intimidation",
+    "name": "Zastraszanie",
+    "attributeId": "charisma",
+    "description": "Umiejętność używana w testach zastraszanie.",
+    "examples": []
+  },
+  {
+    "id": "nature",
+    "name": "Natura",
+    "attributeId": "intelligence",
+    "description": "Umiejętność używana w testach natura.",
+    "examples": []
+  },
+  {
+    "id": "animal-handling",
+    "name": "Opieka nad zwierzętami",
+    "attributeId": "wisdom",
+    "description": "Umiejętność używana w testach opieka nad zwierzętami.",
+    "examples": []
+  },
+  {
+    "id": "deception",
+    "name": "Oszustwo",
+    "attributeId": "charisma",
+    "description": "Umiejętność używana w testach oszustwo.",
+    "examples": []
+  },
+  {
+    "id": "insight",
+    "name": "Intuicja",
+    "attributeId": "wisdom",
+    "description": "Umiejętność używana w testach intuicja.",
+    "examples": []
+  },
+  {
+    "id": "sleight-of-hand",
+    "name": "Zwinne dłonie",
+    "attributeId": "dexterity",
+    "description": "Umiejętność używana w testach zwinne dłonie.",
+    "examples": []
+  },
+  {
+    "id": "arcana",
+    "name": "Wiedza tajemna",
+    "attributeId": "intelligence",
+    "description": "Umiejętność używana w testach wiedza tajemna.",
+    "examples": []
+  },
+  {
+    "id": "history",
+    "name": "Historia",
+    "attributeId": "intelligence",
+    "description": "Umiejętność używana w testach historia.",
+    "examples": []
+  },
+  {
+    "id": "medicine",
+    "name": "Medycyna",
+    "attributeId": "wisdom",
+    "description": "Umiejętność używana w testach medycyna.",
+    "examples": []
+  },
+  {
+    "id": "religion",
+    "name": "Religia",
+    "attributeId": "intelligence",
+    "description": "Umiejętność używana w testach religia.",
+    "examples": []
+  },
+  {
+    "id": "performance",
+    "name": "Występy",
+    "attributeId": "charisma",
+    "description": "Umiejętność używana w testach występy.",
+    "examples": []
+  }
 ]

@@ -23,7 +23,7 @@ async function run(name, callback) {
     }
 }
 
-const {catalogs, config} = await readCatalogs("../data/manifest.json");
+const {catalogs, config} = await readCatalogs("./fixtures/v0.8/manifest.json");
 
 await run("Wszystkie katalogi mają poprawne odwołania", () => {
     const result = validateCatalogs({...catalogs, config});

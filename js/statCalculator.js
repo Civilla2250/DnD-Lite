@@ -66,12 +66,18 @@ export function calculateCharacterStats(character, catalogs) {
         };
     });
 
-    const modifiers = character.statModifiers ?? [];
+    const activeIds = new Set(Object.values(character.abilities ?? {}).flat().map(a => typeof a === "string" ? a : a.id));
+    const definitions = (catalogs.abilities ?? []).filter(a => activeIds.has(a.id));
+    const loadout = character.loadout ?? {};
+    const isReport = character.class?.rulesVersion === "classes-0.3";
+    const equipped = new Set([loadout.armorId, loadout.shieldId].filter(Boolean));
+    const modifiers = (character.statModifiers ?? []).filter(m => !isReport || !m.itemId ||
+        !catalogs.equipment?.some(i => i.id === m.itemId && i.type === "armor") || equipped.has(m.itemId));
     const hpFormula = formulaConfig.maxHp ?? {};
     const constitutionModifier = attributes[hpFormula.attributeId ?? "constitution"]?.modifier;
     const hpBase = valueAtPath(character, hpFormula.basePath);
     const maxHpBase = Number.isFinite(hpBase) && Number.isFinite(constitutionModifier)
-        ? hpBase + constitutionModifier
+        ? hpBase + constitutionModifier * (character.class?.healthAttributeMultiplier ?? hpFormula.attributeMultiplier ?? 1)
         : null;
     const maxHp = applyModifiers(maxHpBase, modifiers, "stats.maxHp");
 
@@ -82,9 +88,21 @@ export function calculateCharacterStats(character, catalogs) {
         modifiers,
         "stats.armorClass"
     );
-    const armorClass = Number.isFinite(armorBase) && Number.isFinite(dexterityModifier)
+    let armorClass = Number.isFinite(armorBase) && Number.isFinite(dexterityModifier)
         ? armorBase + dexterityModifier
         : null;
+    if (!loadout.armorId) for (const ability of definitions) {
+        const defense = ability.unarmoredDefense;
+        if (!defense || (loadout.shieldId && !defense.allowShield)) continue;
+        const mods = defense.attributes.map(id => attributes[id]?.modifier);
+        if (mods.every(Number.isFinite)) {
+            const shield = loadout.shieldId ? (catalogs.equipment?.find(i => i.id === loadout.shieldId)?.statModifiers ?? [])
+                .filter(m => m.target === "stats.armorClass" && m.operation === "add").reduce((n,m)=>n+m.value,0) : 0;
+            armorClass = Math.max(armorClass ?? 0, 10 + mods.reduce((n,x)=>n+x,0) + shield);
+        }
+    }
+    if (loadout.shieldId && Number.isFinite(armorClass)) armorClass += definitions.reduce((n,a)=>n+(a.shieldArmorBonus??0),0);
+    if(definitions.some(a=>a.armorModel)&&character.playState?.armorMode==='representative')armorClass=Number.isFinite(dexterityModifier)?10+dexterityModifier:null;
 
     const initiativeAttribute = attributes[formulaConfig.initiative?.attributeId ?? "dexterity"]?.modifier;
     const initiative = Number.isFinite(initiativeAttribute)
@@ -99,9 +117,10 @@ export function calculateCharacterStats(character, catalogs) {
     const baseSpeed = Number.isFinite(character.class?.baseSpeed)
         ? character.class.baseSpeed
         : catalogs.config?.baseSpeed;
-    const speed = Number.isFinite(baseSpeed)
+    let speed = Number.isFinite(baseSpeed)
         ? applyModifiers(baseSpeed, modifiers, "stats.speed")
         : null;
+    if (!loadout.armorId && !loadout.shieldId && Number.isFinite(speed)) speed += definitions.reduce((n,a)=>n+(a.unarmoredSpeedBonus??0),0);
 
     const proficiencyBonus = catalogs.config?.proficiencyBonus?.value;
     const skills = {};
@@ -116,18 +135,41 @@ export function calculateCharacterStats(character, catalogs) {
             (typeof item === "string" ? item : item.id) === skill.id
         );
         const proficient = Boolean(assignment);
+        const expert = proficient && (character.expertise ?? []).some(a => (typeof a === "string" ? a : a.id) === skill.id);
         const bonus = attributeModifier + (
-            proficient && Number.isFinite(proficiencyBonus) ? proficiencyBonus : 0
+            proficient && Number.isFinite(proficiencyBonus) ? proficiencyBonus * (expert ? 2 : 1) :
+                Math.max(0, ...definitions.map(a => a.untrainedSkillBonus ?? 0))
         );
-        skills[skill.id] = applyModifiers(bonus, modifiers, `skills.${skill.id}`);
+        const extra = definitions.flatMap(a=>a.skillAttributeBonuses??[]).filter(b=>b.skillId===skill.id)
+            .reduce((n,b)=>n+Math.max(b.minimum??0,attributes[b.attributeId]?.modifier??0),0);
+        skills[skill.id] = applyModifiers(bonus + extra, modifiers, `skills.${skill.id}`);
     });
 
     const resources = (character.resources ?? []).map(resource => ({
         id: resource.id,
         name: resource.name,
-        maximum: applyModifiers(resource.maximum, modifiers, `resources.${resource.id}`),
+        maximum: applyModifiers(definitions.reduce((max,a)=>a.resourceOverrides?.[resource.id]??max,
+            resource.maximumAttribute ? (Number.isFinite(attributes[resource.maximumAttribute]?.modifier) ?
+                Math.max(resource.minimum??0,attributes[resource.maximumAttribute].modifier) : null) : resource.maximum), modifiers, `resources.${resource.id}`),
+        recharge: resource.recharge,
+        shortRestRecovery: resource.shortRestRecovery,
         status: resource.status ?? "robocza"
     }));
+
+    const forms = definitions.filter(a => a.role === "form");
+    const form = forms.find(a => a.id === character.playState?.activeFormId);
+    if (form?.formStats?.armorClass != null) {
+        armorClass = form.formStats.armorClass;
+        for (const a of definitions) if (a.formArmorMinimum) armorClass = Math.max(armorClass,
+            a.formArmorMinimum.base + (attributes[a.formArmorMinimum.attributeId]?.modifier ?? 0));
+    }
+    if (form?.formStats?.speed != null) speed = form.formStats.speed;
+    const savingThrows = Object.fromEntries((catalogs.attributes ?? []).map(a => [a.id,
+        Number.isFinite(attributes[a.id]?.modifier) ? attributes[a.id].modifier +
+            (character.class?.savingThrowProficiencies?.includes(a.id) ? proficiencyBonus ?? 0 : 0) : null]));
+    const companions = definitions.filter(a=>a.companionStats).map(a=>({id:a.id,name:a.name,...a.companionStats,
+        maxHp:a.companionStats.maxHp+definitions.reduce((n,d)=>n+(d.companionModifier?.maxHp??0),0),
+        speed:a.companionStats.speed+definitions.reduce((n,d)=>n+(d.companionModifier?.speed??0),0)}));
 
     return {
         attributes,
@@ -140,6 +182,7 @@ export function calculateCharacterStats(character, catalogs) {
         },
         skills,
         resources,
+        savingThrows, forms, companions,
         status: "robocze"
     };
 }

@@ -1,6 +1,7 @@
 import {calculateCharacterStats} from "./statCalculator.js";
 import {validateCompletion} from "./completion.js";
 import {ABILITY_CATEGORIES} from "./abilities.js";
+import {remainingResource} from "./classPlay.js";
 
 const idOf = value => typeof value === "string" ? value : value?.id;
 const signed = value => Number.isFinite(value) ? `${value >= 0 ? "+" : ""}${value}` : "—";
@@ -70,9 +71,25 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
     const content = [
         {text: "BOHATER", style: "eyebrow"},
         {text: name, style: "name"},
-        paragraph(`${lookup("races", character.race)?.name ?? "Rasa: —"}  /  ${lookup("classes", character.class)?.name ?? "Klasa: —"}  /  Poziom ${shown(character.level)}`),
+        paragraph(`${lookup("races", character.race)?.name ?? "Rasa: —"}  /  ${lookup("classes", character.class)?.name ?? "Klasa: —"}${catalogs.config?.progressionEnabled===false?'':`  /  Poziom ${shown(character.level)}`}`),
         paragraph(`Pochodzenie: ${lookup("backgrounds", character.background)?.name ?? "—"}${character.identity?.playerName ? `  •  Gracz: ${character.identity.playerName}` : ""}`)
     ];
+    const specialization=selected('abilities',Object.values(character.abilities??{}).flat()).find(a=>a.role==='specialization');
+    if(specialization)content.push(paragraph(`Specjalizacja: ${specialization.name}`));
+    if(character.class?.rulesVersion){
+        content.push(paragraph(`Wzór zdrowia: ${character.class.baseHealth} + ${character.class.healthAttributeMultiplier} × modyfikator Kondycji.`));
+        content.push(paragraph('Rzuty obronne: '+(catalogs.attributes??[]).map(a=>`${a.name} ${signed(computed.savingThrows[a.id])}`).join('; ')));
+        if(character.class.equipmentProficiencies)content.push(paragraph('Biegłości w wyposażeniu: '+character.class.equipmentProficiencies));
+        if(character.playState?.armorMode)content.push(paragraph('Tryb pancerza: '+(character.playState.armorMode==='representative'?'reprezentacyjny':'bojowy')));
+        if(character.playState?.mixtures){
+            const recipes=selected('abilities',Object.values(character.abilities??{}).flat()).flatMap(a=>a.recipes??[]);
+            for(const recipe of recipes)if(character.playState.mixtures[recipe.id])content.push(paragraph(`Mikstura ${recipe.name}: ${character.playState.mixtures[recipe.id]} szt. — ${recipe.description}`));
+        }
+        content.push(paragraph(`Aktualne HP: ${shown(character.playState?.currentHp??computed.stats.maxHp)}; tymczasowe HP: ${character.playState?.temporaryHp??0}.`));
+        const form=computed.forms.find(f=>f.id===character.playState?.activeFormId);
+        if(form)content.push(paragraph(`Aktualna forma: ${form.name}. Własne zdrowie pozostaje zachowane.`));
+        for(const pet of computed.companions)content.push(paragraph(`${pet.name}: HP ${character.playState?.companions?.[pet.id]?.hp??pet.maxHp}/${pet.maxHp}, KP ${pet.armorClass}, ruch ${pet.speed} m. ${character.playState?.companions?.[pet.id]?.compact?'Tryb kompaktowy — bez ataku.':`Atak ${pet.attack}, obrażenia ${pet.damage}.`}`));
+    }
     if (draft) content.push({text: "KARTA ROBOCZA - niekompletna postać", bold: true, margin: [0, 5, 0, 4]},
         ...report.issues.map(issue => paragraph(issue.message)));
     content.push(heading("Zdrowie i obrona"));
@@ -93,6 +110,7 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
             const original = character.resources.find(r => r.id === resource.id) ?? {};
             content.push(paragraph(`${resource.name || "Zasób"}: maks. ${shown(resource.maximum)}    Aktualnie: __________`),
                 paragraph(tracking(resource.maximum)), ...detailLines({recharge: original.recharge, rechargeLabel: original.rechargeLabel}).map(paragraph));
+            if(character.class?.rulesVersion)content.push(paragraph(`Pozostało: ${shown(remainingResource(character,resource))}. Krótki odpoczynek: ${resource.shortRestRecovery==='all'?'cała pula':resource.shortRestRecovery?`+${resource.shortRestRecovery}`:'bez odnowienia'}.`));
         });
     }
     content.push({columns: [
@@ -118,9 +136,11 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
     const spells = selected("spells", character.spells);
     const seen = new Set();
     const entries = [...abilities, ...spells].filter(item => {if (seen.has(item.id)) return false; seen.add(item.id); return true;});
+    const pendingSpells=spells.filter(s=>s.creationStatus==='preview');
+    if(pendingSpells.length)content.push(heading('Zaklęcia — parametry do ustalenia'),...pendingSpells.map(s=>paragraph(`${s.name}: ${s.description}`)));
     ABILITY_CATEGORIES.forEach(category => {
         content.push({columns: [{...categorySymbol(category.type), width: 20}, {text: category.title, style: "section", margin: [0, 0, 0, 0]}], columnGap: 6, margin: [0, 12, 0, 6], headlineLevel: 1});
-        const items = entries.filter(item => (item.abilityType ?? item.type ?? "passive") === category.type);
+        const items = entries.filter(item => !pendingSpells.some(s=>s.id===item.id) && (item.abilityType ?? item.type ?? "passive") === category.type);
         if (!items.length) content.push(paragraph("Brak przypisanych zdolności."));
         items.forEach(item => {
             content.push({text: item.name, bold: true, fontSize: 11, margin: [0, 7, 0, 3], headlineLevel: 2},
@@ -131,15 +151,16 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
     });
     const identityLabels = {age: "Wiek", gender: "Płeć", appearance: "Wygląd", personality: "Osobowość", backstory: "Historia", notes: "Notatki bohatera"};
     const identity = Object.entries(identityLabels).filter(([key]) => present(character.identity?.[key]));
+    if(character.playState?.notes)content.push(heading('Notatki z gry'),paragraph(character.playState.notes));
     if (identity.length) content.push(heading("Opowieść bohatera"), ...identity.map(([key, label]) => paragraph(`${label}: ${character.identity[key]}`)));
     return {
         pageSize: "A4", pageMargins: [40, Math.max(48, 30 + Math.ceil((name.length + 45) / 100) * 10), 40, 42],
-        info: {title: `DnD-Lite - ${name}`, author: "DnD-Lite", subject: "Karta postaci", creator: "DnD-Lite 0.8"},
+        info: {title: `DnD-Lite - ${name}`, author: "DnD-Lite", subject: "Karta postaci", creator: "DnD-Lite 0.9"},
         defaultStyle: {font: "Roboto", fontSize: 9, lineHeight: 1.15, color: "#20231f"},
         styles: {name: {fontSize: 23, bold: true, margin: [0, 3, 0, 8]}, eyebrow: {fontSize: 11, bold: true, characterSpacing: 1.6}, section: {fontSize: 12, bold: true, margin: [0, 10, 0, 5]}},
         // Full names also appear in flowing body text; running heads wrap above the body.
         header: () => ({text: `DnD-Lite  /  ${name}${draft ? "  /  KARTA ROBOCZA" : ""}`, margin: [40, 19, 40, 0], fontSize: 8, color: "#555"}),
-        footer: (page, count) => ({columns: [{text: "DnD-Lite 0.8 • Zasady robocze", width: "*"}, {text: `${page} / ${count}`, alignment: "right", width: 60}], margin: [40, 14, 40, 0], fontSize: 8, color: "#555"}),
+        footer: (page, count) => ({columns: [{text: "DnD-Lite 0.9 • Zasady robocze", width: "*"}, {text: `${page} / ${count}`, alignment: "right", width: 60}], margin: [40, 14, 40, 0], fontSize: 8, color: "#555"}),
         // Reserve room for a heading and at least two lines of its description.
         // A node may be reported on a page even if its first text line moved on.
         pageBreakBefore: (node, following) => Boolean(node.headlineLevel &&

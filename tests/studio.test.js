@@ -7,7 +7,7 @@ import {newEntry,referenceFor,enumFor} from '../js/studioSchema.js';
 import {pdfFixture} from './pdfFixtures.js';
 import {reconcileCharacter} from '../js/catalogState.js';
 import {validateCompletion} from '../js/completion.js';
-const read=async f=>JSON.parse(await readFile(new URL('../data/'+f,import.meta.url),'utf8'));
+const read=async f=>JSON.parse(await readFile(new URL('./fixtures/v0.8/'+f,import.meta.url),'utf8'));
 const manifest=await read('manifest.json');
 const catalogs=Object.fromEntries(await Promise.all(Object.entries(manifest.catalogs).map(async([k,v])=>[k,await read(v)])));catalogs.config=await read(manifest.config);
 test('Studio: current catalogs pass extended validation',()=>assert.deepEqual(validateStudio(catalogs),{valid:true,issues:[]}));

@@ -6,7 +6,7 @@ import {createCharacter} from "../js/character.js";
 import {pdfFixture} from "./pdfFixtures.js";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = "./vendor/pdfjs/pdf.worker.min.js";
-const loaded = await readCatalogs("../data/manifest.json");
+const loaded = await readCatalogs("./fixtures/v0.8/manifest.json");
 const catalogs = {...loaded.catalogs, config: loaded.config};
 const results = [];
 export const artifacts = [];

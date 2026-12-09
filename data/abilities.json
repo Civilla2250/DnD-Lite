@@ -1,354 +1,4945 @@
 [
-    {
-        "id": "human-versatility",
-        "name": "Wszechstronność",
-        "shortDescription": "Wybierz jedną umiejętność, w której postać będzie biegła.",
-        "description": "Podczas etapu Umiejętności wybierz jedną umiejętność. Postać otrzyma w niej biegłość. Konkretna lista umiejętności i wpływ biegłości na testy będą obsługiwane w tym etapie.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "human"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-            "pendingChoice": {"type": "skill_proficiency", "count": 1, "step": "skills", "optionsSource": "skills", "label": "Wybierz umiejętność z biegłością"},
-        "mechanicsStatus": "robocza"
+  {
+    "id": "human-versatility",
+    "name": "Wszechstronność",
+    "shortDescription": "Wybierz jedną umiejętność, w której postać będzie biegła.",
+    "description": "Podczas etapu Umiejętności wybierz jedną umiejętność. Postać otrzyma w niej biegłość. Konkretna lista umiejętności i wpływ biegłości na testy będą obsługiwane w tym etapie.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "pendingChoice": {
+      "type": "skill_proficiency",
+      "count": 1,
+      "step": "skills",
+      "optionsSource": "skills",
+      "label": "Wybierz umiejętność z biegłością"
     },
-    {
-        "id": "human-determination",
-        "name": "Determinacja",
-        "shortDescription": "Raz na sesję powtórz nieudany test k20.",
-        "description": "Raz na sesję, po nieudanym teście k20, możesz powtórzyć rzut. Musisz zaakceptować nowy wynik.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "human"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": 1,
-        "recharge": "per_session",
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "human-determination",
+    "name": "Determinacja",
+    "shortDescription": "Raz na sesję powtórz nieudany test k20.",
+    "description": "Raz na sesję, po nieudanym teście k20, możesz powtórzyć rzut. Musisz zaakceptować nowy wynik.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": 1,
+    "recharge": "per_session",
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "darkvision",
+    "name": "Widzenie w ciemności",
+    "shortDescription": "Widzisz w zwykłej ciemności do 18 metrów, bez rozróżniania kolorów.",
+    "description": "W zwykłej ciemności widzisz do 18 metrów. Widzisz kształty i odcienie szarości, ale nie rozróżniasz kolorów.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "elf"
+      },
+      {
+        "type": "race",
+        "id": "dwarf"
+      },
+      {
+        "type": "race",
+        "id": "tiefling"
+      },
+      {
+        "type": "race",
+        "id": "half-orc"
+      },
+      {
+        "type": "race",
+        "id": "half-elf"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "elf-sharp-senses",
+    "name": "Wyostrzone zmysły",
+    "shortDescription": "+2 do Spostrzegawczości.",
+    "description": "Twoje wyostrzone zmysły dają +2 do Spostrzegawczości. Premia zostaje zapisana jako modyfikator i nie jest dodawana do wyniku, dopóki nie zostanie ustalona wartość bazowa.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "elf"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [
+      {
+        "target": "skills.perception",
+        "operation": "add",
+        "value": 2
+      }
+    ],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "dwarf-endurance",
+    "name": "Krasnoludzka wytrzymałość",
+    "shortDescription": "+2 do maksymalnego zdrowia.",
+    "description": "Twoje maksymalne zdrowie zwiększa się o 2. Końcowa wartość zdrowia nie jest wyliczana, dopóki nie zostanie ustalona wartość bazowa.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "dwarf"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [
+      {
+        "target": "stats.maxHp",
+        "operation": "add",
+        "value": 2
+      }
+    ],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "dwarf-poison-resistance",
+    "name": "Odporność na trucizny",
+    "shortDescription": "Połowa obrażeń od trucizn i przewaga przy opieraniu się ich działaniu.",
+    "description": "Otrzymujesz połowę obrażeń od trucizn. Masz też przewagę podczas prób oparcia się działaniu trucizny.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "dwarf"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "tiefling-fire-resistance",
+    "name": "Ognista odporność",
+    "shortDescription": "Otrzymujesz połowę obrażeń od ognia.",
+    "description": "Gdy otrzymujesz obrażenia od ognia, ich wartość jest zmniejszana o połowę.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "tiefling"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "tiefling-hellish-legacy",
+    "name": "Piekielskie dziedzictwo",
+    "shortDescription": "Wybierz jedną dodatkową sztuczkę magiczną, niezależnie od klasy.",
+    "description": "Na etapie Zdolności wybierz jedną dodatkową sztuczkę magiczną, niezależnie od klasy. Lista sztuczek zostanie przygotowana później.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "tiefling"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "pendingChoice": {
+      "type": "cantrip",
+      "count": 1,
+      "step": "abilities",
+      "optionsSource": "spells",
+      "spellKind": "cantrip",
+      "label": "Wybierz dodatkową sztuczkę magiczną"
     },
-    {
-        "id": "darkvision",
-        "name": "Widzenie w ciemności",
-        "shortDescription": "Widzisz w zwykłej ciemności do 18 metrów, bez rozróżniania kolorów.",
-        "description": "W zwykłej ciemności widzisz do 18 metrów. Widzisz kształty i odcienie szarości, ale nie rozróżniasz kolorów.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "elf"}, {"type": "race", "id": "dwarf"}, {"type": "race", "id": "tiefling"}, {"type": "race", "id": "half-orc"}, {"type": "race", "id": "half-elf"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "elf-sharp-senses",
-        "name": "Wyostrzone zmysły",
-        "shortDescription": "+2 do Spostrzegawczości.",
-        "description": "Twoje wyostrzone zmysły dają +2 do Spostrzegawczości. Premia zostaje zapisana jako modyfikator i nie jest dodawana do wyniku, dopóki nie zostanie ustalona wartość bazowa.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "elf"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [{"target": "skills.perception", "operation": "add", "value": 2}],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "dwarf-endurance",
-        "name": "Krasnoludzka wytrzymałość",
-        "shortDescription": "+2 do maksymalnego zdrowia.",
-        "description": "Twoje maksymalne zdrowie zwiększa się o 2. Końcowa wartość zdrowia nie jest wyliczana, dopóki nie zostanie ustalona wartość bazowa.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "dwarf"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [{"target": "stats.maxHp", "operation": "add", "value": 2}],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "dwarf-poison-resistance",
-        "name": "Odporność na trucizny",
-        "shortDescription": "Połowa obrażeń od trucizn i przewaga przy opieraniu się ich działaniu.",
-        "description": "Otrzymujesz połowę obrażeń od trucizn. Masz też przewagę podczas prób oparcia się działaniu trucizny.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "dwarf"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "tiefling-fire-resistance",
-        "name": "Ognista odporność",
-        "shortDescription": "Otrzymujesz połowę obrażeń od ognia.",
-        "description": "Gdy otrzymujesz obrażenia od ognia, ich wartość jest zmniejszana o połowę.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "tiefling"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "tiefling-hellish-legacy",
-        "name": "Piekielskie dziedzictwo",
-        "shortDescription": "Wybierz jedną dodatkową sztuczkę magiczną, niezależnie od klasy.",
-        "description": "Na etapie Zdolności wybierz jedną dodatkową sztuczkę magiczną, niezależnie od klasy. Lista sztuczek zostanie przygotowana później.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "tiefling"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-            "pendingChoice": {"type": "cantrip", "count": 1, "step": "abilities", "optionsSource": "spells", "spellKind": "cantrip", "label": "Wybierz dodatkową sztuczkę magiczną"},
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "half-orc-relentless",
-        "name": "Niezłomność",
-        "shortDescription": "Raz na sesję pozostań przy 1 HP zamiast spaść do zera.",
-        "description": "Raz na sesję, gdy otrzymane obrażenia zmniejszyłyby Twoje zdrowie do zera, pozostajesz przy 1 HP.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "half-orc"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": 1,
-        "recharge": "per_session",
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "half-orc-powerful-strike",
-        "name": "Potężne uderzenie",
-        "shortDescription": "Przy krytycznym trafieniu bronią w zwarciu dodaj kość obrażeń broni.",
-        "description": "Gdy trafisz krytycznie bronią w zwarciu, dodajesz jedną dodatkową kość obrażeń tej broni.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "half-orc"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "halfling-luck",
-        "name": "Szczęście",
-        "shortDescription": "Przy naturalnym 1 na k20 możesz powtórzyć rzut.",
-        "description": "Gdy wyrzucisz naturalne 1 na k20, możesz raz powtórzyć ten rzut. Musisz zaakceptować nowy wynik.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "halfling"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "halfling-bravery",
-        "name": "Odwaga",
-        "shortDescription": "Masz przewagę podczas prób oparcia się strachowi.",
-        "description": "Masz przewagę podczas prób oparcia się strachowi.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "halfling"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "half-elf-natural-charm",
-        "name": "Naturalny urok",
-        "shortDescription": "+2 do Perswazji.",
-        "description": "Twój naturalny urok daje +2 do Perswazji. Premia nie jest dodawana do wyniku, dopóki nie zostanie ustalona wartość bazowa.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "half-elf"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [{"target": "skills.persuasion", "operation": "add", "value": 2}],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "gnome-cunning",
-        "name": "Gnomi spryt",
-        "shortDescription": "+2 do Śledztwa.",
-        "description": "Twój spryt daje +2 do Śledztwa. Premia nie jest dodawana do wyniku, dopóki nie zostanie ustalona wartość bazowa.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "gnome"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [{"target": "skills.investigation", "operation": "add", "value": 2}],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "gnome-strong-mind",
-        "name": "Silny umysł",
-        "shortDescription": "Masz przewagę przeciw magicznej kontroli umysłu.",
-        "description": "Masz przewagę podczas prób oparcia się magicznej kontroli umysłu.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "gnome"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "dragonborn-breath",
-        "name": "Smoczy oddech",
-        "shortDescription": "Raz na walkę ziejesz ogniem w stożku 4,5 m.",
-        "description": "Raz na walkę używasz magicznego oddechu: ognisty stożek o długości 4,5 m. Cel wykonuje test obronny Zręczności o trudności 12. Przy nieudanym teście otrzymuje 2k6 obrażeń od ognia, a przy udanym połowę.",
-        "image": "assets/icons/main-action.svg",
-        "source": [{"type": "race", "id": "dragonborn"}],
-        "type": "main_action",
-        "resourceCost": null,
-        "uses": 1,
-        "recharge": "per_combat",
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "dragonborn-resistance",
-        "name": "Smocza odporność",
-        "shortDescription": "Otrzymujesz połowę obrażeń od ognia.",
-        "description": "Otrzymujesz połowę obrażeń od żywiołu swojego oddechu. W tej roboczej wersji jest to ogień.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "dragonborn"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "aasimar-healing-touch",
-        "name": "Uzdrawiający dotyk",
-        "shortDescription": "Raz na sesję przywróć sobie lub sojusznikowi k6 + 2 zdrowia.",
-        "description": "Raz na sesję możesz dotknąć siebie lub sojusznika i przywrócić k6 + 2 punktów zdrowia.",
-        "image": "assets/icons/main-action.svg",
-        "source": [{"type": "race", "id": "aasimar"}],
-        "type": "main_action",
-        "resourceCost": null,
-        "uses": 1,
-        "recharge": "per_session",
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "aasimar-celestial-resistance",
-        "name": "Niebiańska odporność",
-        "shortDescription": "Otrzymujesz połowę obrażeń nekrotycznych i promienistych.",
-        "description": "Otrzymujesz połowę obrażeń nekrotycznych i promienistych.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "race", "id": "aasimar"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "fighter-guard",
-        "name": "Postawa obronna",
-        "shortDescription": "Roboczy opis zdolności automatycznej Wojownika.",
-        "description": "Przykładowa zdolność pasywna do testowania automatycznych przyznań klasowych. Szczegóły zasad wymagają zatwierdzenia.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "class", "id": "fighter"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "fighter-parry",
-        "name": "Parowanie",
-        "shortDescription": "Robocza reakcja do wyboru przez Wojownika.",
-        "description": "Przykładowa reakcja używana do testowania puli zdolności klasowych.",
-        "image": "assets/icons/reaction.svg",
-        "source": [{"type": "class", "id": "fighter"}],
-        "type": "reaction",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "fighter-quick-step",
-        "name": "Szybki krok",
-        "shortDescription": "Robocza akcja dodatkowa do wyboru przez Wojownika.",
-        "description": "Przykładowa akcja dodatkowa używana do testowania puli zdolności klasowych.",
-        "image": "assets/icons/bonus-action.svg",
-        "source": [{"type": "class", "id": "fighter"}],
-        "type": "bonus_action",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "wizard-study",
-        "name": "Studia magiczne",
-        "shortDescription": "Robocza zdolność pasywna Czarodzieja.",
-        "description": "Przykładowe automatyczne przyznanie klasy magicznej do testowania kreatora.",
-        "image": "assets/icons/passive.svg",
-        "source": [{"type": "class", "id": "wizard"}],
-        "type": "passive",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "bard-encouragement",
-        "name": "Słowo otuchy",
-        "shortDescription": "Robocza akcja dodatkowa Barda.",
-        "description": "Przykładowe automatyczne przyznanie klasy hybrydowej do testowania kreatora.",
-        "image": "assets/icons/bonus-action.svg",
-        "source": [{"type": "class", "id": "bard"}],
-        "type": "bonus_action",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
-    },
-    {
-        "id": "warlock-ward",
-        "name": "Paktowa osłona",
-        "shortDescription": "Robocza reakcja Czarnoksiężnika.",
-        "description": "Przykładowe automatyczne przyznanie klasy z zasobem specjalnym do testowania kreatora.",
-        "image": "assets/icons/reaction.svg",
-        "source": [{"type": "class", "id": "warlock"}],
-        "type": "reaction",
-        "resourceCost": null,
-        "uses": null,
-        "recharge": null,
-        "statModifiers": [],
-        "mechanicsStatus": "robocza"
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "half-orc-relentless",
+    "name": "Niezłomność",
+    "shortDescription": "Raz na sesję pozostań przy 1 HP zamiast spaść do zera.",
+    "description": "Raz na sesję, gdy otrzymane obrażenia zmniejszyłyby Twoje zdrowie do zera, pozostajesz przy 1 HP.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "half-orc"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": 1,
+    "recharge": "per_session",
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "half-orc-powerful-strike",
+    "name": "Potężne uderzenie",
+    "shortDescription": "Przy krytycznym trafieniu bronią w zwarciu dodaj kość obrażeń broni.",
+    "description": "Gdy trafisz krytycznie bronią w zwarciu, dodajesz jedną dodatkową kość obrażeń tej broni.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "half-orc"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "halfling-luck",
+    "name": "Szczęście",
+    "shortDescription": "Przy naturalnym 1 na k20 możesz powtórzyć rzut.",
+    "description": "Gdy wyrzucisz naturalne 1 na k20, możesz raz powtórzyć ten rzut. Musisz zaakceptować nowy wynik.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "halfling"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "halfling-bravery",
+    "name": "Odwaga",
+    "shortDescription": "Masz przewagę podczas prób oparcia się strachowi.",
+    "description": "Masz przewagę podczas prób oparcia się strachowi.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "halfling"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "half-elf-natural-charm",
+    "name": "Naturalny urok",
+    "shortDescription": "+2 do Perswazji.",
+    "description": "Twój naturalny urok daje +2 do Perswazji. Premia nie jest dodawana do wyniku, dopóki nie zostanie ustalona wartość bazowa.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "half-elf"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [
+      {
+        "target": "skills.persuasion",
+        "operation": "add",
+        "value": 2
+      }
+    ],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "gnome-cunning",
+    "name": "Gnomi spryt",
+    "shortDescription": "+2 do Śledztwa.",
+    "description": "Twój spryt daje +2 do Śledztwa. Premia nie jest dodawana do wyniku, dopóki nie zostanie ustalona wartość bazowa.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "gnome"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [
+      {
+        "target": "skills.investigation",
+        "operation": "add",
+        "value": 2
+      }
+    ],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "gnome-strong-mind",
+    "name": "Silny umysł",
+    "shortDescription": "Masz przewagę przeciw magicznej kontroli umysłu.",
+    "description": "Masz przewagę podczas prób oparcia się magicznej kontroli umysłu.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "gnome"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "dragonborn-breath",
+    "name": "Smoczy oddech",
+    "shortDescription": "Raz na walkę ziejesz ogniem w stożku 4,5 m.",
+    "description": "Raz na walkę używasz magicznego oddechu: ognisty stożek o długości 4,5 m. Cel wykonuje test obronny Zręczności o trudności 12. Przy nieudanym teście otrzymuje 2k6 obrażeń od ognia, a przy udanym połowę.",
+    "image": "assets/icons/main-action.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "main_action",
+    "resourceCost": null,
+    "uses": 1,
+    "recharge": "per_combat",
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "dragonborn-resistance",
+    "name": "Smocza odporność",
+    "shortDescription": "Otrzymujesz połowę obrażeń od ognia.",
+    "description": "Otrzymujesz połowę obrażeń od żywiołu swojego oddechu. W tej roboczej wersji jest to ogień.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "aasimar-healing-touch",
+    "name": "Uzdrawiający dotyk",
+    "shortDescription": "Raz na sesję przywróć sobie lub sojusznikowi k6 + 2 zdrowia.",
+    "description": "Raz na sesję możesz dotknąć siebie lub sojusznika i przywrócić k6 + 2 punktów zdrowia.",
+    "image": "assets/icons/main-action.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "aasimar"
+      }
+    ],
+    "type": "main_action",
+    "resourceCost": null,
+    "uses": 1,
+    "recharge": "per_session",
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "aasimar-celestial-resistance",
+    "name": "Niebiańska odporność",
+    "shortDescription": "Otrzymujesz połowę obrażeń nekrotycznych i promienistych.",
+    "description": "Otrzymujesz połowę obrażeń nekrotycznych i promienistych.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "race",
+        "id": "aasimar"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "fighter-guard",
+    "name": "Postawa obronna",
+    "shortDescription": "Roboczy opis zdolności automatycznej Wojownika.",
+    "description": "Przykładowa zdolność pasywna do testowania automatycznych przyznań klasowych. Szczegóły zasad wymagają zatwierdzenia.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "Profil testowy 0.8 — zastąpiony raportem klas 0.3",
+    "creationStatus": "preview"
+  },
+  {
+    "id": "fighter-parry",
+    "name": "Parowanie",
+    "shortDescription": "Robocza reakcja do wyboru przez Wojownika.",
+    "description": "Przykładowa reakcja używana do testowania puli zdolności klasowych.",
+    "image": "assets/icons/reaction.svg",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "type": "reaction",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "Profil testowy 0.8 — zastąpiony raportem klas 0.3",
+    "creationStatus": "preview"
+  },
+  {
+    "id": "fighter-quick-step",
+    "name": "Szybki krok",
+    "shortDescription": "Robocza akcja dodatkowa do wyboru przez Wojownika.",
+    "description": "Przykładowa akcja dodatkowa używana do testowania puli zdolności klasowych.",
+    "image": "assets/icons/bonus-action.svg",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "type": "bonus_action",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "Profil testowy 0.8 — zastąpiony raportem klas 0.3",
+    "creationStatus": "preview"
+  },
+  {
+    "id": "wizard-study",
+    "name": "Studia magiczne",
+    "shortDescription": "Robocza zdolność pasywna Czarodzieja.",
+    "description": "Przykładowe automatyczne przyznanie klasy magicznej do testowania kreatora.",
+    "image": "assets/icons/passive.svg",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "type": "passive",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "Profil testowy 0.8 — zastąpiony raportem klas 0.3",
+    "creationStatus": "preview"
+  },
+  {
+    "id": "bard-encouragement",
+    "name": "Słowo otuchy",
+    "shortDescription": "Robocza akcja dodatkowa Barda.",
+    "description": "Przykładowe automatyczne przyznanie klasy hybrydowej do testowania kreatora.",
+    "image": "assets/icons/bonus-action.svg",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "type": "bonus_action",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "Profil testowy 0.8 — zastąpiony raportem klas 0.3",
+    "creationStatus": "preview"
+  },
+  {
+    "id": "warlock-ward",
+    "name": "Paktowa osłona",
+    "shortDescription": "Robocza reakcja Czarnoksiężnika.",
+    "description": "Przykładowe automatyczne przyznanie klasy z zasobem specjalnym do testowania kreatora.",
+    "image": "assets/icons/reaction.svg",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "type": "reaction",
+    "resourceCost": null,
+    "uses": null,
+    "recharge": null,
+    "statModifiers": [],
+    "mechanicsStatus": "Profil testowy 0.8 — zastąpiony raportem klas 0.3",
+    "creationStatus": "preview"
+  },
+  {
+    "id": "barbarian-spec-berserker",
+    "name": "Berserker",
+    "description": "Berserker — Niekontrolowana furia — podczas Szału każde trafienie bronią wykorzystujące SIŁ zadaje +1k4 obrażeń.",
+    "shortDescription": "Berserker — Niekontrolowana furia — podczas Szału każde trafienie bronią wykorzystujące SIŁ zadaje +1k4 obrażeń.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "barbarian-spec-nieugiety",
+    "name": "Nieugięty",
+    "description": "Nieugięty — Niezłomność — po każdym wykonanym ataku podczas Szału (także pudle) otrzymuje 3 tymczasowe HP. Nie sumują się; znikają z końcem Szału.",
+    "shortDescription": "Nieugięty — Niezłomność — po każdym wykonanym ataku podczas Szału (także pudle) otrzymuje 3 tymczasowe HP. Nie sumują się; znikają z końcem Szału.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "barbarian-spec-zelota",
+    "name": "Zelota",
+    "description": "Zelota — Boska witalność — po każdym wykonanym ataku podczas Szału (także pudle) leczy wybranego innego sojusznika w promieniu 3 m o 1k4 HP. Bez dodatkowej akcji; bez samoleczenia i bez Boskiej więzi.",
+    "shortDescription": "Zelota — Boska witalność — po każdym wykonanym ataku podczas Szału (także pudle) leczy wybranego innego sojusznika w promieniu 3 m o 1k4 HP. Bez dodatkowej akcj…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "fighter-spec-taktyk",
+    "name": "Taktyk",
+    "description": "Taktyk — raz we własnej turze po ataku (nie musi trafić) wybierz innego sojusznika do 6 m: +1k4 do następnego rzutu ataku przed rozpoczęciem następnej tury wojownika; nie sumuje się; bez akcji.",
+    "shortDescription": "Taktyk — raz we własnej turze po ataku (nie musi trafić) wybierz innego sojusznika do 6 m: +1k4 do następnego rzutu ataku przed rozpoczęciem następnej tury wojo…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "fighter-spec-obronca",
+    "name": "Obrońca",
+    "description": "Obrońca — raz we własnej turze po trafieniu wręcz: cel ma utrudnienie do ataków przeciw innym stworzeniom do początku następnej tury wojownika. Nie wymusza wyboru celu. Bez akcji i limitu.",
+    "shortDescription": "Obrońca — raz we własnej turze po trafieniu wręcz: cel ma utrudnienie do ataków przeciw innym stworzeniom do początku następnej tury wojownika. Nie wymusza wybo…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "fighter-spec-magiczny-rycerz",
+    "name": "Magiczny rycerz",
+    "description": "Magiczny rycerz — 3 punkty energii; krótki odpoczynek +1, długi całość. Każda zdolność kosztuje 1 punkt: Magiczne ostrze +1k6 ognia/zimna/błyskawic po trafieniu; Magiczna fala zamiast zwykłego ataku, do 9 m, 2k6 mocy po trafieniu (roboczo zwykła premia ataku); Odpychający cios po trafieniu odpycha do 3 m, cel najwyżej o kategorię większy. Ostrze i cios bez dodatkowej akcji.",
+    "shortDescription": "Magiczny rycerz — 3 punkty energii; krótki odpoczynek +1, długi całość. Każda zdolność kosztuje 1 punkt: Magiczne ostrze +1k6 ognia/zimna/błyskawic po trafieniu…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "knight-energy",
+        "name": "Energia magicznego rycerza",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 1,
+        "status": "robocza — raport 0.3"
+      }
+    ]
+  },
+  {
+    "id": "rogue-spec-skrytobojca",
+    "name": "Skrytobójca",
+    "description": "Skrytobójca — Zabójcza precyzja: Precyzyjny atak 3k6 zamiast 2k6. Szybka reakcja: przewaga w inicjatywie oraz w pierwszej rundzie przy atakach na cele, które jeszcze nie miały swojej tury.",
+    "shortDescription": "Skrytobójca — Zabójcza precyzja: Precyzyjny atak 3k6 zamiast 2k6. Szybka reakcja: przewaga w inicjatywie oraz w pierwszej rundzie przy atakach na cele, które je…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "rogue-spec-zlodziej",
+    "name": "Złodziej",
+    "description": "Złodziej — Szybkie dłonie: użycie przedmiotu/narzędzi złodziejskich/Zwinnych dłoni jako akcja dodatkowa, jeśli normalnie wymaga akcji. Parkour: +3 m ruchu, wspinaczka z normalną prędkością, skoki na ZRĘ zamiast SIŁ, niemagiczny trudny teren nie spowalnia.",
+    "shortDescription": "Złodziej — Szybkie dłonie: użycie przedmiotu/narzędzi złodziejskich/Zwinnych dłoni jako akcja dodatkowa, jeśli normalnie wymaga akcji. Parkour: +3 m ruchu, wspi…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [
+      {
+        "target": "stats.speed",
+        "operation": "add",
+        "value": 3
+      }
+    ],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "rogue-spec-iluzjonista",
+    "name": "Iluzjonista",
+    "description": "Iluzjonista — Magiczna dłoń: niewidzialna, do 9 m, przenosi do 5 kg, prosta manipulacja i testy Zwinnych dłoni; akcja dodatkowa bez limitu. Pomniejsza iluzja: obraz przedmiotu (nieruchomy) lub dźwięk do 9 m, maks. sześcian 1,5 m, 1 minuta, jedna naraz, akcja bez limitu. Iluzoryczny sobowtór: reakcja przed rzutem ataku przeciw postaci, nakłada utrudnienie; 3 użycia na długi odpoczynek.",
+    "shortDescription": "Iluzjonista — Magiczna dłoń: niewidzialna, do 9 m, przenosi do 5 kg, prosta manipulacja i testy Zwinnych dłoni; akcja dodatkowa bez limitu. Pomniejsza iluzja: o…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "illusory-double",
+        "name": "Iluzoryczny sobowtór",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ]
+  },
+  {
+    "id": "gunslinger-spec-gambler",
+    "name": "Gambler",
+    "description": "Gambler (Hazardzista) — Szczęśliwa dziewiętnastka: krytyk przy naturalnym 19 lub 20 na k20 w atakach bronią palną. As w rękawie: zużyj Zimną krew zamiast jej standardowego efektu, aby przerzucić własne k20 (atak, test umiejętności, rzut obronny); obowiązuje nowy wynik.",
+    "shortDescription": "Gambler (Hazardzista) — Szczęśliwa dziewiętnastka: krytyk przy naturalnym 19 lub 20 na k20 w atakach bronią palną. As w rękawie: zużyj Zimną krew zamiast jej st…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "gunslinger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "gunslinger-spec-strzelec-wyborowy",
+    "name": "Strzelec wyborowy",
+    "description": "Strzelec wyborowy — Mistrz dalekiego dystansu: raz we własnej turze po trafieniu bronią palną w grze celu odległego o co najmniej 9 m, +1k6 obrażeń. Niezachwiana precyzja: jeśli postać nie ruszyła się w turze, nie otrzymuje utrudnienia z dalekiego zasięgu broni w grze.",
+    "shortDescription": "Strzelec wyborowy — Mistrz dalekiego dystansu: raz we własnej turze po trafieniu bronią palną w grze celu odległego o co najmniej 9 m, +1k6 obrażeń. Niezachwian…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "gunslinger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "gunslinger-spec-rewolwerowiec",
+    "name": "Rewolwerowiec",
+    "description": "Rewolwerowiec — Walka w zwarciu: brak utrudnienia do ataków bronią palną wynikającego z obecności sąsiedniego przeciwnika. Nieustanny ruch: raz we własnej turze po ataku na cel do 3 m, dodatkowe 3 m ruchu bez ataku okazyjnego tego celu; trafienie niewymagane. Błyskawiczny strzał: 1 dodatkowy atak jako akcja dodatkowa na cel do 3 m, raz na krótki/długi odpoczynek.",
+    "shortDescription": "Rewolwerowiec — Walka w zwarciu: brak utrudnienia do ataków bronią palną wynikającego z obecności sąsiedniego przeciwnika. Nieustanny ruch: raz we własnej turze…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "gunslinger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "quick-shot",
+        "name": "Błyskawiczny strzał",
+        "maximum": 1,
+        "recharge": "short_rest",
+        "shortRestRecovery": "all",
+        "status": "robocza — raport 0.3"
+      }
+    ]
+  },
+  {
+    "id": "ranger-spec-wladca-bestii",
+    "name": "Władca bestii",
+    "description": "Specjalizacja: Władca bestii Wybiera jednego towarzysza spośród czterech szablonów; wygląd gatunkowy dowolny w granicach archetypu. Towarzysz działa w turze łowcy; polecenie wykonania akcji kosztuje akcję dodatkową. Poza walką polecenia swobodne, jeśli zwierzę może je zrozumieć i wykonać. Archetyp HP / KP Atak / obrażenia Ruch Drapieżnik (np. wilk) 18 / 13 +4 / 1k6+2 12 m Obrońca (np. niedźwiedź) 24 / 14 +4 / 1k4+2 9 m Zwiadowca (np. kruk) 10 / 12 +4 / 1k4+1 15 m lotu Spryciarz (np. fretka) 12 / 13 +4 / 1k4+1 12 m",
+    "shortDescription": "Specjalizacja: Władca bestii Wybiera jednego towarzysza spośród czterech szablonów; wygląd gatunkowy dowolny w granicach archetypu. Towarzysz działa w turze łow…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "pendingChoices": [
+      {
+        "id": "companion",
+        "label": "Wybierz archetyp (wygląd wpisz w Tożsamości)",
+        "optionIds": [
+          "ranger-companion-drapieznik",
+          "ranger-companion-obronca",
+          "ranger-companion-zwiadowca",
+          "ranger-companion-spryciarz"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "abilities"
+      }
+    ]
+  },
+  {
+    "id": "ranger-spec-lowca-potworow",
+    "name": "Łowca potworów",
+    "description": "Łowca potworów Wiedza o potworach — po oznaczeniu przeciwnika Znakiem łowcy poznajesz jego odporności, niewrażliwości i podatności na obrażenia. Zabójcze polowanie — Znak łowcy zadaje dodatkowe 1k8 zamiast 1k6. Doświadczony myśliwy — przewaga w testach identyfikowania stworzeń, ich zwyczajów, śladów i naturalnego środowiska. Nie wprowadza dodatkowego zasobu. Specjalizacja nastawiona na wiedzę i silne pojedyncze cele.",
+    "shortDescription": "Łowca potworów Wiedza o potworach — po oznaczeniu przeciwnika Znakiem łowcy poznajesz jego odporności, niewrażliwości i podatności na obrażenia. Zabójcze polowa…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "ranger-spec-traper",
+    "name": "Traper",
+    "description": "Traper 3 ładunki trapera na długi odpoczynek. Użycie efektu kosztuje 1 ładunek i akcję dodatkową. Efekty to abstrakcyjne mechaniki RPG na mapie, nie instrukcje fizycznego wykonywania pułapek. ST = 8 + premia z biegłości (+2) + mod. MĄD. Efekt Mechanika na mapie gry Pułapka unieruchamiająca Po aktywacji: rzut obronny ZRĘ; porażka = prędkość 0 do końca następnej tury celu. Nieprzyjazny teren Obszar trudnego terenu 4,5 × 4,5 m, spowalniający stworzenia. Zasłona dymna Obszar o promieniu 3 m, ograniczona widoczność przez maks. 1 minutę. Pułapka alarmowa Ostrzega łowcę, gdy niepożądane stworzenie wejdzie w zabezpieczony obszar. Gracz może proponować inne fikcyjne zastosowania, a MG rozstrzyga efekt i koszt. Celem jest kontrola obszaru i użytkowość, nie nowa lista ataków. OTWARTE: zasięg umieszczania efektów, rozmiar i czas trwania alarmu, czas trwania trudnego terenu, warunki aktywacji, zauważania i neutralizacji efektów na mapie. Nie implementować nieustalonych parametrów jako ostatecznych.",
+    "shortDescription": "Traper 3 ładunki trapera na długi odpoczynek. Użycie efektu kosztuje 1 ładunek i akcję dodatkową. Efekty to abstrakcyjne mechaniki RPG na mapie, nie instrukcje …",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "trapper-charges",
+        "name": "Ładunki trapera",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ]
+  },
+  {
+    "id": "paladin-spec-swiety-straznik",
+    "name": "Święty strażnik",
+    "description": "Święty strażnik Rola: magiczna ochrona drużyny. Główna zdolność — Aura ochronna: wspiera rzuty obronne pobliskich sojuszników i chroni przed negatywnymi efektami. Nie jest prowokacją Obrońcy wojownika. OTWARTE: premia, zasięg, czas trwania, dokładna lista chronionych stanów, koszt aktywacji, czy aura obejmuje paladyna.",
+    "shortDescription": "Święty strażnik Rola: magiczna ochrona drużyny. Główna zdolność — Aura ochronna: wspiera rzuty obronne pobliskich sojuszników i chroni przed negatywnymi efektam…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "completionIssues": [
+      "Specjalizacja Święty strażnik: efekty, koszty i wartości pozostają otwarte."
+    ],
+    "agreementStatus": "concept"
+  },
+  {
+    "id": "paladin-spec-msciciel",
+    "name": "Mściciel",
+    "description": "Mściciel Rola: ofensywa i potężne ograniczone zasobami boskie uderzenia. Główna zdolność — Ulepszone boskie uderzenie: wzmacnia Divine Smite albo nadaje dodatkowy efekt (rozważano osłabienie lub oślepienie). Nie powiela Znaku łowcy. OTWARTE: wartość wzmocnienia, wybór efektów, ST, czas trwania i koszt.",
+    "shortDescription": "Mściciel Rola: ofensywa i potężne ograniczone zasobami boskie uderzenia. Główna zdolność — Ulepszone boskie uderzenie: wzmacnia Divine Smite albo nadaje dodatko…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "completionIssues": [
+      "Specjalizacja Mściciel: efekty, koszty i wartości pozostają otwarte."
+    ],
+    "agreementStatus": "concept"
+  },
+  {
+    "id": "paladin-spec-upadly-paladyn",
+    "name": "Upadły paladyn",
+    "description": "Upadły paladyn Rola: mroczna magia i osłabianie przeciwników. Główna zdolność — Mroczne piętno: nekrotyczna energia, strach i klątwy. Inspiracja Oathbreaker, ale wersja autorska; nie wymaga grania złą postacią. OTWARTE: dokładny efekt piętna, aktywacja, zasięg, ST, koszt i czas trwania. Nie kopiować oficjalnej podklasy jako zastępstwa.",
+    "shortDescription": "Upadły paladyn Rola: mroczna magia i osłabianie przeciwników. Główna zdolność — Mroczne piętno: nekrotyczna energia, strach i klątwy. Inspiracja Oathbreaker, al…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "completionIssues": [
+      "Specjalizacja Upadły paladyn: efekty, koszty i wartości pozostają otwarte."
+    ],
+    "agreementStatus": "concept"
+  },
+  {
+    "id": "cleric-spec-domena-zycia",
+    "name": "Domena życia",
+    "description": "Domena życia Uczeń życia — zaklęcie lecznicze zużywające komórkę przywraca dodatkowo 2 + krąg komórki HP (+3 / +4). Przypływ życia — akcja, 1 Boska moc. Rozdziel 15 HP pomiędzy wybrane stworzenia w promieniu 9 m, wliczając siebie. Nie można podnieść HP celu ponad połowę jego maksymalnego HP.",
+    "shortDescription": "Domena życia Uczeń życia — zaklęcie lecznicze zużywające komórkę przywraca dodatkowo 2 + krąg komórki HP (+3 / +4). Przypływ życia — akcja, 1 Boska moc. Rozdzie…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "cleric"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "cleric-spec-domena-swiatla",
+    "name": "Domena światła",
+    "description": "Domena światła Błogosławiona ochrona — po rzuceniu zaklęcia zużywającego komórkę, które leczy lub wzmacnia sojusznika, jeden z celów otrzymuje 3 tymczasowe HP; nie sumują się; bez dodatkowej akcji. Boska bariera — reakcja, 1 Boska moc. Gdy Ty lub sojusznik do 9 m otrzymuje obrażenia, zmniejsz je o 1k8 + mod. MĄD. Światło przewodnie — święty symbol emituje jasne światło do 6 m i słabe przez kolejne 6 m; bez limitu; można zgasić w dowolnym momencie.",
+    "shortDescription": "Domena światła Błogosławiona ochrona — po rzuceniu zaklęcia zużywającego komórkę, które leczy lub wzmacnia sojusznika, jeden z celów otrzymuje 3 tymczasowe HP; …",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "cleric"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "cleric-spec-domena-cienia",
+    "name": "Domena cienia",
+    "description": "Domena cienia — wersja aktualna, inspirowana WoW Forma cienia — akcja dodatkowa, 1 Boska moc, 1 minuta. Raz na własną turę +1k6 obrażeń przy zadaniu zaklęciem obrażeń psychicznych lub nekrotycznych; ukrywanie jako akcja dodatkowa w półmroku lub ciemności; widmowa postać. Pożerająca zaraza — 3 użycia na długi odpoczynek, bez dodatkowej akcji. Gdy widoczny przeciwnik w promieniu 9 m nie zda rzutu obronnego, możesz zadać +1k8 nekrotycznych; odzyskujesz HP równe rzeczywiście zadanym obrażeniom tej zdolności. Wzrok cienia — widzenie w ciemności 18 m; jeśli już posiadasz, zwiększ zasięg o 9 m. Zaklęcia domenowe (robocze) Krąg / charakter Słowo cienia: Ból 1 / obrażenia psychiczne w czasie Eksplozja umysłu 1 / bezpośrednie obrażenia psychiczne Wampiryczne objęcie 2 / obrażenia i regeneracja Psychiczny horror 2 / strach",
+    "shortDescription": "Domena cienia — wersja aktualna, inspirowana WoW Forma cienia — akcja dodatkowa, 1 Boska moc, 1 minuta. Raz na własną turę +1k6 obrażeń przy zadaniu zaklęciem o…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "cleric"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "devouring-plague",
+        "name": "Pożerająca zaraza",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ],
+    "spellIds": [
+      "slowo-cienia-bol",
+      "eksplozja-umyslu",
+      "wampiryczne-objecie",
+      "psychiczny-horror"
+    ]
+  },
+  {
+    "id": "monk-spec-mistrz-piesci",
+    "name": "Mistrz pięści",
+    "description": "Mistrz pięści — ofensywa i kontrola Mistrzowska kombinacja — jeśli podczas własnej tury trafisz ten sam cel co najmniej dwoma atakami bez broni, drugie trafienie zadaje +1k4 obrażeń; maks. raz na turę. Doskonała technika — raz na dany Grad ciosów po trafieniu, bez dodatkowego Ki, wybierz: Powalony (nieudany rzut obronny ZRĘ), odepchnięcie do 3 m (nieudany rzut SIŁ) albo brak ataków okazyjnych celu do początku kolejnej tury mnicha.",
+    "shortDescription": "Mistrz pięści — ofensywa i kontrola Mistrzowska kombinacja — jeśli podczas własnej tury trafisz ten sam cel co najmniej dwoma atakami bez broni, drugie trafieni…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "monk-spec-mistrz-rownowagi",
+    "name": "Mistrz równowagi",
+    "description": "Mistrz równowagi — mobilne leczenie Przepływ energii — akcja i 1 Ki, dotyk: leczy 1k6 + mod. MĄD HP. Może zastąpić jeden atak Gradu ciosów tym leczeniem bez dodatkowego kosztu Ki. Harmonia — akcja, dotyk, raz na długi odpoczynek: usuwa Zatrucie, Przerażenie lub Zauroczenie (jeden wybrany stan).",
+    "shortDescription": "Mistrz równowagi — mobilne leczenie Przepływ energii — akcja i 1 Ki, dotyk: leczy 1k6 + mod. MĄD HP. Może zastąpić jeden atak Gradu ciosów tym leczeniem bez dod…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "harmony",
+        "name": "Harmonia",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ]
+  },
+  {
+    "id": "monk-spec-mistrz-zywiolow",
+    "name": "Mistrz żywiołów",
+    "description": "Mistrz żywiołów — wybierz 1 z 4 żywiołów Wzmocnienie żywiołem — 1 Ki, akcja dodatkowa, 1 minuta: zasięg ataków bez broni 4,5 m, możliwość zmiany typu obrażeń i efekt zależny od wybranego żywiołu. Żywioł Typ obrażeń Efekt wzmocnienia Ogień Ogień +1k4 obrażeń po trafieniu, raz na turę. Woda Zimno Raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha. Ziemia Obuchowe +1 KP podczas wzmocnienia. Powietrze Grzmot +3 m prędkości podczas wzmocnienia. Więź z żywiołem — bez Ki, drobne, niebojowe manipulacje wybranym żywiołem (np. światło świecy, niewielka ilość wody, luźna ziemia, lekki podmuch). Nie zadaje obrażeń ani nie zastępuje pełnych zaklęć. MG rozstrzyga nietypowe zastosowania.",
+    "shortDescription": "Mistrz żywiołów — wybierz 1 z 4 żywiołów Wzmocnienie żywiołem — 1 Ki, akcja dodatkowa, 1 minuta: zasięg ataków bez broni 4,5 m, możliwość zmiany typu obrażeń i …",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "pendingChoices": [
+      {
+        "id": "element",
+        "label": "Wybierz żywioł",
+        "optionIds": [
+          "monk-element-ogien",
+          "monk-element-woda",
+          "monk-element-ziemia",
+          "monk-element-powietrze"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "abilities"
+      }
+    ]
+  },
+  {
+    "id": "bard-spec-inspirator",
+    "name": "Inspirator",
+    "description": "Inspirator Inspirująca pieśń — za 1 użycie Bardowskiej inspiracji wybierz dwóch sojuszników zamiast jednego; każdy otrzymuje k4 zamiast k6. Pozostałe warunki standardowej inspiracji. Pokrzepienie — raz na długi odpoczynek podczas krótkiego odpoczynku każdy sojusznik otrzymuje k4 do następnego testu umiejętności w ciągu godziny. Kości inspiracji nie sumują się.",
+    "shortDescription": "Inspirator Inspirująca pieśń — za 1 użycie Bardowskiej inspiracji wybierz dwóch sojuszników zamiast jednego; każdy otrzymuje k4 zamiast k6. Pozostałe warunki st…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "encouragement",
+        "name": "Pokrzepienie",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ]
+  },
+  {
+    "id": "bard-spec-manipulator",
+    "name": "Manipulator",
+    "description": "Manipulator Cięty język — reakcja, 1 inspiracja. Gdy widoczny przeciwnik w promieniu 18 m wykonuje atak, test umiejętności lub rzut obrażeń, odejmij od wyniku 1k6. Kontrola emocji — akcja, 1 inspiracja. Stworzenie do 9 m wykonuje rzut obronny MĄD. Przy porażce wybierz jeden z efektów: Przerażony, Zauroczony lub utrudnienie przy następnym rzucie ataku. Do końca następnej tury celu; poza walką ok. 6 sekund. Nie jest pełną kontrolą umysłu.",
+    "shortDescription": "Manipulator Cięty język — reakcja, 1 inspiracja. Gdy widoczny przeciwnik w promieniu 18 m wykonuje atak, test umiejętności lub rzut obrażeń, odejmij od wyniku 1…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "bard-spec-bard-bojowy",
+    "name": "Bard bojowy",
+    "description": "Bard bojowy Wykształcenie bojowe — biegłość w broni bojowej, średnich pancerzach oraz tarczach. Bojowa inspiracja — bard może zużyć własną inspirację na jeden z poniższych efektów; każdy kosztuje 1 użycie. Rozkwit Efekt Aktywacja Ofensywny +1k6 obrażeń po trafieniu. Bez dodatkowej akcji Defensywny Po trafieniu przez przeciwnika +1k6 KP na czas tego ataku (może zapobiec trafieniu). Reakcja Mobilny Po wykonaniu ataku dodatkowe 4,5 m ruchu bez ataków okazyjnych. Bez dodatkowej akcji Bard bojowy zachowuje pełny dostęp do magii i standardowej inspiracji. Nie dodajemy osobnej puli zasobów dla rozkwitów.",
+    "shortDescription": "Bard bojowy Wykształcenie bojowe — biegłość w broni bojowej, średnich pancerzach oraz tarczach. Bojowa inspiracja — bard może zużyć własną inspirację na jeden z…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "wizard-spec-mistrz-zywiolow",
+    "name": "Mistrz żywiołów",
+    "description": "Mistrz żywiołów — 10 zaklęć Potężna magia — Jeżeli ofensywna sztuczka nie trafi albo cel zda rzut obronny, otrzymuje połowę obrażeń bez dodatkowych efektów. Kształtowanie zaklęć — Przy obszarowej ewokacji wybierz do dwóch sojuszników. Jeżeli udana obrona normalnie oznacza połowę obrażeń, wybrani automatycznie zdają rzut i nie otrzymują obrażeń. Wiedza o żywiołach — Dwa dodatkowe zaklęcia ewokacji.",
+    "shortDescription": "Mistrz żywiołów — 10 zaklęć Potężna magia — Jeżeli ofensywna sztuczka nie trafi albo cel zda rzut obronny, otrzymuje połowę obrażeń bez dodatkowych efektów. Ksz…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "spellSelection": {
+      "additionalCount": 2,
+      "schools": [
+        "evocation"
+      ]
     }
+  },
+  {
+    "id": "wizard-spec-arkanista",
+    "name": "Arkanista",
+    "description": "Arkanista — 12 zaklęć Wizje przyszłości — Po długim odpoczynku zapisz dwa wyniki k20. Każdy może raz zastąpić test k20 maga lub widocznego stworzenia; decyzja przed rzutem, maks. raz na turę. Rozległa wiedza — Cztery dodatkowe zaklęcia dowolnej szkoły. Magiczna adaptacja — Dwa użycia Improwizacji magicznej na długi odpoczynek zamiast jednego. Nie ma zmiany przygotowanych zaklęć.",
+    "shortDescription": "Arkanista — 12 zaklęć Wizje przyszłości — Po długim odpoczynku zapisz dwa wyniki k20. Każdy może raz zastąpić test k20 maga lub widocznego stworzenia; decyzja p…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceOverrides": {
+      "magic-improvisation": 2
+    },
+    "spellSelection": {
+      "additionalCount": 4
+    }
+  },
+  {
+    "id": "wizard-spec-nekromanta",
+    "name": "Nekromanta",
+    "description": "Nekromanta — 10 zaklęć Przywołanie nieumarłego — Raz na długi odpoczynek, akcja, maks. 1 minuta, koncentracja. Nie wymaga zwłok; sługa działa w turze maga, polecenie akcji wymaga akcji dodatkowej. Wybierz jeden archetyp przy tworzeniu postaci. Sługa HP / KP Atak / obrażenia Ruch Szkielet 12 / 13 +4 / 1k6+2 9 m Zombie 18 / 10 +4 / 1k4+2 6 m Widmo 8 / 12 +4 / 1k4+2 12 m Energia śmierci — Po pokonaniu przeciwnika w rzeczywistej walce zaklęciem zużywającym komórkę odzyskaj 1k4 HP, maks. raz na turę. Zakazana wiedza — Dwa dodatkowe zaklęcia nekromancji.",
+    "shortDescription": "Nekromanta — 10 zaklęć Przywołanie nieumarłego — Raz na długi odpoczynek, akcja, maks. 1 minuta, koncentracja. Nie wymaga zwłok; sługa działa w turze maga, pole…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "summon-undead",
+        "name": "Przywołanie nieumarłego",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ],
+    "pendingChoices": [
+      {
+        "id": "servant",
+        "label": "Wybierz archetyp (wygląd wpisz w Tożsamości)",
+        "optionIds": [
+          "wizard-servant-szkielet",
+          "wizard-servant-zombie",
+          "wizard-servant-widmo"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "abilities"
+      }
+    ],
+    "spellSelection": {
+      "additionalCount": 2,
+      "schools": [
+        "necromancy"
+      ]
+    }
+  },
+  {
+    "id": "sorcerer-spec-smoczy-dziedzic",
+    "name": "Smoczy dziedzic",
+    "description": "Smoczy dziedzic Smocza wytrzymałość — +3 maks. HP; bez pancerza KP = 10 + mod. ZRĘ + mod. CHA. Smocze przebudzenie — W czasie Wrodzonej magii odporność na typ związany z dziedzictwem; raz na własną turę +1k4 obrażeń zaklęcia tego typu. Smocze dziedzictwo — Dwa dodatkowe zaklęcia smocze lub żywiołowe. Wybierz: czerwony/złoty — ogień; biały/srebrny — zimno; niebieski/brązowy — błyskawice; czarny/miedziany — kwas; zielony — trucizna.",
+    "shortDescription": "Smoczy dziedzic Smocza wytrzymałość — +3 maks. HP; bez pancerza KP = 10 + mod. ZRĘ + mod. CHA. Smocze przebudzenie — W czasie Wrodzonej magii odporność na typ z…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [
+      {
+        "target": "stats.maxHp",
+        "operation": "add",
+        "value": 3
+      }
+    ],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "unarmoredDefense": {
+      "attributes": [
+        "dexterity",
+        "charisma"
+      ],
+      "allowShield": true
+    },
+    "pendingChoices": [
+      {
+        "id": "ancestry",
+        "label": "Wybierz smocze dziedzictwo",
+        "optionIds": [
+          "sorcerer-ancestry-czerwony-lub-zloty",
+          "sorcerer-ancestry-bialy-lub-srebrny",
+          "sorcerer-ancestry-niebieski-lub-brazowy",
+          "sorcerer-ancestry-czarny-lub-miedziany",
+          "sorcerer-ancestry-zielony"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "abilities"
+      }
+    ]
+  },
+  {
+    "id": "sorcerer-spec-tkacz-chaosu",
+    "name": "Tkacz chaosu",
+    "description": "Tkacz chaosu Erupcja dzikiej magii — Po rzuceniu zaklęcia z komórki rzuć k20 (maks. raz na turę). Wynik 20 wywołuje erupcję; podczas Wrodzonej magii 18–20. Następnie rzuć k20 na efekt (str. 20). Fala chaosu — Zapewnij sobie przewagę na dowolny test k20. Początkowo 1 użycie na długi odpoczynek; następne zaklęcie z komórki wywołuje erupcję automatycznie i odnawia użycie Fali.\n\nk20 Efekt 1 Tracisz 1k4 HP. 2 Prędkość spada o połowę do końca następnej tury. 3 Włosy zmieniają kolor na godzinę. 4 Głos staje się nienaturalnie wysoki przez minutę. 5 Wokół Ciebie pojawiają się iluzoryczne motyle. 6 Skóra zaczyna świecić przez minutę. 7 W pobliżu rozlega się tajemnicza muzyka. 8 Przez minutę pozostawiasz kolorowe ślady. 9 Otrzymujesz 1k4 tymczasowych HP. 10 Odzyskujesz 1k4 HP. 11 Prędkość wzrasta o 3 m na minutę. 12 Możesz natychmiast magicznie przemieścić się o 3 m na wolne pole. 13 +1 KP do początku następnej tury. 14 Przewaga w następnym teście umiejętności w ciągu minuty. 15 Przewaga w następnym rzucie obronnym w ciągu minuty. 16 Najbliższy sojusznik odzyskuje 1k4 HP. 17 Odzyskujesz 1 punkt magii. 18 Następne zaklęcie z obrażeniami w ciągu minuty zada dodatkowe 1k6. 19 Odzyskujesz jedną wykorzystaną komórkę I kręgu. 20 Odzyskujesz wszystkie punkty magii.",
+    "shortDescription": "Tkacz chaosu Erupcja dzikiej magii — Po rzuceniu zaklęcia z komórki rzuć k20 (maks. raz na turę). Wynik 20 wywołuje erupcję; podczas Wrodzonej magii 18–20. Nast…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "chaos-tide",
+        "name": "Fala chaosu",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ]
+  },
+  {
+    "id": "sorcerer-spec-psionik",
+    "name": "Psionik",
+    "description": "Psionik Telepatyczna więź — Komunikacja z jednym chętnym stworzeniem do 18 m, wspólny język, bez punktów. Telekineza — Manipuluj niezajętym przedmiotem do 10 kg w 9 m; 1 pkt zwiększa limit do 50 kg na jedną akcję. Nie zadaje bezpośrednio obrażeń ani nie przejmuje trzymanych przedmiotów. Psioniczna dominacja — Podczas Wrodzonej magii raz na własną turę za 1 pkt: cel trafiony zaklęciem lub po nieudanej obronie otrzymuje +1k6 psychicznych albo utrudnienie następnego ataku przed początkiem kolejnej tury zaklinacza. Wiedza psioniczna — Dwa dodatkowe zaklęcia związane z umysłem, emocjami lub telekinezą.",
+    "shortDescription": "Psionik Telepatyczna więź — Komunikacja z jednym chętnym stworzeniem do 18 m, wspólny język, bez punktów. Telekineza — Manipuluj niezajętym przedmiotem do 10 kg…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization"
+  },
+  {
+    "id": "warlock-spec-piekielny-patron",
+    "name": "Piekielny patron",
+    "description": "Piekielny patron Piekielne błogosławieństwo — Po pokonaniu przeciwnika lub pokonaniu go w promieniu 3 m otrzymujesz 3 + mod. CHA tymczasowych HP (min. 1), nie sumują się. Piekielny ogień — Raz na własną turę po trafieniu Eldritch Blast lub bronią paktu dodatkowe 1k4 ognia. Dar piekieł — Burning Hands, Hellish Rebuke (I); Scorching Ray, Suggestion (II).",
+    "shortDescription": "Piekielny patron Piekielne błogosławieństwo — Po pokonaniu przeciwnika lub pokonaniu go w promieniu 3 m otrzymujesz 3 + mod. CHA tymczasowych HP (min. 1), nie s…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "spellIds": [
+      "burning-hands",
+      "hellish-rebuke",
+      "scorching-ray",
+      "suggestion"
+    ]
+  },
+  {
+    "id": "warlock-spec-patron-fey",
+    "name": "Patron Fey",
+    "description": "Patron Fey Krok Fey — Akcja dodatkowa, 3 użycia na długi odpoczynek. Teleportacja do widocznego, niezajętego miejsca w promieniu 9 m bez komórki. Wybierz jeden efekt: Efekt Mechanika Kojący krok Ty lub sojusznik w promieniu 3 m otrzymuje 1k6 tymczasowych HP. Zwodniczy krok Przeciwnik w 3 m: utrudnienie następnego ataku przed początkiem Twojej kolejnej tury. Wspólny krok Zamiast siebie teleportuj sąsiadującego chętnego sojusznika; sam pozostajesz na miejscu. Dar Feywild — Charm Person, Faerie Fire (I); Misty Step, Invisibility (II).",
+    "shortDescription": "Patron Fey Krok Fey — Akcja dodatkowa, 3 użycia na długi odpoczynek. Teleportacja do widocznego, niezajętego miejsca w promieniu 9 m bez komórki. Wybierz jeden …",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "fey-step",
+        "name": "Krok Fey",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ],
+    "spellIds": [
+      "charm-person",
+      "faerie-fire",
+      "misty-step",
+      "invisibility"
+    ]
+  },
+  {
+    "id": "warlock-spec-wielki-przedwieczny",
+    "name": "Wielki Przedwieczny",
+    "description": "Wielki Przedwieczny Piętno Przedwiecznego — Akcja dodatkowa, 3 użycia na długi odpoczynek; widoczny przeciwnik do 18 m, początkowy rzut obronny MĄD; porażka = wybrana klątwa do 1 minuty, koncentracja, jedna naraz. Klątwa Efekt Cierpienia 1k4 psychicznych na początku każdej tury celu. Słabości −2 obrażeń przy każdym trafionym ataku celu, min. 0. Zwątpienia −1k4 do każdego rzutu obronnego INT, MĄD i CHA. Szepty zza zasłony — Telepatia z widocznym stworzeniem do 18 m, wspólny język; cel może odpowiadać. Zakazana magia — Dissonant Whispers, Arms of Hadar (I); Detect Thoughts, Phantasmal Force (II).",
+    "shortDescription": "Wielki Przedwieczny Piętno Przedwiecznego — Akcja dodatkowa, 3 użycia na długi odpoczynek; widoczny przeciwnik do 18 m, początkowy rzut obronny MĄD; porażka = w…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "ancient-mark",
+        "name": "Piętno Przedwiecznego",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ],
+    "spellIds": [
+      "dissonant-whispers",
+      "arms-of-hadar",
+      "detect-thoughts",
+      "phantasmal-force"
+    ]
+  },
+  {
+    "id": "druid-spec-krag-dzikosci",
+    "name": "Krąg dzikości",
+    "description": "Krąg dzikości Mistrz przemian — 3 użycia przemiany, wszystkie 6 podstawowych archetypów, 9 tymczasowych HP zamiast 3. KP w formie minimum 13 + mod. MĄD. Pierwotne formy bojowe — Dwie dodatkowe formy do wyboru przy przemianie. Zmiana formy kosztuje akcję dodatkową i kolejne użycie. Forma Ruch Atak / obrażenia Dodatkowy efekt Drapieżnik 12 m Biegłość + MĄD / 1k10+MĄD +1k4 po trafieniu, raz na turę. Niedźwiedź 9 m Biegłość + MĄD / 1k8+MĄD −2 otrzymywanych obrażeń fizycznych, min. 0. Instynkt natury — Przewaga w Percepcji opartej na słuchu lub węchu w zwierzęcej formie. Zaklęcia kręgu — Jump, Longstrider (I); Barkskin, Enhance Ability (II).",
+    "shortDescription": "Krąg dzikości Mistrz przemian — 3 użycia przemiany, wszystkie 6 podstawowych archetypów, 9 tymczasowych HP zamiast 3. KP w formie minimum 13 + mod. MĄD. Pierwot…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceOverrides": {
+      "wild-shape": 3
+    },
+    "formTemporaryHp": 9,
+    "formArmorMinimum": {
+      "base": 13,
+      "attributeId": "wisdom"
+    },
+    "abilityIds": [
+      "druid-form-drapieznik",
+      "druid-form-obronca",
+      "druid-form-zwiadowca",
+      "druid-form-wedrowiec",
+      "druid-form-plywak",
+      "druid-form-wspinacz",
+      "druid-form-pierwotny-drapieznik",
+      "druid-form-pierwotny-niedzwiedz"
+    ],
+    "spellIds": [
+      "jump",
+      "longstrider",
+      "barkskin",
+      "enhance-ability"
+    ]
+  },
+  {
+    "id": "druid-spec-krag-rownowagi",
+    "name": "Krąg równowagi",
+    "description": "Krąg równowagi Forma astralna — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji. Zachowuje statystyki, sprzęt i możliwość rzucania zaklęć. Cykl zaćmień — Przy aktywacji wybierz aspekt; zmienia się automatycznie na końcu każdej własnej tury. Aspekt Efekt Słońce Raz na turę +1k6 promienistych do obrażeń zaklęcia wobec jednego celu. Księżyc Raz na turę cel, któremu zadasz obrażenia zaklęciem, traci 3 m ruchu do początku Twojej następnej tury. Astralne skupienie — Przewaga przy utrzymaniu koncentracji w Formie astralnej. Zaklęcia kręgu — Guiding Bolt, Faerie Fire (I); Moonbeam, Flaming Sphere (II).",
+    "shortDescription": "Krąg równowagi Forma astralna — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji. Zachowuje statystyki, sprzęt i możliwość rzucania zaklę…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "abilityIds": [
+      "druid-form-forma-astralna"
+    ],
+    "spellIds": [
+      "guiding-bolt",
+      "faerie-fire",
+      "moonbeam",
+      "flaming-sphere"
+    ]
+  },
+  {
+    "id": "druid-spec-krag-odnowienia",
+    "name": "Krąg odnowienia",
+    "description": "Krąg odnowienia Forma drzewa życia — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji; zachowaj statystyki i czarowanie, otrzymaj 5 tymczasowych HP. Raz na własną turę przy zaklęciu leczniczym zużywającym komórkę nałóż Odmłodzenie na jeden cel bez zużywania jego osobnego użycia. Odmłodzenie — Akcja dodatkowa, 3 użycia na długi odpoczynek, cel do 9 m. Na początku każdej z jego trzech kolejnych tur odzyskuje 1k4 HP. Bez koncentracji, nie sumuje się; ponowne nałożenie odświeża czas. Rozkwit życia — Akcja, 1 użycie na długi odpoczynek, koncentracja do minuty. Stwórz nieruchomy obszar roślinności o promieniu 3 m w widocznym miejscu do 9 m. Wybrani sojusznicy rozpoczynający turę w obszarze odzyskują 1k4 HP; dla przeciwników trudny teren. Władza nad naturą — ostatnia zmiana — Wpływaj na wzrost, kształt i ruch żywych roślin w promieniu 9 m. Drobne manipulacje bez limitu; większe mogą wymagać testu MĄD, komórki zaklęcia lub odpowiednich warunków według MG. Nie gwarantuje sukcesu i nie zastępuje automatycznie pełnych zaklęć. Przykłady: kwitnienie, kształtowanie pnączy i gałęzi, roślinne dekoracje, odsłanianie przedmiotów, pomoc w pokonaniu przeszkody lub wpływ na teren gry. To inspiracje, nie zamknięta lista. Zaklęcia kręgu — Cure Wounds, Goodberry (I); Lesser Restoration, Aid (II).",
+    "shortDescription": "Krąg odnowienia Forma drzewa życia — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji; zachowaj statystyki i czarowanie, otrzymaj 5 tymcz…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "rejuvenation",
+        "name": "Odmłodzenie",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      },
+      {
+        "id": "life-bloom",
+        "name": "Rozkwit życia",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ],
+    "abilityIds": [
+      "druid-form-forma-drzewa-zycia"
+    ],
+    "spellIds": [
+      "cure-wounds",
+      "goodberry",
+      "lesser-restoration",
+      "aid"
+    ]
+  },
+  {
+    "id": "artificer-spec-alchemik",
+    "name": "Alchemik",
+    "description": "Alchemik — podręczne laboratorium Start i każdy długi odpoczynek: 3 wybrane mikstury; Szybka synteza: akcja + 1 pkt za dodatkową. Wypicie: akcja dodatkowa; podanie innemu: akcja. Niewykorzystane tracą właściwości po następnym długim odpoczynku. Bez stanowiska alchemicznego; dodatkowe eliksiry według improwizacji. Mikstura Efekt Lecznicza / Wytrzymałości 2k4+INT HP / 1k8+INT tymczasowych HP Szybkości / Odporności +3 m przez 10 min / odporność na wybrany typ żywiołowy na 1 min Skupienia / Przemiany +1k4 do następnego testu w 10 min / jak Disguise Self na godzinę Wodnego oddechu / Oczyszczenia Oddychanie pod wodą 10 min / usuwa Zatruty Jasnego umysłu / Kociego wzroku Przewaga kolejnego Śledztwa lub Historii w 10 min / ciemność 18 m, 1 h Niezwykłego głosu / Trzeźwości Zmiana głosu 10 min / usuwa fabularne upojenie, nie obrażenia ani poważne skutki Alchemiczna specjalizacja — Raz na własną turę +mod. INT do jednego rzutu leczenia lub kwasu/ognia/trucizny z zaklęcia zużywającego komórkę. Dodatkowe zaklęcia: Healing Word i Ray of Sickness.",
+    "shortDescription": "Alchemik — podręczne laboratorium Start i każdy długi odpoczynek: 3 wybrane mikstury; Szybka synteza: akcja + 1 pkt za dodatkową. Wypicie: akcja dodatkowa; poda…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "spellIds": [
+      "healing-word",
+      "ray-of-sickness"
+    ],
+    "recipes": [
+      {
+        "id": "mixture-1",
+        "name": "Lecznicza",
+        "description": "2k4 + INT HP"
+      },
+      {
+        "id": "mixture-2",
+        "name": "Wytrzymałości",
+        "description": "1k8 + INT tymczasowych HP"
+      },
+      {
+        "id": "mixture-3",
+        "name": "Szybkości",
+        "description": "+3 m przez 10 minut"
+      },
+      {
+        "id": "mixture-4",
+        "name": "Odporności",
+        "description": "Odporność na wybrany typ żywiołowy na minutę"
+      },
+      {
+        "id": "mixture-5",
+        "name": "Skupienia",
+        "description": "+1k4 do następnego testu w ciągu 10 minut"
+      },
+      {
+        "id": "mixture-6",
+        "name": "Przemiany",
+        "description": "Jak Disguise Self na godzinę; pełne reguły zaklęcia otwarte"
+      },
+      {
+        "id": "mixture-7",
+        "name": "Wodnego oddechu",
+        "description": "Oddychanie pod wodą przez 10 minut"
+      },
+      {
+        "id": "mixture-8",
+        "name": "Oczyszczenia",
+        "description": "Usuwa stan Zatruty"
+      },
+      {
+        "id": "mixture-9",
+        "name": "Jasnego umysłu",
+        "description": "Przewaga kolejnego Śledztwa lub Historii w ciągu 10 minut"
+      },
+      {
+        "id": "mixture-10",
+        "name": "Kociego wzroku",
+        "description": "Widzenie w ciemności 18 m przez godzinę"
+      },
+      {
+        "id": "mixture-11",
+        "name": "Niezwykłego głosu",
+        "description": "Zmiana głosu przez 10 minut"
+      },
+      {
+        "id": "mixture-12",
+        "name": "Trzeźwości",
+        "description": "Usuwa fabularne upojenie, nie obrażenia ani poważne skutki"
+      }
+    ]
+  },
+  {
+    "id": "artificer-spec-konstruktor",
+    "name": "Konstruktor",
+    "description": "Konstruktor Jeden stały automat; wybierz archetyp i moduł. Działa w turze właściciela; sam się porusza, akcja na polecenie wymaga akcji dodatkowej Artificera, bez niej Unik. Atak: biegłość + INT. Tryb kompaktowy: mały, przenośny, użytkowy, nie atakuje; aktywny: pełne statystyki. Przełączenie akcją dodatkową bez kosztu; wspólne HP. Automat HP / KP / ruch Obrażenia / cecha Strażnik 24 / 14 / 9 m 1k4+INT; reakcja utrudnia atak na sąsiedniego sojusznika. Egzekutor 16 / 13 / 9 m 1k8+INT; 1 pkt za +1k6 mocy po trafieniu, raz na turę. Asystent 12 / 12 / 12 m 1k4+INT; przewaga w odpowiednich testach, gdy może pomóc. Naprawa terenowa — Akcja + 1 pkt: 2k6+INT HP automatu. Mending: 1k6 HP maks. 2 razy na długi odpoczynek. Odbudowa po długim odpoczynku lub awaryjnie 1/długi odpoczynek, 2 pkt i 5 min, połowa maks. HP. Moduł — Wybierz: +4 maks. HP, +3 m ruchu, widzenie w ciemności 18 m lub biegłość w narzędziu. Zaklęcia: Shield i Grease.",
+    "shortDescription": "Konstruktor Jeden stały automat; wybierz archetyp i moduł. Działa w turze właściciela; sam się porusza, akcja na polecenie wymaga akcji dodatkowej Artificera, b…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "mending-repair",
+        "name": "Naprawa Mending",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      },
+      {
+        "id": "emergency-rebuild",
+        "name": "Awaryjna odbudowa",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ],
+    "pendingChoices": [
+      {
+        "id": "automaton",
+        "label": "Wybierz archetyp (wygląd wpisz w Tożsamości)",
+        "optionIds": [
+          "artificer-automaton-straznik",
+          "artificer-automaton-egzekutor",
+          "artificer-automaton-asystent"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "abilities"
+      },
+      {
+        "id": "module",
+        "label": "Wybierz moduł automatu",
+        "optionIds": [
+          "artificer-module-wytrzymalosc",
+          "artificer-module-mobilnosc",
+          "artificer-module-nocny-wzrok",
+          "artificer-module-narzedzie"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "abilities"
+      }
+    ],
+    "spellIds": [
+      "shield",
+      "grease"
+    ]
+  },
+  {
+    "id": "artificer-spec-mistrz-technomagii",
+    "name": "Mistrz technomagii",
+    "description": "Mistrz technomagii Pancerz arkaniczny: ciężkie pancerze, brak wymogu SIŁ, ognisko magii, zakładanie/zdejmowanie akcją, fabularne zastąpienie kończyny. Tryb reprezentacyjny: elegancki strój, KP 10+ZRĘ, bez bojowych zdolności modelu. Tryb bojowy: pełna ochrona i cechy modelu. Przełączenie akcją dodatkową bez kosztu, widoczne. Model Zdolność Bastion +1 KP; 1 pkt + akcja dodatkowa = 1k8+INT tymczasowych HP. Szturmowiec Magiczny atak energią 9 m, 1k8+INT mocy; 1 pkt po trafieniu +1k6. Infiltrator +3 m i przewaga Skradania; 1 pkt = niewidzialność do początku następnej tury, kończy się przy ataku/czarowaniu. Rozbudowana technologia — 6 schematów, 3 aktywne; pancerz poza limitem. Model zmieniany po długim odpoczynku. Awaryjne przeciążenie — Akcja dodatkowa, 1/długi odpoczynek: odzyskaj 1 pkt. Zaklęcia: Thunderwave i Longstrider.",
+    "shortDescription": "Mistrz technomagii Pancerz arkaniczny: ciężkie pancerze, brak wymogu SIŁ, ognisko magii, zakładanie/zdejmowanie akcją, fabularne zastąpienie kończyny. Tryb repr…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "specialization",
+    "resourceGrants": [
+      {
+        "id": "emergency-overload",
+        "name": "Awaryjne przeciążenie",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "robocza — raport 0.3"
+      }
+    ],
+    "pendingChoices": [
+      {
+        "id": "armor-model",
+        "label": "Wybierz model pancerza",
+        "optionIds": [
+          "artificer-armor-model-bastion",
+          "artificer-armor-model-szturmowiec",
+          "artificer-armor-model-infiltrator"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "abilities"
+      }
+    ],
+    "spellIds": [
+      "thunderwave",
+      "longstrider"
+    ]
+  },
+  {
+    "id": "barbarian-szal",
+    "name": "Szał",
+    "description": "Szał — 3 użycia; akcja dodatkowa; maks. 10 min. +2 obrażenia przy atakach wykorzystujących SIŁ; odporność na obuchowe, kłute i cięte; przewaga w testach i rzutach obronnych na SIŁ. Krótki odpoczynek +1 użycie, długi odnawia całość.",
+    "shortDescription": "Szał — 3 użycia; akcja dodatkowa; maks. 10 min. +2 obrażenia przy atakach wykorzystujących SIŁ; odporność na obuchowe, kłute i cięte; przewaga w testach i rzuta…",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "rage"
+    },
+    "uses": 3
+  },
+  {
+    "id": "barbarian-podtrzymanie-szalu",
+    "name": "Podtrzymanie Szału",
+    "description": "Podtrzymanie Szału — kończy się, jeśli do końca własnej tury nie wykonano ataku (trafienie nie jest wymagane). Kończy się też przy utracie zdolności do działania lub założeniu ciężkiego pancerza. To ostatnia zatwierdzona zmiana, zastępująca automatyczne podtrzymanie.",
+    "shortDescription": "Podtrzymanie Szału — kończy się, jeśli do końca własnej tury nie wykonano ataku (trafienie nie jest wymagane). Kończy się też przy utracie zdolności do działani…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "barbarian-naturalna-obrona",
+    "name": "Naturalna obrona",
+    "description": "Naturalna obrona — bez pancerza KP = 10 + mod. ZRĘ + mod. KON; tarcza dozwolona.",
+    "shortDescription": "Naturalna obrona — bez pancerza KP = 10 + mod. ZRĘ + mod. KON; tarcza dozwolona.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "unarmoredDefense": {
+      "attributes": [
+        "dexterity",
+        "constitution"
+      ],
+      "allowShield": true
+    }
+  },
+  {
+    "id": "barbarian-lekkomyslny-atak",
+    "name": "Lekkomyślny atak",
+    "description": "Lekkomyślny atak — decyzja przy pierwszym ataku w turze; przewaga ataków wykorzystujących SIŁ, lecz ataki przeciw bohaterowi również mają przewagę; do początku następnej tury.",
+    "shortDescription": "Lekkomyślny atak — decyzja przy pierwszym ataku w turze; przewaga ataków wykorzystujących SIŁ, lecz ataki przeciw bohaterowi również mają przewagę; do początku …",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "barbarian-instynkt-zagrozenia",
+    "name": "Instynkt zagrożenia",
+    "description": "Instynkt zagrożenia — przewaga w rzutach obronnych na ZRĘ, o ile postać może działać.",
+    "shortDescription": "Instynkt zagrożenia — przewaga w rzutach obronnych na ZRĘ, o ile postać może działać.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "barbarian-pierwotna-sila",
+    "name": "Pierwotna siła",
+    "description": "Pierwotna siła — podczas Szału można użyć SIŁ zamiast zwykłego atrybutu w Akrobatyce, Zastraszaniu, Percepcji, Skradaniu i Sztuce przetrwania.",
+    "shortDescription": "Pierwotna siła — podczas Szału można użyć SIŁ zamiast zwykłego atrybutu w Akrobatyce, Zastraszaniu, Percepcji, Skradaniu i Sztuce przetrwania.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "fighter-drugi-oddech",
+    "name": "Drugi oddech",
+    "description": "Drugi oddech — 2 użycia; akcja dodatkowa, leczy siebie o 1k10 + 3 HP. Krótki odpoczynek +1, długi całość.",
+    "shortDescription": "Drugi oddech — 2 użycia; akcja dodatkowa, leczy siebie o 1k10 + 3 HP. Krótki odpoczynek +1, długi całość.",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "second-wind"
+    },
+    "uses": 2
+  },
+  {
+    "id": "fighter-przyplyw-akcji",
+    "name": "Przypływ akcji",
+    "description": "Przypływ akcji — 1 użycie na krótki/długi odpoczynek; dodatkowa akcja w swojej turze (nie akcja Magia).",
+    "shortDescription": "Przypływ akcji — 1 użycie na krótki/długi odpoczynek; dodatkowa akcja w swojej turze (nie akcja Magia).",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "action-surge"
+    },
+    "uses": 1
+  },
+  {
+    "id": "fighter-taktyczny-umysl",
+    "name": "Taktyczny umysł",
+    "description": "Taktyczny umysł — po nieudanym teście atrybutu zużyj Drugi oddech, dodaj 1k10; jeśli nadal nieudany, użycie nie przepada.",
+    "shortDescription": "Taktyczny umysł — po nieudanym teście atrybutu zużyj Drugi oddech, dodaj 1k10; jeśli nadal nieudany, użycie nie przepada.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "rogue-ekspertyza",
+    "name": "Ekspertyza",
+    "description": "Ekspertyza — wybierz 2 posiadane biegłości; premia z biegłości w nich wynosi +4 zamiast +2.",
+    "shortDescription": "Ekspertyza — wybierz 2 posiadane biegłości; premia z biegłości w nich wynosi +4 zamiast +2.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "rogue-precyzyjny-atak",
+    "name": "Precyzyjny atak",
+    "description": "Precyzyjny atak — raz na turę +2k6 po trafieniu bronią finezyjną/dystansową, gdy masz przewagę lub zdolny do działania sojusznik jest do 1,5 m od celu i nie masz utrudnienia. Nie wymaga ukrycia.",
+    "shortDescription": "Precyzyjny atak — raz na turę +2k6 po trafieniu bronią finezyjną/dystansową, gdy masz przewagę lub zdolny do działania sojusznik jest do 1,5 m od celu i nie mas…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "rogue-sprytna-akcja",
+    "name": "Sprytna akcja",
+    "description": "Sprytna akcja — akcja dodatkowa bez limitu: Sprint (dodatkowy ruch równy prędkości), Wycofanie (bez ataków okazyjnych do końca tury), Ukrycie (jeśli warunki pozwalają).",
+    "shortDescription": "Sprytna akcja — akcja dodatkowa bez limitu: Sprint (dodatkowy ruch równy prędkości), Wycofanie (bez ataków okazyjnych do końca tury), Ukrycie (jeśli warunki poz…",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "rogue-stabilne-celowanie",
+    "name": "Stabilne celowanie",
+    "description": "Stabilne celowanie — akcja dodatkowa; przewaga na następny atak we własnej turze, jeśli wcześniej nie wykonano ruchu. Po użyciu nie można się poruszać do końca tury.",
+    "shortDescription": "Stabilne celowanie — akcja dodatkowa; przewaga na następny atak we własnej turze, jeśli wcześniej nie wykonano ruchu. Po użyciu nie można się poruszać do końca …",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "gunslinger-zimna-krew",
+    "name": "Zimna krew",
+    "description": "Zimna krew — po nieudanym ataku z broni palnej można dodać 1k4 do rzutu trafienia. 2 użycia, odnawiane w całości po krótkim lub długim odpoczynku; bez dodatkowej akcji.",
+    "shortDescription": "Zimna krew — po nieudanym ataku z broni palnej można dodać 1k4 do rzutu trafienia. 2 użycia, odnawiane w całości po krótkim lub długim odpoczynku; bez dodatkowe…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "gunslinger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "gunslinger-szybki-refleks",
+    "name": "Szybki refleks",
+    "description": "Szybki refleks — +2 do inicjatywy.",
+    "shortDescription": "Szybki refleks — +2 do inicjatywy.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "gunslinger"
+      }
+    ],
+    "statModifiers": [
+      {
+        "target": "stats.initiative",
+        "operation": "add",
+        "value": 2
+      }
+    ],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "gunslinger-szybkie-dobycie",
+    "name": "Szybkie dobycie",
+    "description": "Szybkie dobycie — raz na własną turę dodatkowa możliwość dobycia lub schowania broni bez zużywania akcji.",
+    "shortDescription": "Szybkie dobycie — raz na własną turę dodatkowa możliwość dobycia lub schowania broni bez zużywania akcji.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "gunslinger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "gunslinger-oko-strzelca",
+    "name": "Oko strzelca",
+    "description": "Oko strzelca — przewaga w testach Percepcji dotyczących odległych obiektów, stworzeń lub szczegółów.",
+    "shortDescription": "Oko strzelca — przewaga w testach Percepcji dotyczących odległych obiektów, stworzeń lub szczegółów.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "gunslinger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "ranger-znak-lowcy",
+    "name": "Znak łowcy",
+    "description": "Znak łowcy — akcja dodatkowa, zasięg 27 m, do 1 h, koncentracja. Każde trafienie oznaczonego celu +1k6 obrażeń od mocy; przewaga w Percepcji i Sztuce przetrwania przy jego szukaniu. Po pokonaniu celu przeniesienie znaku akcją dodatkową. 2 darmowe użycia na długi odpoczynek; kolejne z komórek zaklęć.",
+    "shortDescription": "Znak łowcy — akcja dodatkowa, zasięg 27 m, do 1 h, koncentracja. Każde trafienie oznaczonego celu +1k6 obrażeń od mocy; przewaga w Percepcji i Sztuce przetrwani…",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "ranger-doswiadczony-podroznik",
+    "name": "Doświadczony podróżnik",
+    "description": "Doświadczony podróżnik — 1 ekspertyza w posiadanej biegłości. Języki do wspólnego modułu.",
+    "shortDescription": "Doświadczony podróżnik — 1 ekspertyza w posiadanej biegłości. Języki do wspólnego modułu.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "ranger-styl-walki",
+    "name": "Styl walki",
+    "description": "Styl walki — 1 ze wspólnej listy stylów wojownika. Opcja Wojownika natury (dwie sztuczki druida zamiast stylu) była opisana jako inspiracja D&D, nie jest odrębnie zatwierdzona do Lite.",
+    "shortDescription": "Styl walki — 1 ze wspólnej listy stylów wojownika. Opcja Wojownika natury (dwie sztuczki druida zamiast stylu) była opisana jako inspiracja D&D, nie jest odrębn…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "ranger-magia-natury",
+    "name": "Magia natury",
+    "description": "Magia natury — 4 zaklęcia; przede wszystkim wsparcie, kontrola, użytkowe. Na razie trzy komórki na długi odpoczynek. Wspólny system magii do dopracowania.",
+    "shortDescription": "Magia natury — 4 zaklęcia; przede wszystkim wsparcie, kontrola, użytkowe. Na razie trzy komórki na długi odpoczynek. Wspólny system magii do dopracowania.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "paladin-nalozenie-rak",
+    "name": "Nałożenie rąk",
+    "description": "Nałożenie rąk — pula 15 HP; akcja dodatkowa, dotyk, siebie lub innego stworzenia; dowolna liczba punktów z puli. Za 5 punktów można usunąć stan Zatrucia zamiast leczyć. Długi odpoczynek odnawia pulę.",
+    "shortDescription": "Nałożenie rąk — pula 15 HP; akcja dodatkowa, dotyk, siebie lub innego stworzenia; dowolna liczba punktów z puli. Za 5 punktów można usunąć stan Zatrucia zamiast…",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "paladin-boskie-uderzenie-divine-smite",
+    "name": "Boskie uderzenie (Divine Smite)",
+    "description": "Boskie uderzenie (Divine Smite) — po trafieniu bronią białą lub bez broni, akcja dodatkowa: +2k8 promienistych, przeciw nieumarłym i czartom +3k8 zamiast +2k8. 1 darmowe użycie na długi odpoczynek; kolejne z komórek zaklęć.",
+    "shortDescription": "Boskie uderzenie (Divine Smite) — po trafieniu bronią białą lub bez broni, akcja dodatkowa: +2k8 promienistych, przeciw nieumarłym i czartom +3k8 zamiast +2k8. …",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "paladin-magia-boska",
+    "name": "Magia boska",
+    "description": "Magia boska — 4 zaklęcia do wyboru, głównie ochrona, leczenie, błogosławieństwa i wzmacnianie ataków. 3 komórki pierwszego kręgu na długi odpoczynek; CHA jako atrybut magiczny.",
+    "shortDescription": "Magia boska — 4 zaklęcia do wyboru, głównie ochrona, leczenie, błogosławieństwa i wzmacnianie ataków. 3 komórki pierwszego kręgu na długi odpoczynek; CHA jako a…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "paladin-styl-walki",
+    "name": "Styl walki",
+    "description": "Styl walki — 1 do wyboru ze wspólnego katalogu; Błogosławiony wojownik (2 sztuczki kleryka zamiast stylu) do potwierdzenia w Lite.",
+    "shortDescription": "Styl walki — 1 do wyboru ze wspólnego katalogu; Błogosławiony wojownik (2 sztuczki kleryka zamiast stylu) do potwierdzenia w Lite.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "paladin-kanalizowanie-boskiej-mocy-channel-divinity",
+    "name": "Kanalizowanie boskiej mocy (Channel Divinity)",
+    "description": "Kanalizowanie boskiej mocy (Channel Divinity) — 2 użycia; krótki odpoczynek +1, długi całość. Osobny zasób dla Boskiego zmysłu i zdolności przysięgi.",
+    "shortDescription": "Kanalizowanie boskiej mocy (Channel Divinity) — 2 użycia; krótki odpoczynek +1, długi całość. Osobny zasób dla Boskiego zmysłu i zdolności przysięgi.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "paladin-boski-zmysl",
+    "name": "Boski zmysł",
+    "description": "Boski zmysł — 1 użycie Channel Divinity; przez 10 minut wykrywa obecność i położenie istot niebiańskich, czartów i nieumarłych do 18 m; także odpowiednie poświęcenie/zbezczeszczenie miejsc lub przedmiotów. Akcja dodatkowa według podstawy D&D 2024.",
+    "shortDescription": "Boski zmysł — 1 użycie Channel Divinity; przez 10 minut wykrywa obecność i położenie istot niebiańskich, czartów i nieumarłych do 18 m; także odpowiednie poświę…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "cleric-boska-iskra",
+    "name": "Boska iskra",
+    "description": "Boska iskra — akcja, 1 Boska moc. Inne stworzenie do 9 m: leczenie 1k8 + mod. MĄD albo tyle samo obrażeń promienistych lub nekrotycznych. Udany rzut obronny KON = połowa obrażeń.",
+    "shortDescription": "Boska iskra — akcja, 1 Boska moc. Inne stworzenie do 9 m: leczenie 1k8 + mod. MĄD albo tyle samo obrażeń promienistych lub nekrotycznych. Udany rzut obronny KON…",
+    "type": "main_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "cleric"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "divine-power"
+    }
+  },
+  {
+    "id": "cleric-odpedzenie-nieumarlych",
+    "name": "Odpędzenie nieumarłych",
+    "description": "Odpędzenie nieumarłych — akcja, 1 Boska moc. Wybrani nieumarli do 9 m wykonują rzut obronny MĄD; porażka = ucieczka i brak akcji do 1 minuty, otrzymanie obrażeń kończy efekt na danym celu.",
+    "shortDescription": "Odpędzenie nieumarłych — akcja, 1 Boska moc. Wybrani nieumarli do 9 m wykonują rzut obronny MĄD; porażka = ucieczka i brak akcji do 1 minuty, otrzymanie obrażeń…",
+    "type": "main_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "cleric"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "divine-power"
+    }
+  },
+  {
+    "id": "cleric-magia-boska",
+    "name": "Magia boska",
+    "description": "Magia boska — leczenie, wsparcie, ochrona i ofensywa; komórki odnawiają się po długim odpoczynku. Przykłady: Guidance, Sacred Flame, Toll the Dead, Healing Word, Cure Wounds, Bless, Command, Inflict Wounds, Aid, Lesser Restoration, Spiritual Weapon, Silence, Hold Person.",
+    "shortDescription": "Magia boska — leczenie, wsparcie, ochrona i ofensywa; komórki odnawiają się po długim odpoczynku. Przykłady: Guidance, Sacred Flame, Toll the Dead, Healing Word…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "cleric"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "monk-sztuki-walki",
+    "name": "Sztuki walki",
+    "description": "Sztuki walki — bez pancerza i tarczy: ataki bez broni 1k6 + mod. ZRĘ; ZRĘ zamiast SIŁ dla odpowiedniej broni mnicha, możliwość użycia k6 jako kości obrażeń; jeden dodatkowy atak bez broni jako akcja dodatkowa.",
+    "shortDescription": "Sztuki walki — bez pancerza i tarczy: ataki bez broni 1k6 + mod. ZRĘ; ZRĘ zamiast SIŁ dla odpowiedniej broni mnicha, możliwość użycia k6 jako kości obrażeń; jed…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "monk-naturalna-obrona",
+    "name": "Naturalna obrona",
+    "description": "Naturalna obrona — KP = 10 + mod. ZRĘ + mod. MĄD, bez pancerza i tarczy.",
+    "shortDescription": "Naturalna obrona — KP = 10 + mod. ZRĘ + mod. MĄD, bez pancerza i tarczy.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "unarmoredDefense": {
+      "attributes": [
+        "dexterity",
+        "wisdom"
+      ],
+      "allowShield": false
+    }
+  },
+  {
+    "id": "monk-niezwykla-mobilnosc",
+    "name": "Niezwykła mobilność",
+    "description": "Niezwykła mobilność — +3 m prędkości bez pancerza i tarczy.",
+    "shortDescription": "Niezwykła mobilność — +3 m prędkości bez pancerza i tarczy.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "unarmoredSpeedBonus": 3
+  },
+  {
+    "id": "monk-grad-ciosow",
+    "name": "Grad ciosów",
+    "description": "Grad ciosów — 1 Ki, akcja dodatkowa: dwa ataki bez broni zamiast jednego.",
+    "shortDescription": "Grad ciosów — 1 Ki, akcja dodatkowa: dwa ataki bez broni zamiast jednego.",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "ki"
+    }
+  },
+  {
+    "id": "monk-cierpliwa-obrona",
+    "name": "Cierpliwa obrona",
+    "description": "Cierpliwa obrona — akcja dodatkowa: Wycofanie za 0 Ki; za 1 Ki dodatkowo Unik.",
+    "shortDescription": "Cierpliwa obrona — akcja dodatkowa: Wycofanie za 0 Ki; za 1 Ki dodatkowo Unik.",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "monk-krok-wiatru",
+    "name": "Krok wiatru",
+    "description": "Krok wiatru — akcja dodatkowa: Sprint za 0 Ki; za 1 Ki dodatkowo Wycofanie i podwojenie odległości skoków w tej turze.",
+    "shortDescription": "Krok wiatru — akcja dodatkowa: Sprint za 0 Ki; za 1 Ki dodatkowo Wycofanie i podwojenie odległości skoków w tej turze.",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "monk-wewnetrzna-regeneracja",
+    "name": "Wewnętrzna regeneracja",
+    "description": "Wewnętrzna regeneracja — raz na długi odpoczynek przy rzucie na inicjatywę odnawia całe Ki i leczy 1k6 + 3 HP.",
+    "shortDescription": "Wewnętrzna regeneracja — raz na długi odpoczynek przy rzucie na inicjatywę odnawia całe Ki i leczy 1k6 + 3 HP.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "inner-recovery"
+    },
+    "uses": 1
+  },
+  {
+    "id": "monk-odparcie-ataku",
+    "name": "Odparcie ataku",
+    "description": "Odparcie ataku — reakcja po trafieniu z obrażeniami fizycznymi: zmniejsz całkowite obrażenia o 1k10 + mod. ZRĘ + 3. Jeżeli spadną do 0, można wydać 1 Ki na abstrakcyjny efekt przekierowania ataku: cel wykonuje rzut obronny ZRĘ, przy porażce 2k6 + mod. ZRĘ obrażeń pierwotnego typu.",
+    "shortDescription": "Odparcie ataku — reakcja po trafieniu z obrażeniami fizycznymi: zmniejsz całkowite obrażenia o 1k10 + mod. ZRĘ + 3. Jeżeli spadną do 0, można wydać 1 Ki na abst…",
+    "type": "reaction",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "bard-bardowska-inspiracja",
+    "name": "Bardowska inspiracja",
+    "description": "Bardowska inspiracja — akcja dodatkowa. Inne stworzenie do 18 m, które widzi lub słyszy barda, otrzymuje k6 inspiracji na godzinę. Po nieudanym rzucie ataku, rzucie obronnym lub teście atrybutu może dodać wynik k6 do k20, aby spróbować uzyskać sukces. Jednorazowe wykorzystanie kości; nie sumują się.",
+    "shortDescription": "Bardowska inspiracja — akcja dodatkowa. Inne stworzenie do 18 m, które widzi lub słyszy barda, otrzymuje k6 inspiracji na godzinę. Po nieudanym rzucie ataku, rz…",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "inspiration"
+    }
+  },
+  {
+    "id": "bard-ekspertyza",
+    "name": "Ekspertyza",
+    "description": "Ekspertyza — wybierz 2 umiejętności z posiadaną biegłością; podwój ich premię z biegłości (+4 zamiast +2).",
+    "shortDescription": "Ekspertyza — wybierz 2 umiejętności z posiadaną biegłością; podwój ich premię z biegłości (+4 zamiast +2).",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "bard-czlowiek-wielu-talentow",
+    "name": "Człowiek wielu talentów",
+    "description": "Człowiek wielu talentów — +1 do testów umiejętności, w których nie posiadasz biegłości i nie dodajesz już premii z biegłości. Kreator oblicza automatycznie.",
+    "shortDescription": "Człowiek wielu talentów — +1 do testów umiejętności, w których nie posiadasz biegłości i nie dodajesz już premii z biegłości. Kreator oblicza automatycznie.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "untrainedSkillBonus": 1
+  },
+  {
+    "id": "bard-magia-bardowska",
+    "name": "Magia bardowska",
+    "description": "Magia bardowska — 2 sztuczki i 6 zaklęć, komórki 4/2 na długi odpoczynek. Magia emocji, zmysłów, umysłu oraz wsparcia. Przykłady: Vicious Mockery, Minor Illusion, Healing Word, Charm Person, Dissonant Whispers, Faerie Fire, Heroism, Suggestion, Enhance Ability, Invisibility, Silence.",
+    "shortDescription": "Magia bardowska — 2 sztuczki i 6 zaklęć, komórki 4/2 na długi odpoczynek. Magia emocji, zmysłów, umysłu oraz wsparcia. Przykłady: Vicious Mockery, Minor Illusio…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "wizard-magiczny-arsenal",
+    "name": "Magiczny arsenał",
+    "description": "Magiczny arsenał — 8 wybranych zaklęć maga I–II kręgu oraz dodatkowe zaklęcia specjalizacji. Wszystkie są dostępne od razu; nie istnieje księga ani etap przygotowywania zaklęć. Dostęp do wszystkich ośmiu szkół niezależnie od specjalizacji.",
+    "shortDescription": "Magiczny arsenał — 8 wybranych zaklęć maga I–II kręgu oraz dodatkowe zaklęcia specjalizacji. Wszystkie są dostępne od razu; nie istnieje księga ani etap przygot…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "wizard-improwizacja-magiczna",
+    "name": "Improwizacja magiczna",
+    "description": "Improwizacja magiczna — 1 użycie na długi odpoczynek: rzuć dowolne niepoznane zaklęcie I–II kręgu z listy maga. Zużyj właściwą komórkę, zachowaj zwykły czas rzucania i wymagania. Nie jest to trwałe poznanie zaklęcia.",
+    "shortDescription": "Improwizacja magiczna — 1 użycie na długi odpoczynek: rzuć dowolne niepoznane zaklęcie I–II kręgu z listy maga. Zużyj właściwą komórkę, zachowaj zwykły czas rzu…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "wizard-odnowienie-magiczne",
+    "name": "Odnowienie magiczne",
+    "description": "Odnowienie magiczne — Raz na długi odpoczynek, po krótkim odpoczynku, odzyskaj dwie komórki I kręgu albo jedną II kręgu, do normalnego maksimum.",
+    "shortDescription": "Odnowienie magiczne — Raz na długi odpoczynek, po krótkim odpoczynku, odzyskaj dwie komórki I kręgu albo jedną II kręgu, do normalnego maksimum.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "wizard-mistrz-rytualow",
+    "name": "Mistrz rytuałów",
+    "description": "Mistrz rytuałów — Poznane zaklęcia z oznaczeniem rytuału można rzucać bez komórki, z dodatkowym czasem 10 minut.",
+    "shortDescription": "Mistrz rytuałów — Poznane zaklęcia z oznaczeniem rytuału można rzucać bez komórki, z dodatkowym czasem 10 minut.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "wizard-uczony",
+    "name": "Uczony",
+    "description": "Uczony — Ekspertyza w jednej posiadanej biegłości spośród Wiedzy tajemnej, Historii, Śledztwa, Medycyny, Natury, Religii.",
+    "shortDescription": "Uczony — Ekspertyza w jednej posiadanej biegłości spośród Wiedzy tajemnej, Historii, Śledztwa, Medycyny, Natury, Religii.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "warlock-magia-paktu",
+    "name": "Magia paktu",
+    "description": "Magia paktu — Wszystkie zaklęcia z komórki rzucane na II kręgu. Obie komórki odnawiają się po krótkim lub długim odpoczynku.",
+    "shortDescription": "Magia paktu — Wszystkie zaklęcia z komórki rzucane na II kręgu. Obie komórki odnawiają się po krótkim lub długim odpoczynku.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "warlock-magiczna-przebieglosc",
+    "name": "Magiczna przebiegłość",
+    "description": "Magiczna przebiegłość — Raz na długi odpoczynek, rytuał 1 minuta, przywraca jedną zużytą komórkę.",
+    "shortDescription": "Magiczna przebiegłość — Raz na długi odpoczynek, rytuał 1 minuta, przywraca jedną zużytą komórkę.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "warlock-nadnaturalny-pocisk",
+    "name": "Nadnaturalny pocisk",
+    "description": "Nadnaturalny pocisk — Eldritch Blast: obowiązkowa sztuczka, akcja, 36 m, rzut ataku zaklęciem, 1k10 obrażeń od mocy.",
+    "shortDescription": "Nadnaturalny pocisk — Eldritch Blast: obowiązkowa sztuczka, akcja, 36 m, rzut ataku zaklęciem, 1k10 obrażeń od mocy.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "druid-jezyk-druidow",
+    "name": "Język druidów",
+    "description": "Język druidów — Tajny język i ukryte wiadomości. Speak with Animals automatycznie, poza limitem sześciu zaklęć; można rzucać jako rytuał.",
+    "shortDescription": "Język druidów — Tajny język i ukryte wiadomości. Speak with Animals automatycznie, poza limitem sześciu zaklęć; można rzucać jako rytuał.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "artificer-przenosny-warsztat",
+    "name": "Przenośny warsztat",
+    "description": "Przenośny warsztat — Torba, rękawica, pas lub walizka — wybór wyglądu. Zawiera podstawowe komponenty, bez ewidencji pojedynczych materiałów i wymogu stacjonarnego warsztatu.",
+    "shortDescription": "Przenośny warsztat — Torba, rękawica, pas lub walizka — wybór wyglądu. Zawiera podstawowe komponenty, bez ewidencji pojedynczych materiałów i wymogu stacjonarne…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "artificer-magiczne-majsterkowanie",
+    "name": "Magiczne majsterkowanie",
+    "description": "Magiczne majsterkowanie — Drobne efekty użytkowe, naprawy i proste przedmioty za pomocą narzędzi; bez kosztu, maks. trzy drobne magiczne modyfikacje jednocześnie.",
+    "shortDescription": "Magiczne majsterkowanie — Drobne efekty użytkowe, naprawy i proste przedmioty za pomocą narzędzi; bez kosztu, maks. trzy drobne magiczne modyfikacje jednocześni…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "artificer-punkty-inzynierii",
+    "name": "Punkty inżynierii",
+    "description": "Punkty inżynierii — 3 punkty, krótki odpoczynek +1, długi wszystkie. Osobne od komórek.",
+    "shortDescription": "Punkty inżynierii — 3 punkty, krótki odpoczynek +1, długi wszystkie. Osobne od komórek.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "artificer-geniusz-wynalazcy",
+    "name": "Geniusz wynalazcy",
+    "description": "Geniusz wynalazcy — Reakcja po nieudanym teście atrybutu lub rzucie obronnym siebie albo widocznego sojusznika do 9 m. Dodaj mod. INT (min. +1). 2 użycia na długi odpoczynek.",
+    "shortDescription": "Geniusz wynalazcy — Reakcja po nieudanym teście atrybutu lub rzucie obronnym siebie albo widocznego sojusznika do 9 m. Dodaj mod. INT (min. +1). 2 użycia na dłu…",
+    "type": "reaction",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "inventor-genius"
+    },
+    "uses": 2
+  },
+  {
+    "id": "sorcerer-wrodzona-magia",
+    "name": "Wrodzona magia",
+    "description": "Wrodzona magia — Akcja dodatkowa, 2 użycia na długi odpoczynek, 1 minuta, bez koncentracji. +1 do ST własnych zaklęć i przewaga przy rzutach ataku zaklęciami.",
+    "shortDescription": "Wrodzona magia — Akcja dodatkowa, 2 użycia na długi odpoczynek, 1 minuta, bez koncentracji. +1 do ST własnych zaklęć i przewaga przy rzutach ataku zaklęciami.",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "innate-magic"
+    },
+    "uses": 2
+  },
+  {
+    "id": "sorcerer-zrodlo-magii",
+    "name": "Źródło magii",
+    "description": "Źródło magii — 3 punkty magii; wszystkie odnawiane na długi odpoczynek. Można przechowywać maks. 3 punkty. Punkty służą konwersji i Metamagii. Konwersja Koszt / efekt Aktywacja Komórka I → punkty 1 punkt Bez akcji Komórka II → punkty 2 punkty Bez akcji Punkty → komórka I 2 punkty Akcja dodatkowa Punkty → komórka II 3 punkty Akcja dodatkowa",
+    "shortDescription": "Źródło magii — 3 punkty magii; wszystkie odnawiane na długi odpoczynek. Można przechowywać maks. 3 punkty. Punkty służą konwersji i Metamagii. Konwersja Koszt /…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "druid-dzika-przemiana",
+    "name": "Dzika przemiana",
+    "description": "Dzika przemiana 2 użycia; akcja dodatkowa do przyjęcia lub dobrowolnego zakończenia formy; maks. 1 godzina. Krótki odpoczynek odnawia 1 użycie, długi całość. Zachowaj własne HP, świadomość, osobowość, INT, MĄD, CHA; otrzymaj 3 tymczasowe HP. Forma zastępuje KP, ruch, ataki; wyposażenie nie daje zwykłych premii. Nie rzucasz nowych zaklęć, ale utrzymujesz wcześniejszą koncentrację. Utrata zdolności do działania lub śmierć kończy przemianę; utrata tymczasowych HP nie. Jedna aktywna forma naraz.",
+    "shortDescription": "Dzika przemiana 2 użycia; akcja dodatkowa do przyjęcia lub dobrowolnego zakończenia formy; maks. 1 godzina. Krótki odpoczynek odnawia 1 użycie, długi całość. Za…",
+    "type": "bonus_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "wild-shape"
+    }
+  },
+  {
+    "id": "druid-dziki-towarzysz",
+    "name": "Dziki towarzysz",
+    "description": "Dziki towarzysz — Akcja i komórka zaklęcia lub użycie Dzikiej przemiany. Przywołaj jednego ducha natury do zwiadu, pomocy i przekazywania informacji; nie atakuje. Znika po długim odpoczynku albo utracie wszystkich HP. Maks. jeden naraz.",
+    "shortDescription": "Dziki towarzysz — Akcja i komórka zaklęcia lub użycie Dzikiej przemiany. Przywołaj jednego ducha natury do zwiadu, pomocy i przekazywania informacji; nie atakuj…",
+    "type": "main_action",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "artificer-improwizowany-wynalazek",
+    "name": "Improwizowany wynalazek",
+    "description": "Improwizowany wynalazek — aktualna wersja Złożoność Koszt Czas Drobny efekt użytkowy 0 Akcja Proste urządzenie 1 pkt Akcja Skomplikowane urządzenie 2 pkt 1 minuta Zaawansowany wynalazek 3 pkt 5 minut MG ustala wykonalność, test, czas działania, potrzebne warunki i konsekwencje przed próbą. Improwizowane wynalazki są tymczasowe i poza limitem aktywnych schematów. Przykłady: magiczny tłumacz, pokaz iluzji, analiza magicznego przedmiotu, naprawa pozytywki. Brak warsztatu nie jest powodem automatycznego odrzucenia pomysłu.",
+    "shortDescription": "Improwizowany wynalazek — aktualna wersja Złożoność Koszt Czas Drobny efekt użytkowy 0 Akcja Proste urządzenie 1 pkt Akcja Skomplikowane urządzenie 2 pkt 1 minu…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "artificer-schematy-wynalazkow",
+    "name": "Schematy wynalazków",
+    "description": "Schematy wynalazków — Poznaj 4, utrzymuj 2 aktywne (Technomag: 6/3). Start z gotowymi wynalazkami. Zmiana jednej konfiguracji: 1 minuta + 1 pkt inżynierii lub odpoczynek (pierwotnie jedna zmiana po krótkim, pełna po długim).",
+    "shortDescription": "Schematy wynalazków — Poznaj 4, utrzymuj 2 aktywne (Technomag: 6/3). Start z gotowymi wynalazkami. Zmiana jednej konfiguracji: 1 minuta + 1 pkt inżynierii lub o…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "style-szermierz",
+    "name": "Szermierz",
+    "description": "+2 obrażenia jednoręczną bronią białą, bez drugiej broni.",
+    "shortDescription": "+2 obrażenia jednoręczną bronią białą, bez drugiej broni.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      },
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "fighting-style"
+  },
+  {
+    "id": "style-mistrz-broni-ciezkiej",
+    "name": "Mistrz broni ciężkiej",
+    "description": "Wyniki 1 i 2 na kościach obrażeń broni dwuręcznej traktuj jak 3.",
+    "shortDescription": "Wyniki 1 i 2 na kościach obrażeń broni dwuręcznej traktuj jak 3.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      },
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "fighting-style"
+  },
+  {
+    "id": "style-mistrz-dwoch-broni",
+    "name": "Mistrz dwóch broni",
+    "description": "Dodaj modyfikator atrybutu do obrażeń dodatkowego ataku drugą bronią.",
+    "shortDescription": "Dodaj modyfikator atrybutu do obrażeń dodatkowego ataku drugą bronią.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      },
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "fighting-style"
+  },
+  {
+    "id": "style-strzelec",
+    "name": "Strzelec",
+    "description": "+2 do rzutów ataku bronią dystansową.",
+    "shortDescription": "+2 do rzutów ataku bronią dystansową.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      },
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "fighting-style"
+  },
+  {
+    "id": "style-tarczownik",
+    "name": "Tarczownik",
+    "description": "+1 do klasy pancerza, gdy korzystasz z tarczy.",
+    "shortDescription": "+1 do klasy pancerza, gdy korzystasz z tarczy.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      },
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "fighting-style",
+    "shieldArmorBonus": 1
+  },
+  {
+    "id": "style-piesciarz",
+    "name": "Pięściarz",
+    "description": "1k8 + modyfikator Siły obrażeń bez broni i tarczy.",
+    "shortDescription": "1k8 + modyfikator Siły obrażeń bez broni i tarczy.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      },
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "fighting-style"
+  },
+  {
+    "id": "cleric-calling-obronca",
+    "name": "Obrońca",
+    "description": "Biegłość w broni bojowej i ciężkich pancerzach.",
+    "shortDescription": "Biegłość w broni bojowej i ciężkich pancerzach.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "cleric"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "calling"
+  },
+  {
+    "id": "cleric-calling-taumaturg",
+    "name": "Taumaturg",
+    "description": "Dodatkowa sztuczka oraz premia z Mądrości (minimum +1) do Religii i Wiedzy tajemnej.",
+    "shortDescription": "Dodatkowa sztuczka oraz premia z Mądrości (minimum +1) do Religii i Wiedzy tajemnej.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "cleric"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "calling",
+    "skillAttributeBonuses": [
+      {
+        "skillId": "religion",
+        "attributeId": "wisdom",
+        "minimum": 1
+      },
+      {
+        "skillId": "arcana",
+        "attributeId": "wisdom",
+        "minimum": 1
+      }
+    ],
+    "completionIssues": [
+      "Dodatkowa sztuczka wymaga zatwierdzonego katalogu magii."
+    ]
+  },
+  {
+    "id": "druid-calling-straznik-natury",
+    "name": "Strażnik natury",
+    "description": "Biegłość w broni bojowej i średnich pancerzach.",
+    "shortDescription": "Biegłość w broni bojowej i średnich pancerzach.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "calling"
+  },
+  {
+    "id": "druid-calling-mistyk-natury",
+    "name": "Mistyk natury",
+    "description": "Dodatkowa sztuczka oraz premia z Mądrości (minimum +1) do Natury i Wiedzy tajemnej.",
+    "shortDescription": "Dodatkowa sztuczka oraz premia z Mądrości (minimum +1) do Natury i Wiedzy tajemnej.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "calling",
+    "skillAttributeBonuses": [
+      {
+        "skillId": "nature",
+        "attributeId": "wisdom",
+        "minimum": 1
+      },
+      {
+        "skillId": "arcana",
+        "attributeId": "wisdom",
+        "minimum": 1
+      }
+    ],
+    "completionIssues": [
+      "Dodatkowa sztuczka wymaga zatwierdzonego katalogu magii."
+    ]
+  },
+  {
+    "id": "monk-element-ogien",
+    "name": "Ogień",
+    "description": "Ogień; raz na turę +1k4 obrażeń po trafieniu.",
+    "shortDescription": "Ogień; raz na turę +1k4 obrażeń po trafieniu.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "element"
+  },
+  {
+    "id": "monk-element-woda",
+    "name": "Woda",
+    "description": "Zimno; raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha.",
+    "shortDescription": "Zimno; raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "element"
+  },
+  {
+    "id": "monk-element-ziemia",
+    "name": "Ziemia",
+    "description": "Obuchowe; +1 KP podczas wzmocnienia.",
+    "shortDescription": "Obuchowe; +1 KP podczas wzmocnienia.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "element"
+  },
+  {
+    "id": "monk-element-powietrze",
+    "name": "Powietrze",
+    "description": "Grzmot; +3 m prędkości podczas wzmocnienia.",
+    "shortDescription": "Grzmot; +3 m prędkości podczas wzmocnienia.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "element"
+  },
+  {
+    "id": "sorcerer-ancestry-czerwony-lub-zloty",
+    "name": "Czerwony lub złoty",
+    "description": "Ogień",
+    "shortDescription": "Ogień",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "ancestry"
+  },
+  {
+    "id": "sorcerer-ancestry-bialy-lub-srebrny",
+    "name": "Biały lub srebrny",
+    "description": "Zimno",
+    "shortDescription": "Zimno",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "ancestry"
+  },
+  {
+    "id": "sorcerer-ancestry-niebieski-lub-brazowy",
+    "name": "Niebieski lub brązowy",
+    "description": "Błyskawice",
+    "shortDescription": "Błyskawice",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "ancestry"
+  },
+  {
+    "id": "sorcerer-ancestry-czarny-lub-miedziany",
+    "name": "Czarny lub miedziany",
+    "description": "Kwas",
+    "shortDescription": "Kwas",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "ancestry"
+  },
+  {
+    "id": "sorcerer-ancestry-zielony",
+    "name": "Zielony",
+    "description": "Trucizna",
+    "shortDescription": "Trucizna",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "ancestry"
+  },
+  {
+    "id": "sorcerer-metamagic-dalekie",
+    "name": "Dalekie",
+    "description": "Podwój zasięg lub zamień dotyk na 9 m.",
+    "shortDescription": "Podwój zasięg lub zamień dotyk na 9 m.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "metamagic",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "sorcery-points"
+    }
+  },
+  {
+    "id": "sorcerer-metamagic-wzmocnione",
+    "name": "Wzmocnione",
+    "description": "Przerzuć do mod. CHA kości obrażeń (min. 1).",
+    "shortDescription": "Przerzuć do mod. CHA kości obrażeń (min. 1).",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "metamagic",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "sorcery-points"
+    }
+  },
+  {
+    "id": "sorcerer-metamagic-przedluzone",
+    "name": "Przedłużone",
+    "description": "Podwój czas zaklęcia trwającego co najmniej minutę; ułatwia koncentrację.",
+    "shortDescription": "Podwój czas zaklęcia trwającego co najmniej minutę; ułatwia koncentrację.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "metamagic",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "sorcery-points"
+    }
+  },
+  {
+    "id": "sorcerer-metamagic-subtelne",
+    "name": "Subtelne",
+    "description": "Bez słów, gestów i zwykłych komponentów. Zachowaj kosztowne komponenty.",
+    "shortDescription": "Bez słów, gestów i zwykłych komponentów. Zachowaj kosztowne komponenty.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "metamagic",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "sorcery-points"
+    }
+  },
+  {
+    "id": "sorcerer-metamagic-transmutowane",
+    "name": "Transmutowane",
+    "description": "Zmień typ obrażeń żywiołowych.",
+    "shortDescription": "Zmień typ obrażeń żywiołowych.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "metamagic",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "sorcery-points"
+    }
+  },
+  {
+    "id": "sorcerer-metamagic-precyzyjne",
+    "name": "Precyzyjne",
+    "description": "Przerzuć k20 po nieudanym ataku zaklęciem.",
+    "shortDescription": "Przerzuć k20 po nieudanym ataku zaklęciem.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "metamagic",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "sorcery-points"
+    }
+  },
+  {
+    "id": "sorcerer-metamagic-bezpieczne",
+    "name": "Bezpieczne",
+    "description": "Chroń wybrane stworzenia przed własnym zaklęciem z rzutem obronnym.",
+    "shortDescription": "Chroń wybrane stworzenia przed własnym zaklęciem z rzutem obronnym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "metamagic",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "sorcery-points"
+    }
+  },
+  {
+    "id": "sorcerer-metamagic-podwojne",
+    "name": "Podwójne",
+    "description": "Dodaj cel, jeśli zaklęcie pozwala na to przy wyższej komórce.",
+    "shortDescription": "Dodaj cel, jeśli zaklęcie pozwala na to przy wyższej komórce.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "metamagic",
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "sorcery-points"
+    }
+  },
+  {
+    "id": "sorcerer-metamagic-przyspieszone",
+    "name": "Przyspieszone",
+    "description": "Zamień akcję rzucania na akcję dodatkową.",
+    "shortDescription": "Zamień akcję rzucania na akcję dodatkową.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "metamagic",
+    "resourceCost": {
+      "amount": 2,
+      "resourceId": "sorcery-points"
+    }
+  },
+  {
+    "id": "sorcerer-metamagic-nieuchronne",
+    "name": "Nieuchronne",
+    "description": "Wybrany cel ma utrudnienie w obronie przeciw zaklęciu.",
+    "shortDescription": "Wybrany cel ma utrudnienie w obronie przeciw zaklęciu.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "sorcerer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "metamagic",
+    "resourceCost": {
+      "amount": 2,
+      "resourceId": "sorcery-points"
+    }
+  },
+  {
+    "id": "warlock-pact-ostrza",
+    "name": "Ostrza",
+    "description": "Ostrza — Przywołaj magiczną broń białą; CHA zamiast SIŁ/ZRĘ do ataku i możliwość typu nekrotycznego, psychicznego lub promienistego.",
+    "shortDescription": "Ostrza — Przywołaj magiczną broń białą; CHA zamiast SIŁ/ZRĘ do ataku i możliwość typu nekrotycznego, psychicznego lub promienistego.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "pact"
+  },
+  {
+    "id": "warlock-pact-lancucha",
+    "name": "Łańcucha",
+    "description": "Łańcucha — Nadnaturalny chowaniec do zwiadu, eksploracji, pomocy i wsparcia bojowego; statystyki otwarte.",
+    "shortDescription": "Łańcucha — Nadnaturalny chowaniec do zwiadu, eksploracji, pomocy i wsparcia bojowego; statystyki otwarte.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "pact",
+    "completionIssues": [
+      "Statystyki chowańca są otwarte."
+    ]
+  },
+  {
+    "id": "warlock-pact-zakazanej-wiedzy",
+    "name": "Zakazanej wiedzy",
+    "description": "Zakazanej wiedzy — 3 dodatkowe sztuczki oraz 2 rytuały I kręgu z dowolnej listy. Bez księgi.",
+    "shortDescription": "Zakazanej wiedzy — 3 dodatkowe sztuczki oraz 2 rytuały I kręgu z dowolnej listy. Bez księgi.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "pact",
+    "completionIssues": [
+      "Wybór 3 dodatkowych sztuczek i 2 rytuałów I kręgu wymaga katalogu magii."
+    ]
+  },
+  {
+    "id": "warlock-invocation-bolesny-pocisk",
+    "name": "Bolesny pocisk",
+    "description": "Eldritch Blast: +mod. CHA do obrażeń.",
+    "shortDescription": "Eldritch Blast: +mod. CHA do obrażeń.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "invocation"
+  },
+  {
+    "id": "warlock-invocation-odpychajacy-pocisk",
+    "name": "Odpychający pocisk",
+    "description": "Trafienie Eldritch Blast: przesunięcie do 3 m; cel Duży lub mniejszy.",
+    "shortDescription": "Trafienie Eldritch Blast: przesunięcie do 3 m; cel Duży lub mniejszy.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "invocation"
+  },
+  {
+    "id": "warlock-invocation-diabelski-wzrok",
+    "name": "Diabelski wzrok",
+    "description": "Widzenie w zwykłej i magicznej ciemności do 36 m.",
+    "shortDescription": "Widzenie w zwykłej i magicznej ciemności do 36 m.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "invocation"
+  },
+  {
+    "id": "warlock-invocation-pancerz-cieni",
+    "name": "Pancerz cieni",
+    "description": "Mage Armor na siebie bez komórki.",
+    "shortDescription": "Mage Armor na siebie bez komórki.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "invocation"
+  },
+  {
+    "id": "warlock-invocation-maska-wielu-twarzy",
+    "name": "Maska wielu twarzy",
+    "description": "Disguise Self bez komórki.",
+    "shortDescription": "Disguise Self bez komórki.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "invocation"
+  },
+  {
+    "id": "warlock-invocation-mistyczne-wizje",
+    "name": "Mistyczne wizje",
+    "description": "Silent Image bez komórki.",
+    "shortDescription": "Silent Image bez komórki.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "invocation"
+  },
+  {
+    "id": "warlock-invocation-nadnaturalny-umysl",
+    "name": "Nadnaturalny umysł",
+    "description": "Przewaga na utrzymanie koncentracji.",
+    "shortDescription": "Przewaga na utrzymanie koncentracji.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "invocation"
+  },
+  {
+    "id": "warlock-invocation-nadnaturalny-skok",
+    "name": "Nadnaturalny skok",
+    "description": "Jump na siebie bez komórki.",
+    "shortDescription": "Jump na siebie bez komórki.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "invocation"
+  },
+  {
+    "id": "warlock-invocation-diabelska-wytrzymalosc",
+    "name": "Diabelska wytrzymałość",
+    "description": "False Life na siebie bez komórki.",
+    "shortDescription": "False Life na siebie bez komórki.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "invocation"
+  },
+  {
+    "id": "warlock-invocation-dar-pradawnych",
+    "name": "Dar pradawnych",
+    "description": "Dodatkowy talent ogólny z odpowiedniej listy. Lista pozostaje otwarta.",
+    "shortDescription": "Dodatkowy talent ogólny z odpowiedniej listy. Lista pozostaje otwarta.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "invocation",
+    "completionIssues": [
+      "Lista talentów Daru pradawnych nie jest ustalona."
+    ]
+  },
+  {
+    "id": "ranger-companion-drapieznik",
+    "name": "Drapieżnik",
+    "description": "HP 18; KP 13; ruch 12 m; atak +4; obrażenia 1k6+2. ",
+    "shortDescription": "HP 18; KP 13; ruch 12 m; atak +4; obrażenia 1k6+2. ",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "companion",
+    "companionStats": {
+      "maxHp": 18,
+      "armorClass": 13,
+      "speed": 12,
+      "attack": "+4",
+      "damage": "1k6+2"
+    }
+  },
+  {
+    "id": "ranger-companion-obronca",
+    "name": "Obrońca",
+    "description": "HP 24; KP 14; ruch 9 m; atak +4; obrażenia 1k4+2. ",
+    "shortDescription": "HP 24; KP 14; ruch 9 m; atak +4; obrażenia 1k4+2. ",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "companion",
+    "companionStats": {
+      "maxHp": 24,
+      "armorClass": 14,
+      "speed": 9,
+      "attack": "+4",
+      "damage": "1k4+2"
+    }
+  },
+  {
+    "id": "ranger-companion-zwiadowca",
+    "name": "Zwiadowca",
+    "description": "HP 10; KP 12; ruch 15 m; atak +4; obrażenia 1k4+1. Ruch to lot.",
+    "shortDescription": "HP 10; KP 12; ruch 15 m; atak +4; obrażenia 1k4+1. Ruch to lot.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "companion",
+    "companionStats": {
+      "maxHp": 10,
+      "armorClass": 12,
+      "speed": 15,
+      "attack": "+4",
+      "damage": "1k4+1"
+    }
+  },
+  {
+    "id": "ranger-companion-spryciarz",
+    "name": "Spryciarz",
+    "description": "HP 12; KP 13; ruch 12 m; atak +4; obrażenia 1k4+1. ",
+    "shortDescription": "HP 12; KP 13; ruch 12 m; atak +4; obrażenia 1k4+1. ",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "companion",
+    "companionStats": {
+      "maxHp": 12,
+      "armorClass": 13,
+      "speed": 12,
+      "attack": "+4",
+      "damage": "1k4+1"
+    }
+  },
+  {
+    "id": "wizard-servant-szkielet",
+    "name": "Szkielet",
+    "description": "HP 12; KP 13; ruch 9 m; atak +4; obrażenia 1k6+2. ",
+    "shortDescription": "HP 12; KP 13; ruch 9 m; atak +4; obrażenia 1k6+2. ",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "servant",
+    "companionStats": {
+      "maxHp": 12,
+      "armorClass": 13,
+      "speed": 9,
+      "attack": "+4",
+      "damage": "1k6+2"
+    }
+  },
+  {
+    "id": "wizard-servant-zombie",
+    "name": "Zombie",
+    "description": "HP 18; KP 10; ruch 6 m; atak +4; obrażenia 1k4+2. ",
+    "shortDescription": "HP 18; KP 10; ruch 6 m; atak +4; obrażenia 1k4+2. ",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "servant",
+    "companionStats": {
+      "maxHp": 18,
+      "armorClass": 10,
+      "speed": 6,
+      "attack": "+4",
+      "damage": "1k4+2"
+    }
+  },
+  {
+    "id": "wizard-servant-widmo",
+    "name": "Widmo",
+    "description": "HP 8; KP 12; ruch 12 m; atak +4; obrażenia 1k4+2. ",
+    "shortDescription": "HP 8; KP 12; ruch 12 m; atak +4; obrażenia 1k4+2. ",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "wizard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "servant",
+    "companionStats": {
+      "maxHp": 8,
+      "armorClass": 12,
+      "speed": 12,
+      "attack": "+4",
+      "damage": "1k4+2"
+    }
+  },
+  {
+    "id": "artificer-automaton-straznik",
+    "name": "Strażnik",
+    "description": "HP 24; KP 14; ruch 9 m; atak biegłość + INT; obrażenia 1k4+INT. Reakcja utrudnia atak na sąsiedniego sojusznika.",
+    "shortDescription": "HP 24; KP 14; ruch 9 m; atak biegłość + INT; obrażenia 1k4+INT. Reakcja utrudnia atak na sąsiedniego sojusznika.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "automaton",
+    "companionStats": {
+      "maxHp": 24,
+      "armorClass": 14,
+      "speed": 9,
+      "attack": "biegłość + INT",
+      "damage": "1k4+INT",
+      "compactMode": true
+    }
+  },
+  {
+    "id": "artificer-automaton-egzekutor",
+    "name": "Egzekutor",
+    "description": "HP 16; KP 13; ruch 9 m; atak biegłość + INT; obrażenia 1k8+INT. 1 pkt za +1k6 mocy po trafieniu, raz na turę.",
+    "shortDescription": "HP 16; KP 13; ruch 9 m; atak biegłość + INT; obrażenia 1k8+INT. 1 pkt za +1k6 mocy po trafieniu, raz na turę.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "automaton",
+    "companionStats": {
+      "maxHp": 16,
+      "armorClass": 13,
+      "speed": 9,
+      "attack": "biegłość + INT",
+      "damage": "1k8+INT",
+      "compactMode": true
+    }
+  },
+  {
+    "id": "artificer-automaton-asystent",
+    "name": "Asystent",
+    "description": "HP 12; KP 12; ruch 12 m; atak biegłość + INT; obrażenia 1k4+INT. Przewaga w odpowiednich testach, gdy może pomóc.",
+    "shortDescription": "HP 12; KP 12; ruch 12 m; atak biegłość + INT; obrażenia 1k4+INT. Przewaga w odpowiednich testach, gdy może pomóc.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "automaton",
+    "companionStats": {
+      "maxHp": 12,
+      "armorClass": 12,
+      "speed": 12,
+      "attack": "biegłość + INT",
+      "damage": "1k4+INT",
+      "compactMode": true
+    }
+  },
+  {
+    "id": "artificer-module-wytrzymalosc",
+    "name": "Wytrzymałość",
+    "description": "+4 maks. HP",
+    "shortDescription": "+4 maks. HP",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "module",
+    "companionModifier": {
+      "maxHp": 4
+    }
+  },
+  {
+    "id": "artificer-module-mobilnosc",
+    "name": "Mobilność",
+    "description": "+3 m ruchu",
+    "shortDescription": "+3 m ruchu",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "module",
+    "companionModifier": {
+      "speed": 3
+    }
+  },
+  {
+    "id": "artificer-module-nocny-wzrok",
+    "name": "Nocny wzrok",
+    "description": "Widzenie w ciemności 18 m",
+    "shortDescription": "Widzenie w ciemności 18 m",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "module",
+    "companionModifier": {}
+  },
+  {
+    "id": "artificer-module-narzedzie",
+    "name": "Narzędzie",
+    "description": "Biegłość w narzędziu; wybór narzędzia opisz w Tożsamości.",
+    "shortDescription": "Biegłość w narzędziu; wybór narzędzia opisz w Tożsamości.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "module",
+    "companionModifier": {}
+  },
+  {
+    "id": "artificer-armor-model-bastion",
+    "name": "Bastion",
+    "description": "+1 KP; 1 pkt + akcja dodatkowa = 1k8+INT tymczasowych HP.",
+    "shortDescription": "+1 KP; 1 pkt + akcja dodatkowa = 1k8+INT tymczasowych HP.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "armor-model",
+    "armorModel": "bastion"
+  },
+  {
+    "id": "artificer-armor-model-szturmowiec",
+    "name": "Szturmowiec",
+    "description": "Magiczny atak energią 9 m, 1k8+INT mocy; 1 pkt po trafieniu +1k6.",
+    "shortDescription": "Magiczny atak energią 9 m, 1k8+INT mocy; 1 pkt po trafieniu +1k6.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "armor-model",
+    "armorModel": "szturmowiec"
+  },
+  {
+    "id": "artificer-armor-model-infiltrator",
+    "name": "Infiltrator",
+    "description": "+3 m i przewaga Skradania; 1 pkt = niewidzialność do początku następnej tury, kończy się przy ataku/czarowaniu.",
+    "shortDescription": "+3 m i przewaga Skradania; 1 pkt = niewidzialność do początku następnej tury, kończy się przy ataku/czarowaniu.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "armor-model",
+    "armorModel": "infiltrator"
+  },
+  {
+    "id": "druid-form-drapieznik",
+    "name": "Drapieżnik",
+    "description": "KP 13; ruch 12 m; atak +4; obrażenia 1k8+2. Przewaga tropienia węchem.",
+    "shortDescription": "KP 13; ruch 12 m; atak +4; obrażenia 1k8+2. Przewaga tropienia węchem.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "form",
+    "formStats": {
+      "armorClass": 13,
+      "speed": 12,
+      "attack": "+4",
+      "damage": "1k8+2"
+    },
+    "formResource": "wild-shape",
+    "formTemporaryHp": 3
+  },
+  {
+    "id": "druid-form-obronca",
+    "name": "Obrońca",
+    "description": "KP 14; ruch 9 m; atak +4; obrażenia 1k6+2. +3 tymczasowe HP; interakcja z Kręgiem dzikości otwarta.",
+    "shortDescription": "KP 14; ruch 9 m; atak +4; obrażenia 1k6+2. +3 tymczasowe HP; interakcja z Kręgiem dzikości otwarta.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "form",
+    "formStats": {
+      "armorClass": 14,
+      "speed": 9,
+      "attack": "+4",
+      "damage": "1k6+2"
+    },
+    "formResource": "wild-shape",
+    "formTemporaryHp": 6
+  },
+  {
+    "id": "druid-form-zwiadowca",
+    "name": "Zwiadowca",
+    "description": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Mały; przewaga Skradania.",
+    "shortDescription": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Mały; przewaga Skradania.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "form",
+    "formStats": {
+      "armorClass": 13,
+      "speed": 9,
+      "attack": "+4",
+      "damage": "1k4+2"
+    },
+    "formResource": "wild-shape",
+    "formTemporaryHp": 3
+  },
+  {
+    "id": "druid-form-wedrowiec",
+    "name": "Wędrowiec",
+    "description": "KP 12; ruch 18 m; atak +4; obrażenia 1k6+2. Przewozi odpowiednio małego sojusznika.",
+    "shortDescription": "KP 12; ruch 18 m; atak +4; obrażenia 1k6+2. Przewozi odpowiednio małego sojusznika.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "form",
+    "formStats": {
+      "armorClass": 12,
+      "speed": 18,
+      "attack": "+4",
+      "damage": "1k6+2"
+    },
+    "formResource": "wild-shape",
+    "formTemporaryHp": 3
+  },
+  {
+    "id": "druid-form-plywak",
+    "name": "Pływak",
+    "description": "KP 12; ruch 6 m; atak +4; obrażenia 1k4+2. Pływa 12 m; oddech 30 min.",
+    "shortDescription": "KP 12; ruch 6 m; atak +4; obrażenia 1k4+2. Pływa 12 m; oddech 30 min.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "form",
+    "formStats": {
+      "armorClass": 12,
+      "speed": 6,
+      "attack": "+4",
+      "damage": "1k4+2"
+    },
+    "formResource": "wild-shape",
+    "formTemporaryHp": 3
+  },
+  {
+    "id": "druid-form-wspinacz",
+    "name": "Wspinacz",
+    "description": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Wspinanie z normalną prędkością.",
+    "shortDescription": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Wspinanie z normalną prędkością.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "form",
+    "formStats": {
+      "armorClass": 13,
+      "speed": 9,
+      "attack": "+4",
+      "damage": "1k4+2"
+    },
+    "formResource": "wild-shape",
+    "formTemporaryHp": 3
+  },
+  {
+    "id": "druid-form-pierwotny-drapieznik",
+    "name": "Pierwotny drapieżnik",
+    "description": "Atak: biegłość + MĄD. Obrażenia 1k10+MĄD. +1k4 po trafieniu, raz na turę.",
+    "shortDescription": "Atak: biegłość + MĄD. Obrażenia 1k10+MĄD. +1k4 po trafieniu, raz na turę.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "form",
+    "formStats": {
+      "armorClass": 13,
+      "speed": 12,
+      "attack": "biegłość + MĄD",
+      "damage": "1k10+MĄD"
+    },
+    "formResource": "wild-shape",
+    "formTemporaryHp": 9
+  },
+  {
+    "id": "druid-form-pierwotny-niedzwiedz",
+    "name": "Pierwotny niedźwiedź",
+    "description": "Atak: biegłość + MĄD. Obrażenia 1k8+MĄD. −2 otrzymywanych obrażeń fizycznych, minimum 0.",
+    "shortDescription": "Atak: biegłość + MĄD. Obrażenia 1k8+MĄD. −2 otrzymywanych obrażeń fizycznych, minimum 0.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "form",
+    "formStats": {
+      "armorClass": 13,
+      "speed": 9,
+      "attack": "biegłość + MĄD",
+      "damage": "1k8+MĄD"
+    },
+    "formResource": "wild-shape",
+    "formTemporaryHp": 9
+  },
+  {
+    "id": "druid-form-forma-astralna",
+    "name": "Forma astralna",
+    "description": "Krąg równowagi Forma astralna — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji. Zachowuje statystyki, sprzęt i możliwość rzucania zaklęć. Cykl zaćmień — Przy aktywacji wybierz aspekt; zmienia się automatycznie na końcu każdej własnej tury. Aspekt Efekt Słońce Raz na turę +1k6 promienistych do obrażeń zaklęcia wobec jednego celu. Księżyc Raz na turę cel, któremu zadasz obrażenia zaklęciem, traci 3 m ruchu do początku Twojej następnej tury. Astralne skupienie — Przewaga przy utrzymaniu koncentracji w Formie astralnej. Zaklęcia kręgu — Guiding Bolt, Faerie Fire (I); Moonbeam, Flaming Sphere (II).",
+    "shortDescription": "Krąg równowagi Forma astralna — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji. Zachowuje statystyki, sprzęt i możliwość rzucania zaklę…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "form",
+    "formStats": {},
+    "formResource": "wild-shape",
+    "formTemporaryHp": 0
+  },
+  {
+    "id": "druid-form-forma-drzewa-zycia",
+    "name": "Forma drzewa życia",
+    "description": "Krąg odnowienia Forma drzewa życia — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji; zachowaj statystyki i czarowanie, otrzymaj 5 tymczasowych HP. Raz na własną turę przy zaklęciu leczniczym zużywającym komórkę nałóż Odmłodzenie na jeden cel bez zużywania jego osobnego użycia. Odmłodzenie — Akcja dodatkowa, 3 użycia na długi odpoczynek, cel do 9 m. Na początku każdej z jego trzech kolejnych tur odzyskuje 1k4 HP. Bez koncentracji, nie sumuje się; ponowne nałożenie odświeża czas. Rozkwit życia — Akcja, 1 użycie na długi odpoczynek, koncentracja do minuty. Stwórz nieruchomy obszar roślinności o promieniu 3 m w widocznym miejscu do 9 m. Wybrani sojusznicy rozpoczynający turę w obszarze odzyskują 1k4 HP; dla przeciwników trudny teren. Władza nad naturą — ostatnia zmiana — Wpływaj na wzrost, kształt i ruch żywych roślin w promieniu 9 m. Drobne manipulacje bez limitu; większe mogą wymagać testu MĄD, komórki zaklęcia lub odpowiednich warunków według MG. Nie gwarantuje sukcesu i nie zastępuje automatycznie pełnych zaklęć. Przykłady: kwitnienie, kształtowanie pnączy i gałęzi, roślinne dekoracje, odsłanianie przedmiotów, pomoc w pokonaniu przeszkody lub wpływ na teren gry. To inspiracje, nie zamknięta lista. Zaklęcia kręgu — Cure Wounds, Goodberry (I); Lesser Restoration, Aid (II).",
+    "shortDescription": "Krąg odnowienia Forma drzewa życia — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji; zachowaj statystyki i czarowanie, otrzymaj 5 tymcz…",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "druid"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "form",
+    "formStats": {},
+    "formResource": "wild-shape",
+    "formTemporaryHp": 5
+  },
+  {
+    "id": "artificer-scheme-wzmacniacz-pancerza",
+    "name": "Schemat: Wzmacniacz pancerza",
+    "description": "+1 KP",
+    "shortDescription": "+1 KP",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-wzmacniacz-pancerza-active",
+    "name": "Aktywny: Wzmacniacz pancerza",
+    "description": "+1 KP",
+    "shortDescription": "+1 KP",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [
+      {
+        "target": "stats.armorClass",
+        "operation": "add",
+        "value": 1
+      }
+    ],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-wzmacniacz-pancerza"
+      }
+    ],
+    "resourceCost": {
+      "amount": 0,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-arkaniczny-wzmacniacz",
+    "name": "Schemat: Arkaniczny wzmacniacz",
+    "description": "+1 do ataków zaklęciami",
+    "shortDescription": "+1 do ataków zaklęciami",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-arkaniczny-wzmacniacz-active",
+    "name": "Aktywny: Arkaniczny wzmacniacz",
+    "description": "+1 do ataków zaklęciami",
+    "shortDescription": "+1 do ataków zaklęciami",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-arkaniczny-wzmacniacz"
+      }
+    ],
+    "resourceCost": {
+      "amount": 0,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-stabilizator",
+    "name": "Schemat: Stabilizator",
+    "description": "Przewaga koncentracji",
+    "shortDescription": "Przewaga koncentracji",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-stabilizator-active",
+    "name": "Aktywny: Stabilizator",
+    "description": "Przewaga koncentracji",
+    "shortDescription": "Przewaga koncentracji",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-stabilizator"
+      }
+    ],
+    "resourceCost": {
+      "amount": 0,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-optyka-magiczna",
+    "name": "Schemat: Optyka magiczna",
+    "description": "Widzenie w ciemności 18 m",
+    "shortDescription": "Widzenie w ciemności 18 m",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-optyka-magiczna-active",
+    "name": "Aktywny: Optyka magiczna",
+    "description": "Widzenie w ciemności 18 m",
+    "shortDescription": "Widzenie w ciemności 18 m",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-optyka-magiczna"
+      }
+    ],
+    "resourceCost": {
+      "amount": 0,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-rekawica-telekinetyczna",
+    "name": "Schemat: Rękawica telekinetyczna",
+    "description": "Niezajęte przedmioty do 10 kg, 9 m",
+    "shortDescription": "Niezajęte przedmioty do 10 kg, 9 m",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-rekawica-telekinetyczna-active",
+    "name": "Aktywny: Rękawica telekinetyczna",
+    "description": "Niezajęte przedmioty do 10 kg, 9 m",
+    "shortDescription": "Niezajęte przedmioty do 10 kg, 9 m",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-rekawica-telekinetyczna"
+      }
+    ],
+    "resourceCost": {
+      "amount": 0,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-magnes-arkaniczny",
+    "name": "Schemat: Magnes arkaniczny",
+    "description": "Niezajęty metalowy przedmiot do 25 kg, 9 m",
+    "shortDescription": "Niezajęty metalowy przedmiot do 25 kg, 9 m",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-magnes-arkaniczny-active",
+    "name": "Aktywny: Magnes arkaniczny",
+    "description": "Niezajęty metalowy przedmiot do 25 kg, 9 m",
+    "shortDescription": "Niezajęty metalowy przedmiot do 25 kg, 9 m",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-magnes-arkaniczny"
+      }
+    ],
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-projektor-iluzji",
+    "name": "Schemat: Projektor iluzji",
+    "description": "Jak Silent Image",
+    "shortDescription": "Jak Silent Image",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-projektor-iluzji-active",
+    "name": "Aktywny: Projektor iluzji",
+    "description": "Jak Silent Image",
+    "shortDescription": "Jak Silent Image",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-projektor-iluzji"
+      }
+    ],
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-generator-bariery",
+    "name": "Schemat: Generator bariery",
+    "description": "1k8+INT tymczasowych HP sobie lub sąsiadowi",
+    "shortDescription": "1k8+INT tymczasowych HP sobie lub sąsiadowi",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-generator-bariery-active",
+    "name": "Aktywny: Generator bariery",
+    "description": "1k8+INT tymczasowych HP sobie lub sąsiadowi",
+    "shortDescription": "1k8+INT tymczasowych HP sobie lub sąsiadowi",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-generator-bariery"
+      }
+    ],
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-rezonator",
+    "name": "Schemat: Rezonator",
+    "description": "Jak Detect Magic",
+    "shortDescription": "Jak Detect Magic",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-rezonator-active",
+    "name": "Aktywny: Rezonator",
+    "description": "Jak Detect Magic",
+    "shortDescription": "Jak Detect Magic",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-rezonator"
+      }
+    ],
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-modul-komunikacyjny",
+    "name": "Schemat: Moduł komunikacyjny",
+    "description": "Dwa sparowane urządzenia do 1 km",
+    "shortDescription": "Dwa sparowane urządzenia do 1 km",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-modul-komunikacyjny-active",
+    "name": "Aktywny: Moduł komunikacyjny",
+    "description": "Dwa sparowane urządzenia do 1 km",
+    "shortDescription": "Dwa sparowane urządzenia do 1 km",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-modul-komunikacyjny"
+      }
+    ],
+    "resourceCost": {
+      "amount": 0,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-stabilizator-upadku",
+    "name": "Schemat: Stabilizator upadku",
+    "description": "Jak Feather Fall, jeden cel",
+    "shortDescription": "Jak Feather Fall, jeden cel",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-stabilizator-upadku-active",
+    "name": "Aktywny: Stabilizator upadku",
+    "description": "Jak Feather Fall, jeden cel",
+    "shortDescription": "Jak Feather Fall, jeden cel",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-stabilizator-upadku"
+      }
+    ],
+    "resourceCost": {
+      "amount": 1,
+      "resourceId": "engineering"
+    }
+  },
+  {
+    "id": "artificer-scheme-ekspander-przestrzeni",
+    "name": "Schemat: Ekspander przestrzeni",
+    "description": "Magiczna torba o większej pojemności; dokładna pojemność nieustalona",
+    "shortDescription": "Magiczna torba o większej pojemności; dokładna pojemność nieustalona",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "scheme"
+  },
+  {
+    "id": "artificer-scheme-ekspander-przestrzeni-active",
+    "name": "Aktywny: Ekspander przestrzeni",
+    "description": "Magiczna torba o większej pojemności; dokładna pojemność nieustalona",
+    "shortDescription": "Magiczna torba o większej pojemności; dokładna pojemność nieustalona",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "artificer"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "playtest",
+    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "rulesVersion": "classes-0.3",
+    "role": "active-scheme",
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "artificer-scheme-ekspander-przestrzeni"
+      }
+    ],
+    "resourceCost": {
+      "amount": 0,
+      "resourceId": "engineering"
+    }
+  }
 ]

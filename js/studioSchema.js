@@ -26,6 +26,8 @@ export const optional = {
 };
 export const numeric = new Set(['baseHealth','baseMana','baseSpeed','resourceCost','uses','maximum','value','requiredCount','maximumCount','count','level','skillChoiceCount','armorValue','amount']);
 export function referenceFor(key,parent,ancestors=[]) {
+ if(['maximumAttribute','savingThrowProficiencies'].includes(key))return 'attributes';
+ if(key==='attributes'&&ancestors.includes('unarmoredDefense'))return 'attributes';
  if(refs[key]) return refs[key];
  if(key==='optionIds') return parent.optionsSource;
  if(key==='id' && (ancestors.includes('source') || ancestors.includes('requirements'))) return sourceRefs[parent.type];
@@ -33,7 +35,7 @@ export function referenceFor(key,parent,ancestors=[]) {
 }
 export function enumFor(key,parent,ancestors,catalogs) {
  const list=value=>Array.isArray(value)?value:[];
- const resources=[...list(catalogs.classes).flatMap(x=>list(x.resources)),...list(catalogs.perks).flatMap(x=>list(x.resourceGrants))].filter(x=>x&&typeof x.id==='string');
+ const resources=[...list(catalogs.classes).flatMap(x=>list(x.resources)),...list(catalogs.abilities).flatMap(x=>list(x.resourceGrants)),...list(catalogs.perks).flatMap(x=>list(x.resourceGrants))].filter(x=>x&&typeof x.id==='string');
  if(key==='resourceId')return [...new Set(resources.map(x=>x.id))];
  if(key==='catalog')return Object.keys(catalogs).filter(k=>k!=='config');
  if(key==='step')return list(catalogs.config?.steps).map(x=>x?.id).filter(Boolean);
@@ -46,7 +48,7 @@ export function enumFor(key,parent,ancestors,catalogs) {
  if(key==='type') {
   if(ancestors.includes('requirements')) return ['class','race','ability','level_min','attribute_min','skill_proficiency'];
   if(ancestors.includes('source')) return ['race','class','background','perk','equipment','spell'];
-  if(ancestors.some(x=>x==='pendingChoice'||x==='pendingChoices')) return ['skill_proficiency','ability','cantrip','spell'];
+  if(ancestors.some(x=>x==='pendingChoice'||x==='pendingChoices')) return ['skill_proficiency','skill_expertise','ability','cantrip','spell'];
   if(ancestors[0]==='abilities') return actions;
  }
  return null;
@@ -56,7 +58,7 @@ export function newEntry(catalog,catalogs) {
  const first=catalogs[catalog]?.[0]??{id:'',name:''};
  const blank=v=>Array.isArray(v)?[]:v===null?null:typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,blank(x)])):typeof v==='number'?0:typeof v==='boolean'?false:'';
  const result=blank(first);result.id='nowy-wpis';if('name' in result)result.name='Nowy wpis';
- if(catalog==='classes') Object.assign(result,{creationStatus:'preview',baseHealth:null,baseMana:null});
+ if(catalog==='classes'){Object.assign(result,{creationStatus:'preview',baseHealth:null,baseMana:null});if('healthAttributeMultiplier' in result)result.healthAttributeMultiplier=3;}
  if(catalog==='abilities'){Object.assign(result,{type:'passive',resourceCost:null,uses:null,recharge:null});delete result.pendingChoice;}
  if(catalog==='spells')Object.assign(result,{kind:'spell',level:1,abilityType:'main_action',resourceCost:null});
  if(catalog==='equipment')result.type='gear';

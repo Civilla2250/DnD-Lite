@@ -1,4 +1,8 @@
-# D&D Lite Studio 0.8
+# D&D Lite Studio 0.9
+
+Wersja 0.9 zawiera klasy z raportu 0.3, specjalizacje, wybory zależne i parametry zasobów. Można je edytować lub duplikować w tych samych katalogach; nie ma osobnego formatu eksportu. Nowe pola opisuje [dokumentacja schematów](SCHEMATY-I-ZAWARTOSC.md). Dla złożonych struktur, takich jak formy i schematy wynalazków, najłatwiej zduplikować istniejący wpis i zmienić jego pola.
+
+Jeżeli masz kopię Studio sprzed aktualizacji, pozostaje ona zachowana. **Przywróć katalog z gry** wczyta nową wersję wybranego katalogu po potwierdzeniu; wcześniej wyeksportuj własne zmiany. Klucz pamięci `dnd-lite-studio-v08` celowo pozostał ten sam, aby nie zgubić dotychczasowej pracy.
 
 Studio otwiera się bezpośrednio pod `editor.html` (także pod `/DnD-Lite/editor.html` na GitHub Pages). Nie ma odnośnika w menu gracza. Uruchom stronę przez HTTP, tak jak kreator; otwieranie pliku przez `file://` nie zapewnia działania `fetch`. Narzędzie nie wymaga backendu, Node.js ani npm w środowisku użytkownika.
 

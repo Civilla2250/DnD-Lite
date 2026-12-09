@@ -22,7 +22,7 @@ export function validateCharacterData(value) {
     if (value.abilities !== undefined && (!value.abilities || typeof value.abilities !== "object" || Array.isArray(value.abilities))) {
         issues.push("Pole abilities musi być obiektem.");
     }
-    ["skills", "spells", "statModifiers", "pendingChoices"].forEach(field => {
+    ["skills", "spells", "expertise", "statModifiers", "pendingChoices"].forEach(field => {
         if (value[field] !== undefined && !Array.isArray(value[field])) {
             issues.push(`Pole ${field} musi być tablicą.`);
         }
@@ -32,6 +32,21 @@ export function validateCharacterData(value) {
     }
 
     if (value.name !== undefined && typeof value.name !== "string") issues.push("Imię postaci musi być tekstem.");
+    if(value.playState!==undefined){
+        const p=value.playState;
+        if(!p||typeof p!=="object"||Array.isArray(p))issues.push("Nieprawidłowy stan gry.");
+        else {
+            for(const key of ["resources","companions"])if(p[key]!==undefined&&(!p[key]||typeof p[key]!=="object"||Array.isArray(p[key])))issues.push("Nieprawidłowe liczniki gry.");
+            if(p.resources&&Object.values(p.resources).some(v=>!Number.isFinite(v)||v<0))issues.push("Nieprawidłowy licznik zasobu.");
+            for(const key of ["currentHp","temporaryHp"])if(p[key]!=null&&(!Number.isFinite(p[key])||p[key]<0))issues.push("Nieprawidłowe zdrowie.");
+            if(p.activeFormId!=null&&typeof p.activeFormId!=="string")issues.push("Nieprawidłowa forma.");
+            if(p.notes!==undefined&&typeof p.notes!=="string")issues.push("Notatki gry muszą być tekstem.");
+            if(p.armorMode!==undefined&&!['combat','representative'].includes(p.armorMode))issues.push("Nieprawidłowy tryb pancerza.");
+            if(p.mixtures!==undefined&&(!p.mixtures||typeof p.mixtures!=="object"||Array.isArray(p.mixtures)||Object.values(p.mixtures).some(v=>!Number.isInteger(v)||v<0)))issues.push("Nieprawidłowe liczniki mikstur.");
+            if(p.companions&&Object.values(p.companions).some(v=>!v||!Number.isFinite(v.hp)||v.hp<0||typeof v.compact!=="boolean"))issues.push("Nieprawidłowy stan towarzysza.");
+        }
+    }
+    if(value.loadout!==undefined&&(!value.loadout||typeof value.loadout!=="object"||Array.isArray(value.loadout)||Object.values(value.loadout).some(v=>v!==null&&typeof v!=="string")))issues.push("Nieprawidłowy noszony ekwipunek.");
     if (value.identity !== undefined && (!value.identity || typeof value.identity !== "object" || Array.isArray(value.identity))) issues.push("Tożsamość musi być obiektem.");
     for (const field of ["race", "class", "background", "perk"]) {
         if (value[field] != null && (typeof value[field] !== "object" || typeof value[field].id !== "string")) issues.push(`Nieprawidłowy wybór: ${field}.`);
@@ -43,7 +58,7 @@ export function validateCharacterData(value) {
     if (Array.isArray(value.pendingChoices) && value.pendingChoices.some(c => !c || typeof c.id !== "string" ||
         (c.selection != null && (!Array.isArray(c.selection) || c.selection.some(id => typeof id !== "string"))))) issues.push("Nieprawidłowa lista wyborów postaci.");
     if (value.attributes && typeof value.attributes === "object" && Object.values(value.attributes).some(v => v !== null && !Number.isFinite(v))) issues.push("Wartości cech muszą być liczbami lub null.");
-    const referenceLists = [value.skills, value.spells, value.perks, value.resources, value.equipment?.items,
+    const referenceLists = [value.skills, value.expertise, value.spells, value.perks, value.resources, value.equipment?.items,
         ...Object.values(value.abilities ?? {})].filter(Array.isArray);
     for (const list of referenceLists) {
         if (list.some(entry => !(typeof entry === "string" && entry) && (!entry || typeof entry !== "object" || typeof entry.id !== "string"))) issues.push("Nieprawidłowy element zapisanej listy.");

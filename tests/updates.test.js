@@ -9,10 +9,10 @@ import {getChoiceOptions} from "../js/choiceEngine.js";
 import {parseCharacterFile} from "../js/storage.js";
 import {artworkVariants} from "../js/artwork.js";
 
-const manifest = JSON.parse(await readFile(new URL("../data/manifest.json", import.meta.url)));
+const manifest = JSON.parse(await readFile(new URL("./fixtures/v0.8/manifest.json", import.meta.url)));
 const catalogs = Object.fromEntries(await Promise.all(Object.entries(manifest.catalogs).map(async ([name, file]) =>
-    [name, JSON.parse(await readFile(new URL(`../data/${file}`, import.meta.url)))])));
-catalogs.config = JSON.parse(await readFile(new URL(`../data/${manifest.config}`, import.meta.url)));
+    [name, JSON.parse(await readFile(new URL(`./fixtures/v0.8/${file}`, import.meta.url)))])));
+catalogs.config = JSON.parse(await readFile(new URL(`./fixtures/v0.8/${manifest.config}`, import.meta.url)));
 const fixture = id => structuredClone(pdfFixture(id || "fighter", catalogs));
 
 test("restoration is pure, repeatable and retains all four complete profiles", () => {

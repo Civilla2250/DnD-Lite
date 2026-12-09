@@ -15,6 +15,7 @@ export function installClassChoices(character, classData) {
 
     (classData.selectableAbilityPools ?? []).forEach(pool => {
         addChoice(character, {
+            ...pool,
             id: `class:${classData.id}:${pool.id}`,
             label: pool.label,
             type: "ability",
@@ -30,6 +31,7 @@ export function installClassChoices(character, classData) {
 
     (classData.spellChoicePools ?? []).forEach(pool => {
         addChoice(character, {
+            ...pool,
             id: `class:${classData.id}:${pool.id}`,
             label: pool.label,
             type: pool.kind ?? "spell",
@@ -44,7 +46,7 @@ export function installClassChoices(character, classData) {
         }, source);
     });
 
-    if (classData.skillChoiceCount > 0) {
+    if (classData.skillChoiceCount > 0 && !classData.skillsPending) {
         addChoice(character, {
             id: `class:${classData.id}:skills`,
             label: "Wybierz umiejętności klasy",
@@ -107,6 +109,10 @@ export function getChoiceOptions(choice, catalogs, character) {
     if (choice.spellKind) {
         candidates = candidates.filter(item => item.kind === choice.spellKind);
     }
+    if (choice.type === "skill_expertise") candidates = candidates.filter(item =>
+        character.skills?.some(skill => (typeof skill === "string" ? skill : skill.id) === item.id));
+    if (choice.allowedLevels) candidates = candidates.filter(item => choice.allowedLevels.includes(item.level));
+    if (choice.schools) candidates = candidates.filter(item => choice.schools.includes(item.school));
 
     candidates = candidates.filter(item =>
         [...(choice.requirements ?? []), ...(item.requirements ?? [])]
@@ -158,7 +164,7 @@ export function applyChoiceSelection(character, abilityDefinitions, choice, sele
             return;
         }
 
-        const collection = choice.optionsSource === "skills"
+        const collection = choice.type === "skill_expertise" ? (character.expertise ??= []) : choice.optionsSource === "skills"
             ? character.skills
             : choice.optionsSource === "spells"
                 ? character.spells

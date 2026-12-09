@@ -1,0 +1,5 @@
+[
+  {"id":"light","name":"Światełko","kind":"cantrip","level":0,"school":"przemiany","description":"Roboczy opis: tworzysz niewielkie, unoszące się źródło światła.","abilityType":"main_action","resourceCost":null,"statModifiers":[],"requirements":[],"mechanicsStatus":"robocza"},
+  {"id":"spark","name":"Iskra","kind":"cantrip","level":0,"school":"ewokacji","description":"Roboczy opis: wywołujesz mały, nieszkodliwy błysk energii.","abilityType":"main_action","resourceCost":null,"statModifiers":[],"requirements":[],"mechanicsStatus":"robocza"},
+  {"id":"arcane-shield","name":"Tarcza arcana","kind":"spell","level":1,"school":"abjuracji","description":"Roboczy opis zaklęcia ochronnego; działanie wymaga zatwierdzenia.","abilityType":"reaction","resourceCost":null,"statModifiers":[],"requirements":[],"mechanicsStatus":"robocza"}
+]

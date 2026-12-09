@@ -49,6 +49,14 @@ export function validateCompletion(character, catalogs, config = catalogs.config
     const issues = (config.steps ?? []).filter(step => step.renderer !== "summary")
         .flatMap(step => getStepIssues(character, catalogs, config, step)
             .map(message => ({stepId: step.id, label: step.label, message})));
+    const definitions = [character.class, ...Object.values(character.abilities ?? {}).flat()
+        .map(a => catalogs.abilities?.find(d => d.id === (typeof a === "string" ? a : a.id)))].filter(Boolean);
+    for (const definition of definitions) for (const message of definition.completionIssues ?? [])
+        issues.push({stepId: "class", label: "Ustalenia klasy", message});
+    for (const entry of character.spells ?? []) {
+        const spell = catalogs.spells?.find(s => s.id === (typeof entry === "string" ? entry : entry.id));
+        if (spell && contentStatus(spell) === "preview") issues.push({stepId: "abilities", label: "Magia", message: `${spell.name}: pełne reguły zaklęcia nie są jeszcze ustalone.`});
+    }
     if (character.class && (catalogs.attributes ?? []).every(a => Number.isFinite(character.attributes?.[a.id]))) {
         const calculated = calculateCharacterStats(character, {...catalogs, config});
         if ((config.requiredStats ?? ["maxHp", "armorClass", "initiative"]).some(key => !Number.isFinite(calculated.stats[key]))) {

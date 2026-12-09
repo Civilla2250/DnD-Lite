@@ -39,6 +39,7 @@ export function reconcileCharacter(saved, catalogs) {
     });
     model.abilities = {actions: [], bonusActions: [], reactions: [], passives: []};
     model.statModifiers = []; model.skills = []; model.spells = []; model.resources = [];
+    model.expertise = [];
     model.pendingChoices = []; model.choiceSelections = [];
     model.equipment = {setId: saved.equipment?.setId ?? null, items: []};
     const owners = [];
@@ -59,7 +60,7 @@ export function reconcileCharacter(saved, catalogs) {
         addAbilitySource(model, catalogs.abilities, type, ownerId, item.automaticAbilityIds ?? item.abilityIds ?? []);
         for (const id of item.skillIds ?? []) if (lookup("skills", id)) grantSourcedItem(model.skills, id, source, {proficient: true});
         for (const id of item.spellIds ?? []) if (lookup("spells", id)) grantSourcedItem(model.spells, id, source);
-        (item.statModifiers ?? []).forEach((m, index) => model.statModifiers.push({...clone(m), id: `${type}:${ownerId}:${item.id}:${index}`, sources: [source]}));
+        (item.statModifiers ?? []).forEach((m, index) => model.statModifiers.push({...clone(m), itemId: !includeItems ? item.id : undefined, id: `${type}:${ownerId}:${item.id}:${index}`, sources: [source]}));
         for (const resource of item.resourceGrants ?? []) grantSourcedItem(model.resources, resource.id, source, resource);
         for (const choice of item.pendingChoices ?? []) {
             const id = `${type}:${ownerId}:${choice.id}`;
@@ -97,18 +98,32 @@ export function reconcileCharacter(saved, catalogs) {
         else if (entry?.sources?.some(s => s.type === "legacy") && lookup(field, entry)) grantSourcedItem(model[field], idOf(entry), {type: "legacy", id: idOf(entry)}, {proficient: field === "skills"});
         else if (manual(entry) && !lookup(field, entry)) retainMissing(field, entry);
     }
-    const grantedPerks = new Set(), applied = new Map();
+    const grantedPerks = new Set(), grantedAbilities = new Set(), applied = new Map();
     // Monotone passes allow prerequisite choices and nested ability pools to be
     // restored independently of their order. Cycles cannot grant themselves.
     const limit = (catalogs.abilities?.length ?? 0) + (catalogs.perks?.length ?? 0) + previousChoices.size + 2;
     for (let pass = 0; pass < limit; pass++) {
         let changed = false;
+        // Selected specialization/pact/form definitions may grant dependent choices,
+        // resources and spells. Rebuild them from current catalogs, never snapshots.
+        for (const assignment of Object.values(model.abilities).flat()) {
+            const item = lookup("abilities", assignment);
+            if (!item || grantedAbilities.has(item.id)) continue;
+            if (item.abilityIds?.length || item.spellIds?.length || item.resourceGrants?.length || item.pendingChoices?.length)
+                grant({...item, statModifiers: []}, "ability");
+            grantedAbilities.add(item.id); changed = true;
+        }
         for (const perk of model.perks) {
             const current = lookup("perks", perk);
             if (!current || grantedPerks.has(perk.id) || selectionProblem(current, model)) continue;
             grant(current, "perk"); grantedPerks.add(perk.id); changed = true;
         }
         for (const choice of [...model.pendingChoices]) {
+            for (const [abilityId, count] of Object.entries(choice.countOverrides ?? {})) {
+                if (Object.values(model.abilities).flat().some(a => a.id === abilityId)) {
+                    choice.requiredCount = count; choice.maximumCount = count;
+                }
+            }
             const wanted = previousChoices.get(choice.id)?.selection ?? [];
             const available = new Set(getChoiceOptions(choice, catalogs, model).filter(i => contentStatus(i) !== "preview").map(i => i.id));
             const valid = [...new Set(wanted)].filter(id => available.has(id)).slice(0, choice.maximumCount ?? choice.requiredCount ?? 0);
