@@ -1,6 +1,400 @@
 [
-  {"id":"fighter-kit","name":"Zestaw Wojownika","classIds":["fighter"],"itemIds":["sword","leather-armor","shield"],"description":"Roboczy zestaw do testowania wyboru wyposażenia.","mechanicsStatus":"robocza"},
-  {"id":"wizard-kit","name":"Zestaw Czarodzieja","classIds":["wizard"],"itemIds":["staff","spellbook","leather-armor"],"description":"Roboczy zestaw do testowania klasy magicznej.","mechanicsStatus":"robocza"},
-  {"id":"bard-kit","name":"Zestaw Barda","classIds":["bard"],"itemIds":["sword","travel-pack"],"description":"Roboczy zestaw klasy hybrydowej.","mechanicsStatus":"robocza"},
-  {"id":"warlock-kit","name":"Zestaw Czarnoksiężnika","classIds":["warlock"],"itemIds":["staff","notebook"],"description":"Roboczy zestaw klasy z zasobem specjalnym.","mechanicsStatus":"robocza"}
+  {
+    "id": "fighter-kit",
+    "name": "Wojownik: miecz i tarcza",
+    "classIds": [
+      "fighter"
+    ],
+    "itemIds": [
+      "fighter-sword",
+      "fighter-heavy-armor",
+      "shield",
+      "fighter-travel-pack"
+    ],
+    "recommendedStyleIds": [
+      "style-szermierz",
+      "style-tarczownik"
+    ],
+    "defaultLoadout": {
+      "armorId": "fighter-heavy-armor",
+      "shieldId": "shield"
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
+    "description": "Zestaw startowy do testów. Pancerz i tarcza zostaną założone po wybraniu zestawu. Możesz je zdjąć w podsumowaniu."
+  },
+  {
+    "id": "wizard-kit",
+    "name": "Zestaw Czarodzieja",
+    "classIds": [
+      "wizard"
+    ],
+    "itemIds": [
+      "staff",
+      "spellbook",
+      "leather-armor"
+    ],
+    "description": "Roboczy zestaw do testowania klasy magicznej.",
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "bard-kit",
+    "name": "Zestaw Barda",
+    "classIds": [
+      "bard"
+    ],
+    "itemIds": [
+      "sword",
+      "travel-pack"
+    ],
+    "description": "Roboczy zestaw klasy hybrydowej.",
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "warlock-kit",
+    "name": "Zestaw Czarnoksiężnika",
+    "classIds": [
+      "warlock"
+    ],
+    "itemIds": [
+      "staff",
+      "notebook"
+    ],
+    "description": "Roboczy zestaw klasy z zasobem specjalnym.",
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "fighter-finesse-kit",
+    "name": "Wojownik: szermierka i tarcza",
+    "classIds": [
+      "fighter"
+    ],
+    "itemIds": [
+      "fighter-rapier",
+      "leather-armor",
+      "shield",
+      "fighter-travel-pack"
+    ],
+    "recommendedStyleIds": [
+      "style-szermierz",
+      "style-tarczownik"
+    ],
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": "shield"
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
+    "description": "Zestaw startowy do testów. Pancerz i tarcza zostaną założone po wybraniu zestawu. Możesz je zdjąć w podsumowaniu."
+  },
+  {
+    "id": "fighter-heavy-kit",
+    "name": "Wojownik: broń dwuręczna",
+    "classIds": [
+      "fighter"
+    ],
+    "itemIds": [
+      "fighter-greatsword",
+      "fighter-heavy-armor",
+      "fighter-travel-pack"
+    ],
+    "recommendedStyleIds": [
+      "style-mistrz-broni-ciezkiej"
+    ],
+    "defaultLoadout": {
+      "armorId": "fighter-heavy-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
+    "description": "Zestaw startowy do testów. Pancerz i tarcza zostaną założone po wybraniu zestawu. Możesz je zdjąć w podsumowaniu."
+  },
+  {
+    "id": "fighter-dual-kit",
+    "name": "Wojownik: dwie bronie",
+    "classIds": [
+      "fighter"
+    ],
+    "itemIds": [
+      "fighter-paired-blades",
+      "leather-armor",
+      "fighter-travel-pack"
+    ],
+    "recommendedStyleIds": [
+      "style-mistrz-dwoch-broni"
+    ],
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
+    "description": "Zestaw startowy do testów. Pancerz i tarcza zostaną założone po wybraniu zestawu. Możesz je zdjąć w podsumowaniu."
+  },
+  {
+    "id": "fighter-ranged-kit",
+    "name": "Wojownik: łuk",
+    "classIds": [
+      "fighter"
+    ],
+    "itemIds": [
+      "fighter-bow",
+      "leather-armor",
+      "fighter-travel-pack"
+    ],
+    "recommendedStyleIds": [
+      "style-strzelec"
+    ],
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
+    "description": "Zestaw startowy do testów. Pancerz i tarcza zostaną założone po wybraniu zestawu. Możesz je zdjąć w podsumowaniu."
+  },
+  {
+    "id": "fighter-unarmed-kit",
+    "name": "Wojownik: walka bez broni",
+    "classIds": [
+      "fighter"
+    ],
+    "itemIds": [
+      "fighter-heavy-armor",
+      "fighter-travel-pack"
+    ],
+    "recommendedStyleIds": [
+      "style-piesciarz"
+    ],
+    "defaultLoadout": {
+      "armorId": "fighter-heavy-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
+    "description": "Zestaw startowy do testów. Walka bez broni i tarczy; pancerz jest dozwolony. Pancerz i tarcza zostaną założone po wybraniu zestawu. Możesz je zdjąć w podsumowaniu."
+  },
+  {
+    "id": "rogue-finesse-kit",
+    "name": "Łotrzyk: rapier",
+    "classIds": [
+      "rogue"
+    ],
+    "itemIds": [
+      "rogue-rapier",
+      "leather-armor",
+      "thieves-tools",
+      "rogue-travel-pack"
+    ],
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Lekki pancerz, narzędzia złodziejskie, pakiet podróżny oraz rapier. Wybierz mistrzostwo osobno; posiadanie broni go nie przyznaje."
+  },
+  {
+    "id": "rogue-dual-kit",
+    "name": "Łotrzyk: dwie lekkie bronie",
+    "classIds": [
+      "rogue"
+    ],
+    "itemIds": [
+      "rogue-paired-blades",
+      "leather-armor",
+      "thieves-tools",
+      "rogue-travel-pack"
+    ],
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Lekki pancerz, narzędzia złodziejskie, pakiet podróżny oraz dwie lekkie bronie. Wybierz mistrzostwo osobno; posiadanie broni go nie przyznaje."
+  },
+  {
+    "id": "rogue-ranged-kit",
+    "name": "Łotrzyk: łuk",
+    "classIds": [
+      "rogue"
+    ],
+    "itemIds": [
+      "rogue-shortbow",
+      "leather-armor",
+      "thieves-tools",
+      "rogue-travel-pack"
+    ],
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Lekki pancerz, narzędzia złodziejskie, pakiet podróżny oraz łuk. Wybierz mistrzostwo osobno; posiadanie broni go nie przyznaje."
+  },
+  {
+    "id": "barbarian-heavy-kit",
+    "name": "Barbarzyńca: broń dwuręczna",
+    "classIds": [
+      "barbarian"
+    ],
+    "itemIds": [
+      "fighter-greatsword",
+      "fighter-travel-pack"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Zatwierdzony zestaw: broń dwuręczna i pakiet podróżny. Bez pancerza — działa Naturalna obrona. Mistrzostwo wybierz osobno."
+  },
+  {
+    "id": "barbarian-shield-kit",
+    "name": "Barbarzyńca: broń i tarcza",
+    "classIds": [
+      "barbarian"
+    ],
+    "itemIds": [
+      "fighter-sword",
+      "shield",
+      "fighter-travel-pack"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": "shield"
+    },
+    "creationStatus": "ready",
+    "description": "Zatwierdzony zestaw: broń i tarcza i pakiet podróżny. Bez pancerza — działa Naturalna obrona. Mistrzostwo wybierz osobno."
+  },
+  {
+    "id": "barbarian-dual-kit",
+    "name": "Barbarzyńca: dwie lekkie bronie",
+    "classIds": [
+      "barbarian"
+    ],
+    "itemIds": [
+      "fighter-paired-blades",
+      "fighter-travel-pack"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Zatwierdzony zestaw: dwie lekkie bronie i pakiet podróżny. Bez pancerza — działa Naturalna obrona. Mistrzostwo wybierz osobno."
+  },
+  {
+    "id": "monk-kit",
+    "name": "Mnich: wyposażenie podróżne",
+    "classIds": [
+      "monk"
+    ],
+    "itemIds": [
+      "monk-spear",
+      "monk-daggers",
+      "monk-explorer-pack",
+      "monk-gold-11"
+    ],
+    "includeProficientTool": true,
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Włócznia, 5 sztyletów, wybrane narzędzia lub instrument, pakiet odkrywcy i 11 sztuk złota. Bez pancerza i tarczy."
+  },
+  {
+    "id": "monk-gold-kit",
+    "name": "Mnich: 50 sztuk złota",
+    "classIds": [
+      "monk"
+    ],
+    "itemIds": [
+      "monk-gold-50"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Alternatywa: 50 sztuk złota zamiast klasowego sprzętu. Biegłość w narzędziach pozostaje, ale przedmiot nie jest przyznawany. Zakupy z MG; możesz walczyć bez broni."
+  },
+  {
+    "id": "ranger-kit",
+    "name": "Łowca: broń, pancerz i wyposażenie",
+    "classIds": [
+      "ranger"
+    ],
+    "itemIds": [
+      "studded-leather-armor",
+      "rogue-paired-blades",
+      "fighter-bow",
+      "ranger-arrows-quiver",
+      "druidic-focus",
+      "monk-explorer-pack",
+      "ranger-gold-7"
+    ],
+    "defaultLoadout": {
+      "armorId": "studded-leather-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
+    "description": "Ćwiekowana skórzana zbroja, krótki miecz i sejmitar, łuk, 20 strzał z kołczanem, jemioła, pakiet odkrywcy i 7 sztuk złota. Zachowano wcześniejsze parametry broni DnD-Lite (łuk: zasięg 24 m). Mistrzostwo wybierz osobno."
+  },
+  {
+    "id": "ranger-gold-kit",
+    "name": "Łowca: 150 sztuk złota",
+    "classIds": [
+      "ranger"
+    ],
+    "itemIds": [
+      "ranger-gold-150"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
+    "description": "Alternatywa: 150 sztuk złota zamiast klasowego sprzętu. Zakupy rozlicz z MG. Przed rzuceniem zaklęcia ze składnikami materialnymi zapewnij wymagane składniki lub ognisko."
+  },
+  {
+    "id": "paladin-kit",
+    "name": "Paladyn: pancerz, tarcza i broń",
+    "classIds": [
+      "paladin"
+    ],
+    "itemIds": [
+      "fighter-heavy-armor",
+      "shield",
+      "fighter-sword",
+      "paladin-javelins",
+      "holy-symbol",
+      "priest-pack",
+      "paladin-gold-9"
+    ],
+    "defaultLoadout": {
+      "armorId": "fighter-heavy-armor",
+      "shieldId": "shield"
+    },
+    "creationStatus": "ready",
+    "description": "Zestaw A według D&D 2024: kolczuga (istniejący ciężki pancerz KP 16), tarcza, miecz długi (istniejący miecz jednoręczny), 6 oszczepów, święty symbol, pakiet kapłana i 9 sztuk złota. Zachowano parametry sprzętu DnD-Lite."
+  },
+  {
+    "id": "paladin-gold-kit",
+    "name": "Paladyn: 150 sztuk złota",
+    "classIds": [
+      "paladin"
+    ],
+    "itemIds": [
+      "ranger-gold-150"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Zestaw B: 150 sztuk złota zamiast klasowego sprzętu. Zakupy ustal z MG. Sam wybór nie przyznaje broni, pancerza ani składników zaklęć."
+  }
 ]

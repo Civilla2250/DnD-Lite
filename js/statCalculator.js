@@ -1,3 +1,8 @@
+import {calculateAttacks} from './attacks.js';
+import {rageDetails} from './rage.js';
+import {monkDetails} from './monk.js';
+import {spellcastingDetails} from './spellcasting.js';
+
 function getAttributeModifier(score, formula) {
     if (!Number.isFinite(score)) {
         return null;
@@ -88,8 +93,11 @@ export function calculateCharacterStats(character, catalogs) {
         modifiers,
         "stats.armorClass"
     );
-    let armorClass = Number.isFinite(armorBase) && Number.isFinite(dexterityModifier)
-        ? armorBase + dexterityModifier
+    const armor = catalogs.equipment?.find(i => i.id === loadout.armorId);
+    const defenseDexterity = armor?.armorDexterityCap === 0 ? 0 :
+        Number.isFinite(armor?.armorDexterityCap) ? Math.min(dexterityModifier, armor.armorDexterityCap) : dexterityModifier;
+    let armorClass = Number.isFinite(armorBase) && Number.isFinite(defenseDexterity)
+        ? armorBase + defenseDexterity
         : null;
     if (!loadout.armorId) for (const ability of definitions) {
         const defense = ability.unarmoredDefense;
@@ -124,8 +132,9 @@ export function calculateCharacterStats(character, catalogs) {
 
     const proficiencyBonus = catalogs.config?.proficiencyBonus?.value;
     const skills = {};
+    const rage=rageDetails(character,catalogs);
     (catalogs.skills ?? []).forEach(skill => {
-        const attributeModifier = attributes[skill.attributeId]?.modifier;
+        const attributeModifier = attributes[rage.active&&character.playState?.rageUseStrength&&rage.skillIds.includes(skill.id)?'strength':skill.attributeId]?.modifier;
         if (!Number.isFinite(attributeModifier)) {
             skills[skill.id] = null;
             return;
@@ -164,6 +173,8 @@ export function calculateCharacterStats(character, catalogs) {
             a.formArmorMinimum.base + (attributes[a.formArmorMinimum.attributeId]?.modifier ?? 0));
     }
     if (form?.formStats?.speed != null) speed = form.formStats.speed;
+    const monk=monkDetails(character,catalogs);
+    if(monk.elementActive){if(Number.isFinite(armorClass))armorClass+=monk.element.elementEmpowerment.armorBonus??0;if(Number.isFinite(speed))speed+=monk.element.elementEmpowerment.speedBonus??0;}
     const savingThrows = Object.fromEntries((catalogs.attributes ?? []).map(a => [a.id,
         Number.isFinite(attributes[a.id]?.modifier) ? attributes[a.id].modifier +
             (character.class?.savingThrowProficiencies?.includes(a.id) ? proficiencyBonus ?? 0 : 0) : null]));
@@ -181,8 +192,14 @@ export function calculateCharacterStats(character, catalogs) {
             speed
         },
         skills,
+        rage,
+        monk,
+        spellcasting: spellcastingDetails(character,catalogs),
         resources,
-        savingThrows, forms, companions,
+        savingThrows, forms, companions, attacks: calculateAttacks(character,catalogs,attributes),
+        initiativeAdvantage: definitions.some(a=>a.initiativeAdvantage),
+        difficultyClasses: definitions.filter(a=>a.difficultyClass).map(a=>({name:a.name,label:a.difficultyClass.label??'trudność rozpoznania',
+            value:Number.isFinite(attributes[a.difficultyClass.attributeId]?.modifier)?a.difficultyClass.base+attributes[a.difficultyClass.attributeId].modifier+(a.difficultyClass.proficiency?proficiencyBonus??0:0):null})),
         status: "robocze"
     };
 }

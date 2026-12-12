@@ -2,6 +2,9 @@ import {createCharacter} from "./character.js";
 import {addAbilitySource, grantSourcedItem} from "./abilities.js";
 import {installClassChoices, getChoiceOptions, applyChoiceSelection, meetsRequirements} from "./choiceEngine.js";
 import {calculateCharacterStats} from "./statCalculator.js";
+import {reconcileRage} from './rage.js';
+import {reconcileMonk} from './monk.js';
+import {reconcileSpellcasting} from './spellcasting.js';
 
 const clone = value => structuredClone(value);
 const idOf = value => typeof value === "string" ? value : value?.id;
@@ -87,7 +90,7 @@ export function reconcileCharacter(saved, catalogs) {
         if (!item) { retainMissing("equipment", entry); continue; }
         const alreadyGranted = model.equipment.items.some(i => idOf(i) === item.id);
         grantSourcedItem(model.equipment.items, item.id, {type: "legacy", id: item.id});
-        if (!alreadyGranted) grant(item, "legacy");
+        if (!alreadyGranted) grant(item, "legacy", item.id, false);
     }
     for (const entry of (saved.resources ?? []).filter(manual)) grantSourcedItem(model.resources, entry.id, {type: "legacy", id: entry.id}, entry);
     for (const entry of (saved.statModifiers ?? []).filter(m => !m.abilityId && !m.sources?.length)) model.statModifiers.push(clone(entry));
@@ -137,6 +140,34 @@ export function reconcileCharacter(saved, catalogs) {
         }
         if (!changed) break;
     }
+    // Each extra independent grant of the same proficiency earns one replacement.
+    // Build these after normal grants so changing a background cannot silently
+    // discard a class choice. Replacement grants never generate further pools.
+    if (catalogs.config?.duplicateSkillPolicy === "replacement") {
+        const duplicates = model.skills.flatMap(skill => {
+            const sources = [...new Map((skill.sources ?? []).map(s =>
+                [`${s.type}:${s.id}:${s.choiceId ?? ''}`, s])).values()];
+            return sources.slice(1).map(source => ({skill, source}));
+        });
+        for (const {skill, source} of duplicates) {
+            const id = `replacement:${skill.id}:${source.type}:${source.id}:${source.choiceId ?? 'direct'}`;
+            const choice = {id, label: `Powtórzona biegłość: ${lookup('skills',skill)?.name ?? skill.id} — wybierz inną umiejętność`,
+                type: 'skill_proficiency', step: 'skills', optionsSource: 'skills',
+                replacesDuplicateSkill: true, requiredCount: 1, maximumCount: 1,
+                sources: [{type: source.type, id: source.id}], selection: []};
+            model.pendingChoices.push(choice);
+            const wanted = previousChoices.get(id)?.selection ?? [];
+            const allowed = new Set(getChoiceOptions(choice,catalogs,model).map(i=>i.id));
+            applyChoiceSelection(model,catalogs.abilities,{...choice,requiredCount:0},wanted.filter(i=>allowed.has(i)).slice(0,1),catalogs);
+        }
+    }
+    // Replacement proficiency is installed after normal pools. Revalidate expertise
+    // now as well, so it can legally refer to that proficiency after save/reload.
+    for (const choice of model.pendingChoices.filter(p=>p.type==='skill_expertise')) {
+        const wanted = previousChoices.get(choice.id)?.selection ?? [];
+        const allowed = new Set(getChoiceOptions(choice,catalogs,model).map(i=>i.id));
+        applyChoiceSelection(model,catalogs.abilities,{...choice,requiredCount:0},wanted.filter(i=>allowed.has(i)).slice(0,choice.maximumCount),catalogs);
+    }
     for (const choice of model.pendingChoices) {
         choice.selection = previousChoices.get(choice.id)?.selection ?? [];
         const allowed = new Set(getChoiceOptions(choice, catalogs, model).filter(i => contentStatus(i) !== "preview").map(i => i.id));
@@ -152,6 +183,23 @@ export function reconcileCharacter(saved, catalogs) {
     }
     if (model.recoveryChoices.some(c => c.selection?.length)) notices.push("Część dawnych wyborów nie dotyczy obecnego profilu. Zachowano je w zapisie na wypadek powrotu do wcześniejszych wyborów.");
     model.catalogNotices = [...new Set(notices)];
+    // A changed inventory cannot leave a phantom shield affecting defense.
+    if (model.loadout) for (const key of ['armorId','shieldId']) {
+        const id = model.loadout[key];
+        if (id && !model.equipment.items.some(i=>i.id===id)) {
+            model.loadout[key] = null;
+            model.catalogNotices.push('Poprzednio noszony pancerz lub tarcza nie jest już w wyposażeniu. Sprawdź podsumowanie.');
+        }
+    }
+    reconcileRage(model,catalogs);
+    if(set?.includeProficientTool&&owners.some(([item,type])=>item.id===set.id&&type==='equipment')){
+        for(const assignment of Object.values(model.abilities).flat()){
+            const toolId=lookup('abilities',assignment)?.proficientToolId;
+            if(toolId&&lookup('equipment',toolId))grantSourcedItem(model.equipment.items,toolId,{type:'equipment',id:set.id});
+        }
+    }
+    reconcileMonk(model,catalogs);
+    reconcileSpellcasting(model,catalogs);
     model.stats = calculateCharacterStats(model, catalogs).stats;
     return model;
 }

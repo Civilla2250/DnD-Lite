@@ -548,10 +548,11 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "rageHitDice": "1k4"
   },
   {
     "id": "barbarian-spec-nieugiety",
@@ -566,16 +567,17 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "rageTemporaryHp": 3
   },
   {
     "id": "barbarian-spec-zelota",
     "name": "Zelota",
     "description": "Zelota — Boska witalność — po każdym wykonanym ataku podczas Szału (także pudle) leczy wybranego innego sojusznika w promieniu 3 m o 1k4 HP. Bez dodatkowej akcji; bez samoleczenia i bez Boskiej więzi.",
-    "shortDescription": "Zelota — Boska witalność — po każdym wykonanym ataku podczas Szału (także pudle) leczy wybranego innego sojusznika w promieniu 3 m o 1k4 HP. Bez dodatkowej akcj…",
+    "shortDescription": "Zelota — Boska witalność — po każdym wykonanym ataku podczas Szału (także pudle) leczy wybranego innego sojusznika w promieniu 3 m o 1k4 HP. Bez dodatkowej akcji; bez samoleczenia i bez Boskiej więzi.",
     "type": "passive",
     "source": [
       {
@@ -584,7 +586,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
     "role": "specialization"
@@ -602,16 +604,16 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
     "role": "specialization"
   },
   {
     "id": "fighter-spec-obronca",
     "name": "Obrońca",
-    "description": "Obrońca — raz we własnej turze po trafieniu wręcz: cel ma utrudnienie do ataków przeciw innym stworzeniom do początku następnej tury wojownika. Nie wymusza wyboru celu. Bez akcji i limitu.",
-    "shortDescription": "Obrońca — raz we własnej turze po trafieniu wręcz: cel ma utrudnienie do ataków przeciw innym stworzeniom do początku następnej tury wojownika. Nie wymusza wybo…",
+    "description": "Raz we własnej turze po trafieniu wręcz: cel ma utrudnienie do ataków przeciw innym stworzeniom do początku twojej następnej tury. Nie wymusza wyboru celu. Bez dodatkowej akcji i bez zużywania zasobu; ograniczenie raz na własną turę nadal obowiązuje.",
+    "shortDescription": "Raz we własnej turze po trafieniu wręcz: cel ma utrudnienie do ataków przeciw innym stworzeniom do początku twojej następnej tury. Nie wymusza wyboru celu. Bez dodatkowej akcji i bez zużywania zasobu; ograniczenie raz na własną turę nadal obowiązuje.",
     "type": "passive",
     "source": [
       {
@@ -620,16 +622,16 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
     "role": "specialization"
   },
   {
     "id": "fighter-spec-magiczny-rycerz",
     "name": "Magiczny rycerz",
-    "description": "Magiczny rycerz — 3 punkty energii; krótki odpoczynek +1, długi całość. Każda zdolność kosztuje 1 punkt: Magiczne ostrze +1k6 ognia/zimna/błyskawic po trafieniu; Magiczna fala zamiast zwykłego ataku, do 9 m, 2k6 mocy po trafieniu (roboczo zwykła premia ataku); Odpychający cios po trafieniu odpycha do 3 m, cel najwyżej o kategorię większy. Ostrze i cios bez dodatkowej akcji.",
-    "shortDescription": "Magiczny rycerz — 3 punkty energii; krótki odpoczynek +1, długi całość. Każda zdolność kosztuje 1 punkt: Magiczne ostrze +1k6 ognia/zimna/błyskawic po trafieniu…",
+    "description": "Masz 3 punkty energii. Krótki odpoczynek przywraca 1, długi całość. Znasz Magiczne ostrze, Magiczną falę i Odpychający cios; każde użycie kosztuje 1 punkt. Ostrze i cios można połączyć po jednym trafieniu bronią wręcz za 2 punkty, każdy najwyżej raz na to trafienie. Nie łączą się z Magiczną falą. Nie wybierasz zaklęć.",
+    "shortDescription": "Masz 3 punkty energii. Krótki odpoczynek przywraca 1, długi całość. Znasz Magiczne ostrze, Magiczną falę i Odpychający cios; każde użycie kosztuje 1 punkt. Ostrze i cios można połączyć po jednym trafieniu bronią wręcz za 2 punkty, każdy najwyżej raz na to trafienie. Nie łączą się z Magiczną falą. Nie wybierasz zaklęć.",
     "type": "passive",
     "source": [
       {
@@ -638,8 +640,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -651,6 +653,11 @@
         "shortRestRecovery": 1,
         "status": "robocza — raport 0.3"
       }
+    ],
+    "abilityIds": [
+      "fighter-magic-blade",
+      "fighter-magic-wave",
+      "fighter-pushing-strike"
     ]
   },
   {
@@ -669,12 +676,18 @@
     "creationStatus": "playtest",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "conditionalDamage": {
+      "kind": "precision",
+      "dice": "3k6",
+      "count": 3
+    },
+    "initiativeAdvantage": true
   },
   {
     "id": "rogue-spec-zlodziej",
     "name": "Złodziej",
-    "description": "Złodziej — Szybkie dłonie: użycie przedmiotu/narzędzi złodziejskich/Zwinnych dłoni jako akcja dodatkowa, jeśli normalnie wymaga akcji. Parkour: +3 m ruchu, wspinaczka z normalną prędkością, skoki na ZRĘ zamiast SIŁ, niemagiczny trudny teren nie spowalnia.",
+    "description": "Otrzymujesz Szybkie dłonie i Parkour. Korzystasz nadal z jednej akcji dodatkowej w turze: wybierz między Szybkimi dłońmi, Sprytną akcją, Stabilnym celowaniem i atakiem drugą bronią.",
     "shortDescription": "Złodziej — Szybkie dłonie: użycie przedmiotu/narzędzi złodziejskich/Zwinnych dłoni jako akcja dodatkowa, jeśli normalnie wymaga akcji. Parkour: +3 m ruchu, wspi…",
     "type": "passive",
     "source": [
@@ -683,22 +696,20 @@
         "id": "rogue"
       }
     ],
-    "statModifiers": [
-      {
-        "target": "stats.speed",
-        "operation": "add",
-        "value": 3
-      }
-    ],
+    "statModifiers": [],
     "creationStatus": "playtest",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "abilityIds": [
+      "rogue-fast-hands",
+      "rogue-parkour"
+    ]
   },
   {
     "id": "rogue-spec-iluzjonista",
     "name": "Iluzjonista",
-    "description": "Iluzjonista — Magiczna dłoń: niewidzialna, do 9 m, przenosi do 5 kg, prosta manipulacja i testy Zwinnych dłoni; akcja dodatkowa bez limitu. Pomniejsza iluzja: obraz przedmiotu (nieruchomy) lub dźwięk do 9 m, maks. sześcian 1,5 m, 1 minuta, jedna naraz, akcja bez limitu. Iluzoryczny sobowtór: reakcja przed rzutem ataku przeciw postaci, nakłada utrudnienie; 3 użycia na długi odpoczynek.",
+    "description": "Znasz Magiczną dłoń, Pomniejszą iluzję i Iluzorycznego sobowtóra. Nie wybierasz dodatkowych zaklęć. Sobowtór ma wspólny licznik 3 użyć; zasady odnawiania pozostają jako baza, licznik możesz ustawiać ręcznie.",
     "shortDescription": "Iluzjonista — Magiczna dłoń: niewidzialna, do 9 m, przenosi do 5 kg, prosta manipulacja i testy Zwinnych dłoni; akcja dodatkowa bez limitu. Pomniejsza iluzja: o…",
     "type": "passive",
     "source": [
@@ -721,6 +732,11 @@
         "shortRestRecovery": 0,
         "status": "robocza — raport 0.3"
       }
+    ],
+    "abilityIds": [
+      "rogue-mage-hand",
+      "rogue-minor-illusion",
+      "rogue-illusory-double"
     ]
   },
   {
@@ -790,7 +806,7 @@
   {
     "id": "ranger-spec-wladca-bestii",
     "name": "Władca bestii",
-    "description": "Specjalizacja: Władca bestii Wybiera jednego towarzysza spośród czterech szablonów; wygląd gatunkowy dowolny w granicach archetypu. Towarzysz działa w turze łowcy; polecenie wykonania akcji kosztuje akcję dodatkową. Poza walką polecenia swobodne, jeśli zwierzę może je zrozumieć i wykonać. Archetyp HP / KP Atak / obrażenia Ruch Drapieżnik (np. wilk) 18 / 13 +4 / 1k6+2 12 m Obrońca (np. niedźwiedź) 24 / 14 +4 / 1k4+2 9 m Zwiadowca (np. kruk) 10 / 12 +4 / 1k4+1 15 m lotu Spryciarz (np. fretka) 12 / 13 +4 / 1k4+1 12 m",
+    "description": "Specjalizacja: Władca bestii Wybiera jednego towarzysza spośród czterech szablonów; wygląd gatunkowy dowolny w granicach archetypu. Towarzysz działa w turze łowcy; polecenie wykonania akcji kosztuje akcję dodatkową. Poza walką polecenia swobodne, jeśli zwierzę może je zrozumieć i wykonać. Archetyp HP / KP Atak / obrażenia Ruch Drapieżnik (np. wilk) 18 / 13 +4 / 1k6+2 12 m Obrońca (np. niedźwiedź) 24 / 14 +4 / 1k4+2 9 m Zwiadowca (np. kruk) 10 / 12 +4 / 1k4+1 15 m lotu Spryciarz (np. fretka) 12 / 13 +4 / 1k4+1 12 m Nieukończona specjalizacja: brak pełnych zasad działania, obron i odzyskania towarzysza. Dostępny tylko roboczy PDF.",
     "shortDescription": "Specjalizacja: Władca bestii Wybiera jednego towarzysza spośród czterech szablonów; wygląd gatunkowy dowolny w granicach archetypu. Towarzysz działa w turze łow…",
     "type": "passive",
     "source": [
@@ -820,13 +836,16 @@
         "type": "ability",
         "step": "abilities"
       }
+    ],
+    "completionIssues": [
+      "Władca bestii: do zatwierdzenia pozostają unikalne zdolności czterech archetypów, rzuty obronne, zachowanie bez polecenia, leczenie, utrata i odzyskanie towarzysza."
     ]
   },
   {
     "id": "ranger-spec-lowca-potworow",
     "name": "Łowca potworów",
-    "description": "Łowca potworów Wiedza o potworach — po oznaczeniu przeciwnika Znakiem łowcy poznajesz jego odporności, niewrażliwości i podatności na obrażenia. Zabójcze polowanie — Znak łowcy zadaje dodatkowe 1k8 zamiast 1k6. Doświadczony myśliwy — przewaga w testach identyfikowania stworzeń, ich zwyczajów, śladów i naturalnego środowiska. Nie wprowadza dodatkowego zasobu. Specjalizacja nastawiona na wiedzę i silne pojedyncze cele.",
-    "shortDescription": "Łowca potworów Wiedza o potworach — po oznaczeniu przeciwnika Znakiem łowcy poznajesz jego odporności, niewrażliwości i podatności na obrażenia. Zabójcze polowa…",
+    "description": "Wiedza o potworach: gdy oznaczysz cel Znakiem łowcy, poznajesz jego odporności, niewrażliwości i podatności na obrażenia — informacje podaje MG. Zabójcze polowanie: każde Twoje trafienie oznaczonego celu rzutem ataku dodaje 1k8 obrażeń od mocy zamiast 1k6 (nie obie kości). Doświadczony myśliwy: przewaga w testach identyfikowania stworzeń, ich zwyczajów, śladów i naturalnego środowiska. Nie wymaga dodatkowego zasobu. To zatwierdzona specjalizacja DnD-Lite, nie zamiana na podręcznikowego Łowcę.",
+    "shortDescription": "Wiedza o potworach: gdy oznaczysz cel Znakiem łowcy, poznajesz jego odporności, niewrażliwości i podatności na obrażenia — informacje podaje MG. Zabójcze polowanie: każde Twoje trafienie oznaczonego celu rzutem ataku dodaje 1k8 obrażeń od mocy zamiast 1k6 (nie obie kości). Doświadczony myśliwy: przewaga w testach identyfikowania stworzeń, ich zwyczajów, śladów i naturalnego środowiska. Nie wymaga dodatkowego zasobu. To zatwierdzona specjalizacja DnD-Lite, nie zamiana na podręcznikowego Łowcę.",
     "type": "passive",
     "source": [
       {
@@ -835,10 +854,12 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "huntersMarkDice": "1k8",
+    "completionIssues": []
   },
   {
     "id": "ranger-spec-traper",
@@ -866,7 +887,16 @@
         "shortRestRecovery": 0,
         "status": "robocza — raport 0.3"
       }
-    ]
+    ],
+    "completionIssues": [
+      "Traper: do zatwierdzenia pozostają zasięg umieszczania, czas i obszar alarmu, czas trudnego terenu oraz aktywacja, zauważanie i neutralizacja efektów."
+    ],
+    "difficultyClass": {
+      "base": 8,
+      "attributeId": "wisdom",
+      "proficiency": true,
+      "label": "trudność pułapek"
+    }
   },
   {
     "id": "paladin-spec-swiety-straznik",
@@ -882,11 +912,11 @@
     ],
     "statModifiers": [],
     "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "mechanicsStatus": "Koncepcja — propozycja w docs/PALADYN-0.9.6.md, nieaktywna",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "completionIssues": [
-      "Specjalizacja Święty strażnik: efekty, koszty i wartości pozostają otwarte."
+      "Przysięga Święty strażnik: działanie zdolności i zaklęcia przysięgi do zatwierdzenia. Podstawy działają; eksport wyłącznie roboczy."
     ],
     "agreementStatus": "concept"
   },
@@ -904,11 +934,11 @@
     ],
     "statModifiers": [],
     "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "mechanicsStatus": "Koncepcja — propozycja w docs/PALADYN-0.9.6.md, nieaktywna",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "completionIssues": [
-      "Specjalizacja Mściciel: efekty, koszty i wartości pozostają otwarte."
+      "Przysięga Mściciel: działanie zdolności i zaklęcia przysięgi do zatwierdzenia. Podstawy działają; eksport wyłącznie roboczy."
     ],
     "agreementStatus": "concept"
   },
@@ -926,11 +956,11 @@
     ],
     "statModifiers": [],
     "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "mechanicsStatus": "Koncepcja — propozycja w docs/PALADYN-0.9.6.md, nieaktywna",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "completionIssues": [
-      "Specjalizacja Upadły paladyn: efekty, koszty i wartości pozostają otwarte."
+      "Przysięga Upadły paladyn: działanie zdolności i zaklęcia przysięgi do zatwierdzenia. Podstawy działają; eksport wyłącznie roboczy."
     ],
     "agreementStatus": "concept"
   },
@@ -1007,8 +1037,8 @@
   {
     "id": "monk-spec-mistrz-piesci",
     "name": "Mistrz pięści",
-    "description": "Mistrz pięści — ofensywa i kontrola Mistrzowska kombinacja — jeśli podczas własnej tury trafisz ten sam cel co najmniej dwoma atakami bez broni, drugie trafienie zadaje +1k4 obrażeń; maks. raz na turę. Doskonała technika — raz na dany Grad ciosów po trafieniu, bez dodatkowego Ki, wybierz: Powalony (nieudany rzut obronny ZRĘ), odepchnięcie do 3 m (nieudany rzut SIŁ) albo brak ataków okazyjnych celu do początku kolejnej tury mnicha.",
-    "shortDescription": "Mistrz pięści — ofensywa i kontrola Mistrzowska kombinacja — jeśli podczas własnej tury trafisz ten sam cel co najmniej dwoma atakami bez broni, drugie trafieni…",
+    "description": "Mistrz pięści — ofensywa i kontrola Mistrzowska kombinacja — jeśli podczas własnej tury trafisz ten sam cel co najmniej dwoma atakami bez broni, drugie trafienie zadaje +1k4 obrażeń; maks. raz na turę. Doskonała technika — raz na dany Grad ciosów po trafieniu, bez dodatkowego Ki, wybierz: Powalony (nieudany rzut obronny ZRĘ), odepchnięcie do 3 m (nieudany rzut SIŁ) albo brak ataków okazyjnych celu do początku kolejnej tury mnicha. Trudność obrony technik: 8 + biegłość + Mądrość. Stan Powalony trwa do wstania: koszt połowy prędkości, niemożliwe przy prędkości 0.",
+    "shortDescription": "Mistrz pięści — ofensywa i kontrola Mistrzowska kombinacja — jeśli podczas własnej tury trafisz ten sam cel co najmniej dwoma atakami bez broni, drugie trafienie zadaje +1k4 obrażeń; maks. raz na turę. Doskonała technika — raz na dany Grad ciosów po trafieniu, bez dodatkowego Ki, wybierz: Powalony (nieudany rzut obronny ZRĘ), odepchnięcie do 3 m (nieudany rzut SIŁ) albo brak ataków okazyjnych celu do początku kolejnej tury mnicha. Trudność obrony technik: 8 + biegłość + Mądrość. Stan Powalony trwa do wstania: koszt połowy prędkości, niemożliwe przy prędkości 0.",
     "type": "passive",
     "source": [
       {
@@ -1017,16 +1047,17 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "monkCombinationDice": "1k4"
   },
   {
     "id": "monk-spec-mistrz-rownowagi",
     "name": "Mistrz równowagi",
     "description": "Mistrz równowagi — mobilne leczenie Przepływ energii — akcja i 1 Ki, dotyk: leczy 1k6 + mod. MĄD HP. Może zastąpić jeden atak Gradu ciosów tym leczeniem bez dodatkowego kosztu Ki. Harmonia — akcja, dotyk, raz na długi odpoczynek: usuwa Zatrucie, Przerażenie lub Zauroczenie (jeden wybrany stan).",
-    "shortDescription": "Mistrz równowagi — mobilne leczenie Przepływ energii — akcja i 1 Ki, dotyk: leczy 1k6 + mod. MĄD HP. Może zastąpić jeden atak Gradu ciosów tym leczeniem bez dod…",
+    "shortDescription": "Mistrz równowagi — mobilne leczenie Przepływ energii — akcja i 1 Ki, dotyk: leczy 1k6 + mod. MĄD HP. Może zastąpić jeden atak Gradu ciosów tym leczeniem bez dodatkowego kosztu Ki. Harmonia — akcja, dotyk, raz na długi odpoczynek: usuwa Zatrucie, Przerażenie lub Zauroczenie (jeden wybrany stan).",
     "type": "passive",
     "source": [
       {
@@ -1035,7 +1066,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
@@ -1048,13 +1079,17 @@
         "shortRestRecovery": 0,
         "status": "robocza — raport 0.3"
       }
+    ],
+    "abilityIds": [
+      "monk-przeplyw-energii",
+      "monk-harmonia"
     ]
   },
   {
     "id": "monk-spec-mistrz-zywiolow",
     "name": "Mistrz żywiołów",
     "description": "Mistrz żywiołów — wybierz 1 z 4 żywiołów Wzmocnienie żywiołem — 1 Ki, akcja dodatkowa, 1 minuta: zasięg ataków bez broni 4,5 m, możliwość zmiany typu obrażeń i efekt zależny od wybranego żywiołu. Żywioł Typ obrażeń Efekt wzmocnienia Ogień Ogień +1k4 obrażeń po trafieniu, raz na turę. Woda Zimno Raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha. Ziemia Obuchowe +1 KP podczas wzmocnienia. Powietrze Grzmot +3 m prędkości podczas wzmocnienia. Więź z żywiołem — bez Ki, drobne, niebojowe manipulacje wybranym żywiołem (np. światło świecy, niewielka ilość wody, luźna ziemia, lekki podmuch). Nie zadaje obrażeń ani nie zastępuje pełnych zaklęć. MG rozstrzyga nietypowe zastosowania.",
-    "shortDescription": "Mistrz żywiołów — wybierz 1 z 4 żywiołów Wzmocnienie żywiołem — 1 Ki, akcja dodatkowa, 1 minuta: zasięg ataków bez broni 4,5 m, możliwość zmiany typu obrażeń i …",
+    "shortDescription": "Mistrz żywiołów — wybierz 1 z 4 żywiołów Wzmocnienie żywiołem — 1 Ki, akcja dodatkowa, 1 minuta: zasięg ataków bez broni 4,5 m, możliwość zmiany typu obrażeń i efekt zależny od wybranego żywiołu. Żywioł Typ obrażeń Efekt wzmocnienia Ogień Ogień +1k4 obrażeń po trafieniu, raz na turę. Woda Zimno Raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha. Ziemia Obuchowe +1 KP podczas wzmocnienia. Powietrze Grzmot +3 m prędkości podczas wzmocnienia. Więź z żywiołem — bez Ki, drobne, niebojowe manipulacje wybranym żywiołem (np. światło świecy, niewielka ilość wody, luźna ziemia, lekki podmuch). Nie zadaje obrażeń ani nie zastępuje pełnych zaklęć. MG rozstrzyga nietypowe zastosowania.",
     "type": "passive",
     "source": [
       {
@@ -1063,7 +1098,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
@@ -1083,6 +1118,9 @@
         "type": "ability",
         "step": "abilities"
       }
+    ],
+    "abilityIds": [
+      "monk-wzmocnienie-zywiolem"
     ]
   },
   {
@@ -1754,8 +1792,8 @@
   {
     "id": "barbarian-szal",
     "name": "Szał",
-    "description": "Szał — 3 użycia; akcja dodatkowa; maks. 10 min. +2 obrażenia przy atakach wykorzystujących SIŁ; odporność na obuchowe, kłute i cięte; przewaga w testach i rzutach obronnych na SIŁ. Krótki odpoczynek +1 użycie, długi odnawia całość.",
-    "shortDescription": "Szał — 3 użycia; akcja dodatkowa; maks. 10 min. +2 obrażenia przy atakach wykorzystujących SIŁ; odporność na obuchowe, kłute i cięte; przewaga w testach i rzuta…",
+    "description": "Szał — 3 użycia; akcja dodatkowa; maks. 10 min. +2 obrażenia przy atakach wykorzystujących SIŁ; odporność na obuchowe, kłute i cięte; przewaga w testach i rzutach obronnych na SIŁ. Krótki odpoczynek +1 użycie, długi odnawia całość. Możesz rozpocząć go także poza walką, podczas swobodnej eksploracji (free roam). Czas w świecie gry prowadzi MG — maksymalnie 10 minut. Nie jest to 10 minut czasu spędzonego na stronie.",
+    "shortDescription": "Szał — 3 użycia; akcja dodatkowa; maks. 10 min. +2 obrażenia przy atakach wykorzystujących SIŁ; odporność na obuchowe, kłute i cięte; przewaga w testach i rzutach obronnych na SIŁ. Krótki odpoczynek +1 użycie, długi odnawia całość. Możesz rozpocząć go także poza walką, podczas swobodnej eksploracji (free roam). Czas w świecie gry prowadzi MG — maksymalnie 10 minut. Nie jest to 10 minut czasu spędzonego na stronie.",
     "type": "bonus_action",
     "source": [
       {
@@ -1764,20 +1802,24 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
       "amount": 1,
       "resourceId": "rage"
     },
-    "uses": 3
+    "uses": 3,
+    "rageRule": {
+      "resourceId": "rage",
+      "damageBonus": 2
+    }
   },
   {
     "id": "barbarian-podtrzymanie-szalu",
     "name": "Podtrzymanie Szału",
-    "description": "Podtrzymanie Szału — kończy się, jeśli do końca własnej tury nie wykonano ataku (trafienie nie jest wymagane). Kończy się też przy utracie zdolności do działania lub założeniu ciężkiego pancerza. To ostatnia zatwierdzona zmiana, zastępująca automatyczne podtrzymanie.",
-    "shortDescription": "Podtrzymanie Szału — kończy się, jeśli do końca własnej tury nie wykonano ataku (trafienie nie jest wymagane). Kończy się też przy utracie zdolności do działani…",
+    "description": "Podtrzymanie Szału — kończy się, jeśli do końca własnej tury nie wykonano ataku (trafienie nie jest wymagane). Kończy się też przy utracie zdolności do działania lub założeniu ciężkiego pancerza. To ostatnia zatwierdzona zmiana, zastępująca automatyczne podtrzymanie. Poza kolejnością tur upływ czasu prowadzi MG; limit wynosi 10 minut. Po wejściu w kolejność tur obowiązuje warunek ataku. Efekty specjalizacji wymagają rzeczywistego starcia, nie atakowania przypadkowych przedmiotów.",
+    "shortDescription": "Podtrzymanie Szału — kończy się, jeśli do końca własnej tury nie wykonano ataku (trafienie nie jest wymagane). Kończy się też przy utracie zdolności do działania lub założeniu ciężkiego pancerza. To ostatnia zatwierdzona zmiana, zastępująca automatyczne podtrzymanie. Poza kolejnością tur upływ czasu prowadzi MG; limit wynosi 10 minut. Po wejściu w kolejność tur obowiązuje warunek ataku. Efekty specjalizacji wymagają rzeczywistego starcia, nie atakowania przypadkowych przedmiotów.",
     "type": "passive",
     "source": [
       {
@@ -1786,7 +1828,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3"
   },
@@ -1803,7 +1845,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
     "unarmoredDefense": {
@@ -1818,7 +1860,7 @@
     "id": "barbarian-lekkomyslny-atak",
     "name": "Lekkomyślny atak",
     "description": "Lekkomyślny atak — decyzja przy pierwszym ataku w turze; przewaga ataków wykorzystujących SIŁ, lecz ataki przeciw bohaterowi również mają przewagę; do początku następnej tury.",
-    "shortDescription": "Lekkomyślny atak — decyzja przy pierwszym ataku w turze; przewaga ataków wykorzystujących SIŁ, lecz ataki przeciw bohaterowi również mają przewagę; do początku …",
+    "shortDescription": "Lekkomyślny atak — decyzja przy pierwszym ataku w turze; przewaga ataków wykorzystujących SIŁ, lecz ataki przeciw bohaterowi również mają przewagę; do początku następnej tury.",
     "type": "passive",
     "source": [
       {
@@ -1827,7 +1869,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3"
   },
@@ -1844,7 +1886,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3"
   },
@@ -1861,9 +1903,16 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
-    "rulesVersion": "classes-0.3"
+    "rulesVersion": "classes-0.3",
+    "rageSkillIds": [
+      "acrobatics",
+      "intimidation",
+      "perception",
+      "stealth",
+      "survival"
+    ]
   },
   {
     "id": "fighter-drugi-oddech",
@@ -1878,8 +1927,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
       "amount": 1,
@@ -1900,8 +1949,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
       "amount": 1,
@@ -1912,8 +1961,8 @@
   {
     "id": "fighter-taktyczny-umysl",
     "name": "Taktyczny umysł",
-    "description": "Taktyczny umysł — po nieudanym teście atrybutu zużyj Drugi oddech, dodaj 1k10; jeśli nadal nieudany, użycie nie przepada.",
-    "shortDescription": "Taktyczny umysł — po nieudanym teście atrybutu zużyj Drugi oddech, dodaj 1k10; jeśli nadal nieudany, użycie nie przepada.",
+    "description": "Po nieudanym teście atrybutu (także umiejętności) możesz dodać 1k10, jeśli masz co najmniej 1 użycie Drugiego oddechu. Zużyj je tylko wtedy, gdy premia zmieni porażkę w sukces. Nie leczy zdrowia i nie działa na rzuty ataku ani obronne.",
+    "shortDescription": "Po nieudanym teście atrybutu (także umiejętności) możesz dodać 1k10, jeśli masz co najmniej 1 użycie Drugiego oddechu. Zużyj je tylko wtedy, gdy premia zmieni porażkę w sukces. Nie leczy zdrowia i nie działa na rzuty ataku ani obronne.",
     "type": "passive",
     "source": [
       {
@@ -1922,8 +1971,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -1946,8 +1995,8 @@
   {
     "id": "rogue-precyzyjny-atak",
     "name": "Precyzyjny atak",
-    "description": "Precyzyjny atak — raz na turę +2k6 po trafieniu bronią finezyjną/dystansową, gdy masz przewagę lub zdolny do działania sojusznik jest do 1,5 m od celu i nie masz utrudnienia. Nie wymaga ukrycia.",
-    "shortDescription": "Precyzyjny atak — raz na turę +2k6 po trafieniu bronią finezyjną/dystansową, gdy masz przewagę lub zdolny do działania sojusznik jest do 1,5 m od celu i nie mas…",
+    "description": "Raz na turę dodaj 2k6 obrażeń (Skrytobójca: 3k6 zamiast 2k6) po trafieniu bronią finezyjną albo dystansową. Wymaga przewagi lub zdolnego do działania sojusznika do 1,5 m od celu; nie możesz mieć utrudnienia. Nie wymaga ukrycia. Nie dodawaj ponownie do ataku drugą bronią w tej samej turze. Obrażenia mają typ użytej broni.",
+    "shortDescription": "Warunkowo +2k6 raz na turę; Skrytobójca +3k6 zamiast +2k6. Nie jest stałą premią każdego trafienia.",
     "type": "passive",
     "source": [
       {
@@ -1958,7 +2007,12 @@
     "statModifiers": [],
     "creationStatus": "playtest",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
-    "rulesVersion": "classes-0.3"
+    "rulesVersion": "classes-0.3",
+    "conditionalDamage": {
+      "kind": "precision",
+      "dice": "2k6",
+      "count": 2
+    }
   },
   {
     "id": "rogue-sprytna-akcja",
@@ -2071,8 +2125,8 @@
   {
     "id": "ranger-znak-lowcy",
     "name": "Znak łowcy",
-    "description": "Znak łowcy — akcja dodatkowa, zasięg 27 m, do 1 h, koncentracja. Każde trafienie oznaczonego celu +1k6 obrażeń od mocy; przewaga w Percepcji i Sztuce przetrwania przy jego szukaniu. Po pokonaniu celu przeniesienie znaku akcją dodatkową. 2 darmowe użycia na długi odpoczynek; kolejne z komórek zaklęć.",
-    "shortDescription": "Znak łowcy — akcja dodatkowa, zasięg 27 m, do 1 h, koncentracja. Każde trafienie oznaczonego celu +1k6 obrażeń od mocy; przewaga w Percepcji i Sztuce przetrwani…",
+    "description": "Znak łowcy otrzymujesz poza limitem 4 zaklęć. Akcja dodatkowa, widoczny cel do 27 m, koncentracja do 1 godziny. Każde Twoje trafienie oznaczonego celu rzutem ataku dodaje 1k6 obrażeń od mocy. Masz przewagę w testach Mądrości (Percepcja lub Sztuka przetrwania), aby go odnaleźć. Gdy cel spadnie do 0 HP przed końcem zaklęcia, możesz przenieść znak na nowy cel akcją dodatkową w późniejszej turze, bez kolejnego kosztu. Masz 2 rzucenia bez komórki; pozostałe kosztują 1 komórkę. Nie sumuj obu kosztów.",
+    "shortDescription": "Znak łowcy otrzymujesz poza limitem 4 zaklęć. Akcja dodatkowa, widoczny cel do 27 m, koncentracja do 1 godziny. Każde Twoje trafienie oznaczonego celu rzutem ataku dodaje 1k6 obrażeń od mocy. Masz przewagę w testach Mądrości (Percepcja lub Sztuka przetrwania), aby go odnaleźć. Gdy cel spadnie do 0 HP przed końcem zaklęcia, możesz przenieść znak na nowy cel akcją dodatkową w późniejszej turze, bez kolejnego kosztu. Masz 2 rzucenia bez komórki; pozostałe kosztują 1 komórkę. Nie sumuj obu kosztów.",
     "type": "bonus_action",
     "source": [
       {
@@ -2081,15 +2135,23 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
-    "rulesVersion": "classes-0.3"
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
+    "rulesVersion": "classes-0.3",
+    "spellIds": [
+      "hunters-mark"
+    ],
+    "huntersMark": {
+      "spellId": "hunters-mark",
+      "dice": "1k6",
+      "freeResourceId": "hunters-mark-free"
+    }
   },
   {
     "id": "ranger-doswiadczony-podroznik",
     "name": "Doświadczony podróżnik",
-    "description": "Doświadczony podróżnik — 1 ekspertyza w posiadanej biegłości. Języki do wspólnego modułu.",
-    "shortDescription": "Doświadczony podróżnik — 1 ekspertyza w posiadanej biegłości. Języki do wspólnego modułu.",
+    "description": "Wybierz 1 ekspertyzę w posiadanej biegłości: dodajesz podwójną premię z biegłości zamiast pojedynczej. Poznajesz też 2 dodatkowe języki. Wybierz języki, których postać jeszcze nie zna.",
+    "shortDescription": "Wybierz 1 ekspertyzę w posiadanej biegłości: dodajesz podwójną premię z biegłości zamiast pojedynczej. Poznajesz też 2 dodatkowe języki. Wybierz języki, których postać jeszcze nie zna.",
     "type": "passive",
     "source": [
       {
@@ -2098,15 +2160,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
     "id": "ranger-styl-walki",
     "name": "Styl walki",
-    "description": "Styl walki — 1 ze wspólnej listy stylów wojownika. Opcja Wojownika natury (dwie sztuczki druida zamiast stylu) była opisana jako inspiracja D&D, nie jest odrębnie zatwierdzona do Lite.",
-    "shortDescription": "Styl walki — 1 ze wspólnej listy stylów wojownika. Opcja Wojownika natury (dwie sztuczki druida zamiast stylu) była opisana jako inspiracja D&D, nie jest odrębn…",
+    "description": "Wybierz jeden z sześciu wspólnych stylów DnD-Lite. Styl jest niezależny od specjalizacji i mistrzostwa broni. Zachowano uzgodnioną listę; Wojownik natury nie jest jej częścią.",
+    "shortDescription": "Wybierz jeden z sześciu wspólnych stylów DnD-Lite. Styl jest niezależny od specjalizacji i mistrzostwa broni. Zachowano uzgodnioną listę; Wojownik natury nie jest jej częścią.",
     "type": "passive",
     "source": [
       {
@@ -2115,15 +2177,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
     "id": "ranger-magia-natury",
     "name": "Magia natury",
-    "description": "Magia natury — 4 zaklęcia; przede wszystkim wsparcie, kontrola, użytkowe. Na razie trzy komórki na długi odpoczynek. Wspólny system magii do dopracowania.",
-    "shortDescription": "Magia natury — 4 zaklęcia; przede wszystkim wsparcie, kontrola, użytkowe. Na razie trzy komórki na długi odpoczynek. Wspólny system magii do dopracowania.",
+    "description": "Wybierasz 4 zaklęcia 1. kręgu. Znak łowcy znasz dodatkowo. Masz 3 komórki 1. kręgu, wspólne dla wybranych zaklęć i kolejnych użyć Znaku. Cecha magii: Mądrość; atak zaklęciem = premia z biegłości + Mądrość, trudność obrony = 8 + premia z biegłości + Mądrość. Możesz używać druidycznego ogniska dla niezużywanych składników materialnych bez podanej ceny. Składniki słowne wymagają mowy, gesty wolnej ręki; ręka trzymająca składnik lub ognisko może wykonywać gesty tego samego zaklęcia. Rytuał wybranego zaklęcia trwa o 10 minut dłużej, bez komórki. W jednej turze możesz zużyć tylko jedną komórkę na rzucanie zaklęć. Jednocześnie utrzymujesz tylko jedną koncentrację; obrażenia wymagają obrony na Kondycję (ST 10 lub połowa obrażeń, wyższa wartość, maks. 30). Koncentracja kończy się też po utracie zdolności działania, śmierci, nowej koncentracji lub dobrowolnie. Czas i rzuty rozstrzyga gracz z MG. Po długim odpoczynku możesz wymienić jedno z czterech wybranych zaklęć; komórki odnawiają się w całości.",
+    "shortDescription": "Wybierasz 4 zaklęcia 1. kręgu. Znak łowcy znasz dodatkowo. Masz 3 komórki 1. kręgu, wspólne dla wybranych zaklęć i kolejnych użyć Znaku. Cecha magii: Mądrość; atak zaklęciem = premia z biegłości + Mądrość, trudność obrony = 8 + premia z biegłości + Mądrość. Możesz używać druidycznego ogniska dla niezużywanych składników materialnych bez podanej ceny. Składniki słowne wymagają mowy, gesty wolnej ręki; ręka trzymająca składnik lub ognisko może wykonywać gesty tego samego zaklęcia. Rytuał wybranego zaklęcia trwa o 10 minut dłużej, bez komórki. W jednej turze możesz zużyć tylko jedną komórkę na rzucanie zaklęć. Jednocześnie utrzymujesz tylko jedną koncentrację; obrażenia wymagają obrony na Kondycję (ST 10 lub połowa obrażeń, wyższa wartość, maks. 30). Koncentracja kończy się też po utracie zdolności działania, śmierci, nowej koncentracji lub dobrowolnie. Czas i rzuty rozstrzyga gracz z MG. Po długim odpoczynku możesz wymienić jedno z czterech wybranych zaklęć; komórki odnawiają się w całości.",
     "type": "passive",
     "source": [
       {
@@ -2132,15 +2194,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
     "id": "paladin-nalozenie-rak",
     "name": "Nałożenie rąk",
-    "description": "Nałożenie rąk — pula 15 HP; akcja dodatkowa, dotyk, siebie lub innego stworzenia; dowolna liczba punktów z puli. Za 5 punktów można usunąć stan Zatrucia zamiast leczyć. Długi odpoczynek odnawia pulę.",
-    "shortDescription": "Nałożenie rąk — pula 15 HP; akcja dodatkowa, dotyk, siebie lub innego stworzenia; dowolna liczba punktów z puli. Za 5 punktów można usunąć stan Zatrucia zamiast…",
+    "description": "Akcja dodatkowa, dotyk siebie lub innego stworzenia. Masz 15 punktów leczenia. Wydajesz dowolną dodatnią liczbę dostępnych punktów, aby przywrócić tyle zdrowia, nie przekraczając maksimum celu. Zamiast leczenia możesz wydać 5 punktów, aby usunąć stan Zatrucia. Te 5 punktów nie leczy i nie usuwa innych stanów. Długi odpoczynek odnawia pulę.",
+    "shortDescription": "Akcja dodatkowa, dotyk siebie lub innego stworzenia. Masz 15 punktów leczenia. Wydajesz dowolną dodatnią liczbę dostępnych punktów, aby przywrócić tyle zdrowia, nie przekraczając maksimum celu. Zamiast leczenia możesz wydać 5 punktów, aby usunąć stan Zatrucia. Te 5 punktów nie leczy i nie usuwa innych stanów. Długi odpoczynek odnawia pulę.",
     "type": "bonus_action",
     "source": [
       {
@@ -2149,15 +2211,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
     "id": "paladin-boskie-uderzenie-divine-smite",
     "name": "Boskie uderzenie (Divine Smite)",
-    "description": "Boskie uderzenie (Divine Smite) — po trafieniu bronią białą lub bez broni, akcja dodatkowa: +2k8 promienistych, przeciw nieumarłym i czartom +3k8 zamiast +2k8. 1 darmowe użycie na długi odpoczynek; kolejne z komórek zaklęć.",
-    "shortDescription": "Boskie uderzenie (Divine Smite) — po trafieniu bronią białą lub bez broni, akcja dodatkowa: +2k8 promienistych, przeciw nieumarłym i czartom +3k8 zamiast +2k8. …",
+    "description": "Trafiony cel otrzymuje dodatkowo 2k8 obrażeń promienistych z tego ataku; jeśli jest czartem lub nieumarłym, zamiast tego 3k8. Za każdy krąg komórki powyżej 1 obrażenia rosną o 1k8. To zaklęcie po trafieniu, wymagające dostępnej akcji dodatkowej; nie dodawaj go do każdego ataku. Paladyn ma osobne 1 darmowe użycie albo zużywa komórkę — nigdy oba zasoby za to samo rzucenie.",
+    "shortDescription": "Trafiony cel otrzymuje dodatkowo 2k8 obrażeń promienistych z tego ataku; jeśli jest czartem lub nieumarłym, zamiast tego 3k8. Za każdy krąg komórki powyżej 1 obrażenia rosną o 1k8. To zaklęcie po trafieniu, wymagające dostępnej akcji dodatkowej; nie dodawaj go do każdego ataku. Paladyn ma osobne 1 darmowe użycie albo zużywa komórkę — nigdy oba zasoby za to samo rzucenie.",
     "type": "passive",
     "source": [
       {
@@ -2166,15 +2228,22 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
-    "rulesVersion": "classes-0.3"
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
+    "rulesVersion": "classes-0.3",
+    "spellIds": [
+      "divine-smite"
+    ],
+    "freeSpellCast": {
+      "spellId": "divine-smite",
+      "freeResourceId": "smite-free"
+    }
   },
   {
     "id": "paladin-magia-boska",
     "name": "Magia boska",
-    "description": "Magia boska — 4 zaklęcia do wyboru, głównie ochrona, leczenie, błogosławieństwa i wzmacnianie ataków. 3 komórki pierwszego kręgu na długi odpoczynek; CHA jako atrybut magiczny.",
-    "shortDescription": "Magia boska — 4 zaklęcia do wyboru, głównie ochrona, leczenie, błogosławieństwa i wzmacnianie ataków. 3 komórki pierwszego kręgu na długi odpoczynek; CHA jako a…",
+    "description": "Wybierasz 4 zaklęcia 1. kręgu. Boskie uderzenie znasz dodatkowo. Masz 3 komórki 1. kręgu, wspólne dla wybranych zaklęć i kolejnych użyć Boskiego uderzenia. Cecha magii: Charyzma; atak zaklęciem = premia z biegłości + Charyzma, trudność obrony = 8 + premia z biegłości + Charyzma. Możesz używać świętego symbolu jako ogniska dla niezużywanych składników materialnych bez podanej ceny. Składniki słowne wymagają mowy, gesty wolnej ręki; ręka trzymająca składnik lub ognisko może wykonywać gesty tego samego zaklęcia. Rytuał wybranego zaklęcia trwa o 10 minut dłużej, bez komórki. W jednej turze możesz zużyć tylko jedną komórkę na rzucanie zaklęć. Jednocześnie utrzymujesz tylko jedną koncentrację; obrażenia wymagają obrony na Kondycję (ST 10 lub połowa obrażeń, wyższa wartość, maks. 30). Koncentracja kończy się też po utracie zdolności działania, śmierci, nowej koncentracji lub dobrowolnie. Czas i rzuty rozstrzyga gracz z MG. Po długim odpoczynku możesz wymienić jedno z czterech wybranych zaklęć; komórki odnawiają się w całości. Święty symbol musi być trzymany, widocznie noszony lub umieszczony na tarczy. Zaklęcia wymagające gestów bez składnika materialnego nadal wymagają wolnej ręki — miecz i tarcza nie zastępują jej. Zaklęcia przysięgi pozostają nieprzyznane do zatwierdzenia.",
+    "shortDescription": "Wybierasz 4 zaklęcia 1. kręgu. Boskie uderzenie znasz dodatkowo. Masz 3 komórki 1. kręgu, wspólne dla wybranych zaklęć i kolejnych użyć Boskiego uderzenia. Cecha magii: Charyzma; atak zaklęciem = premia z biegłości + Charyzma, trudność obrony = 8 + premia z biegłości + Charyzma. Możesz używać świętego symbolu jako ogniska dla niezużywanych składników materialnych bez podanej ceny. Składniki słowne wymagają mowy, gesty wolnej ręki; ręka trzymająca składnik lub ognisko może wykonywać gesty tego samego zaklęcia. Rytuał wybranego zaklęcia trwa o 10 minut dłużej, bez komórki. W jednej turze możesz zużyć tylko jedną komórkę na rzucanie zaklęć. Jednocześnie utrzymujesz tylko jedną koncentrację; obrażenia wymagają obrony na Kondycję (ST 10 lub połowa obrażeń, wyższa wartość, maks. 30). Koncentracja kończy się też po utracie zdolności działania, śmierci, nowej koncentracji lub dobrowolnie. Czas i rzuty rozstrzyga gracz z MG. Po długim odpoczynku możesz wymienić jedno z czterech wybranych zaklęć; komórki odnawiają się w całości. Święty symbol musi być trzymany, widocznie noszony lub umieszczony na tarczy. Zaklęcia wymagające gestów bez składnika materialnego nadal wymagają wolnej ręki — miecz i tarcza nie zastępują jej. Zaklęcia przysięgi pozostają nieprzyznane do zatwierdzenia.",
     "type": "passive",
     "source": [
       {
@@ -2183,15 +2252,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
     "id": "paladin-styl-walki",
     "name": "Styl walki",
-    "description": "Styl walki — 1 do wyboru ze wspólnego katalogu; Błogosławiony wojownik (2 sztuczki kleryka zamiast stylu) do potwierdzenia w Lite.",
-    "shortDescription": "Styl walki — 1 do wyboru ze wspólnego katalogu; Błogosławiony wojownik (2 sztuczki kleryka zamiast stylu) do potwierdzenia w Lite.",
+    "description": "Wybierz 1 z 6 wspólnych stylów DnD-Lite. Zachowano ich zatwierdzone działanie. Błogosławiony wojownik (2 sztuczki Kleryka zamiast stylu) pozostaje poza zatwierdzonym zakresem.",
+    "shortDescription": "Wybierz 1 z 6 wspólnych stylów DnD-Lite. Zachowano ich zatwierdzone działanie. Błogosławiony wojownik (2 sztuczki Kleryka zamiast stylu) pozostaje poza zatwierdzonym zakresem.",
     "type": "passive",
     "source": [
       {
@@ -2200,15 +2269,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
     "id": "paladin-kanalizowanie-boskiej-mocy-channel-divinity",
     "name": "Kanalizowanie boskiej mocy (Channel Divinity)",
-    "description": "Kanalizowanie boskiej mocy (Channel Divinity) — 2 użycia; krótki odpoczynek +1, długi całość. Osobny zasób dla Boskiego zmysłu i zdolności przysięgi.",
-    "shortDescription": "Kanalizowanie boskiej mocy (Channel Divinity) — 2 użycia; krótki odpoczynek +1, długi całość. Osobny zasób dla Boskiego zmysłu i zdolności przysięgi.",
+    "description": "Masz 2 użycia wspólne dla Boskiego zmysłu i przyszłych zdolności przysięgi. Jedno użycie uruchamia jeden wybrany efekt. Krótki odpoczynek przywraca 1 użycie, długi wszystkie. To zasób niezależny od komórek, Nałożenia rąk i darmowego Boskiego uderzenia.",
+    "shortDescription": "Masz 2 użycia wspólne dla Boskiego zmysłu i przyszłych zdolności przysięgi. Jedno użycie uruchamia jeden wybrany efekt. Krótki odpoczynek przywraca 1 użycie, długi wszystkie. To zasób niezależny od komórek, Nałożenia rąk i darmowego Boskiego uderzenia.",
     "type": "passive",
     "source": [
       {
@@ -2217,16 +2286,16 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
     "id": "paladin-boski-zmysl",
     "name": "Boski zmysł",
-    "description": "Boski zmysł — 1 użycie Channel Divinity; przez 10 minut wykrywa obecność i położenie istot niebiańskich, czartów i nieumarłych do 18 m; także odpowiednie poświęcenie/zbezczeszczenie miejsc lub przedmiotów. Akcja dodatkowa według podstawy D&D 2024.",
-    "shortDescription": "Boski zmysł — 1 użycie Channel Divinity; przez 10 minut wykrywa obecność i położenie istot niebiańskich, czartów i nieumarłych do 18 m; także odpowiednie poświę…",
-    "type": "passive",
+    "description": "Akcja dodatkowa, koszt 1 użycia Kanalizowania boskiej mocy. Przez 10 minut lub do utraty zdolności działania poznajesz położenie i typ istot niebiańskich, czartów i nieumarłych do 18 m. W tym promieniu wyczuwasz także obecność poświęconego lub zbezczeszczonego miejsca/przedmiotu (jak przy Hallow). Nie wymaga koncentracji i nie określa moralności napotkanych osób. Czas i wykryte istoty ustal z MG.",
+    "shortDescription": "Akcja dodatkowa, koszt 1 użycia Kanalizowania boskiej mocy. Przez 10 minut lub do utraty zdolności działania poznajesz położenie i typ istot niebiańskich, czartów i nieumarłych do 18 m. W tym promieniu wyczuwasz także obecność poświęconego lub zbezczeszczonego miejsca/przedmiotu (jak przy Hallow). Nie wymaga koncentracji i nie określa moralności napotkanych osób. Czas i wykryte istoty ustal z MG.",
+    "type": "bonus_action",
     "source": [
       {
         "type": "class",
@@ -2234,9 +2303,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
-    "rulesVersion": "classes-0.3"
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "resourceId": "channel-divinity",
+      "amount": 1
+    },
+    "duration": "10 minut lub do utraty zdolności działania",
+    "range": "18 m"
   },
   {
     "id": "cleric-boska-iskra",
@@ -2300,8 +2375,8 @@
   {
     "id": "monk-sztuki-walki",
     "name": "Sztuki walki",
-    "description": "Sztuki walki — bez pancerza i tarczy: ataki bez broni 1k6 + mod. ZRĘ; ZRĘ zamiast SIŁ dla odpowiedniej broni mnicha, możliwość użycia k6 jako kości obrażeń; jeden dodatkowy atak bez broni jako akcja dodatkowa.",
-    "shortDescription": "Sztuki walki — bez pancerza i tarczy: ataki bez broni 1k6 + mod. ZRĘ; ZRĘ zamiast SIŁ dla odpowiedniej broni mnicha, możliwość użycia k6 jako kości obrażeń; jed…",
+    "description": "Bez pancerza i tarczy, gdy walczysz bez broni albo używasz wyłącznie broni mnicha: możesz używać Zręczności zamiast Siły do ataku i obrażeń oraz 1k6 zamiast zwykłej kości. Broń mnicha to prosta broń do walki wręcz i lekka bojowa broń do walki wręcz. Akcją dodatkową wykonujesz jeden cios bez broni; nie wymaga wcześniejszej akcji Atak. Grad ciosów zastępuje tę opcję dwoma ciosami za 1 Ki, nie dodaje trzeciego. Przy chwytaniu i pchaniu możesz użyć Zręczności zamiast Siły do trudności obrony.",
+    "shortDescription": "Bez pancerza i tarczy, gdy walczysz bez broni albo używasz wyłącznie broni mnicha: możesz używać Zręczności zamiast Siły do ataku i obrażeń oraz 1k6 zamiast zwykłej kości. Broń mnicha to prosta broń do walki wręcz i lekka bojowa broń do walki wręcz. Akcją dodatkową wykonujesz jeden cios bez broni; nie wymaga wcześniejszej akcji Atak. Grad ciosów zastępuje tę opcję dwoma ciosami za 1 Ki, nie dodaje trzeciego. Przy chwytaniu i pchaniu możesz użyć Zręczności zamiast Siły do trudności obrony.",
     "type": "passive",
     "source": [
       {
@@ -2310,9 +2385,13 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
-    "rulesVersion": "classes-0.3"
+    "rulesVersion": "classes-0.3",
+    "martialArts": {
+      "dice": "1k6",
+      "attributeId": "dexterity"
+    }
   },
   {
     "id": "monk-naturalna-obrona",
@@ -2327,7 +2406,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
     "unarmoredDefense": {
@@ -2351,7 +2430,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
     "unarmoredSpeedBonus": 3
@@ -2369,7 +2448,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
@@ -2390,7 +2469,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3"
   },
@@ -2407,7 +2486,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3"
   },
@@ -2424,7 +2503,7 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
@@ -2436,8 +2515,8 @@
   {
     "id": "monk-odparcie-ataku",
     "name": "Odparcie ataku",
-    "description": "Odparcie ataku — reakcja po trafieniu z obrażeniami fizycznymi: zmniejsz całkowite obrażenia o 1k10 + mod. ZRĘ + 3. Jeżeli spadną do 0, można wydać 1 Ki na abstrakcyjny efekt przekierowania ataku: cel wykonuje rzut obronny ZRĘ, przy porażce 2k6 + mod. ZRĘ obrażeń pierwotnego typu.",
-    "shortDescription": "Odparcie ataku — reakcja po trafieniu z obrażeniami fizycznymi: zmniejsz całkowite obrażenia o 1k10 + mod. ZRĘ + 3. Jeżeli spadną do 0, można wydać 1 Ki na abst…",
+    "description": "Reakcja po trafieniu obejmującym obrażenia obuchowe, kłute lub cięte: zmniejsz całkowite obrażenia ataku o 1k10 + modyfikator Zręczności + 3. Gdy spadną do zera, możesz zużyć 1 Ki na przekierowanie. Po ataku wręcz wybierz widoczną istotę do 1,5 m od siebie; po dystansowym — widoczną istotę do 18 m, bez całkowitej osłony. Obrona na Zręczność: 8 + biegłość + Mądrość. Porażka: 2k6 + Zręczność obrażeń typu pierwotnego ataku; sukces: bez obrażeń. Samo odparcie nie kosztuje Ki.",
+    "shortDescription": "Reakcja po trafieniu obejmującym obrażenia obuchowe, kłute lub cięte: zmniejsz całkowite obrażenia ataku o 1k10 + modyfikator Zręczności + 3. Gdy spadną do zera, możesz zużyć 1 Ki na przekierowanie. Po ataku wręcz wybierz widoczną istotę do 1,5 m od siebie; po dystansowym — widoczną istotę do 18 m, bez całkowitej osłony. Obrona na Zręczność: 8 + biegłość + Mądrość. Porażka: 2k6 + Zręczność obrażeń typu pierwotnego ataku; sukces: bez obrażeń. Samo odparcie nie kosztuje Ki.",
     "type": "reaction",
     "source": [
       {
@@ -2446,9 +2525,19 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
-    "rulesVersion": "classes-0.3"
+    "rulesVersion": "classes-0.3",
+    "difficultyClass": {
+      "base": 8,
+      "attributeId": "wisdom",
+      "proficiency": true,
+      "label": "trudność obrony"
+    },
+    "deflectAttack": {
+      "levelBonus": 3,
+      "dice": "2k6"
+    }
   },
   {
     "id": "bard-bardowska-inspiracja",
@@ -2863,8 +2952,8 @@
   {
     "id": "style-szermierz",
     "name": "Szermierz",
-    "description": "+2 obrażenia jednoręczną bronią białą, bez drugiej broni.",
-    "shortDescription": "+2 obrażenia jednoręczną bronią białą, bez drugiej broni.",
+    "description": "+2 obrażenia jednoręczną bronią białą, gdy nie używasz drugiej broni. Możesz korzystać z tarczy.",
+    "shortDescription": "+2 obrażenia jednoręczną bronią białą, gdy nie używasz drugiej broni. Możesz korzystać z tarczy.",
     "type": "passive",
     "source": [
       {
@@ -2881,16 +2970,20 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
-    "role": "fighting-style"
+    "role": "fighting-style",
+    "combatRule": {
+      "kind": "one-handed-damage",
+      "value": 2
+    }
   },
   {
     "id": "style-mistrz-broni-ciezkiej",
     "name": "Mistrz broni ciężkiej",
-    "description": "Wyniki 1 i 2 na kościach obrażeń broni dwuręcznej traktuj jak 3.",
-    "shortDescription": "Wyniki 1 i 2 na kościach obrażeń broni dwuręcznej traktuj jak 3.",
+    "description": "Wyniki 1 i 2 na kościach obrażeń samej broni dwuręcznej traktuj jak 3. Nie dotyczy dodatkowych kości, np. Magicznego ostrza.",
+    "shortDescription": "Wyniki 1 i 2 na kościach obrażeń samej broni dwuręcznej traktuj jak 3. Nie dotyczy dodatkowych kości, np. Magicznego ostrza.",
     "type": "passive",
     "source": [
       {
@@ -2907,16 +3000,20 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
-    "role": "fighting-style"
+    "role": "fighting-style",
+    "combatRule": {
+      "kind": "heavy-dice-minimum",
+      "value": 3
+    }
   },
   {
     "id": "style-mistrz-dwoch-broni",
     "name": "Mistrz dwóch broni",
-    "description": "Dodaj modyfikator atrybutu do obrażeń dodatkowego ataku drugą bronią.",
-    "shortDescription": "Dodaj modyfikator atrybutu do obrażeń dodatkowego ataku drugą bronią.",
+    "description": "Dodaj modyfikator atrybutu do obrażeń dodatkowego ataku drugą lekką bronią. Atak ten zużywa akcję dodatkową. Wyjątek: poznane mistrzostwo Nick drugiej broni pozwala wykonać ten atak w ramach akcji Atak, raz na turę, bez trzeciego ataku.",
+    "shortDescription": "Dodaj modyfikator atrybutu do obrażeń dodatkowego ataku drugą lekką bronią. Atak ten zużywa akcję dodatkową. Wyjątek: poznane mistrzostwo Nick drugiej broni pozwala wykonać ten atak w ramach akcji Atak, raz na turę, bez trzeciego ataku.",
     "type": "passive",
     "source": [
       {
@@ -2933,10 +3030,13 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
-    "role": "fighting-style"
+    "role": "fighting-style",
+    "combatRule": {
+      "kind": "offhand-modifier"
+    }
   },
   {
     "id": "style-strzelec",
@@ -2959,10 +3059,14 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
-    "role": "fighting-style"
+    "role": "fighting-style",
+    "combatRule": {
+      "kind": "ranged-attack",
+      "value": 2
+    }
   },
   {
     "id": "style-tarczownik",
@@ -2985,8 +3089,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
     "role": "fighting-style",
     "shieldArmorBonus": 1
@@ -3012,10 +3116,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
     "rulesVersion": "classes-0.3",
-    "role": "fighting-style"
+    "role": "fighting-style",
+    "combatRule": {
+      "kind": "unarmed",
+      "dice": "1k8",
+      "attributeId": "strength"
+    }
   },
   {
     "id": "cleric-calling-obronca",
@@ -3122,8 +3231,8 @@
   {
     "id": "monk-element-ogien",
     "name": "Ogień",
-    "description": "Ogień; raz na turę +1k4 obrażeń po trafieniu.",
-    "shortDescription": "Ogień; raz na turę +1k4 obrażeń po trafieniu.",
+    "description": "Tylko podczas Wzmocnienia żywiołem: Ogień; raz na turę +1k4 obrażeń po trafieniu.",
+    "shortDescription": "Tylko podczas Wzmocnienia żywiołem: Ogień; raz na turę +1k4 obrażeń po trafieniu.",
     "type": "passive",
     "source": [
       {
@@ -3132,16 +3241,22 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
-    "role": "element"
+    "role": "element",
+    "elementEmpowerment": {
+      "damageType": "ognia",
+      "armorBonus": 0,
+      "speedBonus": 0,
+      "reach": 4.5
+    }
   },
   {
     "id": "monk-element-woda",
     "name": "Woda",
-    "description": "Zimno; raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha.",
-    "shortDescription": "Zimno; raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha.",
+    "description": "Tylko podczas Wzmocnienia żywiołem: Zimno; raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha.",
+    "shortDescription": "Tylko podczas Wzmocnienia żywiołem: Zimno; raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha.",
     "type": "passive",
     "source": [
       {
@@ -3150,16 +3265,22 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
-    "role": "element"
+    "role": "element",
+    "elementEmpowerment": {
+      "damageType": "zimna",
+      "armorBonus": 0,
+      "speedBonus": 0,
+      "reach": 4.5
+    }
   },
   {
     "id": "monk-element-ziemia",
     "name": "Ziemia",
-    "description": "Obuchowe; +1 KP podczas wzmocnienia.",
-    "shortDescription": "Obuchowe; +1 KP podczas wzmocnienia.",
+    "description": "Tylko podczas Wzmocnienia żywiołem: Obuchowe; +1 KP podczas wzmocnienia.",
+    "shortDescription": "Tylko podczas Wzmocnienia żywiołem: Obuchowe; +1 KP podczas wzmocnienia.",
     "type": "passive",
     "source": [
       {
@@ -3168,16 +3289,22 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
-    "role": "element"
+    "role": "element",
+    "elementEmpowerment": {
+      "damageType": "obuchowe",
+      "armorBonus": 1,
+      "speedBonus": 0,
+      "reach": 4.5
+    }
   },
   {
     "id": "monk-element-powietrze",
     "name": "Powietrze",
-    "description": "Grzmot; +3 m prędkości podczas wzmocnienia.",
-    "shortDescription": "Grzmot; +3 m prędkości podczas wzmocnienia.",
+    "description": "Tylko podczas Wzmocnienia żywiołem: Grzmot; +3 m prędkości podczas wzmocnienia.",
+    "shortDescription": "Tylko podczas Wzmocnienia żywiołem: Grzmot; +3 m prędkości podczas wzmocnienia.",
     "type": "passive",
     "source": [
       {
@@ -3186,10 +3313,16 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
     "rulesVersion": "classes-0.3",
-    "role": "element"
+    "role": "element",
+    "elementEmpowerment": {
+      "damageType": "grzmotu",
+      "armorBonus": 0,
+      "speedBonus": 3,
+      "reach": 4.5
+    }
   },
   {
     "id": "sorcerer-ancestry-czerwony-lub-zloty",
@@ -4941,5 +5074,2140 @@
       "amount": 0,
       "resourceId": "engineering"
     }
+  },
+  {
+    "id": "fighter-magic-blade",
+    "name": "Magiczne ostrze",
+    "type": "passive",
+    "description": "Po trafieniu bronią wręcz wydaj 1 punkt energii: dodaj 1k6 obrażeń ognia, zimna albo błyskawic (wybierz przy użyciu). Bez dodatkowej akcji. Raz na trafienie; można połączyć z Odpychającym ciosem, ale nie z Magiczną falą.",
+    "shortDescription": "Po trafieniu bronią wręcz wydaj 1 punkt energii: dodaj 1k6 obrażeń ognia, zimna albo błyskawic (wybierz przy użyciu). Bez dodatkowej akcji. Raz na trafienie; można połączyć z Odpychającym ciosem, ale nie z Magiczną falą.",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
+    "resourceCost": {
+      "resourceId": "knight-energy",
+      "amount": 1
+    },
+    "statModifiers": []
+  },
+  {
+    "id": "fighter-magic-wave",
+    "name": "Magiczna fala",
+    "type": "main_action",
+    "description": "Zastępuje jeden zwykły atak w akcji Atak, także uzyskanej z Przypływu akcji. Wydaj 1 punkt energii i wykonaj rzut ataku: 1k20 + modyfikator Siły albo Zręczności + premia z biegłości. Zasięg 9 m. Trafienie zadaje 2k6 obrażeń mocy bez modyfikatora cechy. Koszt przepada również przy pudle. Nie jest akcją Magia ani atakiem bronią: style walki, Magiczne ostrze i Odpychający cios nie wzmacniają fali.",
+    "shortDescription": "Zastępuje jeden zwykły atak w akcji Atak, także uzyskanej z Przypływu akcji. Wydaj 1 punkt energii i wykonaj rzut ataku: 1k20 + modyfikator Siły albo Zręczności + premia z biegłości. Zasięg 9 m. Trafienie zadaje 2k6 obrażeń mocy bez modyfikatora cechy. Koszt przepada również przy pudle. Nie jest akcją Magia ani atakiem bronią: style walki, Magiczne ostrze i Odpychający cios nie wzmacniają fali.",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
+    "resourceCost": {
+      "resourceId": "knight-energy",
+      "amount": 1
+    },
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "2k6",
+      "damageType": "mocy",
+      "attributeIds": [
+        "strength",
+        "dexterity"
+      ],
+      "addDamageModifier": false,
+      "range": 9
+    }
+  },
+  {
+    "id": "fighter-pushing-strike",
+    "name": "Odpychający cios",
+    "type": "passive",
+    "description": "Po trafieniu bronią wręcz wydaj 1 punkt energii: odepchnij cel do 3 m, jeśli jest najwyżej o jedną kategorię większy od ciebie. Bez dodatkowej akcji. Raz na trafienie; można połączyć z Magicznym ostrzem, ale nie z Magiczną falą.",
+    "shortDescription": "Po trafieniu bronią wręcz wydaj 1 punkt energii: odepchnij cel do 3 m, jeśli jest najwyżej o jedną kategorię większy od ciebie. Bez dodatkowej akcji. Raz na trafienie; można połączyć z Magicznym ostrzem, ale nie z Magiczną falą.",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — 12.12.2026",
+    "resourceCost": {
+      "resourceId": "knight-energy",
+      "amount": 1
+    },
+    "statModifiers": []
+  },
+  {
+    "id": "rogue-fast-hands",
+    "name": "Szybkie dłonie",
+    "type": "bonus_action",
+    "description": "Użyj przedmiotu, narzędzi złodziejskich lub Zwinnych dłoni jako akcji dodatkowej, jeśli zwykle wymaga to akcji. Nie daje dodatkowej akcji dodatkowej; wybierz jedno działanie w turze.",
+    "shortDescription": "Użyj przedmiotu, narzędzi złodziejskich lub Zwinnych dłoni jako akcji dodatkowej, jeśli zwykle wymaga to akcji. Nie daje dodatkowej akcji dodatkowej; wybierz jedno działanie w turze.",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Raport klas 0.3; uzupełnienia D&D 2024"
+  },
+  {
+    "id": "rogue-parkour",
+    "name": "Parkour",
+    "type": "passive",
+    "description": "+3 m ruchu. Wspinasz się z normalną prędkością, do skoków używasz Zręczności zamiast Siły. Niemagiczny trudny teren nie spowalnia. Nie znosi blokad ruchu wynikających ze Stabilnego celowania.",
+    "shortDescription": "+3 m ruchu. Wspinasz się z normalną prędkością, do skoków używasz Zręczności zamiast Siły. Niemagiczny trudny teren nie spowalnia. Nie znosi blokad ruchu wynikających ze Stabilnego celowania.",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [
+      {
+        "target": "stats.speed",
+        "operation": "add",
+        "value": 3
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Raport klas 0.3; uzupełnienia D&D 2024"
+  },
+  {
+    "id": "rogue-mage-hand",
+    "name": "Magiczna dłoń",
+    "type": "bonus_action",
+    "description": "Niewidzialna dłoń do 9 m, przenosi do 5 kg i pozwala na proste manipulacje oraz testy Zwinnych dłoni. Przywołanie i sterowanie: akcja dodatkowa, bez limitu użyć. Trwa 1 minutę; znika po przekroczeniu 9 m od ciebie lub przywołaniu nowej. Nie atakuje ani nie aktywuje magicznych przedmiotów. Parametry 9 m, 5 kg i akcja dodatkowa pochodzą z DnD-Lite.",
+    "shortDescription": "Niewidzialna dłoń do 9 m, przenosi do 5 kg i pozwala na proste manipulacje oraz testy Zwinnych dłoni. Przywołanie i sterowanie: akcja dodatkowa, bez limitu użyć. Trwa 1 minutę; znika po przekroczeniu 9 m od ciebie lub przywołaniu nowej. Nie atakuje ani nie aktywuje magicznych przedmiotów. Parametry 9 m, 5 kg i akcja dodatkowa pochodzą z DnD-Lite.",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Raport klas 0.3; uzupełnienia D&D 2024",
+    "duration": "1 minuta",
+    "range": "9 m"
+  },
+  {
+    "id": "rogue-minor-illusion",
+    "name": "Pomniejsza iluzja",
+    "type": "main_action",
+    "description": "Tworzysz nieruchomy obraz przedmiotu mieszczący się w sześcianie 1,5 m albo dźwięk do 9 m. Trwa 1 minutę, jedna iluzja naraz, bez limitu użyć. Obraz nie daje światła, zapachu ani dźwięku. Fizyczny kontakt ujawnia obraz, bo przedmioty przez niego przenikają. Akcja badania i udany test Inteligencji (Śledztwo) przeciw trudności twojej iluzji pozwalają ją rozpoznać; dla rozpoznającego staje się niewyraźna. Trudność: 8 + biegłość + modyfikator Inteligencji.",
+    "shortDescription": "Tworzysz nieruchomy obraz przedmiotu mieszczący się w sześcianie 1,5 m albo dźwięk do 9 m. Trwa 1 minutę, jedna iluzja naraz, bez limitu użyć. Obraz nie daje światła, zapachu ani dźwięku. Fizyczny kontakt ujawnia obraz, bo przedmioty przez niego przenikają. Akcja badania i udany test Inteligencji (Śledztwo) przeciw trudności twojej iluzji pozwalają ją rozpoznać; dla rozpoznającego staje się niewyraźna. Trudność: 8 + biegłość + modyfikator Inteligencji.",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Raport klas 0.3; uzupełnienia D&D 2024",
+    "duration": "1 minuta",
+    "range": "9 m",
+    "difficultyClass": {
+      "base": 8,
+      "attributeId": "intelligence",
+      "proficiency": true
+    }
+  },
+  {
+    "id": "rogue-illusory-double",
+    "name": "Iluzoryczny sobowtór",
+    "type": "reaction",
+    "description": "Przed rzutem ataku przeciw tobie wydaj reakcję i 1 użycie: ten atak ma utrudnienie. Dotyczy jednego ataku, nie wszystkich ataków napastnika. Pula 3 użyć; bazowo odnawiana długim odpoczynkiem. Liczniki możesz zmieniać ręcznie zgodnie z ustaleniami prowadzącego.",
+    "shortDescription": "Przed rzutem ataku przeciw tobie wydaj reakcję i 1 użycie: ten atak ma utrudnienie. Dotyczy jednego ataku, nie wszystkich ataków napastnika. Pula 3 użyć; bazowo odnawiana długim odpoczynkiem. Liczniki możesz zmieniać ręcznie zgodnie z ustaleniami prowadzącego.",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Raport klas 0.3; uzupełnienia D&D 2024",
+    "resourceCost": {
+      "resourceId": "illusory-double",
+      "amount": 1
+    },
+    "uses": 3,
+    "recharge": "long_rest"
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-club",
+    "name": "Mistrzostwo: Pałka (Slow)",
+    "description": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "club",
+      "effect": "slow"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-dagger",
+    "name": "Mistrzostwo: Sztylet (Nick)",
+    "description": "Dodatkowy atak lekką bronią wykonaj w akcji Atak zamiast akcji dodatkowej. Tylko raz na turę; nie daje trzeciego ataku.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "dagger",
+      "effect": "nick"
+    },
+    "shortDescription": "Dodatkowy atak lekką bronią wykonaj w akcji Atak zamiast akcji dodatkowej. Tylko raz na turę; nie daje trzeciego ataku."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-greatclub",
+    "name": "Mistrzostwo: Wielka pałka (Push)",
+    "description": "Po trafieniu odepchnij cel Duży lub mniejszy do 3 m prosto od siebie.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "greatclub",
+      "effect": "push"
+    },
+    "shortDescription": "Po trafieniu odepchnij cel Duży lub mniejszy do 3 m prosto od siebie."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-handaxe",
+    "name": "Mistrzostwo: Toporek (Vex)",
+    "description": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "handaxe",
+      "effect": "vex"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-javelin",
+    "name": "Mistrzostwo: Oszczep (Slow)",
+    "description": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "javelin",
+      "effect": "slow"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-light-hammer",
+    "name": "Mistrzostwo: Lekki młot (Nick)",
+    "description": "Dodatkowy atak lekką bronią wykonaj w akcji Atak zamiast akcji dodatkowej. Tylko raz na turę; nie daje trzeciego ataku.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "light-hammer",
+      "effect": "nick"
+    },
+    "shortDescription": "Dodatkowy atak lekką bronią wykonaj w akcji Atak zamiast akcji dodatkowej. Tylko raz na turę; nie daje trzeciego ataku."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-mace",
+    "name": "Mistrzostwo: Buzdygan (Sap)",
+    "description": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "mace",
+      "effect": "sap"
+    },
+    "shortDescription": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-quarterstaff",
+    "name": "Mistrzostwo: Kostur (Topple)",
+    "description": "Po trafieniu: obrona Kondycji celu przeciw 8 + biegłość + cecha użyta do ataku. Porażka: cel leży.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "quarterstaff",
+      "effect": "topple"
+    },
+    "shortDescription": "Po trafieniu: obrona Kondycji celu przeciw 8 + biegłość + cecha użyta do ataku. Porażka: cel leży."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-sickle",
+    "name": "Mistrzostwo: Sierp (Nick)",
+    "description": "Dodatkowy atak lekką bronią wykonaj w akcji Atak zamiast akcji dodatkowej. Tylko raz na turę; nie daje trzeciego ataku.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "sickle",
+      "effect": "nick"
+    },
+    "shortDescription": "Dodatkowy atak lekką bronią wykonaj w akcji Atak zamiast akcji dodatkowej. Tylko raz na turę; nie daje trzeciego ataku."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-spear",
+    "name": "Mistrzostwo: Włócznia (Sap)",
+    "description": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "spear",
+      "effect": "sap"
+    },
+    "shortDescription": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-dart",
+    "name": "Mistrzostwo: Strzałka (Vex)",
+    "description": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "dart",
+      "effect": "vex"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-light-crossbow",
+    "name": "Mistrzostwo: Lekka kusza (Slow)",
+    "description": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "light-crossbow",
+      "effect": "slow"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-shortbow",
+    "name": "Mistrzostwo: Krótki łuk (Vex)",
+    "description": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "shortbow",
+      "effect": "vex"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-sling",
+    "name": "Mistrzostwo: Proca (Slow)",
+    "description": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "sling",
+      "effect": "slow"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-rapier",
+    "name": "Mistrzostwo: Rapier (Vex)",
+    "description": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "rapier",
+      "effect": "vex"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-scimitar",
+    "name": "Mistrzostwo: Sejmitar (Nick)",
+    "description": "Dodatkowy atak lekką bronią wykonaj w akcji Atak zamiast akcji dodatkowej. Tylko raz na turę; nie daje trzeciego ataku.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "scimitar",
+      "effect": "nick"
+    },
+    "shortDescription": "Dodatkowy atak lekką bronią wykonaj w akcji Atak zamiast akcji dodatkowej. Tylko raz na turę; nie daje trzeciego ataku."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-shortsword",
+    "name": "Mistrzostwo: Krótki miecz (Vex)",
+    "description": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "shortsword",
+      "effect": "vex"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-whip",
+    "name": "Mistrzostwo: Bicz (Slow)",
+    "description": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "whip",
+      "effect": "slow"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-hand-crossbow",
+    "name": "Mistrzostwo: Kusza ręczna (Vex)",
+    "description": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "hand-crossbow",
+      "effect": "vex"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "rogue-weapon-mastery",
+    "name": "Mistrzostwo broni",
+    "description": "Wybierz dwa rodzaje broni, w których masz biegłość. Używasz właściwości mistrzowskich tylko wybranych rodzajów. Możesz zmienić oba wybory po długim odpoczynku. Odpoczynek nie zmienia ich automatycznie; wróć do etapu Zdolności, gdy zasady pozwalają na zmianę.",
+    "shortDescription": "Wybierz dwa rodzaje broni, w których masz biegłość. Używasz właściwości mistrzowskich tylko wybranych rodzajów. Możesz zmienić oba wybory po długim odpoczynku. Odpoczynek nie zmienia ich automatycznie; wróć do etapu Zdolności, gdy zasady pozwalają na zmianę."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "rogue-thieves-cant",
+    "name": "Żargon złodziejski",
+    "description": "Znasz żargon złodziejski oraz jeden dodatkowy język wybrany z tabel języków D&D 2024. Wybierz język, którego jeszcze nie znasz.",
+    "shortDescription": "Znasz żargon złodziejski oraz jeden dodatkowy język wybrany z tabel języków D&D 2024. Wybierz język, którego jeszcze nie znasz."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-common-sign",
+    "name": "Język: Wspólny migowy",
+    "description": "Znasz język Wspólny migowy. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Wspólny migowy. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-draconic",
+    "name": "Język: Smoczy",
+    "description": "Znasz język Smoczy. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Smoczy. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-dwarvish",
+    "name": "Język: Krasnoludzki",
+    "description": "Znasz język Krasnoludzki. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Krasnoludzki. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-elvish",
+    "name": "Język: Elfi",
+    "description": "Znasz język Elfi. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Elfi. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-giant",
+    "name": "Język: Olbrzymi",
+    "description": "Znasz język Olbrzymi. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Olbrzymi. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-gnomish",
+    "name": "Język: Gnomi",
+    "description": "Znasz język Gnomi. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Gnomi. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-goblin",
+    "name": "Język: Gobliński",
+    "description": "Znasz język Gobliński. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Gobliński. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-halfling",
+    "name": "Język: Niziołczy",
+    "description": "Znasz język Niziołczy. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Niziołczy. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-orc",
+    "name": "Język: Orczy",
+    "description": "Znasz język Orczy. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Orczy. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-abyssal",
+    "name": "Język: Otchłanny",
+    "description": "Znasz język Otchłanny. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Otchłanny. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-celestial",
+    "name": "Język: Niebiański",
+    "description": "Znasz język Niebiański. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Niebiański. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-deep-speech",
+    "name": "Język: Mowa Głębin",
+    "description": "Znasz język Mowa Głębin. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Mowa Głębin. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-druidic",
+    "name": "Język: Druidyczny",
+    "description": "Dodatkowy język z cechy Żargon złodziejski: Druidyczny.",
+    "role": "language",
+    "shortDescription": "Dodatkowy język z cechy Żargon złodziejski: Druidyczny."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-infernal",
+    "name": "Język: Piekielny",
+    "description": "Znasz język Piekielny. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Piekielny. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-primordial",
+    "name": "Język: Pierwotny",
+    "description": "Znasz język Pierwotny. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Pierwotny. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-sylvan",
+    "name": "Język: Sylwański",
+    "description": "Znasz język Sylwański. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Sylwański. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "rogue"
+      },
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "language-undercommon",
+    "name": "Język: Podwspólny",
+    "description": "Znasz język Podwspólny. Pozwala porozumiewać się z istotami, które również go znają.",
+    "role": "language",
+    "shortDescription": "Znasz język Podwspólny. Pozwala porozumiewać się z istotami, które również go znają."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-battleaxe",
+    "name": "Mistrzostwo: Topór bojowy (Topple)",
+    "description": "Po trafieniu: obrona Kondycji celu przeciw 8 + biegłość + cecha użyta do ataku. Porażka: cel leży.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "battleaxe",
+      "effect": "topple"
+    },
+    "shortDescription": "Po trafieniu: obrona Kondycji celu przeciw 8 + biegłość + cecha użyta do ataku. Porażka: cel leży."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-flail",
+    "name": "Mistrzostwo: Korbacz (Sap)",
+    "description": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "flail",
+      "effect": "sap"
+    },
+    "shortDescription": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-glaive",
+    "name": "Mistrzostwo: Glewia (Graze)",
+    "description": "Graze: po chybieniu istoty możesz zadać obrażenia tego samego typu co broń, równe modyfikatorowi cechy użytej do ataku (minimum 0). Tych obrażeń nie zwiększa Szał, dodatkowe kości ani inne premie — tylko wzrost tego modyfikatora.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "glaive",
+      "effect": "graze"
+    },
+    "shortDescription": "Graze: po chybieniu istoty możesz zadać obrażenia tego samego typu co broń, równe modyfikatorowi cechy użytej do ataku (minimum 0). Tych obrażeń nie zwiększa Szał, dodatkowe kości ani inne premie — tylko wzrost tego modyfikatora."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-greataxe",
+    "name": "Mistrzostwo: Topór dwuręczny (Cleave)",
+    "description": "Cleave: po trafieniu istoty atakiem wręcz możesz zaatakować tą bronią drugą istotę, do 1,5 m od pierwszej i w swoim zasięgu. Raz na turę. Obrażenia broni bez dodatniego modyfikatora cechy; ujemny pozostaje.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "greataxe",
+      "effect": "cleave"
+    },
+    "shortDescription": "Cleave: po trafieniu istoty atakiem wręcz możesz zaatakować tą bronią drugą istotę, do 1,5 m od pierwszej i w swoim zasięgu. Raz na turę. Obrażenia broni bez dodatniego modyfikatora cechy; ujemny pozostaje."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-greatsword",
+    "name": "Mistrzostwo: Miecz dwuręczny (Graze)",
+    "description": "Graze: po chybieniu istoty możesz zadać obrażenia tego samego typu co broń, równe modyfikatorowi cechy użytej do ataku (minimum 0). Tych obrażeń nie zwiększa Szał, dodatkowe kości ani inne premie — tylko wzrost tego modyfikatora.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "greatsword",
+      "effect": "graze"
+    },
+    "shortDescription": "Graze: po chybieniu istoty możesz zadać obrażenia tego samego typu co broń, równe modyfikatorowi cechy użytej do ataku (minimum 0). Tych obrażeń nie zwiększa Szał, dodatkowe kości ani inne premie — tylko wzrost tego modyfikatora."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-halberd",
+    "name": "Mistrzostwo: Halabarda (Cleave)",
+    "description": "Cleave: po trafieniu istoty atakiem wręcz możesz zaatakować tą bronią drugą istotę, do 1,5 m od pierwszej i w swoim zasięgu. Raz na turę. Obrażenia broni bez dodatniego modyfikatora cechy; ujemny pozostaje.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "halberd",
+      "effect": "cleave"
+    },
+    "shortDescription": "Cleave: po trafieniu istoty atakiem wręcz możesz zaatakować tą bronią drugą istotę, do 1,5 m od pierwszej i w swoim zasięgu. Raz na turę. Obrażenia broni bez dodatniego modyfikatora cechy; ujemny pozostaje."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-lance",
+    "name": "Mistrzostwo: Kopia (Topple)",
+    "description": "Po trafieniu: obrona Kondycji celu przeciw 8 + biegłość + cecha użyta do ataku. Porażka: cel leży.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "lance",
+      "effect": "topple"
+    },
+    "shortDescription": "Po trafieniu: obrona Kondycji celu przeciw 8 + biegłość + cecha użyta do ataku. Porażka: cel leży."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-longsword",
+    "name": "Mistrzostwo: Miecz długi (Sap)",
+    "description": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "longsword",
+      "effect": "sap"
+    },
+    "shortDescription": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-maul",
+    "name": "Mistrzostwo: Młot dwuręczny (Topple)",
+    "description": "Po trafieniu: obrona Kondycji celu przeciw 8 + biegłość + cecha użyta do ataku. Porażka: cel leży.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "maul",
+      "effect": "topple"
+    },
+    "shortDescription": "Po trafieniu: obrona Kondycji celu przeciw 8 + biegłość + cecha użyta do ataku. Porażka: cel leży."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-morningstar",
+    "name": "Mistrzostwo: Morgenstern (Sap)",
+    "description": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "morningstar",
+      "effect": "sap"
+    },
+    "shortDescription": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-pike",
+    "name": "Mistrzostwo: Pika (Push)",
+    "description": "Po trafieniu odepchnij cel Duży lub mniejszy do 3 m prosto od siebie.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "pike",
+      "effect": "push"
+    },
+    "shortDescription": "Po trafieniu odepchnij cel Duży lub mniejszy do 3 m prosto od siebie."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-trident",
+    "name": "Mistrzostwo: Trójząb (Topple)",
+    "description": "Po trafieniu: obrona Kondycji celu przeciw 8 + biegłość + cecha użyta do ataku. Porażka: cel leży.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "trident",
+      "effect": "topple"
+    },
+    "shortDescription": "Po trafieniu: obrona Kondycji celu przeciw 8 + biegłość + cecha użyta do ataku. Porażka: cel leży."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-warhammer",
+    "name": "Mistrzostwo: Młot bojowy (Push)",
+    "description": "Po trafieniu odepchnij cel Duży lub mniejszy do 3 m prosto od siebie.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "warhammer",
+      "effect": "push"
+    },
+    "shortDescription": "Po trafieniu odepchnij cel Duży lub mniejszy do 3 m prosto od siebie."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-war-pick",
+    "name": "Mistrzostwo: Kilof bojowy (Sap)",
+    "description": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "war-pick",
+      "effect": "sap"
+    },
+    "shortDescription": "Po trafieniu: utrudnienie na następny atak celu przed początkiem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-blowgun",
+    "name": "Mistrzostwo: Dmuchawka (Vex)",
+    "description": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "blowgun",
+      "effect": "vex"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-heavy-crossbow",
+    "name": "Mistrzostwo: Ciężka kusza (Push)",
+    "description": "Po trafieniu odepchnij cel Duży lub mniejszy do 3 m prosto od siebie.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "heavy-crossbow",
+      "effect": "push"
+    },
+    "shortDescription": "Po trafieniu odepchnij cel Duży lub mniejszy do 3 m prosto od siebie."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-longbow",
+    "name": "Mistrzostwo: Długi łuk (Slow)",
+    "description": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "longbow",
+      "effect": "slow"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-musket",
+    "name": "Mistrzostwo: Muszkiet (Slow)",
+    "description": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "musket",
+      "effect": "slow"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: ruch celu −3 m do początku twojej następnej tury. Redukcja nie kumuluje się."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      },
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "mastery-pistol",
+    "name": "Mistrzostwo: Pistolet (Vex)",
+    "description": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury.",
+    "role": "weapon-mastery",
+    "mastery": {
+      "weaponKind": "pistol",
+      "effect": "vex"
+    },
+    "shortDescription": "Po trafieniu z obrażeniami: przewaga na twój następny atak przeciw temu celowi przed końcem twojej następnej tury."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "fighter"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "fighter-weapon-mastery",
+    "name": "Mistrzostwo broni",
+    "description": "Wybierz 3 rodzaje broni prostej lub bojowej. Mistrzostwo działa tylko dla wybranych rodzajów; nie przyznaje przedmiotów. Po długim odpoczynku możesz zmienić jeden wybrany rodzaj. Wróć wtedy do etapu Zdolności. Liczba wyborów odpowiada początkowemu profilowi klasy (D&D 2024).",
+    "shortDescription": "Wybierz 3 rodzaje broni prostej lub bojowej. Mistrzostwo działa tylko dla wybranych rodzajów; nie przyznaje przedmiotów. Po długim odpoczynku możesz zmienić jeden wybrany rodzaj. Wróć wtedy do etapu Zdolności. Liczba wyborów odpowiada początkowemu profilowi klasy (D&D 2024)."
+  },
+  {
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "barbarian"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 — uzupełnienie DnD-Lite",
+    "id": "barbarian-weapon-mastery",
+    "name": "Mistrzostwo broni",
+    "description": "Wybierz 2 rodzaje broni prostej lub bojowej. Mistrzostwo działa tylko dla wybranych rodzajów; nie przyznaje przedmiotów. Po długim odpoczynku możesz zmienić wybrane rodzaje. Wróć wtedy do etapu Zdolności. Liczba wyborów odpowiada początkowemu profilowi klasy (D&D 2024).",
+    "shortDescription": "Wybierz 2 rodzaje broni prostej lub bojowej. Mistrzostwo działa tylko dla wybranych rodzajów; nie przyznaje przedmiotów. Po długim odpoczynku możesz zmienić wybrane rodzaje. Wróć wtedy do etapu Zdolności. Liczba wyborów odpowiada początkowemu profilowi klasy (D&D 2024)."
+  },
+  {
+    "id": "monk-proficiency-alchemist",
+    "name": "Biegłość: Przybory alchemika",
+    "type": "passive",
+    "description": "Masz biegłość: Przybory alchemika. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Przybory alchemika. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-alchemist"
+  },
+  {
+    "id": "monk-proficiency-brewer",
+    "name": "Biegłość: Przybory piwowara",
+    "type": "passive",
+    "description": "Masz biegłość: Przybory piwowara. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Przybory piwowara. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-brewer"
+  },
+  {
+    "id": "monk-proficiency-calligrapher",
+    "name": "Biegłość: Przybory kaligrafa",
+    "type": "passive",
+    "description": "Masz biegłość: Przybory kaligrafa. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Przybory kaligrafa. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-calligrapher"
+  },
+  {
+    "id": "monk-proficiency-carpenter",
+    "name": "Biegłość: Narzędzia cieśli",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia cieśli. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia cieśli. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-carpenter"
+  },
+  {
+    "id": "monk-proficiency-cartographer",
+    "name": "Biegłość: Narzędzia kartografa",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia kartografa. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia kartografa. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-cartographer"
+  },
+  {
+    "id": "monk-proficiency-cobbler",
+    "name": "Biegłość: Narzędzia szewca",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia szewca. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia szewca. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-cobbler"
+  },
+  {
+    "id": "monk-proficiency-cook",
+    "name": "Biegłość: Przybory kucharza",
+    "type": "passive",
+    "description": "Masz biegłość: Przybory kucharza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Przybory kucharza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-cook"
+  },
+  {
+    "id": "monk-proficiency-glassblower",
+    "name": "Biegłość: Narzędzia szklarza",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia szklarza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia szklarza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-glassblower"
+  },
+  {
+    "id": "monk-proficiency-jeweler",
+    "name": "Biegłość: Narzędzia jubilera",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia jubilera. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia jubilera. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-jeweler"
+  },
+  {
+    "id": "monk-proficiency-leatherworker",
+    "name": "Biegłość: Narzędzia garbarza",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia garbarza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia garbarza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-leatherworker"
+  },
+  {
+    "id": "monk-proficiency-mason",
+    "name": "Biegłość: Narzędzia kamieniarza",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia kamieniarza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia kamieniarza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-mason"
+  },
+  {
+    "id": "monk-proficiency-painter",
+    "name": "Biegłość: Przybory malarza",
+    "type": "passive",
+    "description": "Masz biegłość: Przybory malarza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Przybory malarza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-painter"
+  },
+  {
+    "id": "monk-proficiency-potter",
+    "name": "Biegłość: Narzędzia garncarza",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia garncarza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia garncarza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-potter"
+  },
+  {
+    "id": "monk-proficiency-smith",
+    "name": "Biegłość: Narzędzia kowala",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia kowala. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia kowala. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-smith"
+  },
+  {
+    "id": "monk-proficiency-tinker",
+    "name": "Biegłość: Narzędzia majsterkowicza",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia majsterkowicza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia majsterkowicza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-tinker"
+  },
+  {
+    "id": "monk-proficiency-weaver",
+    "name": "Biegłość: Narzędzia tkacza",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia tkacza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia tkacza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-weaver"
+  },
+  {
+    "id": "monk-proficiency-woodcarver",
+    "name": "Biegłość: Narzędzia snycerza",
+    "type": "passive",
+    "description": "Masz biegłość: Narzędzia snycerza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Narzędzia snycerza. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-woodcarver"
+  },
+  {
+    "id": "monk-proficiency-bagpipes",
+    "name": "Biegłość: Dudy",
+    "type": "passive",
+    "description": "Masz biegłość: Dudy. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Dudy. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-bagpipes"
+  },
+  {
+    "id": "monk-proficiency-drum",
+    "name": "Biegłość: Bęben",
+    "type": "passive",
+    "description": "Masz biegłość: Bęben. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Bęben. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-drum"
+  },
+  {
+    "id": "monk-proficiency-dulcimer",
+    "name": "Biegłość: Cymbały",
+    "type": "passive",
+    "description": "Masz biegłość: Cymbały. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Cymbały. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-dulcimer"
+  },
+  {
+    "id": "monk-proficiency-flute",
+    "name": "Biegłość: Flet",
+    "type": "passive",
+    "description": "Masz biegłość: Flet. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Flet. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-flute"
+  },
+  {
+    "id": "monk-proficiency-horn",
+    "name": "Biegłość: Róg",
+    "type": "passive",
+    "description": "Masz biegłość: Róg. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Róg. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-horn"
+  },
+  {
+    "id": "monk-proficiency-lute",
+    "name": "Biegłość: Lutnia",
+    "type": "passive",
+    "description": "Masz biegłość: Lutnia. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Lutnia. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-lute"
+  },
+  {
+    "id": "monk-proficiency-lyre",
+    "name": "Biegłość: Lira",
+    "type": "passive",
+    "description": "Masz biegłość: Lira. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Lira. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-lyre"
+  },
+  {
+    "id": "monk-proficiency-pan-flute",
+    "name": "Biegłość: Fletnia Pana",
+    "type": "passive",
+    "description": "Masz biegłość: Fletnia Pana. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Fletnia Pana. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-pan-flute"
+  },
+  {
+    "id": "monk-proficiency-shawm",
+    "name": "Biegłość: Szałamaja",
+    "type": "passive",
+    "description": "Masz biegłość: Szałamaja. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Szałamaja. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-shawm"
+  },
+  {
+    "id": "monk-proficiency-viol",
+    "name": "Biegłość: Wiola",
+    "type": "passive",
+    "description": "Masz biegłość: Wiola. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "shortDescription": "Masz biegłość: Wiola. Do odpowiedniego testu z użyciem tego przedmiotu dodaj premię z biegłości; nie dodawaj jej drugi raz za umiejętność.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-viol"
+  },
+  {
+    "id": "monk-przeplyw-energii",
+    "name": "Przepływ energii",
+    "type": "main_action",
+    "description": "Akcja i 1 Ki, dotyk: ulecz 1k6 + modyfikator Mądrości zdrowia. Alternatywnie zastąp jeden cios opłaconego Gradu ciosów tym leczeniem — bez ponownego kosztu Ki.",
+    "shortDescription": "Akcja i 1 Ki, dotyk: ulecz 1k6 + modyfikator Mądrości zdrowia. Alternatywnie zastąp jeden cios opłaconego Gradu ciosów tym leczeniem — bez ponownego kosztu Ki.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "resourceCost": {
+      "resourceId": "ki",
+      "amount": 1
+    }
+  },
+  {
+    "id": "monk-harmonia",
+    "name": "Harmonia",
+    "type": "main_action",
+    "description": "Akcja, dotyk: usuń jeden wybrany stan — Zatruty, Przerażony albo Zauroczony. 1 użycie na długi odpoczynek.",
+    "shortDescription": "Akcja, dotyk: usuń jeden wybrany stan — Zatruty, Przerażony albo Zauroczony. 1 użycie na długi odpoczynek.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "resourceCost": {
+      "resourceId": "harmony",
+      "amount": 1
+    }
+  },
+  {
+    "id": "monk-wzmocnienie-zywiolem",
+    "name": "Wzmocnienie żywiołem",
+    "type": "bonus_action",
+    "description": "Zużyj 1 Ki: przez minutę zasięg ataków bez broni wynosi 4,5 m. Możesz zmienić typ ich obrażeń na typ wybranego żywiołu. Działa efekt wybranego żywiołu. Czas w świecie gry prowadź z MG; wyłącz po minucie.",
+    "shortDescription": "Zużyj 1 Ki: przez minutę zasięg ataków bez broni wynosi 4,5 m. Możesz zmienić typ ich obrażeń na typ wybranego żywiołu. Działa efekt wybranego żywiołu. Czas w świecie gry prowadź z MG; wyłącz po minucie.",
+    "source": [
+      {
+        "type": "class",
+        "id": "monk"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "resourceCost": {
+      "resourceId": "ki",
+      "amount": 1
+    }
+  },
+  {
+    "id": "ranger-weapon-mastery",
+    "name": "Mistrzostwo broni",
+    "description": "Wybierz 2 rodzaje broni prostej lub bojowej. Mistrzostwo działa tylko dla wybranych rodzajów; nie przyznaje przedmiotów. Po długim odpoczynku możesz zmienić wybrane rodzaje. Wróć wtedy do etapu Zdolności. Liczba wyborów odpowiada początkowemu profilowi klasy (D&D 2024).",
+    "shortDescription": "Wybierz 2 rodzaje broni prostej lub bojowej. Mistrzostwo działa tylko dla wybranych rodzajów; nie przyznaje przedmiotów. Po długim odpoczynku możesz zmienić wybrane rodzaje. Wróć wtedy do etapu Zdolności. Liczba wyborów odpowiada początkowemu profilowi klasy (D&D 2024).",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "ranger"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024"
+  },
+  {
+    "id": "paladin-weapon-mastery",
+    "name": "Mistrzostwo broni",
+    "description": "Wybierz 2 rodzaje broni prostej lub bojowej. Używasz przypisanych im właściwości mistrzostwa przy odpowiednich atakach. Po długim odpoczynku można zmienić wybrane rodzaje. Mistrzostwo nie przyznaje samej broni; dostępność broni palnej ustal z MG.",
+    "shortDescription": "Wybierz 2 rodzaje broni i korzystaj z ich właściwości mistrzostwa.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "paladin"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "rulesVersion": "classes-0.3"
   }
 ]

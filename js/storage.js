@@ -36,6 +36,10 @@ export function validateCharacterData(value) {
         const p=value.playState;
         if(!p||typeof p!=="object"||Array.isArray(p))issues.push("Nieprawidłowy stan gry.");
         else {
+            for(const key of ['rageActive','rageUseStrength','monkNonMonkWeapon'])if(p[key]!==undefined&&typeof p[key]!=='boolean')issues.push('Nieprawidłowy przełącznik stanu gry.');
+            if(p.activeMonkElementId!=null&&typeof p.activeMonkElementId!=='string')issues.push('Nieprawidłowy aktywny żywioł.');
+            if(p.concentration!=null&&(!p.concentration||typeof p.concentration!=='object'||Array.isArray(p.concentration)||['spellId','target','ownerClassId'].some(k=>typeof p.concentration[k]!=='string')))issues.push('Nieprawidłowy zapis koncentracji.');
+            if(p.temporaryHpSource!==undefined&&!['rage','other'].includes(p.temporaryHpSource))issues.push('Nieprawidłowe źródło tymczasowego zdrowia.');
             for(const key of ["resources","companions"])if(p[key]!==undefined&&(!p[key]||typeof p[key]!=="object"||Array.isArray(p[key])))issues.push("Nieprawidłowe liczniki gry.");
             if(p.resources&&Object.values(p.resources).some(v=>!Number.isFinite(v)||v<0))issues.push("Nieprawidłowy licznik zasobu.");
             for(const key of ["currentHp","temporaryHp"])if(p[key]!=null&&(!Number.isFinite(p[key])||p[key]<0))issues.push("Nieprawidłowe zdrowie.");

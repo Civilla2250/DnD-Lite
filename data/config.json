@@ -173,5 +173,7 @@
     }
   },
   "storageKey": "dnd-lite-character-v5",
-  "progressionEnabled": false
+  "progressionEnabled": false,
+  "baseSpeed": 9,
+  "duplicateSkillPolicy": "replacement"
 }

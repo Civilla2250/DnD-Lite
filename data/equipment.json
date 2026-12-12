@@ -1,9 +1,729 @@
 [
-  {"id":"sword","name":"Miecz","description":"Prosta broń do walki w zwarciu.","type":"weapon","image":null,"damage":{"dice":"1k6","type":"cięte","status":"robocze"},"properties":[],"statModifiers":[],"abilityIds":[],"mechanicsStatus":"robocza"},
-  {"id":"staff","name":"Kostur","description":"Solidny kostur, który może służyć jako broń lub narzędzie.","type":"weapon","image":null,"damage":{"dice":"1k4","type":"obuchowe","status":"robocze"},"properties":[],"statModifiers":[],"abilityIds":[],"mechanicsStatus":"robocza"},
-  {"id":"leather-armor","name":"Skórzana zbroja","description":"Lekka zbroja wykonana ze skóry.","type":"armor","image":null,"armorValue":11,"properties":[],"statModifiers":[{"target":"stats.armorClass","operation":"setBase","value":11}],"abilityIds":[],"mechanicsStatus":"robocza"},
-  {"id":"shield","name":"Tarcza","description":"Przenośna osłona do obrony.","type":"armor","image":null,"armorValue":null,"properties":[],"statModifiers":[{"target":"stats.armorClass","operation":"add","value":2}],"abilityIds":[],"mechanicsStatus":"robocza"},
-  {"id":"spellbook","name":"Księga notatek","description":"Miejsce na zapiski i symbole.","type":"gear","image":null,"damage":null,"properties":[],"statModifiers":[],"abilityIds":[],"mechanicsStatus":"robocza"},
-  {"id":"travel-pack","name":"Pakiet podróżny","description":"Podstawowe drobiazgi przydatne w podróży.","type":"gear","image":null,"damage":null,"properties":["zawartość poglądowa"],"statModifiers":[],"abilityIds":[],"mechanicsStatus":"robocza"},
-  {"id":"notebook","name":"Notatnik","description":"Miejsce na zapiski bohatera.","type":"gear","image":null,"damage":null,"properties":[],"statModifiers":[],"abilityIds":[],"mechanicsStatus":"robocza"}
+  {
+    "id": "sword",
+    "name": "Miecz",
+    "description": "Prosta broń do walki w zwarciu.",
+    "type": "weapon",
+    "image": null,
+    "damage": {
+      "dice": "1k6",
+      "type": "cięte",
+      "status": "robocze"
+    },
+    "properties": [],
+    "statModifiers": [],
+    "abilityIds": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "staff",
+    "name": "Kostur",
+    "description": "Solidny kostur, który może służyć jako broń lub narzędzie.",
+    "type": "weapon",
+    "image": null,
+    "damage": {
+      "dice": "1k4",
+      "type": "obuchowe",
+      "status": "robocze"
+    },
+    "properties": [],
+    "statModifiers": [],
+    "abilityIds": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "leather-armor",
+    "name": "Skórzana zbroja",
+    "description": "Lekki pancerz: klasa pancerza 11 + modyfikator Zręczności.",
+    "type": "armor",
+    "image": null,
+    "armorValue": 11,
+    "properties": [],
+    "statModifiers": [
+      {
+        "target": "stats.armorClass",
+        "operation": "setBase",
+        "value": 11
+      }
+    ],
+    "abilityIds": [],
+    "mechanicsStatus": "robocza",
+    "armorCategory": "light"
+  },
+  {
+    "id": "shield",
+    "name": "Tarcza",
+    "description": "Przenośna osłona do obrony.",
+    "type": "armor",
+    "image": null,
+    "armorValue": null,
+    "properties": [],
+    "statModifiers": [
+      {
+        "target": "stats.armorClass",
+        "operation": "add",
+        "value": 2
+      }
+    ],
+    "abilityIds": [],
+    "mechanicsStatus": "robocza",
+    "armorCategory": "shield"
+  },
+  {
+    "id": "spellbook",
+    "name": "Księga notatek",
+    "description": "Miejsce na zapiski i symbole.",
+    "type": "gear",
+    "image": null,
+    "damage": null,
+    "properties": [],
+    "statModifiers": [],
+    "abilityIds": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "travel-pack",
+    "name": "Pakiet podróżny",
+    "description": "Podstawowe drobiazgi przydatne w podróży.",
+    "type": "gear",
+    "image": null,
+    "damage": null,
+    "properties": [
+      "zawartość poglądowa"
+    ],
+    "statModifiers": [],
+    "abilityIds": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "notebook",
+    "name": "Notatnik",
+    "description": "Miejsce na zapiski bohatera.",
+    "type": "gear",
+    "image": null,
+    "damage": null,
+    "properties": [],
+    "statModifiers": [],
+    "abilityIds": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "fighter-sword",
+    "name": "Miecz jednoręczny",
+    "type": "weapon",
+    "description": "Jedna ręka; obrażenia 1k8 + modyfikator Siły. Rodzaj na potrzeby mistrzostwa: Miecz długi (Sap). Parametry DnD-Lite pozostają bez zmian.",
+    "damage": {
+      "dice": "1k8",
+      "type": "fizyczne"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "strength"
+      ],
+      "hands": 1,
+      "kind": "melee",
+      "weaponKind": "longsword",
+      "category": "martial"
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Wartości do testów — 12.12.2026"
+  },
+  {
+    "id": "fighter-rapier",
+    "name": "Broń szermiercza",
+    "type": "weapon",
+    "description": "Jedna ręka; wybierz Siłę albo Zręczność do ataku i obrażeń. Rodzaj na potrzeby mistrzostwa: Rapier (Vex). Parametry DnD-Lite pozostają bez zmian.",
+    "damage": {
+      "dice": "1k8",
+      "type": "fizyczne"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "strength",
+        "dexterity"
+      ],
+      "hands": 1,
+      "kind": "melee",
+      "finesse": true,
+      "weaponKind": "rapier",
+      "category": "martial"
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Wartości do testów — 12.12.2026"
+  },
+  {
+    "id": "fighter-greatsword",
+    "name": "Broń dwuręczna",
+    "type": "weapon",
+    "description": "Wymaga obu rąk; obrażenia 2k6 + Siła. Rodzaj na potrzeby mistrzostwa: Miecz dwuręczny (Graze). Parametry DnD-Lite pozostają bez zmian.",
+    "damage": {
+      "dice": "2k6",
+      "type": "fizyczne"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "strength"
+      ],
+      "hands": 2,
+      "kind": "melee",
+      "weaponKind": "greatsword",
+      "category": "martial"
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Wartości do testów — 12.12.2026"
+  },
+  {
+    "id": "fighter-paired-blades",
+    "name": "Para lekkich broni",
+    "type": "weapon",
+    "description": "Dwie lekkie bronie, po jednej w każdej ręce. Każda zadaje 1k6. Drugi atak zużywa akcję dodatkową (z poznanym Nick: część akcji Atak); bez dodatniego modyfikatora obrażeń, chyba że masz styl Mistrz dwóch broni. Rodzaj na potrzeby mistrzostwa: krótki miecz i sejmitar. Parametry DnD-Lite pozostają bez zmian.",
+    "damage": {
+      "dice": "1k6",
+      "type": "fizyczne"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "strength",
+        "dexterity"
+      ],
+      "hands": 2,
+      "kind": "melee",
+      "paired": true,
+      "finesse": true,
+      "weaponKind": "shortsword",
+      "offhandWeaponKind": "scimitar",
+      "category": "martial",
+      "light": true
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Wartości do testów — 12.12.2026"
+  },
+  {
+    "id": "fighter-bow",
+    "name": "Łuk",
+    "type": "weapon",
+    "description": "Wymaga obu rąk. Obrażenia 1k8 + Zręczność; zasięg 24 m. Rodzaj na potrzeby mistrzostwa: Długi łuk (Slow). Parametry DnD-Lite pozostają bez zmian.",
+    "damage": {
+      "dice": "1k8",
+      "type": "fizyczne"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "dexterity"
+      ],
+      "hands": 2,
+      "kind": "ranged",
+      "range": 24,
+      "weaponKind": "longbow",
+      "category": "martial"
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Wartości do testów — 12.12.2026"
+  },
+  {
+    "id": "fighter-heavy-armor",
+    "name": "Ciężki pancerz startowy",
+    "type": "armor",
+    "armorCategory": "heavy",
+    "armorValue": 16,
+    "armorDexterityCap": 0,
+    "description": "Klasa pancerza 16, bez dodawania ani odejmowania modyfikatora Zręczności.",
+    "statModifiers": [
+      {
+        "target": "stats.armorClass",
+        "operation": "setBase",
+        "value": 16
+      }
+    ],
+    "abilityIds": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "fighter-travel-pack",
+    "name": "Pakiet podróżny Wojownika",
+    "type": "gear",
+    "description": "Plecak, posłanie, bukłak, racje na 3 dni, krzesiwo, 5 pochodni i 15 m liny. Zwykłe wyposażenie podróżne bez dodatkowych premii.",
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "rogue-rapier",
+    "name": "Rapier",
+    "type": "weapon",
+    "description": "Broń szermiercza: 1k8 + Siła lub Zręczność. Finezyjna, jedna ręka.",
+    "damage": {
+      "dice": "1k8",
+      "type": "fizyczne"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "strength",
+        "dexterity"
+      ],
+      "hands": 1,
+      "kind": "melee",
+      "finesse": true,
+      "weaponKind": "rapier",
+      "category": "martial"
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Wartości do testów — 12.12.2026"
+  },
+  {
+    "id": "rogue-paired-blades",
+    "name": "Krótki miecz i sejmitar",
+    "type": "weapon",
+    "description": "Dwie lekkie finezyjne bronie, każda 1k6. Dodatkowy atak sejmitarem: bez dodatniego modyfikatora obrażeń. Zużywa akcję dodatkową, chyba że znasz mistrzostwo sejmitara (Nick).",
+    "damage": {
+      "dice": "1k6",
+      "type": "fizyczne"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "strength",
+        "dexterity"
+      ],
+      "hands": 2,
+      "kind": "melee",
+      "paired": true,
+      "finesse": true,
+      "weaponKind": "shortsword",
+      "offhandWeaponKind": "scimitar",
+      "offhandName": "Sejmitar",
+      "category": "martial",
+      "light": true
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Wartości do testów — 12.12.2026"
+  },
+  {
+    "id": "rogue-shortbow",
+    "name": "Krótki łuk DnD-Lite",
+    "type": "weapon",
+    "description": "Łuk o zatwierdzonych parametrach DnD-Lite: 1k8 + Zręczność, 24 m. Mistrzostwo krótkiego łuku: Vex. Obrażenia są naszym uproszczeniem, nie wartością krótkiego łuku z D&D.",
+    "damage": {
+      "dice": "1k8",
+      "type": "fizyczne"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "dexterity"
+      ],
+      "hands": 2,
+      "kind": "ranged",
+      "range": 24,
+      "weaponKind": "shortbow",
+      "category": "simple"
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "Wartości do testów — 12.12.2026"
+  },
+  {
+    "id": "thieves-tools",
+    "name": "Narzędzia złodziejskie",
+    "type": "gear",
+    "description": "Narzędzia do zamków i pułapek. Łotrzyk ma w nich biegłość; szczegóły próby zależą od zadania i zasad D&D 2024.",
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "rogue-travel-pack",
+    "name": "Pakiet podróżny Łotrzyka",
+    "type": "gear",
+    "description": "Plecak, posłanie, bukłak, racje na 3 dni, krzesiwo, 5 pochodni i 15 m liny. Zwykłe wyposażenie podróżne bez dodatkowych premii.",
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-alchemist",
+    "name": "Przybory alchemika",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-brewer",
+    "name": "Przybory piwowara",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-calligrapher",
+    "name": "Przybory kaligrafa",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-carpenter",
+    "name": "Narzędzia cieśli",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-cartographer",
+    "name": "Narzędzia kartografa",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-cobbler",
+    "name": "Narzędzia szewca",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-cook",
+    "name": "Przybory kucharza",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-glassblower",
+    "name": "Narzędzia szklarza",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-jeweler",
+    "name": "Narzędzia jubilera",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-leatherworker",
+    "name": "Narzędzia garbarza",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-mason",
+    "name": "Narzędzia kamieniarza",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-painter",
+    "name": "Przybory malarza",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-potter",
+    "name": "Narzędzia garncarza",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-smith",
+    "name": "Narzędzia kowala",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-tinker",
+    "name": "Narzędzia majsterkowicza",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-weaver",
+    "name": "Narzędzia tkacza",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-woodcarver",
+    "name": "Narzędzia snycerza",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-bagpipes",
+    "name": "Dudy",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-drum",
+    "name": "Bęben",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-dulcimer",
+    "name": "Cymbały",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-flute",
+    "name": "Flet",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-horn",
+    "name": "Róg",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-lute",
+    "name": "Lutnia",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-lyre",
+    "name": "Lira",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-pan-flute",
+    "name": "Fletnia Pana",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-shawm",
+    "name": "Szałamaja",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-tool-viol",
+    "name": "Wiola",
+    "type": "gear",
+    "description": "Narzędzia lub instrument wybrane w ramach wyposażenia Mnicha.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-spear",
+    "name": "Włócznia",
+    "type": "weapon",
+    "description": "Broń prosta do walki wręcz. Obrażenia kłute 1k6, oburącz 1k8. Rzut: 6/18 m; dalszy zasięg z utrudnieniem.",
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k6",
+      "type": "kłute"
+    },
+    "weaponProfile": {
+      "kind": "melee",
+      "category": "simple",
+      "hands": 1,
+      "attributeIds": [
+        "strength"
+      ],
+      "weaponKind": "spear",
+      "versatileDice": "1k8",
+      "thrownRange": 6,
+      "longRange": 18
+    }
+  },
+  {
+    "id": "monk-daggers",
+    "name": "Sztylety (5 sztuk)",
+    "type": "weapon",
+    "description": "Pięć sztyletów, każdy 1k4 kłutych. Broń prosta, lekka, finezyjna. Rzut: 6/18 m. Liczba sztuk nie przyznaje dodatkowych ataków.",
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k4",
+      "type": "kłute"
+    },
+    "weaponProfile": {
+      "kind": "melee",
+      "category": "simple",
+      "hands": 1,
+      "attributeIds": [
+        "strength",
+        "dexterity"
+      ],
+      "weaponKind": "dagger",
+      "light": true,
+      "finesse": true,
+      "thrownRange": 6,
+      "longRange": 18
+    }
+  },
+  {
+    "id": "monk-explorer-pack",
+    "name": "Pakiet odkrywcy",
+    "type": "gear",
+    "description": "Plecak, śpiwór, 2 pojemniki oleju, 10 dni racji, lina, krzesiwo, 10 pochodni i bukłak.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-gold-11",
+    "name": "11 sztuk złota",
+    "type": "gear",
+    "description": "Początkowe złoto z zestawu Mnicha. Wydatki zapisuj w notatkach.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "monk-gold-50",
+    "name": "50 sztuk złota",
+    "type": "gear",
+    "description": "Zamiast klasowego wyposażenia otrzymujesz 50 sztuk złota. Zakupy ustal z MG; kreator nie zawiera sklepu.",
+    "creationStatus": "ready"
+  },
+  {
+    "id": "studded-leather-armor",
+    "name": "Ćwiekowana skórzana zbroja",
+    "description": "Lekki pancerz: klasa pancerza 12 + modyfikator Zręczności.",
+    "type": "armor",
+    "abilityIds": [],
+    "statModifiers": [
+      {
+        "target": "stats.armorClass",
+        "operation": "setBase",
+        "value": 12
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
+    "armorCategory": "light",
+    "armorValue": 12
+  },
+  {
+    "id": "ranger-arrows-quiver",
+    "name": "20 strzał i kołczan",
+    "description": "Amunicja do łuku. Zużycie strzał zapisuj w notatkach.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024"
+  },
+  {
+    "id": "druidic-focus",
+    "name": "Ognisko druidyczne — gałązka jemioły",
+    "description": "Ognisko do zaklęć Łowcy. Zastępuje niezużywane składniki materialne bez podanej ceny; nie zastępuje mowy ani wymaganej wolnej ręki.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024"
+  },
+  {
+    "id": "ranger-gold-7",
+    "name": "7 sztuk złota",
+    "description": "Początkowe złoto z zestawu Łowcy. Wydatki zapisuj w notatkach.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024"
+  },
+  {
+    "id": "ranger-gold-150",
+    "name": "150 sztuk złota",
+    "description": "Zamiast klasowego zestawu wyposażenia. Zakupy i ich zapis ustal z MG; kreator nie zawiera sklepu. Złoto nie przyznaje automatycznie broni, pancerza ani ogniska.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024"
+  },
+  {
+    "id": "paladin-javelins",
+    "name": "6 oszczepów",
+    "description": "Sześć oszczepów. Jedna sztuka: 1k6 kłutych + Siła; rzut 9/36 m (powyżej 9 m utrudnienie). Mistrzostwo Slow wybierz osobno.",
+    "type": "weapon",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k6",
+      "type": "kłute"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "strength"
+      ],
+      "hands": 1,
+      "kind": "melee",
+      "weaponKind": "javelin",
+      "category": "simple",
+      "thrown": true,
+      "thrownRange": 9,
+      "longRange": 36
+    },
+    "range": 9,
+    "properties": [
+      "Rzucana: 9/36 m",
+      "6 sztuk"
+    ]
+  },
+  {
+    "id": "holy-symbol",
+    "name": "Święty symbol",
+    "description": "Symbol o wartości 5 sztuk złota: ognisko magii Paladyna. Trzymaj, noś widocznie lub umieść na tarczy. Nie zastępuje kosztownych ani zużywanych składników; spełnia konkretny wymóg symbolu dla Błogosławieństwa.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "priest-pack",
+    "name": "Pakiet kapłana",
+    "description": "Plecak, koc, woda święcona, lampa, 7 dni racji, szata i krzesiwo. Wodę święconą zużywa się zgodnie z opisem zaklęcia; wykreśl ją w notatkach.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "paladin-gold-9",
+    "name": "9 sztuk złota",
+    "description": "Początkowe złoto z zestawu Paladyna. Wydatki zapisuj w notatkach.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  }
 ]

@@ -1,4 +1,24 @@
-# Schematy danych D&D Lite 0.9
+# Schematy danych D&D Lite 0.9.6
+
+## Paladyn 0.9.6
+
+Gotowe podstawy, wybór 4 zaklęć spośród 15 plus automatyczne Boskie uderzenie, 2 mistrzostwa, 2 biegłości i 2 zestawy startowe. Trzy autorskie przysięgi pozostają robocze i blokują pełny PDF. Opcjonalne `abilities[].freeSpellCast = {spellId, freeResourceId}` wskazuje alternatywny koszt znanego zaklęcia. Studio waliduje odwołania. Liczniki nadal w istniejącym `playState.resources`, schemat zapisu 5. Szczegóły, ograniczenia i niewdrożone propozycje: [PALADYN-0.9.6.md](PALADYN-0.9.6.md).
+
+## Łowca 0.9.5
+
+Gotowe podstawy klasy, Łowca potworów oraz 14 zaklęć pierwszego kręgu z polskimi opisami. Władca bestii i Traper mają jawne braki blokujące pełny PDF. Nowe opcjonalne pola magii, koncentracji, Znaku oraz propozycje dalszych ustaleń opisuje [LOWCA-0.9.5.md](LOWCA-0.9.5.md). Schemat zapisu nadal 5, klucze postaci i Studio bez zmian.
+
+## Mnich 0.9.4
+
+Pełny zakres i nowe pola: [MNICH-0.9.4.md](MNICH-0.9.4.md). Schemat zapisu pozostaje 5. Zatwierdzona zasada kolejnych prac: braki uzupełniamy regułami 2024; zaklęcia klas magicznych mają pochodzić z tej edycji i otrzymać polskie opisy mechaniki. Aktualizacja 0.9.4 dotyczyła Mnicha i nie dodawała katalogu zaklęć.
+
+## Barbarzyńca i mistrzostwo Wojownika 0.9.3
+
+Aktualne zasady, nowe pola Szału i zakres testów: [BARBARZYNCA-0.9.3.md](BARBARZYNCA-0.9.3.md). Wojownik ma teraz `weaponMasteryStatus: "enabled"` i 3 wybory mistrzostwa; Barbarzyńca 2. Dawny status odłożenia w raporcie 0.9.1 jest historyczny.
+
+## Łotrzyk 0.9.2
+
+Pełny zakres, nowe opcjonalne pola, wybory mistrzostwa/języka i źródła zasad: [LOTRZYK-0.9.2.md](LOTRZYK-0.9.2.md). Nie zmieniono formatu zapisów postaci ani osobnej przestrzeni roboczej Studio.
 
 ## Raport klas 0.3 — rozszerzenia 0.9
 
@@ -262,3 +282,13 @@ Aby zmienić metodę cech, edytuj `attributeMethods` w `config.json`; przykłado
 `js/dataValidator.js` kontroluje unikalność ID, typy zdolności, wymagane katalogi i odwołania. Powtarzalne testy przeglądarkowe są dostępne pod `tests/browser.html`; otwórz tę stronę przez `python -m http.server 8000`. Gdy Node.js jest dostępny, `npm test` uruchamia również testy wbudowanym `node:test` bez instalowania pakietów.
 
 Model postaci ma `schemaVersion:5`. `js/storage.js` migruje starsze dane do bieżących pól, zapisuje automatycznie pod kluczem z konfiguracji, waliduje import JSON i odrzuca schematy nowsze niż obsługiwany. Eksport zawiera cały model. Wersja 0.6 dodaje rzeczywisty eksport PDF z lokalnym pdfmake, obok zachowanego wydruku przeglądarkowego. Schemat postaci pozostaje w wersji 5. Szczegóły generatora, pól prezentacyjnych, zależności i testów opisuje [GENERATOR-PDF.md](GENERATOR-PDF.md).
+# Uzupełnienie 0.9.1 — Wojownik i sprzęt
+
+- Klasa: `weaponMasteryStatus: "deferred"` dokumentuje odłożenie mistrzostwa. `skillsPending: false` włącza normalny wybór z `availableSkillIds`.
+- Przedmiot: `weaponProfile: {attributeIds: ["strength", "dexterity"], hands: 1, kind: "melee"}`; rodzaj `melee` lub `ranged`, `hands` 1 albo 2, opcjonalne `paired: true` i `range` w metrach. Kości nadal w `damage.dice`. Para to jeden wpis reprezentujący dwie bronie.
+- Pancerz: `armorCategory` (`light`, `medium`, `heavy`, `shield`), `armorDexterityCap`. Brak limitu oznacza pełną Zręczność; 0 pomija modyfikator także ujemny. Bazę i premię tarczy nadal definiują `statModifiers`.
+- Zestaw: `recommendedStyleIds` odwołuje się do zdolności, `defaultLoadout: {armorId, shieldId}` wskazuje przedmioty zestawu lub null. Wybranie zestawu zakłada je; rekomendacja nie ogranicza wyborów.
+- Zdolność stylu: `combatRule.kind`: `one-handed-damage` (+`value`), `heavy-dice-minimum` (+`value`), `offhand-modifier`, `ranged-attack` (+`value`), `unarmed` (+`dice`, `attributeId`).
+- Zdolność ataku: `attackProfile: {dice, damageType, attributeIds, addDamageModifier, range}`. Pokazuje obliczoną premię i obrażenia bez efektów stylów broni. Koszt nadal w `resourceCost`.
+- Konfiguracja: `baseSpeed: 9`, `duplicateSkillPolicy: "replacement"`. Zastępcze pule są wyliczane ze źródeł biegłości, nie dodaje się ich ręcznie do katalogu.
+- Studio zachowuje te pola, udostępnia odwołania i sprawdza parametry nowego sprzętu. Schemat postaci pozostaje 5.

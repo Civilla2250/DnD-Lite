@@ -111,6 +111,9 @@ export function getChoiceOptions(choice, catalogs, character) {
     }
     if (choice.type === "skill_expertise") candidates = candidates.filter(item =>
         character.skills?.some(skill => (typeof skill === "string" ? skill : skill.id) === item.id));
+    if (choice.replacesDuplicateSkill) candidates = candidates.filter(item =>
+        !character.skills?.some(skill => skill.id === item.id &&
+            skill.sources?.some(source => source.choiceId !== choice.id)));
     if (choice.allowedLevels) candidates = candidates.filter(item => choice.allowedLevels.includes(item.level));
     if (choice.schools) candidates = candidates.filter(item => choice.schools.includes(item.school));
 

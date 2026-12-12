@@ -1,7 +1,7 @@
 import {reconcileCharacter, selectionProblem, contentStatus, statusLabel} from "./catalogState.js";
 import {createArtwork} from "./artwork.js";
 import {getStepIssues as sharedStepIssues, validateCompletion as sharedCompletion} from "./completion.js";
-import {generateCharacterPdf, pdfFilename, downloadPdfBlob} from "./pdfExport.js";
+import {generateCharacterPdf, pdfFilename, downloadPdfBlob, detailLines as itemDetailLines} from "./pdfExport.js";
 import {character, createCharacter} from "./character.js";
 import {ABILITY_CATEGORIES} from "./abilities.js";
 import {applyChoiceSelection, getChoiceOptions} from "./choiceEngine.js";
@@ -352,7 +352,10 @@ function confirmCatalogSelection(step, item) {
         else if (character.perks.length < (config.choiceCounts?.perks ?? 0)) character.perks.push(item);
         else { notify(`Możesz wybrać maksymalnie ${config.choiceCounts.perks} talentów. Najpierw usuń wybrany talent.`, true); return; }
         character.perk = character.perks[0] ?? null;
-    } else if (step.renderer === "equipment") character.equipment.setId = item.id;
+    } else if (step.renderer === "equipment") {
+        character.equipment.setId = item.id;
+        if (item.defaultLoadout) character.loadout = structuredClone(item.defaultLoadout);
+    }
     else character[step.selectionField] = item;
     hidePreview();
     refreshCatalogState();
@@ -402,10 +405,12 @@ function renderChoiceGroup(choice) {
             appendText(label, "small", option.shortDescription ?? option.description);
         }
         optionList.appendChild(label);
-        if (option.rulesVersion) {
+        if (option.rulesVersion || option.kind === 'spell' || option.kind === 'cantrip') {
             const info = appendText(optionList, "details", "", "choice-rule-details");
             appendText(info, "summary", `Pełne zasady: ${itemName(option)}`);
             appendText(info, "p", option.description);
+            for(const line of itemDetailLines(option,character.resources))appendText(info,'p',line);
+            for(const issue of option.completionIssues??[])appendText(info,'p',issue,'selection-problem');
         }
     });
     const updateCount = () => {
@@ -606,7 +611,13 @@ function renderEquipment(step) {
         setStepMessage("Dla tej klasy nie przygotowano jeszcze zestawów.");
         return;
     }
-    visible.forEach(item => optionsContainer.appendChild(makeCatalogCard(item, equipmentStep)));
+    const active = new Set(Object.values(character.abilities ?? {}).flat().map(a=>a.id));
+    visible.forEach(item => {
+        const card = makeCatalogCard(item, equipmentStep);
+        if (item.classIds?.includes(classId) && item.recommendedStyleIds?.some(id=>active.has(id)))
+            appendText(card,'p','Polecany do wybranego stylu');
+        optionsContainer.appendChild(card);
+    });
 }
 
 function renderSummaryStep() {
@@ -841,6 +852,7 @@ function updateSummary() {
         const spell = catalogs.spells.find(item => item.id === (typeof assignment === "string" ? assignment : assignment.id));
         appendText(row, "strong", spell?.name ?? assignment.id);
         appendText(row, "span", spell?.kind === "cantrip" ? "Sztuczka" : "Zaklęcie");
+        if(spell){const details=appendText(row,'details','');appendText(details,'summary','Opis i zasady');appendText(details,'p',spell.description);for(const line of itemDetailLines(spell,character.resources))appendText(details,'p',line);}
     });
     renderList(document.getElementById("summary-perks"), character.perks ?? [], (row, perk) => {
         appendText(row, "strong", perk.name);

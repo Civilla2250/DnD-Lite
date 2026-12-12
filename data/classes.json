@@ -4,7 +4,7 @@
     "name": "Barbarzyńca",
     "image": null,
     "storyDescription": "Berserker i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Berserker, Nieugięty, Zelota. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz 1 z 3 specjalizacji, 3 umiejętności, 2 rodzaje broni z mistrzostwem oraz zestaw wyposażenia. Szał możesz rozpocząć także podczas swobodnej eksploracji (free roam).",
     "playStyle": "Siła, furia, wytrzymałość • Trudność 1/5 • Specjalizacja 1 z 3",
     "difficulty": "1/5",
     "baseHealth": 26,
@@ -19,7 +19,8 @@
       "barbarian-naturalna-obrona",
       "barbarian-lekkomyslny-atak",
       "barbarian-instynkt-zagrozenia",
-      "barbarian-pierwotna-sila"
+      "barbarian-pierwotna-sila",
+      "barbarian-weapon-mastery"
     ],
     "selectableAbilityPools": [
       {
@@ -32,6 +33,52 @@
         ],
         "requiredCount": 1,
         "maximumCount": 1
+      },
+      {
+        "id": "weapon-mastery",
+        "label": "Mistrzostwo broni — wybierz 2 rodzaje",
+        "abilityIds": [
+          "mastery-club",
+          "mastery-dagger",
+          "mastery-greatclub",
+          "mastery-handaxe",
+          "mastery-javelin",
+          "mastery-light-hammer",
+          "mastery-mace",
+          "mastery-quarterstaff",
+          "mastery-sickle",
+          "mastery-spear",
+          "mastery-dart",
+          "mastery-light-crossbow",
+          "mastery-shortbow",
+          "mastery-sling",
+          "mastery-rapier",
+          "mastery-scimitar",
+          "mastery-shortsword",
+          "mastery-whip",
+          "mastery-hand-crossbow",
+          "mastery-battleaxe",
+          "mastery-flail",
+          "mastery-glaive",
+          "mastery-greataxe",
+          "mastery-greatsword",
+          "mastery-halberd",
+          "mastery-lance",
+          "mastery-longsword",
+          "mastery-maul",
+          "mastery-morningstar",
+          "mastery-pike",
+          "mastery-trident",
+          "mastery-warhammer",
+          "mastery-war-pick",
+          "mastery-blowgun",
+          "mastery-heavy-crossbow",
+          "mastery-longbow",
+          "mastery-musket",
+          "mastery-pistol"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2
       }
     ],
     "availableSpellIds": [],
@@ -45,7 +92,11 @@
       "animal-handling"
     ],
     "skillChoiceCount": 3,
-    "equipmentSetIds": [],
+    "equipmentSetIds": [
+      "barbarian-heavy-kit",
+      "barbarian-shield-kit",
+      "barbarian-dual-kit"
+    ],
     "resources": [
       {
         "id": "rage",
@@ -56,7 +107,7 @@
         "status": "robocza — raport 0.3"
       }
     ],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
@@ -68,19 +119,18 @@
     "rulesPages": [
       2
     ],
-    "rulesText": "01 / KLASA ŁATWA Barbarzyńca Siła, furia, wytrzymałość • Trudność 1/5 • Specjalizacja 1 z 3 Parametr Ustalenie HP / atrybuty 26 + 3 × mod. KON; główna SIŁ, drugorzędna KON Rzuty obronne SIŁ, KON Biegłości 3 z: Atletyka, Zastraszanie, Percepcja, Sztuka przetrwania, Natura, Opieka nad zwierzętami Wyposażenie Broń prosta i bojowa; lekkie i średnie pancerze, tarcze Zdolności wspólne Szał — 3 użycia; akcja dodatkowa; maks. 10 min. +2 obrażenia przy atakach wykorzystujących SIŁ; odporność na obuchowe, kłute i cięte; przewaga w testach i rzutach obronnych na SIŁ. Krótki odpoczynek +1 użycie, długi odnawia całość. Podtrzymanie Szału — kończy się, jeśli do końca własnej tury nie wykonano ataku (trafienie nie jest wymagane). Kończy się też przy utracie zdolności do działania lub założeniu ciężkiego pancerza. To ostatnia zatwierdzona zmiana, zastępująca automatyczne podtrzymanie. Naturalna obrona — bez pancerza KP = 10 + mod. ZRĘ + mod. KON; tarcza dozwolona. Lekkomyślny atak — decyzja przy pierwszym ataku w turze; przewaga ataków wykorzystujących SIŁ, lecz ataki przeciw bohaterowi również mają przewagę; do początku następnej tury. Instynkt zagrożenia — przewaga w rzutach obronnych na ZRĘ, o ile postać może działać. Pierwotna siła — podczas Szału można użyć SIŁ zamiast zwykłego atrybutu w Akrobatyce, Zastraszaniu, Percepcji, Skradaniu i Sztuce przetrwania. Specjalizacje Berserker — Niekontrolowana furia — podczas Szału każde trafienie bronią wykorzystujące SIŁ zadaje +1k4 obrażeń. Nieugięty — Niezłomność — po każdym wykonanym ataku podczas Szału (także pudle) otrzymuje 3 tymczasowe HP. Nie sumują się; znikają z końcem Szału. Zelota — Boska witalność — po każdym wykonanym ataku podczas Szału (także pudle) leczy wybranego innego sojusznika w promieniu 3 m o 1k4 HP. Bez dodatkowej akcji; bez samoleczenia i bez Boskiej więzi. Ataki aktywujące efekty muszą być częścią rzeczywistego starcia w grze, nie sztucznym nabijaniem korzyści. OTWARTE: zasięg Zeloty roboczo 3 m; użycie Szału poza kolejnością tur wymaga doprecyzowania; mistrzostwo broni w module wyposażenia.",
+    "rulesText": "01 / KLASA ŁATWA Barbarzyńca Siła, furia, wytrzymałość • Trudność 1/5 • Specjalizacja 1 z 3 Parametr Ustalenie HP / atrybuty 26 + 3 × mod. KON; główna SIŁ, drugorzędna KON Rzuty obronne SIŁ, KON Biegłości 3 z: Atletyka, Zastraszanie, Percepcja, Sztuka przetrwania, Natura, Opieka nad zwierzętami Wyposażenie Broń prosta i bojowa; lekkie i średnie pancerze, tarcze Zdolności wspólne Szał — 3 użycia; akcja dodatkowa; maks. 10 min. +2 obrażenia przy atakach wykorzystujących SIŁ; odporność na obuchowe, kłute i cięte; przewaga w testach i rzutach obronnych na SIŁ. Krótki odpoczynek +1 użycie, długi odnawia całość. Podtrzymanie Szału — kończy się, jeśli do końca własnej tury nie wykonano ataku (trafienie nie jest wymagane). Kończy się też przy utracie zdolności do działania lub założeniu ciężkiego pancerza. To ostatnia zatwierdzona zmiana, zastępująca automatyczne podtrzymanie. Naturalna obrona — bez pancerza KP = 10 + mod. ZRĘ + mod. KON; tarcza dozwolona. Lekkomyślny atak — decyzja przy pierwszym ataku w turze; przewaga ataków wykorzystujących SIŁ, lecz ataki przeciw bohaterowi również mają przewagę; do początku następnej tury. Instynkt zagrożenia — przewaga w rzutach obronnych na ZRĘ, o ile postać może działać. Pierwotna siła — podczas Szału można użyć SIŁ zamiast zwykłego atrybutu w Akrobatyce, Zastraszaniu, Percepcji, Skradaniu i Sztuce przetrwania. Specjalizacje Berserker — Niekontrolowana furia — podczas Szału każde trafienie bronią wykorzystujące SIŁ zadaje +1k4 obrażeń. Nieugięty — Niezłomność — po każdym wykonanym ataku podczas Szału (także pudle) otrzymuje 3 tymczasowe HP. Nie sumują się; znikają z końcem Szału. Zelota — Boska witalność — po każdym wykonanym ataku podczas Szału (także pudle) leczy wybranego innego sojusznika w promieniu 3 m o 1k4 HP. Bez dodatkowej akcji; bez samoleczenia i bez Boskiej więzi. Ataki aktywujące efekty muszą być częścią rzeczywistego starcia w grze, nie sztucznym nabijaniem korzyści. Szał można rozpocząć również poza walką. Czas eksploracji prowadzi MG (maksymalnie 10 minut); w kolejności tur obowiązuje warunek wykonania ataku. Zasięg leczenia Zeloty: 3 m. Mistrzostwo: dwa rodzaje broni zgodnie z D&D 2024.",
     "pendingChoices": [],
-    "completionIssues": [
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe."
-    ],
-    "equipmentProficiencies": "Broń prosta i bojowa; lekkie i średnie pancerze, tarcze."
+    "completionIssues": [],
+    "equipmentProficiencies": "Broń prosta i bojowa; lekkie i średnie pancerze, tarcze.",
+    "weaponMasteryStatus": "enabled"
   },
   {
     "id": "fighter",
     "name": "Wojownik",
     "image": null,
     "storyDescription": "Mistrz broni, który staje naprzeciw zagrożeniom.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Taktyk, Obrońca, Magiczny rycerz. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz 1 specjalizację, 1 styl walki i 2 umiejętności. Następnie dobierz wyposażenie do sposobu walki. Wybierz również 3 rodzaje broni z mistrzostwem.",
     "playStyle": "Technika i personalizacja • Trudność 2–3/5 • Styl walki + specjalizacja",
     "difficulty": "2–3/5",
     "baseHealth": 22,
@@ -93,7 +143,8 @@
     "automaticAbilityIds": [
       "fighter-drugi-oddech",
       "fighter-przyplyw-akcji",
-      "fighter-taktyczny-umysl"
+      "fighter-taktyczny-umysl",
+      "fighter-weapon-mastery"
     ],
     "selectableAbilityPools": [
       {
@@ -120,14 +171,74 @@
         ],
         "requiredCount": 1,
         "maximumCount": 1
+      },
+      {
+        "id": "weapon-mastery",
+        "label": "Mistrzostwo broni — wybierz 3 rodzaje",
+        "abilityIds": [
+          "mastery-club",
+          "mastery-dagger",
+          "mastery-greatclub",
+          "mastery-handaxe",
+          "mastery-javelin",
+          "mastery-light-hammer",
+          "mastery-mace",
+          "mastery-quarterstaff",
+          "mastery-sickle",
+          "mastery-spear",
+          "mastery-dart",
+          "mastery-light-crossbow",
+          "mastery-shortbow",
+          "mastery-sling",
+          "mastery-rapier",
+          "mastery-scimitar",
+          "mastery-shortsword",
+          "mastery-whip",
+          "mastery-hand-crossbow",
+          "mastery-battleaxe",
+          "mastery-flail",
+          "mastery-glaive",
+          "mastery-greataxe",
+          "mastery-greatsword",
+          "mastery-halberd",
+          "mastery-lance",
+          "mastery-longsword",
+          "mastery-maul",
+          "mastery-morningstar",
+          "mastery-pike",
+          "mastery-trident",
+          "mastery-warhammer",
+          "mastery-war-pick",
+          "mastery-blowgun",
+          "mastery-heavy-crossbow",
+          "mastery-longbow",
+          "mastery-musket",
+          "mastery-pistol"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3
       }
     ],
     "availableSpellIds": [],
     "spellChoicePools": [],
-    "availableSkillIds": [],
+    "availableSkillIds": [
+      "acrobatics",
+      "athletics",
+      "history",
+      "insight",
+      "animal-handling",
+      "perception",
+      "survival",
+      "intimidation"
+    ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "fighter-kit"
+      "fighter-kit",
+      "fighter-finesse-kit",
+      "fighter-heavy-kit",
+      "fighter-dual-kit",
+      "fighter-ranged-kit",
+      "fighter-unarmed-kit"
     ],
     "resources": [
       {
@@ -147,32 +258,30 @@
         "status": "robocza — raport 0.3"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do testów — ustalenia 12.12.2026",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "strength",
       "constitution"
     ],
-    "skillsPending": true,
+    "skillsPending": false,
     "rulesVersion": "classes-0.3",
     "rulesPages": [
       3
     ],
-    "rulesText": "02 / KLASA ŁATWA Wojownik Technika i personalizacja • Trudność 2–3/5 • Styl walki + specjalizacja Parametr Ustalenie HP / atrybuty 22 + 3 × mod. KON; SIŁ lub ZRĘ, następnie KON Rzuty obronne SIŁ, KON Biegłości i sprzęt 2 biegłości klasowe; broń prosta i bojowa, wszystkie pancerze i tarcze Zdolności wspólne Drugi oddech — 2 użycia; akcja dodatkowa, leczy siebie o 1k10 + 3 HP. Krótki odpoczynek +1, długi całość. Przypływ akcji — 1 użycie na krótki/długi odpoczynek; dodatkowa akcja w swojej turze (nie akcja Magia). Taktyczny umysł — po nieudanym teście atrybutu zużyj Drugi oddech, dodaj 1k10; jeśli nadal nieudany, użycie nie przepada. Styl walki — wybierz 1 z 6 Styl Efekt Szermierz +2 obrażenia jednoręczną bronią białą, bez drugiej broni. Mistrz broni ciężkiej Wyniki 1 i 2 na kościach obrażeń broni dwuręcznej traktuj jak 3. Mistrz dwóch broni Dodaj mod. atrybutu do obrażeń dodatkowego ataku drugą bronią. Strzelec +2 do rzutów ataku bronią dystansową. Tarczownik +1 KP, gdy korzystasz z tarczy. Pięściarz 1k8 + mod. SIŁ obrażeń bez broni i tarczy. Specjalizacje — wybierz 1 z 3 Taktyk — raz we własnej turze po ataku (nie musi trafić) wybierz innego sojusznika do 6 m: +1k4 do następnego rzutu ataku przed rozpoczęciem następnej tury wojownika; nie sumuje się; bez akcji. Obrońca — raz we własnej turze po trafieniu wręcz: cel ma utrudnienie do ataków przeciw innym stworzeniom do początku następnej tury wojownika. Nie wymusza wyboru celu. Bez akcji i limitu. Magiczny rycerz — 3 punkty energii; krótki odpoczynek +1, długi całość. Każda zdolność kosztuje 1 punkt: Magiczne ostrze +1k6 ognia/zimna/błyskawic po trafieniu; Magiczna fala zamiast zwykłego ataku, do 9 m, 2k6 mocy po trafieniu (roboczo zwykła premia ataku); Odpychający cios po trafieniu odpycha do 3 m, cel najwyżej o kategorię większy. Ostrze i cios bez dodatkowej akcji. OTWARTE: mistrzostwo 3 rodzajów broni, lista biegłości, dokładne reguły sprzętu i łączenia magicznych efektów. Styl i specjalizacja są niezależne; Obrońca z bronią dystansową nadal potrzebuje trafienia wręcz do Prowokacji.",
+    "rulesText": "Ustalenia 12.12.2026: zdrowie 22 + 3 × modyfikator Kondycji; rzuty obronne Siła i Kondycja; broń prosta i bojowa, wszystkie pancerze i tarcze. Wybierz 2 z 8 umiejętności klasy oraz niezależnie 1 z 6 stylów i 1 z 3 specjalizacji. Mistrzostwo 3 rodzajów broni według D&D 2024; po długim odpoczynku można zmienić jeden rodzaj. Taktyk: Taktyk — raz we własnej turze po ataku (nie musi trafić) wybierz innego sojusznika do 6 m: +1k4 do następnego rzutu ataku przed rozpoczęciem następnej tury wojownika; nie sumuje się; bez akcji. Obrońca: Raz we własnej turze po trafieniu wręcz: cel ma utrudnienie do ataków przeciw innym stworzeniom do początku twojej następnej tury. Nie wymusza wyboru celu. Bez dodatkowej akcji i bez zużywania zasobu; ograniczenie raz na własną turę nadal obowiązuje. Magiczny rycerz: Masz 3 punkty energii. Krótki odpoczynek przywraca 1, długi całość. Znasz Magiczne ostrze, Magiczną falę i Odpychający cios; każde użycie kosztuje 1 punkt. Ostrze i cios można połączyć po jednym trafieniu bronią wręcz za 2 punkty, każdy najwyżej raz na to trafienie. Nie łączą się z Magiczną falą. Nie wybierasz zaklęć. Drugi oddech: Drugi oddech — 2 użycia; akcja dodatkowa, leczy siebie o 1k10 + 3 HP. Krótki odpoczynek +1, długi całość. Przypływ akcji: Przypływ akcji — 1 użycie na krótki/długi odpoczynek; dodatkowa akcja w swojej turze (nie akcja Magia). Taktyczny umysł: Po nieudanym teście atrybutu (także umiejętności) możesz dodać 1k10, jeśli masz co najmniej 1 użycie Drugiego oddechu. Zużyj je tylko wtedy, gdy premia zmieni porażkę w sukces. Nie leczy zdrowia i nie działa na rzuty ataku ani obronne. Szermierz: +2 obrażenia jednoręczną bronią białą, gdy nie używasz drugiej broni. Możesz korzystać z tarczy. Mistrz broni ciężkiej: Wyniki 1 i 2 na kościach obrażeń samej broni dwuręcznej traktuj jak 3. Nie dotyczy dodatkowych kości, np. Magicznego ostrza. Mistrz dwóch broni: Dodaj modyfikator atrybutu do obrażeń dodatkowego ataku drugą lekką bronią. Atak ten zużywa akcję dodatkową, chyba że mistrzostwo Nick przenosi go do akcji Atak. Strzelec: +2 do rzutów ataku bronią dystansową. Tarczownik: +1 do klasy pancerza, gdy korzystasz z tarczy. Pięściarz: 1k8 + modyfikator Siły obrażeń bez broni i tarczy.",
     "pendingChoices": [],
-    "completionIssues": [
-      "Lista biegłości klasowych nie została ustalona w raporcie (wymagane: 2).",
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe."
-    ],
-    "equipmentProficiencies": "Broń prosta i bojowa; wszystkie pancerze i tarcze."
+    "completionIssues": [],
+    "equipmentProficiencies": "Broń prosta i bojowa; wszystkie pancerze i tarcze.",
+    "weaponMasteryStatus": "enabled"
   },
   {
     "id": "rogue",
     "name": "Łotrzyk",
     "image": null,
     "storyDescription": "Skrytobójca i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Skrytobójca, Złodziej, Iluzjonista. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz 1 specjalizację, 4 umiejętności klasy i 2 posiadane umiejętności z ekspertyzą (podwojoną premią z biegłości). Zręczność wspiera ataki i obronę, Kondycja zdrowie; Iluzjonista korzysta też z Inteligencji.",
     "playStyle": "Spryt, precyzja i kreatywność • Trudność 2–3/5 • Ekspertyzy + specjalizacja",
     "difficulty": "2–3/5",
     "baseHealth": 18,
@@ -185,7 +294,9 @@
       "rogue-ekspertyza",
       "rogue-precyzyjny-atak",
       "rogue-sprytna-akcja",
-      "rogue-stabilne-celowanie"
+      "rogue-stabilne-celowanie",
+      "rogue-weapon-mastery",
+      "rogue-thieves-cant"
     ],
     "selectableAbilityPools": [
       {
@@ -195,6 +306,58 @@
           "rogue-spec-skrytobojca",
           "rogue-spec-zlodziej",
           "rogue-spec-iluzjonista"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1
+      },
+      {
+        "id": "weapon-mastery",
+        "label": "Wybierz mistrzostwo 2 rodzajów broni",
+        "abilityIds": [
+          "mastery-club",
+          "mastery-dagger",
+          "mastery-greatclub",
+          "mastery-handaxe",
+          "mastery-javelin",
+          "mastery-light-hammer",
+          "mastery-mace",
+          "mastery-quarterstaff",
+          "mastery-sickle",
+          "mastery-spear",
+          "mastery-dart",
+          "mastery-light-crossbow",
+          "mastery-shortbow",
+          "mastery-sling",
+          "mastery-rapier",
+          "mastery-scimitar",
+          "mastery-shortsword",
+          "mastery-whip",
+          "mastery-hand-crossbow"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2
+      },
+      {
+        "id": "language",
+        "label": "Żargon złodziejski: wybierz 1 dodatkowy język, którego nie znasz",
+        "abilityIds": [
+          "language-common-sign",
+          "language-draconic",
+          "language-dwarvish",
+          "language-elvish",
+          "language-giant",
+          "language-gnomish",
+          "language-goblin",
+          "language-halfling",
+          "language-orc",
+          "language-abyssal",
+          "language-celestial",
+          "language-deep-speech",
+          "language-druidic",
+          "language-infernal",
+          "language-primordial",
+          "language-sylvan",
+          "language-undercommon"
         ],
         "requiredCount": 1,
         "maximumCount": 1
@@ -215,10 +378,14 @@
       "stealth"
     ],
     "skillChoiceCount": 4,
-    "equipmentSetIds": [],
+    "equipmentSetIds": [
+      "rogue-finesse-kit",
+      "rogue-dual-kit",
+      "rogue-ranged-kit"
+    ],
     "resources": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Kompletne do tworzenia — DnD-Lite i D&D 2024",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "dexterity",
@@ -229,7 +396,7 @@
     "rulesPages": [
       4
     ],
-    "rulesText": "03 / KLASA ŁATWA Łotrzyk Spryt, precyzja i kreatywność • Trudność 2–3/5 • Ekspertyzy + specjalizacja Parametr Ustalenie HP / atrybut 18 + 3 × mod. KON; główna ZRĘ Rzuty obronne ZRĘ, INT Biegłości 4 z: Akrobatyka, Atletyka, Oszustwo, Intuicja, Zastraszanie, Śledztwo, Percepcja, Perswazja, Zwinne dłonie, Skradanie Wyposażenie Broń prosta oraz bojowa finezyjna lub lekka; lekkie pancerze; narzędzia złodziejskie Zdolności wspólne Ekspertyza — wybierz 2 posiadane biegłości; premia z biegłości w nich wynosi +4 zamiast +2. Precyzyjny atak — raz na turę +2k6 po trafieniu bronią finezyjną/dystansową, gdy masz przewagę lub zdolny do działania sojusznik jest do 1,5 m od celu i nie masz utrudnienia. Nie wymaga ukrycia. Sprytna akcja — akcja dodatkowa bez limitu: Sprint (dodatkowy ruch równy prędkości), Wycofanie (bez ataków okazyjnych do końca tury), Ukrycie (jeśli warunki pozwalają). Stabilne celowanie — akcja dodatkowa; przewaga na następny atak we własnej turze, jeśli wcześniej nie wykonano ruchu. Po użyciu nie można się poruszać do końca tury. Specjalizacje Skrytobójca — Zabójcza precyzja: Precyzyjny atak 3k6 zamiast 2k6. Szybka reakcja: przewaga w inicjatywie oraz w pierwszej rundzie przy atakach na cele, które jeszcze nie miały swojej tury. Złodziej — Szybkie dłonie: użycie przedmiotu/narzędzi złodziejskich/Zwinnych dłoni jako akcja dodatkowa, jeśli normalnie wymaga akcji. Parkour: +3 m ruchu, wspinaczka z normalną prędkością, skoki na ZRĘ zamiast SIŁ, niemagiczny trudny teren nie spowalnia. Iluzjonista — Magiczna dłoń: niewidzialna, do 9 m, przenosi do 5 kg, prosta manipulacja i testy Zwinnych dłoni; akcja dodatkowa bez limitu. Pomniejsza iluzja: obraz przedmiotu (nieruchomy) lub dźwięk do 9 m, maks. sześcian 1,5 m, 1 minuta, jedna naraz, akcja bez limitu. Iluzoryczny sobowtór: reakcja przed rzutem ataku przeciw postaci, nakłada utrudnienie; 3 użycia na długi odpoczynek. OTWARTE: czas trwania dłoni, rozpoznawanie iluzji, żargon złodziejski (propozycja usunięcia obowiązku), mistrzostwo 2 rodzajów broni. Balans Skrytobójcy i Parkour do testów.",
+    "rulesText": "Uzupełnienia: mistrzostwo 2 rodzajów broni i żargon + dodatkowy język zgodnie z D&D 2024. Trzy zestawy wyposażenia według ustaleń. Dłoń trwa minutę; rozpoznawanie iluzji według D&D 2024, Inteligencja jest cechą Iluzjonisty. Zachowano pozostałe zasady raportu 0.3. Skrytobójca: Skrytobójca — Zabójcza precyzja: Precyzyjny atak 3k6 zamiast 2k6. Szybka reakcja: przewaga w inicjatywie oraz w pierwszej rundzie przy atakach na cele, które jeszcze nie miały swojej tury. Złodziej: Otrzymujesz Szybkie dłonie i Parkour. Korzystasz nadal z jednej akcji dodatkowej w turze: wybierz między Szybkimi dłońmi, Sprytną akcją, Stabilnym celowaniem i atakiem drugą bronią. Iluzjonista: Znasz Magiczną dłoń, Pomniejszą iluzję i Iluzorycznego sobowtóra. Nie wybierasz dodatkowych zaklęć. Sobowtór ma wspólny licznik 3 użyć; zasady odnawiania pozostają jako baza, licznik możesz ustawiać ręcznie. Ekspertyza: Ekspertyza — wybierz 2 posiadane biegłości; premia z biegłości w nich wynosi +4 zamiast +2. Precyzyjny atak: Raz na turę dodaj 2k6 obrażeń (Skrytobójca: 3k6 zamiast 2k6) po trafieniu bronią finezyjną albo dystansową. Wymaga przewagi lub zdolnego do działania sojusznika do 1,5 m od celu; nie możesz mieć utrudnienia. Nie wymaga ukrycia. Nie dodawaj ponownie do ataku drugą bronią w tej samej turze. Obrażenia mają typ użytej broni. Sprytna akcja: Sprytna akcja — akcja dodatkowa bez limitu: Sprint (dodatkowy ruch równy prędkości), Wycofanie (bez ataków okazyjnych do końca tury), Ukrycie (jeśli warunki pozwalają). Stabilne celowanie: Stabilne celowanie — akcja dodatkowa; przewaga na następny atak we własnej turze, jeśli wcześniej nie wykonano ruchu. Po użyciu nie można się poruszać do końca tury. Mistrzostwo broni: Wybierz dwa rodzaje broni, w których masz biegłość. Używasz właściwości mistrzowskich tylko wybranych rodzajów. Możesz zmienić oba wybory po długim odpoczynku. Odpoczynek nie zmienia ich automatycznie; wróć do etapu Zdolności, gdy zasady pozwalają na zmianę. Żargon złodziejski: Znasz żargon złodziejski oraz jeden dodatkowy język wybrany z tabel języków D&D 2024. Wybierz język, którego jeszcze nie znasz.",
     "pendingChoices": [
       {
         "id": "expertise",
@@ -261,17 +428,16 @@
         "step": "skills"
       }
     ],
-    "completionIssues": [
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe."
-    ],
-    "equipmentProficiencies": "Broń prosta oraz bojowa finezyjna lub lekka; lekkie pancerze; narzędzia złodziejskie."
+    "completionIssues": [],
+    "equipmentProficiencies": "Broń prosta oraz bojowa finezyjna lub lekka; lekkie pancerze; narzędzia złodziejskie.",
+    "weaponMasteryStatus": "enabled"
   },
   {
     "id": "monk",
     "name": "Mnich",
     "image": null,
     "storyDescription": "Mistrz pięści i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Mistrz pięści, Mistrz równowagi, Mistrz żywiołów. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz 2 umiejętności, 1 biegłość w narzędziach lub instrumencie, 1 specjalizację i wyposażenie albo złoto. Mistrz żywiołów wybiera dodatkowo żywioł. Sztuki walki wymagają braku pancerza i tarczy.",
     "playStyle": "Mobilność, sztuki walki i energia wewnętrzna • Trudność 3–4/5",
     "difficulty": "3–4/5",
     "baseHealth": 18,
@@ -302,13 +468,58 @@
         ],
         "requiredCount": 1,
         "maximumCount": 1
+      },
+      {
+        "id": "tool-proficiency",
+        "label": "Wybierz narzędzia rzemieślnicze albo instrument — 1 biegłość",
+        "abilityIds": [
+          "monk-proficiency-alchemist",
+          "monk-proficiency-brewer",
+          "monk-proficiency-calligrapher",
+          "monk-proficiency-carpenter",
+          "monk-proficiency-cartographer",
+          "monk-proficiency-cobbler",
+          "monk-proficiency-cook",
+          "monk-proficiency-glassblower",
+          "monk-proficiency-jeweler",
+          "monk-proficiency-leatherworker",
+          "monk-proficiency-mason",
+          "monk-proficiency-painter",
+          "monk-proficiency-potter",
+          "monk-proficiency-smith",
+          "monk-proficiency-tinker",
+          "monk-proficiency-weaver",
+          "monk-proficiency-woodcarver",
+          "monk-proficiency-bagpipes",
+          "monk-proficiency-drum",
+          "monk-proficiency-dulcimer",
+          "monk-proficiency-flute",
+          "monk-proficiency-horn",
+          "monk-proficiency-lute",
+          "monk-proficiency-lyre",
+          "monk-proficiency-pan-flute",
+          "monk-proficiency-shawm",
+          "monk-proficiency-viol"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1
       }
     ],
     "availableSpellIds": [],
     "spellChoicePools": [],
-    "availableSkillIds": [],
+    "availableSkillIds": [
+      "acrobatics",
+      "athletics",
+      "history",
+      "insight",
+      "religion",
+      "stealth"
+    ],
     "skillChoiceCount": 2,
-    "equipmentSetIds": [],
+    "equipmentSetIds": [
+      "monk-kit",
+      "monk-gold-kit"
+    ],
     "resources": [
       {
         "id": "ki",
@@ -327,33 +538,30 @@
         "status": "robocza — raport 0.3"
       }
     ],
-    "creationStatus": "playtest",
+    "creationStatus": "ready",
     "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "strength",
       "dexterity"
     ],
-    "skillsPending": true,
+    "skillsPending": false,
     "rulesVersion": "classes-0.3",
     "rulesPages": [
       12,
       13
     ],
-    "rulesText": "08 / KLASA ŚREDNIOZAAWANSOWANA Mnich Mobilność, sztuki walki i energia wewnętrzna • Trudność 3–4/5 Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; ZRĘ, MĄD, następnie KON Rzuty obronne SIŁ, ZRĘ Biegłości i sprzęt 2 biegłości; broń prosta i lekka bojowa broń biała; brak pancerza Sztuki walki / Ki k6; 3 punkty Ki, odnawiane w całości po krótkim lub długim odpoczynku Zdolności wspólne Sztuki walki — bez pancerza i tarczy: ataki bez broni 1k6 + mod. ZRĘ; ZRĘ zamiast SIŁ dla odpowiedniej broni mnicha, możliwość użycia k6 jako kości obrażeń; jeden dodatkowy atak bez broni jako akcja dodatkowa. Naturalna obrona — KP = 10 + mod. ZRĘ + mod. MĄD, bez pancerza i tarczy. Niezwykła mobilność — +3 m prędkości bez pancerza i tarczy. Grad ciosów — 1 Ki, akcja dodatkowa: dwa ataki bez broni zamiast jednego. Cierpliwa obrona — akcja dodatkowa: Wycofanie za 0 Ki; za 1 Ki dodatkowo Unik. Krok wiatru — akcja dodatkowa: Sprint za 0 Ki; za 1 Ki dodatkowo Wycofanie i podwojenie odległości skoków w tej turze. Wewnętrzna regeneracja — raz na długi odpoczynek przy rzucie na inicjatywę odnawia całe Ki i leczy 1k6 + 3 HP. Odparcie ataku — reakcja po trafieniu z obrażeniami fizycznymi: zmniejsz całkowite obrażenia o 1k10 + mod. ZRĘ + 3. Jeżeli spadną do 0, można wydać 1 Ki na abstrakcyjny efekt przekierowania ataku: cel wykonuje rzut obronny ZRĘ, przy porażce 2k6 + mod. ZRĘ obrażeń pierwotnego typu. Kreator mnicha Wybierz 2 biegłości i jedną specjalizację. Mistrz żywiołów wybiera dodatkowo jeden żywioł. Nie wprowadzać komórek zaklęć; podstawowym zasobem jest Ki. OTWARTE: lista biegłości, pełne warunki broni mnicha, zasięg i wybór celu Odparcia ataku, ST technik. Dla zgodności z bazą można rozważyć ST = 8 + biegłość + mod. MĄD, ale nie jest to nowa zatwierdzona reguła.\n\n08 / KONTYNUACJA Mnich — specjalizacje Jeden wspólny zasób Ki; różne sposoby wykorzystania sztuk walki Mistrz pięści — ofensywa i kontrola Mistrzowska kombinacja — jeśli podczas własnej tury trafisz ten sam cel co najmniej dwoma atakami bez broni, drugie trafienie zadaje +1k4 obrażeń; maks. raz na turę. Doskonała technika — raz na dany Grad ciosów po trafieniu, bez dodatkowego Ki, wybierz: Powalony (nieudany rzut obronny ZRĘ), odepchnięcie do 3 m (nieudany rzut SIŁ) albo brak ataków okazyjnych celu do początku kolejnej tury mnicha. Mistrz równowagi — mobilne leczenie Przepływ energii — akcja i 1 Ki, dotyk: leczy 1k6 + mod. MĄD HP. Może zastąpić jeden atak Gradu ciosów tym leczeniem bez dodatkowego kosztu Ki. Harmonia — akcja, dotyk, raz na długi odpoczynek: usuwa Zatrucie, Przerażenie lub Zauroczenie (jeden wybrany stan). Mistrz żywiołów — wybierz 1 z 4 żywiołów Wzmocnienie żywiołem — 1 Ki, akcja dodatkowa, 1 minuta: zasięg ataków bez broni 4,5 m, możliwość zmiany typu obrażeń i efekt zależny od wybranego żywiołu. Żywioł Typ obrażeń Efekt wzmocnienia Ogień Ogień +1k4 obrażeń po trafieniu, raz na turę. Woda Zimno Raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha. Ziemia Obuchowe +1 KP podczas wzmocnienia. Powietrze Grzmot +3 m prędkości podczas wzmocnienia. Więź z żywiołem — bez Ki, drobne, niebojowe manipulacje wybranym żywiołem (np. światło świecy, niewielka ilość wody, luźna ziemia, lekki podmuch). Nie zadaje obrażeń ani nie zastępuje pełnych zaklęć. MG rozstrzyga nietypowe zastosowania. Punkty kontrolne balansu Przy mod. ZRĘ +3 i wszystkich trafieniach: zwykła tura 13 średnich obrażeń; Grad ciosów 19,5; Mistrz pięści z aktywną kombinacją 22. To wartości warunkowe, bez szansy trafienia i krytyków. OTWARTE: czas trwania Powalonego zgodnie ze wspólnymi zasadami stanu; zakres i warunki manipulacji żywiołem. Sprawdzić siłę wielokrotnych ataków i odnowienia Ki.",
+    "rulesText": "Uzupełnienia 0.9.4: standardowe braki według D&D 2024, autorskie specjalizacje zachowane. Zdrowie 18 + 3 × modyfikator Kondycji; 3 Ki; bez mistrzostwa broni przyznawanego przez klasę. Wybierz 2 z: Akrobatyka, Atletyka, Historia, Intuicja, Religia, Skradanie. Wybierz narzędzia lub instrument. Wyposażenie: zestaw podróżny z wybranym narzędziem albo 50 sztuk złota. Bez pancerza i tarczy, gdy walczysz bez broni albo używasz wyłącznie broni mnicha: możesz używać Zręczności zamiast Siły do ataku i obrażeń oraz 1k6 zamiast zwykłej kości. Broń mnicha to prosta broń do walki wręcz i lekka bojowa broń do walki wręcz. Akcją dodatkową wykonujesz jeden cios bez broni; nie wymaga wcześniejszej akcji Atak. Grad ciosów zastępuje tę opcję dwoma ciosami za 1 Ki, nie dodaje trzeciego. Przy chwytaniu i pchaniu możesz użyć Zręczności zamiast Siły do trudności obrony. Naturalna obrona — KP = 10 + mod. ZRĘ + mod. MĄD, bez pancerza i tarczy. Niezwykła mobilność — +3 m prędkości bez pancerza i tarczy. Grad ciosów — 1 Ki, akcja dodatkowa: dwa ataki bez broni zamiast jednego. Cierpliwa obrona — akcja dodatkowa: Wycofanie za 0 Ki; za 1 Ki dodatkowo Unik. Krok wiatru — akcja dodatkowa: Sprint za 0 Ki; za 1 Ki dodatkowo Wycofanie i podwojenie odległości skoków w tej turze. Wewnętrzna regeneracja — raz na długi odpoczynek przy rzucie na inicjatywę odnawia całe Ki i leczy 1k6 + 3 HP. Reakcja po trafieniu obejmującym obrażenia obuchowe, kłute lub cięte: zmniejsz całkowite obrażenia ataku o 1k10 + modyfikator Zręczności + 3. Gdy spadną do zera, możesz zużyć 1 Ki na przekierowanie. Po ataku wręcz wybierz widoczną istotę do 1,5 m od siebie; po dystansowym — widoczną istotę do 18 m, bez całkowitej osłony. Obrona na Zręczność: 8 + biegłość + Mądrość. Porażka: 2k6 + Zręczność obrażeń typu pierwotnego ataku; sukces: bez obrażeń. Samo odparcie nie kosztuje Ki. Mistrz pięści — ofensywa i kontrola Mistrzowska kombinacja — jeśli podczas własnej tury trafisz ten sam cel co najmniej dwoma atakami bez broni, drugie trafienie zadaje +1k4 obrażeń; maks. raz na turę. Doskonała technika — raz na dany Grad ciosów po trafieniu, bez dodatkowego Ki, wybierz: Powalony (nieudany rzut obronny ZRĘ), odepchnięcie do 3 m (nieudany rzut SIŁ) albo brak ataków okazyjnych celu do początku kolejnej tury mnicha. Trudność obrony technik: 8 + biegłość + Mądrość. Stan Powalony trwa do wstania: koszt połowy prędkości, niemożliwe przy prędkości 0. Mistrz równowagi — mobilne leczenie Przepływ energii — akcja i 1 Ki, dotyk: leczy 1k6 + mod. MĄD HP. Może zastąpić jeden atak Gradu ciosów tym leczeniem bez dodatkowego kosztu Ki. Harmonia — akcja, dotyk, raz na długi odpoczynek: usuwa Zatrucie, Przerażenie lub Zauroczenie (jeden wybrany stan). Mistrz żywiołów — wybierz 1 z 4 żywiołów Wzmocnienie żywiołem — 1 Ki, akcja dodatkowa, 1 minuta: zasięg ataków bez broni 4,5 m, możliwość zmiany typu obrażeń i efekt zależny od wybranego żywiołu. Żywioł Typ obrażeń Efekt wzmocnienia Ogień Ogień +1k4 obrażeń po trafieniu, raz na turę. Woda Zimno Raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha. Ziemia Obuchowe +1 KP podczas wzmocnienia. Powietrze Grzmot +3 m prędkości podczas wzmocnienia. Więź z żywiołem — bez Ki, drobne, niebojowe manipulacje wybranym żywiołem (np. światło świecy, niewielka ilość wody, luźna ziemia, lekki podmuch). Nie zadaje obrażeń ani nie zastępuje pełnych zaklęć. MG rozstrzyga nietypowe zastosowania.",
     "pendingChoices": [],
-    "completionIssues": [
-      "Lista biegłości klasowych nie została ustalona w raporcie (wymagane: 2).",
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe."
-    ],
-    "equipmentProficiencies": "Broń prosta i lekka bojowa broń biała; brak pancerza."
+    "completionIssues": [],
+    "equipmentProficiencies": "Broń prosta oraz lekka broń bojowa. Bez biegłości w pancerzach i tarczach. Broń mnicha: prosta do walki wręcz oraz lekka bojowa do walki wręcz."
   },
   {
     "id": "ranger",
     "name": "Łowca",
     "image": null,
-    "storyDescription": "Władca bestii i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Władca bestii, Łowca potworów, Traper. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "storyDescription": "Tropiciel, który łączy broń, wiedzę o stworzeniach i magię natury.",
+    "beginnerDescription": "Wybierz 3 umiejętności, 1 ekspertyzę, 2 języki, styl walki, mistrzostwo 2 rodzajów broni, 4 zaklęcia i wyposażenie. Znak łowcy otrzymujesz dodatkowo. Łowca potworów jest gotowy; Władca bestii i Traper mają jawne braki i tylko roboczy PDF.",
     "playStyle": "Natura, tropienie, kontrola otoczenia • Trudność 2–3/5",
     "difficulty": "2–3/5",
     "baseHealth": 22,
@@ -367,7 +575,8 @@
       "ranger-znak-lowcy",
       "ranger-doswiadczony-podroznik",
       "ranger-styl-walki",
-      "ranger-magia-natury"
+      "ranger-magia-natury",
+      "ranger-weapon-mastery"
     ],
     "selectableAbilityPools": [
       {
@@ -394,10 +603,118 @@
         ],
         "requiredCount": 1,
         "maximumCount": 1
+      },
+      {
+        "id": "weapon-mastery",
+        "label": "Mistrzostwo broni — wybierz 2 rodzaje",
+        "abilityIds": [
+          "mastery-club",
+          "mastery-dagger",
+          "mastery-greatclub",
+          "mastery-handaxe",
+          "mastery-javelin",
+          "mastery-light-hammer",
+          "mastery-mace",
+          "mastery-quarterstaff",
+          "mastery-sickle",
+          "mastery-spear",
+          "mastery-dart",
+          "mastery-light-crossbow",
+          "mastery-shortbow",
+          "mastery-sling",
+          "mastery-rapier",
+          "mastery-scimitar",
+          "mastery-shortsword",
+          "mastery-whip",
+          "mastery-hand-crossbow",
+          "mastery-battleaxe",
+          "mastery-flail",
+          "mastery-glaive",
+          "mastery-greataxe",
+          "mastery-greatsword",
+          "mastery-halberd",
+          "mastery-lance",
+          "mastery-longsword",
+          "mastery-maul",
+          "mastery-morningstar",
+          "mastery-pike",
+          "mastery-trident",
+          "mastery-warhammer",
+          "mastery-war-pick",
+          "mastery-blowgun",
+          "mastery-heavy-crossbow",
+          "mastery-longbow",
+          "mastery-musket",
+          "mastery-pistol"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2
+      },
+      {
+        "id": "languages",
+        "label": "Doświadczony podróżnik — wybierz 2 dodatkowe języki, których jeszcze nie znasz",
+        "abilityIds": [
+          "language-common-sign",
+          "language-draconic",
+          "language-dwarvish",
+          "language-elvish",
+          "language-giant",
+          "language-gnomish",
+          "language-goblin",
+          "language-halfling",
+          "language-orc",
+          "language-abyssal",
+          "language-celestial",
+          "language-deep-speech",
+          "language-infernal",
+          "language-primordial",
+          "language-sylvan",
+          "language-undercommon"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2
       }
     ],
-    "availableSpellIds": [],
-    "spellChoicePools": [],
+    "availableSpellIds": [
+      "hunters-mark",
+      "alarm",
+      "animal-friendship",
+      "cure-wounds",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "ensnaring-strike",
+      "entangle",
+      "fog-cloud",
+      "goodberry",
+      "hail-of-thorns",
+      "jump",
+      "longstrider",
+      "speak-with-animals"
+    ],
+    "spellChoicePools": [
+      {
+        "id": "nature-spells",
+        "label": "Wybierz 4 zaklęcia 1. kręgu — Znak łowcy otrzymujesz osobno",
+        "kind": "spell",
+        "spellIds": [
+          "alarm",
+          "animal-friendship",
+          "cure-wounds",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "ensnaring-strike",
+          "entangle",
+          "fog-cloud",
+          "goodberry",
+          "hail-of-thorns",
+          "jump",
+          "longstrider",
+          "speak-with-animals"
+        ],
+        "requiredCount": 4,
+        "maximumCount": 4
+      }
+    ],
     "availableSkillIds": [
       "athletics",
       "animal-handling",
@@ -409,7 +726,10 @@
       "survival"
     ],
     "skillChoiceCount": 3,
-    "equipmentSetIds": [],
+    "equipmentSetIds": [
+      "ranger-kit",
+      "ranger-gold-kit"
+    ],
     "resources": [
       {
         "id": "hunters-mark-free",
@@ -417,7 +737,7 @@
         "maximum": 2,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Gotowe — DnD-Lite"
       },
       {
         "id": "spell-slots-1",
@@ -425,11 +745,11 @@
         "maximum": 3,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Gotowe — DnD-Lite"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "strength",
@@ -441,7 +761,7 @@
       6,
       7
     ],
-    "rulesText": "05 / KLASA ŚREDNIOZAAWANSOWANA Łowca Natura, tropienie, kontrola otoczenia • Trudność 2–3/5 Parametr Ustalenie HP / atrybuty 22 + 3 × mod. KON; ZRĘ i MĄD Rzuty obronne SIŁ, ZRĘ Biegłości 3 z: Atletyka, Opieka nad zwierzętami, Intuicja, Śledztwo, Natura, Percepcja, Skradanie, Sztuka przetrwania Wyposażenie Broń prosta i bojowa; lekkie i średnie pancerze oraz tarcze Magia 4 wybrane zaklęcia + Znak łowcy; 3 komórki 1. kręgu; MĄD Zdolności wspólne Znak łowcy — akcja dodatkowa, zasięg 27 m, do 1 h, koncentracja. Każde trafienie oznaczonego celu +1k6 obrażeń od mocy; przewaga w Percepcji i Sztuce przetrwania przy jego szukaniu. Po pokonaniu celu przeniesienie znaku akcją dodatkową. 2 darmowe użycia na długi odpoczynek; kolejne z komórek zaklęć. Doświadczony podróżnik — 1 ekspertyza w posiadanej biegłości. Języki do wspólnego modułu. Styl walki — 1 ze wspólnej listy stylów wojownika. Opcja Wojownika natury (dwie sztuczki druida zamiast stylu) była opisana jako inspiracja D&D, nie jest odrębnie zatwierdzona do Lite. Magia natury — 4 zaklęcia; przede wszystkim wsparcie, kontrola, użytkowe. Na razie trzy komórki na długi odpoczynek. Wspólny system magii do dopracowania. Specjalizacja: Władca bestii Wybiera jednego towarzysza spośród czterech szablonów; wygląd gatunkowy dowolny w granicach archetypu. Towarzysz działa w turze łowcy; polecenie wykonania akcji kosztuje akcję dodatkową. Poza walką polecenia swobodne, jeśli zwierzę może je zrozumieć i wykonać. Archetyp HP / KP Atak / obrażenia Ruch Drapieżnik (np. wilk) 18 / 13 +4 / 1k6+2 12 m Obrońca (np. niedźwiedź) 24 / 14 +4 / 1k4+2 9 m Zwiadowca (np. kruk) 10 / 12 +4 / 1k4+1 15 m lotu Spryciarz (np. fretka) 12 / 13 +4 / 1k4+1 12 m OTWARTE: po jednej unikalnej zdolności archetypu, rzuty obronne, zasady działania bez poleceń, leczenia/utraty/odzyskania towarzysza. Statystyki robocze. Mistrzostwo 2 rodzajów broni w module wyposażenia.\n\n05 / KONTYNUACJA Łowca — pozostałe specjalizacje Jeden wybór specjalizacji; Traper i Łowca potworów nie mają zwierzęcego towarzysza z tej klasy. Łowca potworów Wiedza o potworach — po oznaczeniu przeciwnika Znakiem łowcy poznajesz jego odporności, niewrażliwości i podatności na obrażenia. Zabójcze polowanie — Znak łowcy zadaje dodatkowe 1k8 zamiast 1k6. Doświadczony myśliwy — przewaga w testach identyfikowania stworzeń, ich zwyczajów, śladów i naturalnego środowiska. Nie wprowadza dodatkowego zasobu. Specjalizacja nastawiona na wiedzę i silne pojedyncze cele. Traper 3 ładunki trapera na długi odpoczynek. Użycie efektu kosztuje 1 ładunek i akcję dodatkową. Efekty to abstrakcyjne mechaniki RPG na mapie, nie instrukcje fizycznego wykonywania pułapek. ST = 8 + premia z biegłości (+2) + mod. MĄD. Efekt Mechanika na mapie gry Pułapka unieruchamiająca Po aktywacji: rzut obronny ZRĘ; porażka = prędkość 0 do końca następnej tury celu. Nieprzyjazny teren Obszar trudnego terenu 4,5 × 4,5 m, spowalniający stworzenia. Zasłona dymna Obszar o promieniu 3 m, ograniczona widoczność przez maks. 1 minutę. Pułapka alarmowa Ostrzega łowcę, gdy niepożądane stworzenie wejdzie w zabezpieczony obszar. Gracz może proponować inne fikcyjne zastosowania, a MG rozstrzyga efekt i koszt. Celem jest kontrola obszaru i użytkowość, nie nowa lista ataków. OTWARTE: zasięg umieszczania efektów, rozmiar i czas trwania alarmu, czas trwania trudnego terenu, warunki aktywacji, zauważania i neutralizacji efektów na mapie. Nie implementować nieustalonych parametrów jako ostatecznych. Kreator łowcy Wybór 3 biegłości i 1 ekspertyzy → styl walki → 4 zaklęcia → 1 specjalizacja. Jeśli Władca bestii, dodatkowy wybór jednego z czterech archetypów towarzysza oraz jego wyglądu.",
+    "rulesText": "Łowca DnD-Lite: HP 22 + 3 × modyfikator Kondycji; rzuty obronne Siła i Zręczność. 3 biegłości z listy klasy, 1 ekspertyza, 2 dodatkowe języki. Broń prosta i bojowa, lekkie i średnie pancerze oraz tarcze. 1 z 6 wspólnych stylów; mistrzostwo 2 rodzajów broni. 4 zaklęcia 1. kręgu plus Znak łowcy, 3 komórki i 2 bezpłatne Znaki; Mądrość. Łowca potworów: kość Znaku 1k8 zamiast 1k6, poznawanie odporności i przewaga przy identyfikacji stworzeń. Władca bestii i Traper pozostają nieukończone — szczegóły w opisach specjalizacji. Zachowano 4 archetypy i ich zatwierdzone statystyki. Wyposażenie A: ćwiekowana skórzana zbroja, krótki miecz i sejmitar, łuk, 20 strzał i kołczan, ognisko druidyczne, pakiet odkrywcy, 7 sztuk złota. B: 150 sztuk złota. Parametry istniejącej broni DnD-Lite bez zmian.",
     "pendingChoices": [
       {
         "id": "expertise",
@@ -473,19 +793,17 @@
         "step": "skills"
       }
     ],
-    "completionIssues": [
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe.",
-      "Katalog magii nie jest kompletny: 0 sztuczek i 4 zaklęć oraz dodatkowe wybory opisane w klasie/specjalizacji."
-    ],
+    "completionIssues": [],
     "spellcasting": {
       "attributeId": "wisdom",
       "cantripCount": 0,
       "spellCount": 4,
-      "catalogPending": true,
+      "catalogPending": false,
       "allowedLevels": [
         1
       ],
-      "rules": "Wspólny katalog i pełne reguły magii pozostają otwarte."
+      "rules": "4 wybrane zaklęcia 1. kręgu oraz Znak łowcy; Mądrość; 3 komórki 1. kręgu. Po długim odpoczynku można wymienić jedno wybrane zaklęcie. Rytuał trwa o 10 minut dłużej i nie zużywa komórki. Zmiany listy wykonaj na etapie Zdolności.",
+      "enabled": true
     },
     "equipmentProficiencies": "Broń prosta i bojowa; lekkie i średnie pancerze oraz tarcze."
   },
@@ -493,8 +811,8 @@
     "id": "paladin",
     "name": "Paladyn",
     "image": null,
-    "storyDescription": "Święty strażnik i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Święty strażnik, Mściciel, Upadły paladyn. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "storyDescription": "Wojownik przysięgi łączący broń, leczenie i boską magię. Przysięga może wynikać z przekonań, bez służby bóstwu.",
+    "beginnerDescription": "Wybierz 2 umiejętności, styl walki, mistrzostwo 2 rodzajów broni, 4 zaklęcia i wyposażenie. Boskie uderzenie otrzymujesz dodatkowo. Podstawy są gotowe; wszystkie trzy przysięgi oczekują zatwierdzenia, dlatego dostępna jest tylko karta robocza.",
     "playStyle": "Przysięga, boska moc, ochrona • Trudność 3/5 roboczo",
     "difficulty": "3/5",
     "baseHealth": 22,
@@ -510,7 +828,8 @@
       "paladin-magia-boska",
       "paladin-styl-walki",
       "paladin-kanalizowanie-boskiej-mocy-channel-divinity",
-      "paladin-boski-zmysl"
+      "paladin-boski-zmysl",
+      "paladin-weapon-mastery"
     ],
     "selectableAbilityPools": [
       {
@@ -537,13 +856,111 @@
         ],
         "requiredCount": 1,
         "maximumCount": 1
+      },
+      {
+        "id": "weapon-mastery",
+        "label": "Mistrzostwo broni — wybierz 2 rodzaje",
+        "abilityIds": [
+          "mastery-club",
+          "mastery-dagger",
+          "mastery-greatclub",
+          "mastery-handaxe",
+          "mastery-javelin",
+          "mastery-light-hammer",
+          "mastery-mace",
+          "mastery-quarterstaff",
+          "mastery-sickle",
+          "mastery-spear",
+          "mastery-dart",
+          "mastery-light-crossbow",
+          "mastery-shortbow",
+          "mastery-sling",
+          "mastery-rapier",
+          "mastery-scimitar",
+          "mastery-shortsword",
+          "mastery-whip",
+          "mastery-hand-crossbow",
+          "mastery-battleaxe",
+          "mastery-flail",
+          "mastery-glaive",
+          "mastery-greataxe",
+          "mastery-greatsword",
+          "mastery-halberd",
+          "mastery-lance",
+          "mastery-longsword",
+          "mastery-maul",
+          "mastery-morningstar",
+          "mastery-pike",
+          "mastery-trident",
+          "mastery-warhammer",
+          "mastery-war-pick",
+          "mastery-blowgun",
+          "mastery-heavy-crossbow",
+          "mastery-longbow",
+          "mastery-musket",
+          "mastery-pistol"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2
       }
     ],
-    "availableSpellIds": [],
-    "spellChoicePools": [],
-    "availableSkillIds": [],
+    "availableSpellIds": [
+      "bless",
+      "command",
+      "compelled-duel",
+      "cure-wounds",
+      "detect-evil-and-good",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "divine-favor",
+      "divine-smite",
+      "heroism",
+      "protection-from-evil-and-good",
+      "purify-food-and-drink",
+      "searing-smite",
+      "shield-of-faith",
+      "thunderous-smite",
+      "wrathful-smite"
+    ],
+    "spellChoicePools": [
+      {
+        "id": "divine-spells",
+        "label": "Wybierz 4 zaklęcia 1. kręgu — Boskie uderzenie otrzymujesz osobno",
+        "kind": "spell",
+        "spellIds": [
+          "bless",
+          "command",
+          "compelled-duel",
+          "cure-wounds",
+          "detect-evil-and-good",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "divine-favor",
+          "heroism",
+          "protection-from-evil-and-good",
+          "purify-food-and-drink",
+          "searing-smite",
+          "shield-of-faith",
+          "thunderous-smite",
+          "wrathful-smite"
+        ],
+        "requiredCount": 4,
+        "maximumCount": 4
+      }
+    ],
+    "availableSkillIds": [
+      "athletics",
+      "insight",
+      "intimidation",
+      "medicine",
+      "persuasion",
+      "religion"
+    ],
     "skillChoiceCount": 2,
-    "equipmentSetIds": [],
+    "equipmentSetIds": [
+      "paladin-kit",
+      "paladin-gold-kit"
+    ],
     "resources": [
       {
         "id": "lay-on-hands",
@@ -551,7 +968,7 @@
         "maximum": 15,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Gotowe — DnD-Lite / D&D 2024"
       },
       {
         "id": "channel-divinity",
@@ -559,7 +976,7 @@
         "maximum": 2,
         "recharge": "long_rest",
         "shortRestRecovery": 1,
-        "status": "robocza — raport 0.3"
+        "status": "Gotowe — DnD-Lite / D&D 2024"
       },
       {
         "id": "smite-free",
@@ -567,7 +984,7 @@
         "maximum": 1,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Gotowe — DnD-Lite / D&D 2024"
       },
       {
         "id": "spell-slots-1",
@@ -575,38 +992,35 @@
         "maximum": 3,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Gotowe — DnD-Lite / D&D 2024"
       }
     ],
     "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "mechanicsStatus": "Podstawy gotowe — D&D 2024; przysięgi robocze",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "wisdom",
       "charisma"
     ],
-    "skillsPending": true,
+    "skillsPending": false,
     "rulesVersion": "classes-0.3",
     "rulesPages": [
       8,
       9
     ],
-    "rulesText": "06 / KLASA ŚREDNIOZAAWANSOWANA Paladyn Przysięga, boska moc, ochrona • Trudność 3/5 roboczo Parametr Ustalenie HP / atrybuty 22 + 3 × mod. KON; SIŁ, CHA, następnie KON Rzuty obronne MĄD, CHA Biegłości i sprzęt 2 biegłości klasowe; broń prosta i bojowa; wszystkie pancerze i tarcze Magia 4 wybrane zaklęcia + Boskie uderzenie + zaklęcia przysięgi; 3 komórki 1. kręgu; CHA Zdolności wspólne Nałożenie rąk — pula 15 HP; akcja dodatkowa, dotyk, siebie lub innego stworzenia; dowolna liczba punktów z puli. Za 5 punktów można usunąć stan Zatrucia zamiast leczyć. Długi odpoczynek odnawia pulę. Boskie uderzenie (Divine Smite) — po trafieniu bronią białą lub bez broni, akcja dodatkowa: +2k8 promienistych, przeciw nieumarłym i czartom +3k8 zamiast +2k8. 1 darmowe użycie na długi odpoczynek; kolejne z komórek zaklęć. Magia boska — 4 zaklęcia do wyboru, głównie ochrona, leczenie, błogosławieństwa i wzmacnianie ataków. 3 komórki pierwszego kręgu na długi odpoczynek; CHA jako atrybut magiczny. Styl walki — 1 do wyboru ze wspólnego katalogu; Błogosławiony wojownik (2 sztuczki kleryka zamiast stylu) do potwierdzenia w Lite. Kanalizowanie boskiej mocy (Channel Divinity) — 2 użycia; krótki odpoczynek +1, długi całość. Osobny zasób dla Boskiego zmysłu i zdolności przysięgi. Boski zmysł — 1 użycie Channel Divinity; przez 10 minut wykrywa obecność i położenie istot niebiańskich, czartów i nieumarłych do 18 m; także odpowiednie poświęcenie/zbezczeszczenie miejsc lub przedmiotów. Akcja dodatkowa według podstawy D&D 2024. Zasoby — pozostają oddzielne Zasób Maksimum Odnowienie Nałożenie rąk 15 HP Długi odpoczynek Komórki zaklęć 3 Długi odpoczynek Channel Divinity 2 Krótki +1 / długi wszystkie Darmowe Boskie uderzenie 1 Długi odpoczynek Decyzja użytkownika: paladyn ma prawo być bardziej skomplikowany. Nie scalać na siłę zasobów. Nie dodawać wszystkim paladynom Aury ochrony z 6. poziomu; była jedynie rozważana. Mistrzostwo broni i dokładne listy biegłości/zaklęć pozostają otwarte.\n\n06 / KONTYNUACJA Paladyn — przysięgi Zaakceptowane archetypy; szczegółowe efekty mechaniczne nie zostały jeszcze ustalone. Święty strażnik Rola: magiczna ochrona drużyny. Główna zdolność — Aura ochronna: wspiera rzuty obronne pobliskich sojuszników i chroni przed negatywnymi efektami. Nie jest prowokacją Obrońcy wojownika. OTWARTE: premia, zasięg, czas trwania, dokładna lista chronionych stanów, koszt aktywacji, czy aura obejmuje paladyna. Mściciel Rola: ofensywa i potężne ograniczone zasobami boskie uderzenia. Główna zdolność — Ulepszone boskie uderzenie: wzmacnia Divine Smite albo nadaje dodatkowy efekt (rozważano osłabienie lub oślepienie). Nie powiela Znaku łowcy. OTWARTE: wartość wzmocnienia, wybór efektów, ST, czas trwania i koszt. Upadły paladyn Rola: mroczna magia i osłabianie przeciwników. Główna zdolność — Mroczne piętno: nekrotyczna energia, strach i klątwy. Inspiracja Oathbreaker, ale wersja autorska; nie wymaga grania złą postacią. OTWARTE: dokładny efekt piętna, aktywacja, zasięg, ST, koszt i czas trwania. Nie kopiować oficjalnej podklasy jako zastępstwa. Kreator paladyna Wybierz 2 biegłości, styl walki, zaklęcia i jedną przysięgę. Przysięga może wynikać z przekonań, nie musi pochodzić od bóstwa. Na razie nie wprowadzać systemu automatycznego łamania przysięgi ani zmiany klasy. Ważne dla implementacji Paladyn jest ukończony koncepcyjnie, ale nie ma gotowego kompletnego zestawu mechanik specjalizacji. Astra może przygotować struktury danych i treść opisu, natomiast nie powinna samodzielnie wybierać wartości, kosztów czy efektów tych trzech zdolności. Zaklęcia przysięgi także wymagają osobnego ustalenia.",
+    "rulesText": "Paladyn DnD-Lite: HP 22 + 3 × modyfikator Kondycji; obrona Mądrość i Charyzma. 2 umiejętności z listy klasy, 1 z 6 wspólnych stylów, mistrzostwo 2 rodzajów broni. Broń prosta i bojowa, wszystkie pancerze i tarcze. 4 wybrane zaklęcia 1. kręgu plus Boskie uderzenie, 3 komórki, cecha magii Charyzma. Oddzielnie: 15 punktów Nałożenia rąk, 2 użycia Kanalizowania, 1 darmowe Boskie uderzenie. Przysięgi i ich zaklęcia pozostają do zatwierdzenia, bez automatycznych efektów. Nie przyznajemy wspólnej Aury ochrony z poziomu 6 ani automatycznej zmiany klasy po złamaniu przysięgi. Zachowano wspólne style DnD-Lite; Błogosławiony wojownik nie został przyjęty.",
     "pendingChoices": [],
-    "completionIssues": [
-      "Lista biegłości klasowych nie została ustalona w raporcie (wymagane: 2).",
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe.",
-      "Katalog magii nie jest kompletny: 0 sztuczek i 4 zaklęć oraz dodatkowe wybory opisane w klasie/specjalizacji."
-    ],
+    "completionIssues": [],
     "spellcasting": {
       "attributeId": "charisma",
       "cantripCount": 0,
       "spellCount": 4,
-      "catalogPending": true,
+      "catalogPending": false,
       "allowedLevels": [
         1
       ],
-      "rules": "Wspólny katalog i pełne reguły magii pozostają otwarte."
+      "rules": "4 wybrane zaklęcia 1. kręgu plus Boskie uderzenie poza limitem; 3 komórki; Charyzma. Po długim odpoczynku można wymienić jedno wybrane zaklęcie. Zaklęcia przysięgi oczekują zatwierdzenia. Rytuały: dodatkowe 10 minut bez komórki.",
+      "enabled": true
     },
     "equipmentProficiencies": "Broń prosta i bojowa; wszystkie pancerze i tarcze."
   },

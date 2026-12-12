@@ -27,7 +27,7 @@
   {
     "id": "combat",
     "title": "Walka i kolejność działania",
-    "text": "Walka to scena, w której bohaterowie mierzą się z zagrożeniem. Kolejność i szczegółowy przebieg działań pozostają do zaprojektowania."
+    "text": "Zasady do testów: w swojej turze masz ruch 9 m (chyba że cecha postaci mówi inaczej), jedną akcję i najwyżej jedną akcję dodatkową, jeśli zdolność pozwala jej użyć. Masz jedną reakcję na rundę. Zwykła akcja Atak daje jeden atak. Rzut ataku to 1k20 + modyfikator cechy broni + premia z biegłości, jeśli masz biegłość w broni; wynik równy lub wyższy od klasy pancerza trafia. Dodatkowa akcja z Przypływu akcji nie przyznaje drugiej akcji dodatkowej ani reakcji."
   },
   {
     "id": "health",
@@ -53,5 +53,10 @@
     "id": "classes-report-03",
     "title": "Klasy — ustalenia raportu 0.3",
     "text": "14 klas i 42 specjalizacje. Bez poziomów, PD i awansu; premia z biegłości +2. Zdrowie: baza klasy + 3 × modyfikator Kondycji. Zasady zatwierdzono koncepcyjnie, wartości są robocze do testów. Pola oznaczone jako otwarte nie mają wymyślonych wartości. Gracz może proponować działania spoza karty, MG rozstrzyga skutki."
+  },
+  {
+    "id": "fighter-complete",
+    "title": "Wojownik — komplet do testów",
+    "text": "Wybierz 1 z 3 specjalizacji, 1 z 6 niezależnych stylów oraz 2 z 8 umiejętności klasy. Wybierz mistrzostwo trzech rodzajów broni zgodnie z D&D 2024; właściwości i warunki ich użycia znajdziesz na karcie. Przy powtórzeniu biegłości z klasy, pochodzenia lub talentu wybierz inną nieposiadaną umiejętność; premie nie kumulują się. Magiczny rycerz korzysta z energii i trzech zdolności, bez wyboru zaklęć. Wyposażenie ma parametry w katalogu. Zasady są kompletne do testów klasy, ale balans i dalsze zasady świata pozostają przedmiotem rozgrywek testowych."
   }
 ]

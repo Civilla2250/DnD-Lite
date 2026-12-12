@@ -21,6 +21,40 @@ function validate(catalogs) {
   if(key==='optionIds')for(const id of v??[])ref(parent.optionsSource,id,path);
   if(Array.isArray(v)){if(['requirements','statModifiers','source','resources','resourceGrants','selectableAbilityPools','spellChoicePools','pendingChoices'].includes(key)&&v.some(x=>!object(x)))add(path,'Elementy listy muszą być obiektami.');v.forEach((x,i)=>walk(x,`${path}[${i}]`,'',v));return;}
   if(!object(v))return;
+  if(v.huntersMark!==undefined){const p=v.huntersMark;if(!object(p)||!/^1k[1-9]\d*$/.test(p.dice??'')||typeof p.freeResourceId!=='string')add(path+'.huntersMark','Znak wymaga kości, zaklęcia i zasobu darmowych rzuceń.');else{ref('spells',p.spellId,path+'.huntersMark.spellId');if(!(catalogs.classes??[]).some(c=>c.resources?.some(r=>r.id===p.freeResourceId)))add(path+'.huntersMark.freeResourceId','Brak zasobu darmowych rzuceń.');}}
+  if(v.freeSpellCast!==undefined){const p=v.freeSpellCast;if(!object(p)||typeof p.freeResourceId!=='string')add(path+'.freeSpellCast','Wymagane zaklęcie i zasób darmowych rzuceń.');else{ref('spells',p.spellId,path+'.freeSpellCast.spellId');if(!(catalogs.classes??[]).some(c=>c.resources?.some(r=>r.id===p.freeResourceId)))add(path+'.freeSpellCast.freeResourceId','Brak zasobu darmowych rzuceń.');}}
+  if(v.huntersMarkDice!==undefined&&!/^1k[1-9]\d*$/.test(v.huntersMarkDice))add(path+'.huntersMarkDice','Podaj kość obrażeń Znaku.');
+  for(const key of ['concentration','ritual'])if(v[key]!==undefined&&typeof v[key]!=='boolean')add(path+'.'+key,'Wymagana wartość logiczna.');
+  for(const key of ['castingTime','components','englishName','sourceUrl'])if(v[key]!==undefined&&typeof v[key]!=='string')add(path+'.'+key,'Wymagany tekst.');
+  if(v.spellcasting?.enabled!==undefined&&typeof v.spellcasting.enabled!=='boolean')add(path+'.spellcasting.enabled','Wymagana wartość logiczna.');
+  if(v.martialArts!==undefined&&(!object(v.martialArts)||!/^1k[1-9]\d*$/.test(v.martialArts.dice??'')||!catalogs.attributes.some(a=>a.id===v.martialArts.attributeId)))add(path+'.martialArts','Sztuki walki wymagają kości i istniejącego atrybutu.');
+  if(v.elementEmpowerment!==undefined){const p=v.elementEmpowerment;if(!object(p)||typeof p.damageType!=='string'||!p.damageType||['armorBonus','speedBonus','reach'].some(k=>!Number.isFinite(p[k])||p[k]<0))add(path+'.elementEmpowerment','Wzmocnienie wymaga typu obrażeń i nieujemnych wartości obrony, ruchu i zasięgu.');}
+  if(v.deflectAttack!==undefined&&(!object(v.deflectAttack)||!Number.isFinite(v.deflectAttack.levelBonus)||!/^\d+k\d+$/.test(v.deflectAttack.dice??'')))add(path+'.deflectAttack','Odparcie wymaga premii profilu i kości obrażeń.');
+  if(v.monkCombinationDice!==undefined&&!/^\d+k\d+$/.test(v.monkCombinationDice))add(path+'.monkCombinationDice','Podaj kości kombinacji.');
+  if(v.includeProficientTool!==undefined&&typeof v.includeProficientTool!=='boolean')add(path+'.includeProficientTool','Wymagana wartość logiczna.');
+  if(v.rageRule!==undefined&&(!object(v.rageRule)||typeof v.rageRule.resourceId!=='string'||!Number.isFinite(v.rageRule.damageBonus)||v.rageRule.damageBonus<0))add(path+'.rageRule','Szał wymaga zasobu i nieujemnej premii obrażeń.');
+  if(v.rageHitDice!==undefined&&!/^\d+k\d+$/.test(v.rageHitDice))add(path+'.rageHitDice','Podaj kości, np. 1k4.');
+  if(v.rageTemporaryHp!==undefined&&(!Number.isInteger(v.rageTemporaryHp)||v.rageTemporaryHp<1))add(path+'.rageTemporaryHp','Wymagana dodatnia liczba HP.');
+  if(v.rageSkillIds!==undefined){if(!Array.isArray(v.rageSkillIds))add(path+'.rageSkillIds','Wymagana lista umiejętności.');else for(const id of v.rageSkillIds)ref('skills',id,path+'.rageSkillIds');}
+  if(v.mastery!==undefined&&(!object(v.mastery)||typeof v.mastery.weaponKind!=='string'||!v.mastery.weaponKind||!['nick','vex','slow','push','sap','topple','cleave','graze'].includes(v.mastery.effect)))add(path+'.mastery','Mistrzostwo wymaga rodzaju broni i obsługiwanego efektu.');
+  if(v.conditionalDamage!==undefined){const p=v.conditionalDamage;if(!object(p)||p.kind!=='precision'||!Number.isInteger(p.count)||p.count<1||p.dice!==`${p.count}k6`)add(path+'.conditionalDamage','Premia precyzji wymaga rodzaju precision, dodatniej liczby kości count i zgodnego dice (np. 2k6).');}
+  if(v.difficultyClass!==undefined){const p=v.difficultyClass;if(!object(p)||!Number.isFinite(p.base)||typeof p.proficiency!=='boolean')add(path+'.difficultyClass','Trudność wymaga liczbowej bazy i pola proficiency.');}
+  if(v.initiativeAdvantage!==undefined&&typeof v.initiativeAdvantage!=='boolean')add(path+'.initiativeAdvantage','Przewaga inicjatywy wymaga wartości logicznej.');
+  if(v.weaponProfile!==undefined){const p=v.weaponProfile;
+   if(p.category!==undefined&&!['simple','martial'].includes(p.category))add(path+'.weaponProfile.category','Wymagana kategoria simple lub martial.');
+   if(p.light!==undefined&&typeof p.light!=='boolean')add(path+'.weaponProfile.light','Wymagana wartość logiczna.');
+   if(p.versatileDice!==undefined&&!/^\d+k\d+$/.test(p.versatileDice))add(path+'.weaponProfile.versatileDice','Podaj kości obrażeń.');
+   for(const k of ['thrownRange','longRange'])if(p[k]!==undefined&&(!Number.isFinite(p[k])||p[k]<=0))add(path+'.weaponProfile.'+k,'Wymagany dodatni zasięg.');
+   if(!object(p)||!['melee','ranged'].includes(p.kind)||![1,2].includes(p.hands)||!Array.isArray(p.attributeIds)||!p.attributeIds.length)add(path+'.weaponProfile','Broń wymaga rodzaju, 1 lub 2 rąk i listy cech.');
+   if(!object(v.damage)||!/^\d+k\d+$/.test(v.damage.dice??''))add(path+'.damage','Broń wymaga kości obrażeń, np. 1k8.');
+  }
+  if(v.armorDexterityCap!==undefined&&(!Number.isFinite(v.armorDexterityCap)||v.armorDexterityCap<0))add(path+'.armorDexterityCap','Limit musi być nieujemną liczbą.');
+  if(v.defaultLoadout!==undefined){if(!object(v.defaultLoadout))add(path+'.defaultLoadout','Wymagany obiekt.');else for(const [key,id] of Object.entries(v.defaultLoadout)){
+   if(!['armorId','shieldId'].includes(key))add(path+'.defaultLoadout','Nieobsługiwane miejsce wyposażenia.');
+   if(id!==null){ref('equipment',id,path+'.defaultLoadout.'+key);if(!v.itemIds?.includes(id))add(path+'.defaultLoadout.'+key,'Noszony przedmiot musi należeć do zestawu.');}
+  }}
+  if(v.combatRule!==undefined&&(!object(v.combatRule)||!['one-handed-damage','heavy-dice-minimum','offhand-modifier','ranged-attack','unarmed'].includes(v.combatRule.kind)))add(path+'.combatRule','Nieobsługiwana reguła stylu.');
+  if(v.attackProfile!==undefined){const p=v.attackProfile;if(!object(p)||!/^\d+k\d+$/.test(p.dice??'')||!Array.isArray(p.attributeIds)||!p.attributeIds.length||!Number.isFinite(p.range)||p.range<=0||typeof p.addDamageModifier!=='boolean')add(path+'.attackProfile','Nieprawidłowe parametry ataku.');}
   if(v.healthAttributeMultiplier!==undefined&&(!Number.isInteger(v.healthAttributeMultiplier)||v.healthAttributeMultiplier<1))add(path+'.healthAttributeMultiplier','Mnożnik zdrowia musi być dodatnią liczbą całkowitą.');
   if(v.shortRestRecovery!==undefined&&v.shortRestRecovery!=='all'&&(!Number.isInteger(v.shortRestRecovery)||v.shortRestRecovery<0))add(path+'.shortRestRecovery','Odnowienie musi być nieujemną liczbą całkowitą albo all.');
   if(v.maximumAttribute)ref('attributes',v.maximumAttribute,path+'.maximumAttribute');

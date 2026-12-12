@@ -22,12 +22,15 @@ function valueText(value, resources = []) {
 export function detailLines(item, resources = []) {
     const fields = [["resourceCost", "Koszt"], ["uses", "Limit użyć"], ["damage", "Obrażenia"],
         ["healing", "Leczenie"], ["range", "Zasięg"], ["duration", "Czas trwania"],
+        ["castingTime", "Czas rzucania"], ["components", "Składniki"],
         ["target", "Cel"], ["area", "Obszar"], ["armorValue", "Pancerz"], ["properties", "Właściwości"]];
     const lines = fields.map(([key, label]) => {
         const text = valueText(item[key], resources);
         return text ? `${label}: ${text}` : "";
     }).filter(Boolean);
     if (item.recharge) lines.push(`Odzyskiwanie: ${rechargeLabels[item.recharge] ?? item.rechargeLabel ?? "Według opisu zdolności"}`);
+    if(item.concentration)lines.push('Wymaga koncentracji — tylko jedno takie zaklęcie naraz.');
+    if(item.ritual)lines.push('Rytuał: dodatkowe 10 minut, bez komórki.');
     return lines;
 }
 
@@ -94,6 +97,19 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
         ...report.issues.map(issue => paragraph(issue.message)));
     content.push(heading("Zdrowie i obrona"));
     const s = computed.stats;
+    if(computed.initiativeAdvantage)content.push(paragraph('Inicjatywa: przewaga (2k20, wyższy wynik, o ile nie znosi jej utrudnienie).'));
+    for(const dc of computed.difficultyClasses)content.push(paragraph(`${dc.name} — ${dc.label}: ${shown(dc.value)}.`));
+    if(computed.spellcasting){
+        const c=computed.spellcasting,s=c.concentration;
+        content.push(paragraph(`Magia — atak zaklęciem: ${signed(c.attackBonus)}; trudność obrony: ${shown(c.saveDc)}.`));
+        content.push(paragraph(s?`Koncentracja: ${catalogs.spells.find(x=>x.id===s.spellId)?.name}${s.target?' — '+s.target:''}. Czas i zakończenie efektu rozlicz z MG.`:'Koncentracja: brak.'));
+        if(c.mark)content.push(paragraph(`Znak łowcy: ${c.markDice} od mocy przy Twoim trafieniu oznaczonego celu rzutem ataku; premia warunkowa.`));
+    }
+    if(computed.monk.martial){
+        content.push(paragraph('Sztuki walki: '+(computed.monk.enabled?'aktywne':'wyłączone — pancerz, tarcza lub używana broń spoza broni mnicha')+'.'));
+        if(computed.monk.element)content.push(paragraph(`Wzmocnienie żywiołem: ${computed.monk.element.name} — ${computed.monk.elementActive?'AKTYWNE (maks. 1 minuta czasu w grze)':'nieaktywne'}.`));
+        const dex=computed.attributes.dexterity?.modifier;if(Number.isFinite(dex)&&computed.monk.deflect)content.push(paragraph(`Odparcie: 1k10 ${signed(dex+computed.monk.deflect.levelBonus)} redukcji obrażeń; przekierowanie: ${computed.monk.deflect.dice} ${signed(dex)} obrażeń po nieudanej obronie na Zręczność. Koszt przekierowania: 1 Ki, tylko po redukcji do zera.`));
+    }
     const stats = [`Zdrowie maks.: ${shown(s.maxHp)}    Aktualne: __________`, `Klasa pancerza: ${shown(s.armorClass)}`,
         `Inicjatywa: ${signed(s.initiative)}`, `Prędkość ruchu: ${shown(s.speed)}`];
     if (s.maxMana !== null) stats.push(`Mana maks.: ${s.maxMana}    Aktualna: __________`);
@@ -104,6 +120,11 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
             : [{text: stats[i], colSpan: 2}, {}]);
     }
     content.push({table: {widths: ["*", "*"], body: statRows}, layout: tableLayout});
+    if(computed.rage.rule){
+        content.push(heading('Szał — stan gry'),paragraph(computed.rage.active?'AKTYWNY: odporność na obuchowe, kłute i cięte; przewaga testów i rzutów obronnych na Siłę. +2 w podanych obrażeniach ataków używających Siły.':'NIEAKTYWNY: premie Szału nie są doliczone.'),
+            paragraph('Można rozpocząć także podczas eksploracji (free roam). Maks. 10 minut czasu w grze. W turach: koniec po turze bez ataku; także po utracie zdolności działania lub założeniu ciężkiego pancerza.'));
+        if(computed.rage.active&&character.playState?.rageUseStrength)content.push(paragraph('Pierwotna siła aktywna: Akrobatyka, Zastraszanie, Percepcja, Skradanie i Sztuka przetrwania używają Siły. Ataki finezyjne używają Siły.'));
+    }
     if (resources.length) {
         content.push(heading("Zasoby klasowe"));
         resources.forEach(resource => {
@@ -112,6 +133,11 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
                 paragraph(tracking(resource.maximum)), ...detailLines({recharge: original.recharge, rechargeLabel: original.rechargeLabel}).map(paragraph));
             if(character.class?.rulesVersion)content.push(paragraph(`Pozostało: ${shown(remainingResource(character,resource))}. Krótki odpoczynek: ${resource.shortRestRecovery==='all'?'cała pula':resource.shortRestRecovery?`+${resource.shortRestRecovery}`:'bez odnowienia'}.`));
         });
+    }
+    if(computed.attacks.length){
+        content.push(heading('Ataki'));
+        content.push(paragraph('Rzuć 1k20 i dodaj premię ataku. Domyślnie korzystniejsza dozwolona cecha; w Szale możliwy wybór Siły. Poniższe opcje nie przyznają dodatkowych ataków.'));
+        for(const a of computed.attacks)content.push(paragraph(`${a.name}: atak ${signed(a.attackBonus)}; obrażenia ${a.damage}${a.range?`; zasięg ${a.range} m`:''}. ${a.notes}`));
     }
     content.push({columns: [
         {width: "*", stack: [heading("Atrybuty"), {table: {headerRows: 1, widths: ["*", 40, 50], body: [
@@ -124,6 +150,7 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
         ]}, layout: tableLayout}]}
     ], columnGap: 14});    content.push(heading("Wyposażenie"));
     const equipment = selected("equipment", character.equipment?.items);
+    if(character.loadout)content.push(paragraph(`Noszony pancerz: ${lookup('equipment',character.loadout.armorId)?.name??'brak'}; tarcza: ${lookup('equipment',character.loadout.shieldId)?.name??'brak'}.`));
     if (!equipment.length) content.push(paragraph("Brak wybranego wyposażenia."));
     equipment.forEach(item => content.push({text: item.name, bold: true, margin: [0, 4, 0, 2], headlineLevel: 2},
         ...[item.description, ...detailLines(item, resources)].filter(Boolean).map(paragraph)));
@@ -153,14 +180,15 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
     const identity = Object.entries(identityLabels).filter(([key]) => present(character.identity?.[key]));
     if(character.playState?.notes)content.push(heading('Notatki z gry'),paragraph(character.playState.notes));
     if (identity.length) content.push(heading("Opowieść bohatera"), ...identity.map(([key, label]) => paragraph(`${label}: ${character.identity[key]}`)));
+    if(computed.monk.martial||computed.spellcasting)content.push({text:'This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Polskie opracowanie z autorskimi zmianami DnD-Lite.',fontSize:8,color:'#555',margin:[0,12,0,0]});
     return {
         pageSize: "A4", pageMargins: [40, Math.max(48, 30 + Math.ceil((name.length + 45) / 100) * 10), 40, 42],
-        info: {title: `DnD-Lite - ${name}`, author: "DnD-Lite", subject: "Karta postaci", creator: "DnD-Lite 0.9"},
+        info: {title: `DnD-Lite - ${name}`, author: "DnD-Lite", subject: "Karta postaci", creator: "DnD-Lite 0.9.6"},
         defaultStyle: {font: "Roboto", fontSize: 9, lineHeight: 1.15, color: "#20231f"},
         styles: {name: {fontSize: 23, bold: true, margin: [0, 3, 0, 8]}, eyebrow: {fontSize: 11, bold: true, characterSpacing: 1.6}, section: {fontSize: 12, bold: true, margin: [0, 10, 0, 5]}},
         // Full names also appear in flowing body text; running heads wrap above the body.
         header: () => ({text: `DnD-Lite  /  ${name}${draft ? "  /  KARTA ROBOCZA" : ""}`, margin: [40, 19, 40, 0], fontSize: 8, color: "#555"}),
-        footer: (page, count) => ({columns: [{text: "DnD-Lite 0.9 • Zasady robocze", width: "*"}, {text: `${page} / ${count}`, alignment: "right", width: 60}], margin: [40, 14, 40, 0], fontSize: 8, color: "#555"}),
+        footer: (page, count) => ({columns: [{text: "DnD-Lite 0.9.6 • Zasady robocze", width: "*"}, {text: `${page} / ${count}`, alignment: "right", width: 60}], margin: [40, 14, 40, 0], fontSize: 8, color: "#555"}),
         // Reserve room for a heading and at least two lines of its description.
         // A node may be reported on a page even if its first text line moved on.
         pageBreakBefore: (node, following) => Boolean(node.headlineLevel &&

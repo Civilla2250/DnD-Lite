@@ -1,7 +1,12 @@
 import {calculateCharacterStats} from './statCalculator.js';
-import {playState,remainingResource,setResource,takeRest,grantTemporaryHp,activateForm,convertSorcery} from './classPlay.js';
+import {reconcileRage} from './rage.js';
+import {spendMonkKi,activateMonkElement,recoverMonk} from './classPlay.js';
+import {renderSpellcasting} from './spellcastingView.js';
+import {renderPaladinPlay} from './paladinView.js';
+import {playState,remainingResource,setResource,takeRest,grantTemporaryHp,activateForm,convertSorcery,startRage,endRage,recordRageAttack} from './classPlay.js';
 
 export function renderClassPlay(parent,character,catalogs,onChange){
+ let recoveryRoll=1;
  const section=document.createElement('section');section.className='class-play';parent.append(section);
  const node=(tag,text,host=section)=>{const e=document.createElement(tag);e.textContent=text;host.append(e);return e;};
  const action=(label,fn)=>{const b=node('button',label);b.type='button';b.onclick=()=>{fn();onChange();draw();};return b;};
@@ -9,7 +14,53 @@ export function renderClassPlay(parent,character,catalogs,onChange){
  function draw(){
   section.replaceChildren();const state=playState(character),computed=calculateCharacterStats(character,catalogs);
   node('h2','Karta podczas gry');node('p','Liczniki zapisują się z postacią. Koszty działań, koncentrację, czas i decyzje Mistrza Gry rozstrzygacie przy stole.');
+  if(computed.rage.rule){
+   node('h3',computed.rage.active?'Szał — aktywny':'Szał — nieaktywny');
+   node('p','Możesz rozpocząć Szał również podczas eksploracji (free roam). Koszt: 1 użycie, akcja dodatkowa; maksymalnie 10 minut czasu w grze, odmierzanego z MG. W kolejności tur kończy się, gdy do końca własnej tury nie wykonasz ataku.');
+   if(computed.rage.active){
+    node('p','Odporność na obrażenia obuchowe, kłute i cięte; przewaga testów i rzutów obronnych na Siłę. Premia +2 uwzględniona tylko w atakach wykorzystujących Siłę.');
+    action('Zakończ Szał (brak ataku / 10 minut / utrata działania)',()=>endRage(character));
+    const toggle=action(state.rageUseStrength?'Używaj zwykłych cech':'Używaj Siły w atakach finezyjnych i Pierwotnej sile',()=>state.rageUseStrength=!state.rageUseStrength);toggle.setAttribute('aria-pressed',String(Boolean(state.rageUseStrength)));
+    node('p',state.rageUseStrength?'Pierwotna siła: Akrobatyka, Zastraszanie, Percepcja, Skradanie i Sztuka przetrwania używają Siły. Przełącz przed testem, jeśli chcesz użyć zwykłej cechy.':'Pierwotna siła: możesz przełączyć wskazane umiejętności na Siłę.');
+    if(computed.rage.temporaryHp)action('Wykonano atak w rzeczywistym starciu — przyznaj 3 tymczasowe HP',()=>recordRageAttack(character,catalogs));
+    if(Object.values(character.abilities).flat().some(a=>a.id==='barbarian-spec-zelota'))node('p','Po wykonanym ataku w rzeczywistym starciu, także pudle: ulecz innego sojusznika do 3 m o 1k4. Rzut i zdrowie sojusznika rozlicz przy stole. Bez dodatkowej akcji i samoleczenia.');
+   }else{
+    const start=action('Rozpocznij Szał — zużyj 1 użycie',()=>{if(!startRage(character,catalogs))alert('Nie można rozpocząć Szału: brak użyć lub ciężki pancerz.');});
+    start.disabled=computed.rage.heavy||!(remainingResource(character,computed.resources.find(r=>r.id===computed.rage.rule.resourceId)??{})>0);
+    if(computed.rage.heavy)node('p','Ciężki pancerz uniemożliwia Szał.');
+   }
+  }
   node('p','Rzuty obronne: '+catalogs.attributes.map(a=>`${a.name}: ${computed.savingThrows[a.id]??'—'}`).join('; '));
+  if(computed.initiativeAdvantage)node('p','Inicjatywa z przewagą: rzuć 2k20, wybierz wyższy wynik i dodaj premię inicjatywy (gdy nie znosi jej utrudnienie).');
+  for(const dc of computed.difficultyClasses)node('p',`${dc.name} — ${dc.label}: ${dc.value??'uzupełnij cechy'}.`);
+  if(computed.monk.martial){
+   node('h3','Sztuki walki i Ki');node('p',computed.monk.enabled?'Sztuki walki aktywne. W turze wybierz jedną akcję dodatkową: cios, Grad ciosów, Cierpliwą obronę, Krok wiatru lub Wzmocnienie żywiołem.':'Sztuki walki wyłączone: zdejmij pancerz i tarczę oraz odłóż broń spoza broni mnicha.');
+   const toggle=action(state.monkNonMonkWeapon?'Odłożono broń spoza broni mnicha':'Używam broni spoza broni mnicha',()=>state.monkNonMonkWeapon=!state.monkNonMonkWeapon);toggle.setAttribute('aria-pressed',String(Boolean(state.monkNonMonkWeapon)));
+   const dex=computed.attributes.dexterity?.modifier, wis=computed.attributes.wisdom?.modifier,sign=n=>`${n>=0?'+':''}${n}`;
+   if(Number.isFinite(dex)&&computed.monk.deflect)node('p',`Odparcie: redukcja 1k10 ${sign(dex+computed.monk.deflect.levelBonus)}. Przekierowanie po redukcji do zera: ${computed.monk.deflect.dice} ${sign(dex)}, obrona na Zręczność. Cel widoczny: do 1,5 m po ataku wręcz albo 18 m po dystansowym (bez całkowitej osłony).`);
+   node('p','Przyciski poniżej odejmują koszt. Rzuty, trafienia, warunki reakcji i liczbę akcji rozliczacie przy stole. Cierpliwa obrona i Krok wiatru mają też warianty bez Ki opisane w zdolnościach.');
+   for(const name of ['Grad ciosów — 2 ciosy','Cierpliwa obrona — Wycofanie i Unik','Krok wiatru — Sprint i Wycofanie','Przekierowanie po odparciu do zera'])action(name+' — zużyj 1 Ki',()=>{if(!spendMonkKi(character,catalogs))alert('Brak Ki.');});
+   if(Object.values(character.abilities).flat().some(a=>a.id==='monk-przeplyw-energii')){
+    node('p',`Przepływ energii: 1k6 ${Number.isFinite(wis)?sign(wis):'+ Mądrość'} leczenia, dotyk. Zamiast jednego ciosu opłaconego Gradu bez kolejnego kosztu; osobna akcja kosztuje 1 Ki.`);
+    action('Przepływ energii jako osobna akcja — zużyj 1 Ki',()=>{if(!spendMonkKi(character,catalogs))alert('Brak Ki.');});
+    action('Harmonia — zużyj 1 użycie',()=>{const r=computed.resources.find(r=>r.id==='harmony');if(!r||remainingResource(character,r)<1)alert('Brak użyć Harmonii.');else setResource(character,catalogs,'harmony',remainingResource(character,r)-1);});
+   }
+   if(computed.monk.element){
+    node('p',`Wzmocnienie żywiołem: ${computed.monk.element.name} — ${computed.monk.elementActive?'AKTYWNE, wyłącz po minucie czasu w grze':'nieaktywne'}.`);
+    if(computed.monk.elementActive){node('p',computed.monk.element.description);action('Zakończ Wzmocnienie żywiołem',()=>state.activeMonkElementId=null);}
+    else action('Wzmocnienie żywiołem — zużyj 1 Ki',()=>{if(!activateMonkElement(character,catalogs))alert('Brak Ki lub wybranego żywiołu.');});
+   }
+   node('p','Wewnętrzna regeneracja: tylko przy rzucie na inicjatywę, 1 użycie. Odnawia Ki i leczy 1k6 + 3. Wpisz wynik własnego rzutu k6.');
+   const die=field('Wynik k6 Wewnętrznej regeneracji',recoveryRoll,v=>recoveryRoll=v);die.min='1';die.max='6';die.step='1';
+   action('Użyj Wewnętrznej regeneracji przy inicjatywie',()=>{if(!recoverMonk(character,catalogs,recoveryRoll))alert('Brak użycia lub nieprawidłowy wynik k6 (1–6).');});
+  }
+  renderPaladinPlay(section,character,catalogs,onChange,draw);
+  renderSpellcasting(section,character,catalogs,computed,onChange,draw);
+  if(computed.attacks.length){
+   node('h3','Ataki — wybierz broń używaną w danej chwili');
+   node('p','Rzut ataku: 1k20 + podana premia. Domyślnie używamy korzystniejszej dozwolonej cechy; w Szale możesz wybrać Siłę. To dostępne opcje, nie dodatkowe ataki w turze.');
+   for(const a of computed.attacks)node('p',`${a.name}: atak ${a.attackBonus>=0?'+':''}${a.attackBonus}; obrażenia ${a.damage}${a.range?`; zasięg ${a.range} m`:''}. ${a.notes}`);
+  }
   field('Aktualne zdrowie (własne, także w formie)',state.currentHp??computed.stats.maxHp,v=>state.currentHp=Math.max(0,Math.min(computed.stats.maxHp??v,v)));
   field('Tymczasowe zdrowie — aktualne',state.temporaryHp??0,v=>state.temporaryHp=Math.max(0,v));
   const temp=field('Przyznaj tymczasowe zdrowie (nie sumuje się)',0,v=>grantTemporaryHp(character,v));temp.dataset.tempHp='true';
@@ -55,8 +106,8 @@ export function renderClassPlay(parent,character,catalogs,onChange){
   for(const [key,label] of [['armorId','Pancerz'],['shieldId','Tarcza']]){
    const l=node('label',label),s=document.createElement('select');l.append(s);const empty=document.createElement('option');empty.value='';empty.textContent='Nie używam';s.append(empty);
    const inventory=new Set(character.equipment.items.map(i=>typeof i==='string'?i:i.id));
-   for(const item of catalogs.equipment.filter(i=>inventory.has(i.id)&&i.type==='armor'&&(key==='shieldId'?i.id==='shield':i.id!=='shield'))){const o=document.createElement('option');o.value=item.id;o.textContent=item.name;s.append(o);}s.value=character.loadout[key]??'';
-   s.onchange=()=>{character.loadout[key]=s.value||null;onChange();draw();};
+   for(const item of catalogs.equipment.filter(i=>inventory.has(i.id)&&i.type==='armor'&&(key==='shieldId'?(i.armorCategory==='shield'||i.id==='shield'):!(i.armorCategory==='shield'||i.id==='shield')))){const o=document.createElement('option');o.value=item.id;o.textContent=item.name;s.append(o);}s.value=character.loadout[key]??'';
+   s.onchange=()=>{character.loadout[key]=s.value||null;reconcileRage(character,catalogs);onChange();draw();};
   }
   field('Wygląd form, towarzysza, instrumenty, narzędzia i notatki z gry',state.notes??'',v=>state.notes=v,'text');
  }
