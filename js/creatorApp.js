@@ -1,3 +1,4 @@
+import {chosenBonus,bonusOptions} from './background.js';
 import {reconcileCharacter, selectionProblem, contentStatus, statusLabel} from "./catalogState.js";
 import {createArtwork} from "./artwork.js";
 import {getStepIssues as sharedStepIssues, validateCompletion as sharedCompletion} from "./completion.js";
@@ -112,6 +113,7 @@ function renderNavigation() {
         button.className = "nav-item";
         button.dataset.step = step.id;
         button.textContent = step.label;
+        button.dataset.number = String(index+1).padStart(2,'0');
         button.addEventListener("click", () => setStep(index));
         navigation.appendChild(button);
 
@@ -162,6 +164,7 @@ function makeCatalogCard(item, step) {
         ? selection.includes(item.id)
         : selection === item.id;
     card.classList.toggle("selected", isSelected);
+    card.addEventListener("click",event=>{if(!event.target.closest('button'))previewButton.click()});
     card.appendChild(createImage(item));
 
     const content = document.createElement("div");
@@ -169,7 +172,7 @@ function makeCatalogCard(item, step) {
     const heading = document.createElement("h2");
     heading.textContent = itemName(item);
     const short = document.createElement("p");
-    short.textContent = item.beginnerDescription ?? item.storyDescription ?? item.description ?? "Opis w przygotowaniu.";
+    short.textContent = item.catalogHint ?? (item.originPerkId ? item.beginnerDescription.split('.')[0] : item.adventureKit ? 'Zwykłe ubranie' : item.playStyle?.split('•')[0] || item.beginnerDescription || item.description || '');
     const status = document.createElement("span");
     status.className = "option-status";
     status.textContent = statusLabel(item);
@@ -191,6 +194,15 @@ function makeCatalogCard(item, step) {
 function renderCatalog(step) {
     const items = catalogs[step.catalog] ?? [];
     let visibleItems = items;
+    if(step.renderer==='perks'){
+        if(character.background?.originPerkId){
+            appendText(optionsContainer,'h2',character.perks[0]?.name??'Brak talentu');
+            appendText(optionsContainer,'p',character.perks[0]?.description??'Sprawdź pochodzenie.');
+            for(const p of choicesForStep(step))optionsContainer.appendChild(renderChoiceGroup(p));
+            return;
+        }
+        visibleItems=items.filter(i=>!i.originOnly);
+    }
 
     if (step.selectionField === "perks") {
         character.perks.filter(p => !items.some(i => i.id === p.id)).forEach(perk => {
@@ -266,9 +278,25 @@ function showPreview(step, item) {
     }
     (item.resources ?? []).forEach(resource => appendText(body, "p", `Zasób: ${resource.name} · maksimum ${resource.maximum ?? "—"} (roboczo)`));
     if (item.healthAttributeMultiplier) appendText(body, "p", `Zdrowie: ${item.baseHealth} + ${item.healthAttributeMultiplier} × modyfikator Kondycji.`);
-    if (item.rulesText) {
+    if (item.size && item.abilityIds) {
+        const traits = appendText(body, "details", "");
+        appendText(traits, "summary", "Cechy i wybory rasowe");
+        for (const id of item.abilityIds) {
+            const ability = catalogs.abilities.find(a=>a.id===id);
+            if (ability) {
+                appendText(traits, "h3", ability.name);
+                appendText(traits, "p", ability.description);
+            }
+        }
+        for (const choice of item.pendingChoices ?? []) {
+            const options = catalogs[choice.optionsSource] ?? [];
+            const names = (choice.optionIds ?? []).map(id=>options.find(o=>o.id===id)?.name).filter(Boolean);
+            appendText(traits,"h3",choice.label + " (" + choice.requiredCount + ")");
+            appendText(traits,"p", names.join(" · "));
+        }
+    } else if (item.rulesText) {
         const rules = appendText(body, "details", "");
-        appendText(rules, "summary", "Pełne ustalenia klasy i kwestie otwarte");
+        appendText(rules, "summary", item.originPerkId?"Cechy i biegłości":"Zasady klasy");
         appendText(rules, "p", item.rulesText);
     }
     for (const issue of item.completionIssues ?? []) appendText(body, "p", `Do ustalenia: ${issue}`, "selection-problem");
@@ -282,7 +310,7 @@ function showPreview(step, item) {
     if (Number.isFinite(item.baseHealth)) detailLines.push(`Bazowe zdrowie: ${item.baseHealth} (roboczo)`);
     if (item.baseMana !== null && item.baseMana !== undefined) detailLines.push(`Bazowa mana: ${item.baseMana} (roboczo)`);
     if (item.description) detailLines.push(item.description);
-    [...new Set([...(item.abilityIds ?? []), ...(item.automaticAbilityIds ?? [])])].forEach(id => {
+    if (!item.size) [...new Set([...(item.abilityIds ?? []), ...(item.automaticAbilityIds ?? [])])].forEach(id => {
         const ability = catalogs.abilities.find(a => a.id === id);
         if (ability) detailLines.push(`${ability.name}: ${ability.description || ability.shortDescription || "Opis w przygotowaniu."}`);
     });
@@ -292,7 +320,7 @@ function showPreview(step, item) {
     });
     detailLines.forEach(line => appendText(list, "li", line));
     details.appendChild(list);
-    body.appendChild(details);
+    if (detailLines.length) body.appendChild(details);
 
     const controls = document.createElement("div");
     controls.className = "preview-controls";
@@ -410,11 +438,14 @@ function renderChoiceGroup(choice) {
         label.append(input, text);
         if (!allowed) appendText(label, "small", contentStatus(option) === "preview" ? "Tylko podgląd — mechanika w przygotowaniu." : choice.uniqueSpells?'Niedostępne: zaklęcie otrzymujesz już z innego źródła lub nie spełnia wymagań puli.':"Niedostępne: nie spełniasz wymagań tego wyboru.", "selection-problem");
         if (option.description || option.shortDescription) {
-            appendText(label, "small", option.shortDescription ?? option.description);
+            const hint=option.shortDescription ?? option.description;
+            appendText(label, "small", hint.length>155 && option.description ? hint.slice(0,125).replace(/ [^ ]*$/,'')+'…' : hint);
         }
-        optionList.appendChild(label);
-        if (option.rulesVersion || option.kind === 'spell' || option.kind === 'cantrip') {
-            const info = appendText(optionList, "details", "", "choice-rule-details");
+        const block = appendText(optionList,'div','','option-block');
+        block.dataset.optionId=option.id;
+        block.appendChild(label);
+        if (option.description?.length>155 || option.rulesVersion || option.kind === 'spell' || option.kind === 'cantrip') {
+            const info = appendText(block, "details", "", "choice-rule-details");
             info.dataset.optionId=option.id;
             appendText(info, "summary", `Pełne zasady: ${itemName(option)}`);
             appendText(info, "p", option.description);
@@ -425,17 +456,24 @@ function renderChoiceGroup(choice) {
     if(searchInput){const filter=()=>{const query=searchInput.value.trim().toLocaleLowerCase('pl');for(const option of options){const selected=optionList.querySelector(`input[value="${CSS.escape(option.id)}"]`)?.checked;const matches=selected||((!levelFilter.value||String(option.level)===levelFilter.value)&&`${option.name} ${option.sourceName??option.englishName??''}`.toLocaleLowerCase('pl').includes(query));for(const node of optionList.querySelectorAll(`[data-option-id="${CSS.escape(option.id)}"]`))node.hidden=!matches;}};searchInput.addEventListener('input',filter);levelFilter.addEventListener('change',filter);}
     const updateCount = () => {
         const selected = optionList.querySelectorAll("input:checked").length;
-        count.textContent = `Zaznaczono: ${selected}. Wymagane: ${choice.requiredCount ?? 0}. Maksymalnie: ${choice.maximumCount ?? choice.requiredCount ?? 0}. Zatwierdź przyciskiem „Zapisz wybór”.`;
+        count.textContent = "Wybrano "+selected+" z "+choice.requiredCount+(choice.maximumCount>choice.requiredCount?" (maks. "+choice.maximumCount+")":"");
         optionList.querySelectorAll("input").forEach(input => input.disabled = input.dataset.unavailable === "true" || (!input.checked && selected >= (choice.maximumCount ?? choice.requiredCount ?? 0)));
     };
-    optionList.addEventListener("change", updateCount);
+    optionList.addEventListener("change",()=>{updateCount();group.dataset.dirty='true'});
     updateCount();
     group.appendChild(optionList);
 
     const saveButton = document.createElement("button");
     saveButton.type = "button";
     saveButton.className = "save-choice-button";
-    saveButton.textContent = "Zapisz wybór";
+    saveButton.textContent = choice.status==='selected'?'Zapisano ✓':'Zapisz wybór';
+    saveButton.disabled=choice.status==='selected';
+    optionList.addEventListener("change",()=>{
+        saveButton.disabled=false;
+        saveButton.textContent='Zapisz wybór';
+        nextButton.disabled=true;
+        setStepMessage('');
+    });
     saveButton.addEventListener("click", () => {
         const selectedIds = [...optionList.querySelectorAll("input:checked")].map(input => input.value);
         const result = applyChoiceSelection(character, catalogs.abilities, choice, selectedIds, catalogs);
@@ -446,13 +484,48 @@ function renderChoiceGroup(choice) {
         refreshCatalogState();
         updateSummary();
         persistCharacter();
+        choicePage=null;
         renderCurrentStep();
-        optionsContainer.querySelector(`[data-choice-id="${CSS.escape(choice.id)}"] .save-choice-button`)?.focus({preventScroll: true});
+        const dest=nextButton.disabled?(document.getElementById('choice-page')??title):nextButton;
+        dest.focus({preventScroll:true});dest.scrollIntoView({block:dest===nextButton?'nearest':'start'});
     });
     group.appendChild(saveButton);
     return group;
 }
 
+let choicePage=null;
+function paginateChoices() {
+    const groups=[...optionsContainer.querySelectorAll('.choice-group')];
+    if(groups.length<2)return;
+    const pool=groups.map(g=>character.pendingChoices.find(p=>p.id===g.dataset.choiceId));
+    const pending=pool.find(p=>p.status!=='selected');
+    const bar=document.createElement('div');
+    bar.className='choice-pages';
+    const label=appendText(bar,'label','');
+    label.htmlFor='choice-page';
+    const select=document.createElement('select');
+    select.id='choice-page';
+    select.setAttribute('aria-label','Wybierz część etapu');
+    for(const [i,p] of pool.entries())select.add(new Option((p.status==='selected'?'✓ ':'')+(i+1)+'. '+p.label,p.id));
+    bar.append(select);
+    optionsContainer.prepend(bar);
+    function show(id){
+        const i=Math.max(0,pool.findIndex(p=>p.id===id));
+        groups.forEach((g,j)=>g.hidden=j!==i);
+        select.value=choicePage=pool[i].id;
+        label.textContent='Część '+(i+1)+' z '+groups.length+' · '+pool.filter(p=>p.status==='selected').length+' zapisano';
+    }
+    show(pool.some(p=>p.id===choicePage)?choicePage:(pending??pool.at(-1)).id);
+    select.onchange=()=>{
+        const active=groups.find(g=>!g.hidden);
+        if(active?.dataset.dirty && !confirm('Porzucić niezapisane zmiany w tej części?')){
+            select.value=choicePage;return;
+        }
+        choicePage=select.value;
+        renderCurrentStep();
+        document.getElementById('choice-page')?.focus();
+    };
+}
 function renderChoices(step) {
     if (step.renderer === "choices") {
         const automatic = Object.values(character.abilities).flat().filter(a => a.sources?.some(s => !s.choiceId));
@@ -496,6 +569,30 @@ function renderSkills(step) {
 }
 
 function renderAttributes() {
+    const base=character.baseAttributes??character.attributes;
+    const updatedStats=calculateCharacterStats(character,{...catalogs,config});
+    const bonus=chosenBonus(character);
+    if(character.background?.originPerkId){
+        const label=appendText(optionsContainer,'label','Premie z pochodzenia — '+character.background.name);
+        const select=document.createElement('select');
+        select.id='background-bonus';
+        select.style.cssText='display:block;width:100%;min-height:44px;margin:8px 0';
+        select.add(new Option('Wybierz +2 i +1 albo trzy razy +1',''));
+        const options=bonusOptions(character.background);
+        options.forEach((o,i)=>{
+            const text=Object.entries(o).map(([k,n])=>catalogs.attributes.find(a=>a.id===k)?.name+' +'+n).join(', ');
+            select.add(new Option(text,String(i),false,JSON.stringify(o)===JSON.stringify(bonus)));
+        });
+        select.onchange=()=>{
+            character.backgroundBonuses??={};
+            if(select.value==='')delete character.backgroundBonuses[character.background.id];
+            else character.backgroundBonuses[character.background.id]=options[Number(select.value)];
+            refreshCatalogState();updateSummary();renderCurrentStep();persistCharacter();
+            document.getElementById('background-bonus')?.focus();
+        };
+        label.append(select);
+        appendText(optionsContainer,'p','Przydziel wartości bazowe. Premie doliczamy automatycznie, do maksymalnie 20.');
+    }
     const method = config.attributeMethods?.[0];
     if (!method) {
         setStepMessage("Nie skonfigurowano metody przydzielania cech.");
@@ -516,7 +613,7 @@ function renderAttributes() {
         ids.forEach((id, index) => {
             assignments[id] = method.values[index] ?? null;
         });
-        character.attributes = assignments;
+        Object.assign(base,assignments);
         character.attributeAssignments = Object.fromEntries(Object.entries(assignments).map(([id, value]) => [value, id]));
         refreshCatalogState();
         updateSummary();
@@ -524,7 +621,7 @@ function renderAttributes() {
         persistCharacter();
     });
     controls.appendChild(autoButton);
-    appendText(controls, "span", `${method.label} · wartości robocze`, "draft-label");
+    appendText(controls, "span", `${method.label}`, "draft-label");
     optionsContainer.appendChild(controls);
 
     const list = document.createElement("div");
@@ -539,7 +636,7 @@ function renderAttributes() {
         empty.value = "";
         empty.textContent = "Wybierz wartość";
         select.appendChild(empty);
-        const previousScore = character.attributes[attribute.id];
+        const previousScore = base[attribute.id];
         if (Number.isFinite(previousScore) && !method.values.includes(previousScore)) {
             const previous = document.createElement("option");
             previous.value = String(previousScore); previous.selected = true; previous.disabled = true;
@@ -550,14 +647,14 @@ function renderAttributes() {
             const option = document.createElement("option");
             option.value = String(value);
             option.textContent = String(value);
-            const assignedElsewhere = Object.entries(character.attributes).some(([id, score]) => id !== attribute.id && score === value);
+            const assignedElsewhere = Object.entries(base).some(([id, score]) => id !== attribute.id && score === value);
             option.disabled = assignedElsewhere;
-            option.selected = character.attributes[attribute.id] === value;
+            option.selected = base[attribute.id] === value;
             select.appendChild(option);
         });
         select.addEventListener("change", () => {
-            character.attributes[attribute.id] = select.value === "" ? null : Number(select.value);
-            character.attributeAssignments = Object.fromEntries(Object.entries(character.attributes).filter(([, value]) => value !== null).map(([id, value]) => [value, id]));
+            base[attribute.id] = select.value === "" ? null : Number(select.value);
+            character.attributeAssignments = Object.fromEntries(Object.entries(base).filter(([, value]) => value !== null).map(([id, value]) => [value, id]));
             refreshCatalogState();
             updateSummary();
             renderCurrentStep();
@@ -567,7 +664,8 @@ function renderAttributes() {
         row.appendChild(select);
         appendText(row, "p", attribute.description);
         appendText(row, "small", `Przykłady: ${attribute.examples.join(", ")}`);
-        const modifier = currentStats?.attributes?.[attribute.id]?.modifier;
+        if (bonus?.[attribute.id]) appendText(row,'strong','Premia +'+bonus[attribute.id]+' • wynik '+(character.attributes[attribute.id]??'—'));
+        const modifier = updatedStats.attributes[attribute.id]?.modifier;
         appendText(row, "small", modifier === null || modifier === undefined ? "Modyfikator: —" : `Modyfikator: ${modifier}`);
         list.appendChild(row);
     });
@@ -610,10 +708,19 @@ function renderIdentity() {
 }
 
 function renderEquipment(step) {
+    optionsContainer.classList.add("catalog-grid");
     const equipmentStep = {...step, catalog: "equipment-sets", selectionField: "equipment"};
     const list = catalogs["equipment-sets"] ?? [];
     const classId = character.class?.id;
-    const visible = list;
+    const assigned = character.class?.equipmentSetIds ?? [];
+    const visible = assigned.length
+        ? assigned.map(id=>list.find(item=>item.id===id)).filter(item=>item && (!item.classIds?.length || item.classIds.includes(classId)))
+        : list.filter(item=>classId && item.classIds?.includes(classId));
+    const previous=list.find(item=>item.id===character.equipment?.setId && item.classIds?.includes(classId));
+    if(previous && !visible.includes(previous)) {
+        appendText(optionsContainer,'p','Zachowano wcześniejszy zestaw: '+previous.name+'. Wybór nowego zastąpi stare wyposażenie oraz pakiet pochodzenia.');
+    }
+    choicesForStep(step).forEach(choice=>optionsContainer.appendChild(renderChoiceGroup(choice)));
     if (!character.class) {
         setStepMessage("Wybierz klasę, aby zobaczyć dostępne zestawy wyposażenia.");
     }
@@ -628,23 +735,22 @@ function renderEquipment(step) {
             appendText(card,'p','Polecany do wybranego stylu');
         optionsContainer.appendChild(card);
     });
-    choicesForStep(step).forEach(choice=>optionsContainer.appendChild(renderChoiceGroup(choice)));
 }
 
 function renderSummaryStep() {
     const report = validateCompletion();
     if (report.issues.length === 0) {
-        setStepMessage("Wymagane wybory są kompletne. Możesz pobrać kartę. Elementy oznaczone jako testowe nadal korzystają z roboczych zasad; nieustalone wartości mają znak —.");
+        setStepMessage("Postać jest gotowa. Możesz pobrać kartę lub przejść do gry.");
     } else {
         setStepMessage("Uzupełnij wymagane pola. Wybierz pozycję poniżej, aby wrócić do odpowiedniego etapu.");
     }
     const buttonList = document.createElement("ul");
-    buttonList.className = "summary-return-links";
-    report.issues.forEach(issue => {
+    buttonList.className = "summary-return-links";buttonList.hidden=report.valid;
+    report.issues.filter((issue,i,all)=>all.findIndex(j=>j.stepId===issue.stepId)===i).forEach(issue => {
         const item = document.createElement("li");
         const button = document.createElement("button");
         button.type = "button";
-        button.textContent = `${issue.message} Wróć do: ${issue.label}`;
+        button.textContent = `Uzupełnij: ${issue.label} →`;
         button.addEventListener("click", () => setStep(config.steps.findIndex(step => step.id === issue.stepId)));
         item.appendChild(button);
         buttonList.appendChild(item);
@@ -681,9 +787,16 @@ function renderSummaryStep() {
     const jsonButton = appendText(actions, "button", "Eksportuj dane postaci JSON");
     jsonButton.type = "button";
     jsonButton.addEventListener("click", exportCharacter);
+    pdfButton.hidden=!report.valid;
+    printButton.hidden=!report.valid;
+    const overview=appendText(optionsContainer,'article','','ready-hero');
+    appendText(overview,'h2',character.name||'Twój bohater');
+    appendText(overview,'p',[character.race?.name,character.class?.name,character.background?.name].filter(Boolean).join(' · '));
+    optionsContainer.prepend(overview);
     optionsContainer.appendChild(actions);
     if (character.class?.rulesVersion) {
         const draftButton = appendText(actions, "button", "Pobierz PDF roboczy — z listą braków");
+        draftButton.hidden=report.valid;
         draftButton.type = "button";
         draftButton.addEventListener("click", async () => {
             draftButton.disabled = true;
@@ -691,7 +804,9 @@ function renderSummaryStep() {
             catch(error) { notify(error.message,true); }
             finally { draftButton.disabled = false; }
         });
-        renderClassPlay(optionsContainer,character,{...catalogs,config},()=>{updateSummary();persistCharacter();});
+        const play=appendText(optionsContainer,'details','','play-drawer');
+        appendText(play,'summary','Podczas gry · zdrowie, zdolności i zasoby');
+        renderClassPlay(play,character,{...catalogs,config},()=>{updateSummary();persistCharacter();});
     }
 }
 
@@ -710,10 +825,12 @@ function renderCurrentStep() {
     hidePreview();
 
     title.textContent = step.title;
+    document.getElementById('chapter').textContent='Krok '+(currentStepIndex+1)+' z '+config.steps.length;
+    title.textContent=({race:'Wybierz rasę',class:'Wybierz klasę',background:'Wybierz pochodzenie',equipment:'Wybierz zestaw',identity:'Poznajmy bohatera',summary:'Karta postaci'})[step.id]??step.title;
     description.textContent = step.description ?? "";
     const tutorial = tutorials.get(step.id);
     intro.textContent = tutorial?.intro ?? "";
-    explanation.textContent = tutorial?.help ?? "";
+    explanation.textContent = [tutorial?.intro,tutorial?.help].filter(Boolean).join(" ");
     explanation.hidden = true;
     infoToggle.setAttribute("aria-expanded", "false");
 
@@ -728,7 +845,7 @@ function renderCurrentStep() {
         summary: renderSummaryStep
     }[step.renderer];
 
-    if (renderer) renderer();
+    if (renderer) { renderer(); paginateChoices(); }
     else setStepMessage(`Nieznany typ etapu: ${step.renderer}`);
 
     config.steps.forEach((configuredStep, index) => {
@@ -748,23 +865,43 @@ function renderCurrentStep() {
     nextButton.disabled = currentStepIndex === config.steps.length - 1 || getStepIssues(step).length > 0;
     character.currentStep = step.id;
     const issues = getStepIssues(step);
-    if (issues.length && step.renderer !== "summary") setStepMessage(issues.join(" "));
+    if(issues.length && step.renderer==='attributes' && character.background?.originPerkId && !chosenBonus(character))setStepMessage('Wybierz premię za pochodzenie nad listą cech.');
+    if(issues.length && step.renderer !== 'summary' && !document.getElementById('choice-page') && !['race','class','background','equipment','identity','attributes'].includes(step.id))setStepMessage(issues[0]);
     const requirements = document.getElementById("step-requirements");
     const selection = selectedCatalogValue(step);
-    if (step.renderer === "perks") requirements.textContent = `Wybierz talentów: ${config.choiceCounts?.perks ?? 0}. Wybrano: ${character.perks.length}.`;
+    if (step.renderer==='perks' && character.background?.originPerkId) requirements.textContent='Talent przyznano z pochodzenia. Uzupełnij jego dodatkowe wybory, jeśli są dostępne.';
+    else if (step.renderer === "perks") requirements.textContent = `Wybierz talentów: ${config.choiceCounts?.perks ?? 0}. Wybrano: ${character.perks.length}.`;
     else if (["catalog", "equipment"].includes(step.renderer)) requirements.textContent = `Wybierz 1 element. ${selection ? "Wybór zapisany — możesz go zmienić." : "Otwórz podgląd i zatwierdź wybór."}`;
     else if (step.renderer === "attributes") requirements.textContent = `Przydziel wszystkie ${catalogs.attributes.length} wartości. Możesz skorzystać z sugestii klasy.`;
     else if (step.renderer === "identity") requirements.textContent = "Wymagane jest tylko imię postaci. Pozostałe pola są opcjonalne.";
     else requirements.textContent = "";
+    if(['catalog','equipment'].includes(step.renderer)){
+        const selected = (catalogs[step.catalog??'equipment-sets']??[]).find(i=>i.id===selection);
+        requirements.textContent=selected?'✓ Wybrano: '+selected.name+' · możesz przejść dalej':'Otwórz kartę, aby poznać szczegóły i wybrać jedną opcję.';
+    }
+    if(step.id==='attributes')requirements.textContent='Rozdziel wartości samodzielnie lub skorzystaj z sugestii klasy.'+(character.background?.originPerkId?' Wybierz też premie z pochodzenia.':'');
+    if(step.id==='identity')requirements.textContent='Wpisz imię. Pozostałe pola możesz zostawić na później.';
+    if(issues.length && selectedCatalogValue(step) && ['race','class','background','equipment'].includes(step.id))setStepMessage(issues[0]);
+    if(step.id==='summary')nextButton.hidden=true;else nextButton.hidden=false;
+    if(document.getElementById('choice-page'))requirements.textContent='';
+    if(!issues.length && step.renderer!=='summary')nextButton.textContent='Dalej →';
+    else if(step.id!=='summary')nextButton.textContent='Dalej';
 }
 
 function setStep(index) {
     if (index < 0 || index >= config.steps.length) return;
+    if (optionsContainer.querySelector('.choice-group[data-dirty]') &&
+        !confirm('Opuścić etap bez zapisania ostatniego wyboru?')) {
+        mobileStepSelect.value = config.steps[currentStepIndex].id;
+        return;
+    }
+    choicePage=null;
+    if(summaryPanel.open)summaryPanel.close();
     currentStepIndex = index;
     renderCurrentStep();
     persistCharacter();
     title.focus({preventScroll: true});
-    title.scrollIntoView({block: "start"});
+    window.scrollTo(0,0);
 }
 
 function getStepIssues(step) {
@@ -772,6 +909,8 @@ function getStepIssues(step) {
 }
 
 function stepIsComplete(step) {
+    if(step.renderer==='summary')return validateCompletion().valid;
+    if(['skills','choices'].includes(step.renderer) && !character.class)return false;
     return getStepIssues(step).length === 0;
 }
 
@@ -835,6 +974,10 @@ function updateSummary() {
         statsContainer.appendChild(stat);
     });
 
+    for (const line of currentStats.ancestry.lines.slice(0, currentStats.ancestry.spells.length ? -1 : undefined)) {
+        const row = appendText(statsContainer, "div", line, "stat");
+        row.style.gridColumn = "1 / -1";
+    }
     const attributesContainer = document.getElementById("summary-attributes");
     attributesContainer.replaceChildren();
     (catalogs.attributes ?? []).forEach(attribute => {
@@ -849,6 +992,8 @@ function updateSummary() {
                 ? String(value)
                 : `${value} (${modifier >= 0 ? "+" : ""}${modifier})`;
         appendText(row, "strong", attributeText);
+        const boost=chosenBonus(character)?.[attribute.id];
+        if(boost)appendText(row,'small','Pochodzenie +'+boost);
         attributesContainer.appendChild(row);
     });
 
@@ -856,19 +1001,23 @@ function updateSummary() {
         const skill = catalogs.skills.find(item => item.id === (typeof assignment === "string" ? assignment : assignment.id));
         appendText(row, "strong", skill?.name ?? assignment.id);
         if (character.expertise?.some(e=>e.id===skill?.id)) appendText(row,"small","Ekspertyza — podwójna premia z biegłości");
+        if(character.background?.skillIds?.includes(skill?.id))appendText(row,'small','Biegłość z pochodzenia');
         const bonus = currentStats.skills[skill?.id];
-        appendText(row, "span", bonus === null || bonus === undefined ? "Premia: —" : `Premia robocza: ${bonus}`);
+        appendText(row, "span", bonus === null || bonus === undefined ? "Premia: —" : `Premia: ${bonus}`);
     });
-    renderList(document.getElementById("summary-spells"), character.spells, (row, assignment) => {
+    const racialSpells = currentStats.ancestry.spells;
+    const originSpells=currentStats.originMagic.spells;
+    const knownSpells=[...new Map([...character.spells,...racialSpells,...originSpells].map(s=>[s.id,s])).values()];
+    renderList(document.getElementById("summary-spells"), knownSpells, (row, assignment) => {
         const spell = catalogs.spells.find(item => item.id === (typeof assignment === "string" ? assignment : assignment.id));
-        appendText(row, "strong", spell?.name ?? assignment.id);
+        appendText(row, "strong", (spell?.name ?? assignment.id) + (racialSpells.some(s=>s.id===assignment.id) ? " • magia rasowa" : "") + (originSpells.some(s=>s.id===assignment.id)?" • magia pochodzenia":""));
         appendText(row, "span", spell?.kind === "cantrip" ? "Sztuczka" : "Zaklęcie");
         if(spell){const details=appendText(row,'details','');appendText(details,'summary','Opis i zasady');appendText(details,'p',spell.description);for(const line of itemDetailLines(spell,character.resources))appendText(details,'p',line);}
     });
     renderList(document.getElementById("summary-perks"), character.perks ?? [], (row, perk) => {
         appendText(row, "strong", perk.name);
         appendText(row, "p", perk.description);
-        appendText(row, "small", perk.mechanicsStatus ?? "robocza");
+
     });
 
     const abilitiesContainer = document.getElementById("summary-abilities");
@@ -922,7 +1071,7 @@ function updateSummary() {
             const index = config.steps.findIndex(step => step.id === choice.step);
             if (index >= 0) setStep(index);
         });
-        if (source) appendText(row, "small", `Źródło: ${source.type} / ${source.id}`);
+
     });
 
     const validationList = document.getElementById("summary-validation");
@@ -1010,6 +1159,7 @@ function importCharacterText(text) {
     const imported = parseCharacterFile(text);
     backupCurrentSave();
     saveBlocked = false;
+    choicePage=null;
     replaceObject(character, imported);
     refreshCatalogState();
     const stepIndex = config.steps.findIndex(step => step.id === character.currentStep);
@@ -1021,6 +1171,7 @@ function importCharacterText(text) {
 
 function startNewCharacter() {
     if (!window.confirm("Rozpocząć nową postać? Bieżące wybory zostaną zastąpione.")) return;
+    choicePage=null;
     replaceObject(character, createCharacter());
     saveBlocked = false;
     try { localStorage.removeItem(storageKey); } catch { notify("Nie można wyczyścić zapisu przeglądarki.", true); }
@@ -1046,15 +1197,17 @@ function bindEvents() {
         notify("Postać zmieniono w innej karcie. Zapis w tej karcie został wstrzymany, aby nie nadpisać nowszych danych. Wyeksportuj swoje dane lub odśwież stronę.", true);
     });
     selectionPreview.addEventListener("cancel", event => {event.preventDefault(); hidePreview();});
-    document.getElementById("jump-summary").onclick = () => {
-        summaryPanel.open = true;
-        summaryPanel.querySelector("summary").focus();
-        summaryPanel.scrollIntoView({block: "start"});
+    const files=document.getElementById('files');
+    document.getElementById('open-files').onclick=()=>files.showModal();
+    files.addEventListener('click',e=>{if(e.target.closest('button'))files.close();},true);
+    document.getElementById('jump-summary').onclick=()=>{
+        summaryPanel.showModal();
+        summaryPanel.scrollTop=0;
+        document.getElementById('back-to-step').focus({preventScroll:true});
     };
-    document.getElementById("back-to-step").onclick = () => { title.focus(); title.scrollIntoView({block: "start"}); };
-    document.getElementById("back-to-step-bottom").onclick = document.getElementById("back-to-step").onclick;
+    for(const id of ['back-to-step','back-to-step-bottom'])document.getElementById(id).onclick=()=>summaryPanel.close();
     const keyboardState = () => {
-        const editing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName ?? "");
+        const editing = document.activeElement?.matches('textarea, input:not([type=checkbox]):not([type=radio])');
         document.body.classList.toggle("keyboard-open", editing || (window.visualViewport?.height ?? innerHeight) < 450);
     };
     document.addEventListener("focusin", keyboardState);
@@ -1086,10 +1239,7 @@ function bindEvents() {
         }
     });
     document.getElementById("print-character").addEventListener("click", () => window.print());
-    const summaryMedia = window.matchMedia("(max-width: 900px)");
-    const adaptSummary = () => { summaryPanel.open = !summaryMedia.matches; };
-    adaptSummary();
-    summaryMedia.addEventListener("change", adaptSummary);
+
     window.addEventListener("beforeunload", persistCharacter);
 }
 
@@ -1137,7 +1287,7 @@ async function initialize() {
         renderCurrentStep();
         updateSummary();
         if (restored.restored) persistCharacter();
-        saveStatus.textContent = saveBlocked ? "Zapis wstrzymany" : restored.restored ? "Postać wczytana" : "Gotowy";
+        saveStatus.textContent = saveBlocked ? 'Zapis wstrzymany' : restored.restored ? 'Wczytano' : '';
         if (restored.error) notify(`Poprzedniego zapisu nie można było wczytać: ${restored.error} Nie nadpisano go. Możesz wyeksportować bieżącą postać lub użyć Nowa postać, aby rozpocząć nowy zapis.`, true);
     } catch (error) {
         console.error(error);

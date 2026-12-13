@@ -1,4 +1,760 @@
 [
-  {"id":"traveler","name":"Wędrowiec","image":null,"storyDescription":"Długo podróżowałeś i nauczyłeś się odnajdywać w nowych miejscach.","beginnerDescription":"Dobre pochodzenie dla postaci, która lubi odkrywać świat.","skillIds":["survival"],"abilityIds":[],"itemIds":["travel-pack"],"statModifiers":[],"pendingChoices":[],"mechanicsStatus":"robocza"},
-  {"id":"apprentice","name":"Uczeń","image":null,"storyDescription":"Zdobywałeś wiedzę pod okiem nauczyciela lub wśród ksiąg.","beginnerDescription":"Dobre pochodzenie dla postaci ciekawej wiedzy i zagadek.","skillIds":["investigation"],"abilityIds":[],"itemIds":["notebook"],"statModifiers":[],"pendingChoices":[],"mechanicsStatus":"robocza"}
+  {
+    "id": "acolyte",
+    "name": "Akolita",
+    "image": null,
+    "storyDescription": "W świątyni poznajesz rytuały i uczysz się pomagać wiernym.",
+    "beginnerDescription": "Talent: Adept magii — Kapłan. Umiejętności: Intuicja, Religia. Cechy: Inteligencja, Mądrość, Charyzma.",
+    "boostAttributeIds": [
+      "intelligence",
+      "wisdom",
+      "charisma"
+    ],
+    "originPerkId": "origin-cleric",
+    "abilityIds": [
+      "bg-acolyte-monk-tool-calligrapher"
+    ],
+    "skillIds": [
+      "insight",
+      "religion"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-acolyte",
+          "bg-cash-acolyte"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Inteligencja, Mądrość, Charyzma. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Przybory kaligrafa. Adept magii — Kapłan — Wybierz dwie sztuczki i jedno zaklęcie I kręgu z przypisanej listy oraz cechę magii. Jedno rzucenie zaklęcia bez komórki na długi odpoczynek. Możesz również użyć komórki. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "artisan",
+    "name": "Rzemieślnik",
+    "image": null,
+    "storyDescription": "Praca w warsztacie nauczyła cię oceniać przedmioty i negocjować cenę.",
+    "beginnerDescription": "Talent: Rzemieślnik. Umiejętności: Śledztwo, Perswazja. Cechy: Siła, Zręczność, Inteligencja.",
+    "boostAttributeIds": [
+      "strength",
+      "dexterity",
+      "intelligence"
+    ],
+    "originPerkId": "origin-crafter",
+    "abilityIds": [],
+    "skillIds": [
+      "investigation",
+      "persuasion"
+    ],
+    "pendingChoices": [
+      {
+        "id": "tool",
+        "label": "Wybierz narzędzia rzemieślnicze",
+        "optionIds": [
+          "bg-artisan-monk-tool-alchemist",
+          "bg-artisan-monk-tool-brewer",
+          "bg-artisan-monk-tool-calligrapher",
+          "bg-artisan-monk-tool-carpenter",
+          "bg-artisan-monk-tool-cartographer",
+          "bg-artisan-monk-tool-cobbler",
+          "bg-artisan-monk-tool-cook",
+          "bg-artisan-monk-tool-glassblower",
+          "bg-artisan-monk-tool-jeweler",
+          "bg-artisan-monk-tool-leatherworker",
+          "bg-artisan-monk-tool-mason",
+          "bg-artisan-monk-tool-painter",
+          "bg-artisan-monk-tool-potter",
+          "bg-artisan-monk-tool-smith",
+          "bg-artisan-monk-tool-tinker",
+          "bg-artisan-monk-tool-weaver",
+          "bg-artisan-monk-tool-woodcarver"
+        ],
+        "step": "perk",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      },
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-artisan",
+          "bg-cash-artisan"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Siła, Zręczność, Inteligencja. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: narzędzia rzemieślnicze. Rzemieślnik — Wybierz trzy biegłości rzemieślnicze. Kupujesz niemagiczne przedmioty o 20% taniej. Po długim odpoczynku możesz stworzyć prosty przedmiot z tabeli szybkiego wytwarzania, jeśli masz odpowiednie narzędzia. Działa do następnego długiego odpoczynku. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "charlatan",
+    "name": "Szarlatan",
+    "image": null,
+    "storyDescription": "Zmiana tożsamości i zręczne sztuczki to twój sposób na życie.",
+    "beginnerDescription": "Talent: Wszechstronnie wyszkolony. Umiejętności: Oszustwo, Zwinne dłonie. Cechy: Zręczność, Kondycja, Charyzma.",
+    "boostAttributeIds": [
+      "dexterity",
+      "constitution",
+      "charisma"
+    ],
+    "originPerkId": "origin-skilled",
+    "abilityIds": [
+      "bg-charlatan-bg-forgery"
+    ],
+    "skillIds": [
+      "deception",
+      "sleight-of-hand"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-charlatan",
+          "bg-cash-charlatan"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Zręczność, Kondycja, Charyzma. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Zestaw fałszerski. Wszechstronnie wyszkolony — Wybierz trzy biegłości w dowolnym połączeniu umiejętności i narzędzi. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "criminal",
+    "name": "Przestępca",
+    "image": null,
+    "storyDescription": "W półświatku liczył się refleks i poruszanie bez hałasu.",
+    "beginnerDescription": "Talent: Czujność. Umiejętności: Zwinne dłonie, Skradanie. Cechy: Zręczność, Kondycja, Inteligencja.",
+    "boostAttributeIds": [
+      "dexterity",
+      "constitution",
+      "intelligence"
+    ],
+    "originPerkId": "origin-alert",
+    "abilityIds": [
+      "bg-criminal-thieves-tools"
+    ],
+    "skillIds": [
+      "sleight-of-hand",
+      "stealth"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-criminal",
+          "bg-cash-criminal"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Zręczność, Kondycja, Inteligencja. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Narzędzia złodziejskie. Czujność — Dodaj biegłość (+2) do inicjatywy. Po rzucie możesz zamienić inicjatywę z chętnym sojusznikiem, jeśli oboje możecie działać. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "entertainer",
+    "name": "Artysta",
+    "image": null,
+    "storyDescription": "Występy przed publicznością nauczyły cię dodawać innym otuchy.",
+    "beginnerDescription": "Talent: Muzyk. Umiejętności: Akrobatyka, Występy. Cechy: Siła, Zręczność, Charyzma.",
+    "boostAttributeIds": [
+      "strength",
+      "dexterity",
+      "charisma"
+    ],
+    "originPerkId": "origin-musician",
+    "abilityIds": [],
+    "skillIds": [
+      "acrobatics",
+      "performance"
+    ],
+    "pendingChoices": [
+      {
+        "id": "tool",
+        "label": "Wybierz instrument muzyczny",
+        "optionIds": [
+          "bg-entertainer-monk-tool-bagpipes",
+          "bg-entertainer-monk-tool-drum",
+          "bg-entertainer-monk-tool-dulcimer",
+          "bg-entertainer-monk-tool-flute",
+          "bg-entertainer-monk-tool-horn",
+          "bg-entertainer-monk-tool-lute",
+          "bg-entertainer-monk-tool-lyre",
+          "bg-entertainer-monk-tool-pan-flute",
+          "bg-entertainer-monk-tool-shawm",
+          "bg-entertainer-monk-tool-viol"
+        ],
+        "step": "perk",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      },
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-entertainer",
+          "bg-cash-entertainer"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Siła, Zręczność, Charyzma. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: instrument muzyczny. Muzyk — Po krótkim lub długim odpoczynku zagraj na instrumencie, w którym masz biegłość. Do dwóch słyszących cię sojuszników zyskuje heroiczną inspirację. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "farmer",
+    "name": "Rolnik",
+    "image": null,
+    "storyDescription": "Praca na roli dała ci wytrzymałość i znajomość natury.",
+    "beginnerDescription": "Talent: Twardziel. Umiejętności: Opieka nad zwierzętami, Natura. Cechy: Siła, Kondycja, Mądrość.",
+    "boostAttributeIds": [
+      "strength",
+      "constitution",
+      "wisdom"
+    ],
+    "originPerkId": "origin-tough",
+    "abilityIds": [
+      "bg-farmer-monk-tool-carpenter"
+    ],
+    "skillIds": [
+      "animal-handling",
+      "nature"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-farmer",
+          "bg-cash-farmer"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Siła, Kondycja, Mądrość. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Narzędzia cieśli. Twardziel — Maksymalne zdrowie rośnie o 2 na poziom, czyli o 6 w tym profilu. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "guard",
+    "name": "Strażnik",
+    "image": null,
+    "storyDescription": "Służba na warcie wyostrzyła twoje zmysły.",
+    "beginnerDescription": "Talent: Czujność. Umiejętności: Atletyka, Spostrzegawczość. Cechy: Siła, Inteligencja, Mądrość.",
+    "boostAttributeIds": [
+      "strength",
+      "intelligence",
+      "wisdom"
+    ],
+    "originPerkId": "origin-alert",
+    "abilityIds": [],
+    "skillIds": [
+      "athletics",
+      "perception"
+    ],
+    "pendingChoices": [
+      {
+        "id": "tool",
+        "label": "Wybierz zestaw do gry",
+        "optionIds": [
+          "bg-guard-bg-dice",
+          "bg-guard-bg-cards",
+          "bg-guard-bg-chess",
+          "bg-guard-bg-ante"
+        ],
+        "step": "perk",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      },
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-guard",
+          "bg-cash-guard"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Siła, Inteligencja, Mądrość. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: zestaw do gry. Czujność — Dodaj biegłość (+2) do inicjatywy. Po rzucie możesz zamienić inicjatywę z chętnym sojusznikiem, jeśli oboje możecie działać. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "guide",
+    "name": "Przewodnik",
+    "image": null,
+    "storyDescription": "Prowadzisz podróżnych przez dzikie ostępy i znasz magię natury.",
+    "beginnerDescription": "Talent: Adept magii — Druid. Umiejętności: Skradanie, Przetrwanie. Cechy: Zręczność, Kondycja, Mądrość.",
+    "boostAttributeIds": [
+      "dexterity",
+      "constitution",
+      "wisdom"
+    ],
+    "originPerkId": "origin-druid",
+    "abilityIds": [
+      "bg-guide-monk-tool-cartographer"
+    ],
+    "skillIds": [
+      "stealth",
+      "survival"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-guide",
+          "bg-cash-guide"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Zręczność, Kondycja, Mądrość. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Narzędzia kartografa. Adept magii — Druid — Wybierz dwie sztuczki i jedno zaklęcie I kręgu z przypisanej listy oraz cechę magii. Jedno rzucenie zaklęcia bez komórki na długi odpoczynek. Możesz również użyć komórki. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "hermit",
+    "name": "Pustelnik",
+    "image": null,
+    "storyDescription": "W odosobnieniu poznajesz zioła i sposoby leczenia.",
+    "beginnerDescription": "Talent: Uzdrowiciel. Umiejętności: Medycyna, Religia. Cechy: Kondycja, Mądrość, Charyzma.",
+    "boostAttributeIds": [
+      "constitution",
+      "wisdom",
+      "charisma"
+    ],
+    "originPerkId": "origin-healer",
+    "abilityIds": [
+      "bg-hermit-bg-herbalism"
+    ],
+    "skillIds": [
+      "medicine",
+      "religion"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-hermit",
+          "bg-cash-hermit"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Kondycja, Mądrość, Charyzma. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Zestaw zielarski. Uzdrowiciel — Akcją użytkową zużyj jedno użycie zestawu uzdrowiciela. Stworzenie do 1,5 m może wydać kość zdrowia i odzyskać wynik +2 HP. Przy leczeniu w ten sposób lub zaklęciem możesz przerzucić jedynki, zachowując nowy wynik. Kości zdrowia rozlicz z MG. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "merchant",
+    "name": "Kupiec",
+    "image": null,
+    "storyDescription": "Prowadzisz karawany i potrafisz zawierać korzystne umowy.",
+    "beginnerDescription": "Talent: Szczęściarz. Umiejętności: Opieka nad zwierzętami, Perswazja. Cechy: Kondycja, Inteligencja, Charyzma.",
+    "boostAttributeIds": [
+      "constitution",
+      "intelligence",
+      "charisma"
+    ],
+    "originPerkId": "origin-lucky",
+    "abilityIds": [
+      "bg-merchant-bg-navigator"
+    ],
+    "skillIds": [
+      "animal-handling",
+      "persuasion"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-merchant",
+          "bg-cash-merchant"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Kondycja, Inteligencja, Charyzma. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Przyrządy nawigacyjne. Szczęściarz — Wydaj punkt na przewagę we własnym teście k20 albo utrudnienie ataku przeciw tobie. Odzyskaj oba po długim odpoczynku. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "noble",
+    "name": "Szlachcic",
+    "image": null,
+    "storyDescription": "Dworskie wychowanie pomaga ci odczytywać intencje i zawierać sojusze.",
+    "beginnerDescription": "Talent: Wszechstronnie wyszkolony. Umiejętności: Historia, Perswazja. Cechy: Siła, Inteligencja, Charyzma.",
+    "boostAttributeIds": [
+      "strength",
+      "intelligence",
+      "charisma"
+    ],
+    "originPerkId": "origin-skilled",
+    "abilityIds": [],
+    "skillIds": [
+      "history",
+      "persuasion"
+    ],
+    "pendingChoices": [
+      {
+        "id": "tool",
+        "label": "Wybierz zestaw do gry",
+        "optionIds": [
+          "bg-noble-bg-dice",
+          "bg-noble-bg-cards",
+          "bg-noble-bg-chess",
+          "bg-noble-bg-ante"
+        ],
+        "step": "perk",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      },
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-noble",
+          "bg-cash-noble"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Siła, Inteligencja, Charyzma. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: zestaw do gry. Wszechstronnie wyszkolony — Wybierz trzy biegłości w dowolnym połączeniu umiejętności i narzędzi. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "sage",
+    "name": "Mędrzec",
+    "image": null,
+    "storyDescription": "Badania w archiwach dają ci dostęp do pierwszych zaklęć Maga.",
+    "beginnerDescription": "Talent: Adept magii — Mag. Umiejętności: Wiedza tajemna, Historia. Cechy: Kondycja, Inteligencja, Mądrość.",
+    "boostAttributeIds": [
+      "constitution",
+      "intelligence",
+      "wisdom"
+    ],
+    "originPerkId": "origin-wizard",
+    "abilityIds": [
+      "bg-sage-monk-tool-calligrapher"
+    ],
+    "skillIds": [
+      "arcana",
+      "history"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-sage",
+          "bg-cash-sage"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Kondycja, Inteligencja, Mądrość. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Przybory kaligrafa. Adept magii — Mag — Wybierz dwie sztuczki i jedno zaklęcie I kręgu z przypisanej listy oraz cechę magii. Jedno rzucenie zaklęcia bez komórki na długi odpoczynek. Możesz również użyć komórki. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "sailor",
+    "name": "Żeglarz",
+    "image": null,
+    "storyDescription": "Służba na pokładzie nauczyła cię równowagi i improwizacji.",
+    "beginnerDescription": "Talent: Karczemny zabijaka. Umiejętności: Akrobatyka, Spostrzegawczość. Cechy: Siła, Zręczność, Mądrość.",
+    "boostAttributeIds": [
+      "strength",
+      "dexterity",
+      "wisdom"
+    ],
+    "originPerkId": "origin-brawler",
+    "abilityIds": [
+      "bg-sailor-bg-navigator"
+    ],
+    "skillIds": [
+      "acrobatics",
+      "perception"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-sailor",
+          "bg-cash-sailor"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Siła, Zręczność, Mądrość. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Przyrządy nawigacyjne. Karczemny zabijaka — Przy obrażeniach z ciosu bez broni możesz użyć 1k4 + modyfikator Siły i przerzucić jedynkę na kości obrażeń, zachowując nowy wynik. Masz biegłość w broni improwizowanej. Raz na własną turę po trafieniu bez broni w akcji Atak możesz też odepchnąć cel o 1,5 m. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "scribe",
+    "name": "Skryba",
+    "image": null,
+    "storyDescription": "Praca z dokumentami pozwala zauważyć najdrobniejsze szczegóły.",
+    "beginnerDescription": "Talent: Wszechstronnie wyszkolony. Umiejętności: Śledztwo, Spostrzegawczość. Cechy: Zręczność, Inteligencja, Mądrość.",
+    "boostAttributeIds": [
+      "dexterity",
+      "intelligence",
+      "wisdom"
+    ],
+    "originPerkId": "origin-skilled",
+    "abilityIds": [
+      "bg-scribe-monk-tool-calligrapher"
+    ],
+    "skillIds": [
+      "investigation",
+      "perception"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-scribe",
+          "bg-cash-scribe"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Zręczność, Inteligencja, Mądrość. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Przybory kaligrafa. Wszechstronnie wyszkolony — Wybierz trzy biegłości w dowolnym połączeniu umiejętności i narzędzi. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "soldier",
+    "name": "Żołnierz",
+    "image": null,
+    "storyDescription": "W szeregu uczysz się dyscypliny i zdecydowanego działania.",
+    "beginnerDescription": "Talent: Zaciekły napastnik. Umiejętności: Atletyka, Zastraszanie. Cechy: Siła, Zręczność, Kondycja.",
+    "boostAttributeIds": [
+      "strength",
+      "dexterity",
+      "constitution"
+    ],
+    "originPerkId": "origin-savage",
+    "abilityIds": [],
+    "skillIds": [
+      "athletics",
+      "intimidation"
+    ],
+    "pendingChoices": [
+      {
+        "id": "tool",
+        "label": "Wybierz zestaw do gry",
+        "optionIds": [
+          "bg-soldier-bg-dice",
+          "bg-soldier-bg-cards",
+          "bg-soldier-bg-chess",
+          "bg-soldier-bg-ante"
+        ],
+        "step": "perk",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      },
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-soldier",
+          "bg-cash-soldier"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Siła, Zręczność, Kondycja. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: zestaw do gry. Zaciekły napastnik — Raz na turę po trafieniu bronią możesz dwukrotnie rzucić kośćmi obrażeń broni i wybrać jeden zestaw. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "wayfarer",
+    "name": "Włóczęga",
+    "image": null,
+    "storyDescription": "Życie na ulicy nauczyło cię ostrożności i rozpoznawania kłamstw.",
+    "beginnerDescription": "Talent: Szczęściarz. Umiejętności: Intuicja, Skradanie. Cechy: Zręczność, Mądrość, Charyzma.",
+    "boostAttributeIds": [
+      "dexterity",
+      "wisdom",
+      "charisma"
+    ],
+    "originPerkId": "origin-lucky",
+    "abilityIds": [
+      "bg-wayfarer-thieves-tools"
+    ],
+    "skillIds": [
+      "insight",
+      "stealth"
+    ],
+    "pendingChoices": [
+      {
+        "id": "bundle",
+        "label": "Wyposażenie pochodzenia — wybierz pakiet lub złoto",
+        "optionIds": [
+          "bg-pack-wayfarer",
+          "bg-cash-wayfarer"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ],
+    "itemIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024",
+    "rulesText": "Cechy: Zręczność, Mądrość, Charyzma. Wybierz +2 i +1 do różnych cech lub +1 do wszystkich trzech. Biegłość: Narzędzia złodziejskie. Szczęściarz — Wydaj punkt na przewagę we własnym teście k20 albo utrudnienie ataku przeciw tobie. Odzyskaj oba po długim odpoczynku. Strój i broń wybierzesz w zestawie klasy."
+  },
+  {
+    "id": "traveler",
+    "name": "Wędrowiec",
+    "image": null,
+    "storyDescription": "Długo podróżowałeś i nauczyłeś się odnajdywać w nowych miejscach.",
+    "beginnerDescription": "Dobre pochodzenie dla postaci, która lubi odkrywać świat. Wariant archiwalny DnD-Lite bez premii do cech. Wybierz talent według dawnych zasad.",
+    "skillIds": [
+      "survival"
+    ],
+    "abilityIds": [],
+    "itemIds": [
+      "travel-pack"
+    ],
+    "statModifiers": [],
+    "pendingChoices": [],
+    "mechanicsStatus": "Archiwalne DnD-Lite"
+  },
+  {
+    "id": "apprentice",
+    "name": "Uczeń",
+    "image": null,
+    "storyDescription": "Zdobywałeś wiedzę pod okiem nauczyciela lub wśród ksiąg.",
+    "beginnerDescription": "Dobre pochodzenie dla postaci ciekawej wiedzy i zagadek. Wariant archiwalny DnD-Lite bez premii do cech. Wybierz talent według dawnych zasad.",
+    "skillIds": [
+      "investigation"
+    ],
+    "abilityIds": [],
+    "itemIds": [
+      "notebook"
+    ],
+    "statModifiers": [],
+    "pendingChoices": [],
+    "mechanicsStatus": "Archiwalne DnD-Lite"
+  }
 ]

@@ -644,5 +644,652 @@
     },
     "creationStatus": "ready",
     "description": "Lekki pancerz, Iskra eteru i pakiet podróżny."
+  },
+  {
+    "id": "start-barbarian-fighter-greatsword",
+    "name": "Broń dwuręczna",
+    "description": "Zwykłe ubranie oraz broń dwuręczna.",
+    "adventureKit": true,
+    "classIds": [
+      "barbarian"
+    ],
+    "itemIds": [
+      "fighter-greatsword",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-barbarian-fighter-paired-blades",
+    "name": "Para lekkich broni",
+    "description": "Zwykłe ubranie oraz para lekkich broni.",
+    "adventureKit": true,
+    "classIds": [
+      "barbarian"
+    ],
+    "itemIds": [
+      "fighter-paired-blades",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-barbarian-fighter-sword",
+    "name": "Miecz jednoręczny + Tarcza",
+    "description": "Zwykłe ubranie oraz miecz jednoręczny + tarcza. Tarcza będzie założona.",
+    "adventureKit": true,
+    "classIds": [
+      "barbarian"
+    ],
+    "itemIds": [
+      "fighter-sword",
+      "shield",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": "shield"
+    }
+  },
+  {
+    "id": "start-fighter-fighter-greatsword",
+    "name": "Broń dwuręczna",
+    "description": "Zwykłe ubranie oraz broń dwuręczna.",
+    "adventureKit": true,
+    "classIds": [
+      "fighter"
+    ],
+    "itemIds": [
+      "fighter-greatsword",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "recommendedStyleIds": [
+      "style-mistrz-broni-ciezkiej"
+    ]
+  },
+  {
+    "id": "start-fighter-fighter-paired-blades",
+    "name": "Para lekkich broni",
+    "description": "Zwykłe ubranie oraz para lekkich broni.",
+    "adventureKit": true,
+    "classIds": [
+      "fighter"
+    ],
+    "itemIds": [
+      "fighter-paired-blades",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "recommendedStyleIds": [
+      "style-mistrz-dwoch-broni"
+    ]
+  },
+  {
+    "id": "start-fighter-fighter-sword",
+    "name": "Miecz jednoręczny + Tarcza",
+    "description": "Zwykłe ubranie oraz miecz jednoręczny + tarcza. Tarcza będzie założona.",
+    "adventureKit": true,
+    "classIds": [
+      "fighter"
+    ],
+    "itemIds": [
+      "fighter-sword",
+      "shield",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": "shield"
+    },
+    "recommendedStyleIds": [
+      "style-szermierz",
+      "style-tarczownik"
+    ]
+  },
+  {
+    "id": "start-rogue-rogue-rapier",
+    "name": "Rapier",
+    "description": "Zwykłe ubranie oraz rapier.",
+    "adventureKit": true,
+    "classIds": [
+      "rogue"
+    ],
+    "itemIds": [
+      "rogue-rapier",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-rogue-rogue-paired-blades",
+    "name": "Krótki miecz i sejmitar",
+    "description": "Zwykłe ubranie oraz krótki miecz i sejmitar.",
+    "adventureKit": true,
+    "classIds": [
+      "rogue"
+    ],
+    "itemIds": [
+      "rogue-paired-blades",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-rogue-rogue-shortbow",
+    "name": "Krótki łuk DnD-Lite",
+    "description": "Zwykłe ubranie oraz krótki łuk dnd-lite.",
+    "adventureKit": true,
+    "classIds": [
+      "rogue"
+    ],
+    "itemIds": [
+      "rogue-shortbow",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-monk-bg-staff",
+    "name": "Kostur",
+    "description": "Zwykłe ubranie oraz kostur.",
+    "adventureKit": true,
+    "classIds": [
+      "monk"
+    ],
+    "itemIds": [
+      "bg-staff",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-monk-monk-spear",
+    "name": "Włócznia",
+    "description": "Zwykłe ubranie oraz włócznia.",
+    "adventureKit": true,
+    "classIds": [
+      "monk"
+    ],
+    "itemIds": [
+      "monk-spear",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-monk-monk-daggers",
+    "name": "Sztylety (5 sztuk)",
+    "description": "Zwykłe ubranie oraz sztylety (5 sztuk).",
+    "adventureKit": true,
+    "classIds": [
+      "monk"
+    ],
+    "itemIds": [
+      "monk-daggers",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-ranger-fighter-bow",
+    "name": "Łuk",
+    "description": "Zwykłe ubranie oraz łuk.",
+    "adventureKit": true,
+    "classIds": [
+      "ranger"
+    ],
+    "itemIds": [
+      "fighter-bow",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-ranger-rogue-paired-blades",
+    "name": "Krótki miecz i sejmitar",
+    "description": "Zwykłe ubranie oraz krótki miecz i sejmitar.",
+    "adventureKit": true,
+    "classIds": [
+      "ranger"
+    ],
+    "itemIds": [
+      "rogue-paired-blades",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-ranger-monk-spear",
+    "name": "Włócznia",
+    "description": "Zwykłe ubranie oraz włócznia.",
+    "adventureKit": true,
+    "classIds": [
+      "ranger"
+    ],
+    "itemIds": [
+      "monk-spear",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-paladin-fighter-sword",
+    "name": "Miecz jednoręczny + Tarcza",
+    "description": "Zwykłe ubranie oraz miecz jednoręczny + tarcza. Tarcza będzie założona.",
+    "adventureKit": true,
+    "classIds": [
+      "paladin"
+    ],
+    "itemIds": [
+      "fighter-sword",
+      "shield",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": "shield"
+    }
+  },
+  {
+    "id": "start-paladin-fighter-greatsword",
+    "name": "Broń dwuręczna",
+    "description": "Zwykłe ubranie oraz broń dwuręczna.",
+    "adventureKit": true,
+    "classIds": [
+      "paladin"
+    ],
+    "itemIds": [
+      "fighter-greatsword",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-paladin-caster-mace",
+    "name": "Buzdygan + Tarcza",
+    "description": "Zwykłe ubranie oraz buzdygan + tarcza. Tarcza będzie założona.",
+    "adventureKit": true,
+    "classIds": [
+      "paladin"
+    ],
+    "itemIds": [
+      "caster-mace",
+      "shield",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": "shield"
+    }
+  },
+  {
+    "id": "start-bard-fighter-rapier",
+    "name": "Broń szermiercza",
+    "description": "Zwykłe ubranie oraz broń szermiercza.",
+    "adventureKit": true,
+    "classIds": [
+      "bard"
+    ],
+    "itemIds": [
+      "fighter-rapier",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-bard-caster-daggers",
+    "name": "2 sztylety",
+    "description": "Zwykłe ubranie oraz 2 sztylety.",
+    "adventureKit": true,
+    "classIds": [
+      "bard"
+    ],
+    "itemIds": [
+      "caster-daggers",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-cleric-caster-mace",
+    "name": "Buzdygan + Tarcza",
+    "description": "Zwykłe ubranie oraz buzdygan + tarcza. Tarcza będzie założona.",
+    "adventureKit": true,
+    "classIds": [
+      "cleric"
+    ],
+    "itemIds": [
+      "caster-mace",
+      "shield",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": "shield"
+    }
+  },
+  {
+    "id": "start-cleric-bg-staff",
+    "name": "Kostur",
+    "description": "Zwykłe ubranie oraz kostur.",
+    "adventureKit": true,
+    "classIds": [
+      "cleric"
+    ],
+    "itemIds": [
+      "bg-staff",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-warlock-caster-quarterstaff",
+    "name": "Kostur — ognisko magii",
+    "description": "Zwykłe ubranie oraz kostur — ognisko magii.",
+    "adventureKit": true,
+    "classIds": [
+      "warlock"
+    ],
+    "itemIds": [
+      "caster-quarterstaff",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-warlock-caster-sickle",
+    "name": "Sierp",
+    "description": "Zwykłe ubranie oraz sierp.",
+    "adventureKit": true,
+    "classIds": [
+      "warlock"
+    ],
+    "itemIds": [
+      "caster-sickle",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-druid-bg-staff",
+    "name": "Kostur",
+    "description": "Zwykłe ubranie oraz kostur.",
+    "adventureKit": true,
+    "classIds": [
+      "druid"
+    ],
+    "itemIds": [
+      "bg-staff",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-druid-caster-sickle",
+    "name": "Sierp + Tarcza",
+    "description": "Zwykłe ubranie oraz sierp + tarcza. Tarcza będzie założona.",
+    "adventureKit": true,
+    "classIds": [
+      "druid"
+    ],
+    "itemIds": [
+      "caster-sickle",
+      "shield",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": "shield"
+    }
+  },
+  {
+    "id": "start-wizard-caster-quarterstaff",
+    "name": "Kostur — ognisko magii",
+    "description": "Zwykłe ubranie oraz kostur — ognisko magii.",
+    "adventureKit": true,
+    "classIds": [
+      "wizard"
+    ],
+    "itemIds": [
+      "caster-quarterstaff",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-wizard-bg-dagger",
+    "name": "Sztylet",
+    "description": "Zwykłe ubranie oraz sztylet.",
+    "adventureKit": true,
+    "classIds": [
+      "wizard"
+    ],
+    "itemIds": [
+      "bg-dagger",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-sorcerer-caster-quarterstaff",
+    "name": "Kostur — ognisko magii",
+    "description": "Zwykłe ubranie oraz kostur — ognisko magii.",
+    "adventureKit": true,
+    "classIds": [
+      "sorcerer"
+    ],
+    "itemIds": [
+      "caster-quarterstaff",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-sorcerer-bg-dagger",
+    "name": "Sztylet",
+    "description": "Zwykłe ubranie oraz sztylet.",
+    "adventureKit": true,
+    "classIds": [
+      "sorcerer"
+    ],
+    "itemIds": [
+      "bg-dagger",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-artificer-bg-crossbow",
+    "name": "Lekka kusza",
+    "description": "Zwykłe ubranie oraz lekka kusza.",
+    "adventureKit": true,
+    "classIds": [
+      "artificer"
+    ],
+    "itemIds": [
+      "bg-crossbow",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-artificer-caster-mace",
+    "name": "Buzdygan + Tarcza",
+    "description": "Zwykłe ubranie oraz buzdygan + tarcza. Tarcza będzie założona.",
+    "adventureKit": true,
+    "classIds": [
+      "artificer"
+    ],
+    "itemIds": [
+      "caster-mace",
+      "shield",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": "shield"
+    }
+  },
+  {
+    "id": "start-gunslinger-adventure-revolver",
+    "name": "Rewolwer",
+    "description": "Zwykłe ubranie oraz rewolwer.",
+    "adventureKit": true,
+    "classIds": [
+      "gunslinger"
+    ],
+    "itemIds": [
+      "adventure-revolver",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-gunslinger-adventure-musket",
+    "name": "Muszkiet",
+    "description": "Zwykłe ubranie oraz muszkiet.",
+    "adventureKit": true,
+    "classIds": [
+      "gunslinger"
+    ],
+    "itemIds": [
+      "adventure-musket",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
+  },
+  {
+    "id": "start-gunslinger-adventure-scatter",
+    "name": "Strzelba",
+    "description": "Zwykłe ubranie oraz strzelba.",
+    "adventureKit": true,
+    "classIds": [
+      "gunslinger"
+    ],
+    "itemIds": [
+      "adventure-scatter",
+      "standard-clothes"
+    ],
+    "creationStatus": "ready",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    }
   }
 ]

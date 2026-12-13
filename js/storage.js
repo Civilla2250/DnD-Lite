@@ -39,6 +39,8 @@ export function validateCharacterData(value) {
             for(const key of ['rageActive','rageUseStrength','monkNonMonkWeapon','innateMagicActive'])if(p[key]!==undefined&&typeof p[key]!=='boolean')issues.push('Nieprawidłowy przełącznik stanu gry.');
             if(p.createdSpellSlots!==undefined&&(!p.createdSpellSlots||typeof p.createdSpellSlots!=='object'||Array.isArray(p.createdSpellSlots)||Object.entries(p.createdSpellSlots).some(([id,n])=>!['spell-slots-1','spell-slots-2'].includes(id)||!Number.isSafeInteger(n)||n<0)))issues.push('Nieprawidłowe dodatkowe komórki zaklęć.');
             if(p.concentration?.abilityId!==undefined&&typeof p.concentration.abilityId!=='string')issues.push('Nieprawidłowa zdolność koncentracji.');
+            if(p.concentration?.originMagic!==undefined&&typeof p.concentration.originMagic!=='boolean')issues.push('Nieprawidłowa koncentracja talentu.');
+            if(p.concentration?.racial!==undefined&&typeof p.concentration.racial!=='boolean')issues.push('Nieprawidłowa koncentracja rasowa.');
             if(p.concentration?.improvised!==undefined&&typeof p.concentration.improvised!=='boolean')issues.push('Nieprawidłowa Improwizacja koncentracji.');
             if(p.concentration?.castLevel!==undefined&&(!Number.isInteger(p.concentration.castLevel)||p.concentration.castLevel<0||p.concentration.castLevel>9))issues.push('Nieprawidłowy krąg koncentracji.');
             if(p.activeMonkElementId!=null&&typeof p.activeMonkElementId!=='string')issues.push('Nieprawidłowy aktywny żywioł.');
@@ -66,6 +68,11 @@ export function validateCharacterData(value) {
     if (Array.isArray(value.pendingChoices) && value.pendingChoices.some(c => !c || typeof c.id !== "string" ||
         (c.selection != null && (!Array.isArray(c.selection) || c.selection.some(id => typeof id !== "string"))))) issues.push("Nieprawidłowa lista wyborów postaci.");
     if (value.attributes && typeof value.attributes === "object" && Object.values(value.attributes).some(v => v !== null && !Number.isFinite(v))) issues.push("Wartości cech muszą być liczbami lub null.");
+    if(value.baseAttributes!==undefined && (!value.baseAttributes || typeof value.baseAttributes!=='object' || Array.isArray(value.baseAttributes) ||
+        Object.values(value.baseAttributes).some(v=>v!==null&&!Number.isInteger(v))))issues.push('Nieprawidłowe bazowe wartości cech.');
+    if(value.legacyPerks!==undefined && (!Array.isArray(value.legacyPerks)||value.legacyPerks.some(p=>typeof p?.id!=='string')))issues.push('Nieprawidłowe archiwalne talenty.');
+    if(value.backgroundBonuses!==undefined && (!value.backgroundBonuses||typeof value.backgroundBonuses!=='object'||Array.isArray(value.backgroundBonuses)||
+        Object.values(value.backgroundBonuses).some(o=>!o||typeof o!=='object'||Array.isArray(o)||Object.values(o).some(n=>![1,2].includes(n)))))issues.push('Nieprawidłowe premie pochodzenia.');
     const referenceLists = [value.skills, value.expertise, value.spells, value.perks, value.resources, value.equipment?.items,
         ...Object.values(value.abilities ?? {})].filter(Array.isArray);
     for (const list of referenceLists) {

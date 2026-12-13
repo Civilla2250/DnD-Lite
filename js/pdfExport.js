@@ -1,3 +1,4 @@
+import {chosenBonus} from './background.js';
 import {calculateCharacterStats} from "./statCalculator.js";
 import {validateCompletion} from "./completion.js";
 import {ABILITY_CATEGORIES} from "./abilities.js";
@@ -99,6 +100,7 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
     const s = computed.stats;
     if(computed.initiativeAdvantage)content.push(paragraph('Inicjatywa: przewaga (2k20, wyższy wynik, o ile nie znosi jej utrudnienie).'));
     for(const dc of computed.difficultyClasses)content.push(paragraph(`${dc.name} — ${dc.label}: ${shown(dc.value)}.`));
+    if(!computed.spellcasting && character.playState?.concentration?.racial)content.push(paragraph('Koncentracja: '+lookup('spells',character.playState.concentration.spellId)?.name));
     if(computed.spellcasting){
         const c=computed.spellcasting,s=c.concentration;
         content.push(paragraph(`Magia — atak zaklęciem: ${signed(c.attackBonus)}; trudność obrony: ${shown(c.saveDc)}.`));
@@ -158,13 +160,17 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
     if (!equipment.length) content.push(paragraph("Brak wybranego wyposażenia."));
     equipment.forEach(item => content.push({text: item.name, bold: true, margin: [0, 4, 0, 2], headlineLevel: 2},
         ...[item.description, ...detailLines(item, resources)].filter(Boolean).map(paragraph)));
+    const boosts=chosenBonus(character);
+    if(boosts)content.push(paragraph('Premie z pochodzenia: '+Object.entries(boosts).map(([id,n])=>lookup('attributes',id).name+' +'+n).join(', ')));
     const perks = selected("perks", character.perks);
     if (perks.length) content.push(heading("Talenty"), ...perks.map(p => paragraph(`${p.name}: ${p.description || ""}`)));
     content.push({unbreakable: true, stack: [heading("Notatki"), {canvas: [0, 16, 32].map(y => ({type: "line", x1: 0, x2: 515, y1: y, y2: y, lineWidth: 0.4, lineColor: "#bbb"})), margin: [0, 8, 0, 0]}]});
 
     content.push({text: "ZDOLNOŚCI I ZAKLĘCIA", style: "eyebrow", pageBreak: "before"});
     const abilities = selected("abilities", Object.values(character.abilities ?? {}).flat());
-    const spells = selected("spells", character.spells);
+    if (computed.ancestry.lines.length) content.push(heading('Cechy rasowe'), ...computed.ancestry.lines.map(line=>paragraph(line)));
+    if(computed.originMagic.spells.length)content.push(heading('Magia pochodzenia'),...computed.originMagic.lines.map(line=>paragraph(line)));
+    const spells = selected("spells", [...(character.spells ?? []), ...computed.ancestry.spells,...computed.originMagic.spells]);
     const seen = new Set();
     const entries = [...abilities, ...spells].filter(item => {if (seen.has(item.id)) return false; seen.add(item.id); return true;});
     const pendingSpells=spells.filter(s=>s.creationStatus==='preview');
@@ -184,15 +190,15 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
     const identity = Object.entries(identityLabels).filter(([key]) => present(character.identity?.[key]));
     if(character.playState?.notes)content.push(heading('Notatki z gry'),paragraph(character.playState.notes));
     if (identity.length) content.push(heading("Opowieść bohatera"), ...identity.map(([key, label]) => paragraph(`${label}: ${character.identity[key]}`)));
-    if(computed.monk.martial||computed.spellcasting)content.push({text:'This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Polskie opracowanie z autorskimi zmianami DnD-Lite.',fontSize:8,color:'#555',margin:[0,12,0,0]});
+    if(computed.monk.martial||computed.spellcasting||computed.ancestry.spells.length||computed.originMagic.spells.length)content.push({text:'This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Polskie opracowanie z autorskimi zmianami DnD-Lite.',fontSize:8,color:'#555',margin:[0,12,0,0]});
     return {
         pageSize: "A4", pageMargins: [40, Math.max(48, 30 + Math.ceil((name.length + 45) / 100) * 10), 40, 42],
-        info: {title: `DnD-Lite - ${name}`, author: "DnD-Lite", subject: "Karta postaci", creator: "DnD-Lite 0.10.0"},
+        info: {title: `DnD-Lite - ${name}`, author: "DnD-Lite", subject: "Karta postaci", creator: "DnD-Lite 0.12.0"},
         defaultStyle: {font: "Roboto", fontSize: 9, lineHeight: 1.15, color: "#20231f"},
         styles: {name: {fontSize: 23, bold: true, margin: [0, 3, 0, 8]}, eyebrow: {fontSize: 11, bold: true, characterSpacing: 1.6}, section: {fontSize: 12, bold: true, margin: [0, 10, 0, 5]}},
         // Full names also appear in flowing body text; running heads wrap above the body.
         header: () => ({text: `DnD-Lite  /  ${name}${draft ? "  /  KARTA ROBOCZA" : ""}`, margin: [40, 19, 40, 0], fontSize: 8, color: "#555"}),
-        footer: (page, count) => ({columns: [{text: "DnD-Lite 0.10.0 • Zasady robocze", width: "*"}, {text: `${page} / ${count}`, alignment: "right", width: 60}], margin: [40, 14, 40, 0], fontSize: 8, color: "#555"}),
+        footer: (page, count) => ({columns: [{text: "DnD-Lite 0.12.0 • Zasady robocze", width: "*"}, {text: `${page} / ${count}`, alignment: "right", width: 60}], margin: [40, 14, 40, 0], fontSize: 8, color: "#555"}),
         // Reserve room for a heading and at least two lines of its description.
         // A node may be reported on a page even if its first text line moved on.
         pageBreakBefore: (node, following) => Boolean(node.headlineLevel &&
@@ -251,3 +257,4 @@ export function downloadPdfBlob(blob, filename) {
     // Keep the URL alive while mobile browsers start their download/share flow.
     window.setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
+

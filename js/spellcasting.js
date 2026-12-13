@@ -1,6 +1,21 @@
 const idOf = value => typeof value === 'string' ? value : value?.id;
 
 // Derived solely from current catalog definitions; saved spell snapshots are not rules.
+export function racialSpellList(character,catalogs,abilities,origin=false) {
+    const choices = (character.pendingChoices ?? []).filter(p =>
+        p.type === 'innate_spell' && Boolean(p.originMagic)===origin && p.status === 'selected').flatMap(p => p.selection);
+    const ids = new Set([...(origin ? [] : abilities.flatMap(a=>a.innateSpellIds ?? [])), ...choices]);
+    return (catalogs.spells ?? []).filter(s=>ids.has(s.id) && s.creationStatus==='ready');
+}
+
+export function racialConcentration(character,catalogs) {
+    const saved=character.playState?.concentration;
+    if (!saved?.racial || saved.ownerClassId!==character.class?.id) return null;
+    const ids=new Set(Object.values(character.abilities ?? {}).flat().map(idOf));
+    const active=(catalogs.abilities ?? []).filter(a=>ids.has(a.id));
+    return racialSpellList(character,catalogs,active,Boolean(saved.originMagic)).some(s=>s.id===saved.spellId && s.concentration) ? saved : null;
+}
+
 export function spellcastingDetails(character, catalogs) {
     const cls = catalogs.classes?.find(c => c.id === character.class?.id);
     const casting = cls?.spellcasting;
@@ -16,7 +31,7 @@ export function spellcastingDetails(character, catalogs) {
     const modifier = Number.isFinite(score) ? Math.floor((score - 10) / 2) : null;
     const proficiency = catalogs.config?.proficiencyBonus?.value ?? 0;
     const saved = character.playState?.concentration;
-    const concentration = saved?.ownerClassId === cls.id && (spells.some(s => s.id === saved.spellId && s.concentration) ||
+    const concentration = saved?.racial ? racialConcentration(character,catalogs) : saved?.ownerClassId === cls.id && (spells.some(s => s.id === saved.spellId && s.concentration) ||
         (saved.improvised && casting.improvisationResourceId && catalogs.spells?.some(s=>s.id===saved.spellId&&s.concentration&&s.classIds?.includes(cls.id)&&casting.allowedLevels.includes(s.level))) ||
         abilities.some(a=>a.id===saved.abilityId&&a.concentrationEffect)) ? saved : null;
     const armor = catalogs.equipment?.find(i => i.id === character.loadout?.armorId);
@@ -39,7 +54,7 @@ export function reconcileSpellcasting(character, catalogs) {
     const cls=catalogs.classes?.find(c=>c.id===character.class?.id);
     if(character.playState?.innateMagicActive&&!cls?.spellcasting?.innateResourceId)character.playState.innateMagicActive=false;
     const saved = character.playState?.concentration;
-    if (saved && !spellcastingDetails(character, catalogs)?.concentration) {
+    if (saved && !racialConcentration(character,catalogs) && !spellcastingDetails(character, catalogs)?.concentration) {
         character.playState.concentration = null;
         character.catalogNotices ??= [];
         character.catalogNotices.push('Zakończono koncentrację: zaklęcie lub jego klasa nie należą już do aktualnego profilu.');

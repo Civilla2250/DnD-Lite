@@ -20,7 +20,7 @@ try{
  const page=await context.newPage();page.on('pageerror',e=>result.errors.push(e.message));page.on('dialog',d=>d.accept());
  await page.goto(base+'/DnD-Lite/creator.html');await page.locator('#creator-navigation button').first().waitFor({state:'attached'});
  async function choose(id){await page.locator(`[data-id="${id}"] button`).click();await page.locator('.confirm-selection-button').click();}
- await choose('elf');await page.locator('#next-button').click();await choose('druid');await page.locator('#next-button').click();
+ await choose('halfling');await page.locator('#next-button').click();await choose('druid');await page.locator('#next-button').click();
  const pool=page.locator('[data-choice-id="class:druid:specialization"]');await pool.locator('input[value="druid-spec-krag-dzikosci"]').check();await pool.locator('.save-choice-button').click();
  const calling=page.locator('[data-choice-id="class:druid:calling"]');await calling.locator('input').first().check();await calling.locator('.save-choice-button').click();
  await page.locator('#mobile-step-select').selectOption('attributes');await page.getByRole('button',{name:'Przydziel sugestie klasy'}).click();

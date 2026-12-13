@@ -28,7 +28,7 @@ test("manifest catalogs parse and their references are valid", async () => {
 test("all legacy classes and races are retained", async () => {
     const catalogs = await loadCatalogs();
     assert.equal(catalogs.classes.length, 14);
-    assert.equal(catalogs.races.length, 10);
+    assert.equal(catalogs.races.length, 12);
     assert.ok(catalogs.classes.some(item => item.id === "fighter"));
     assert.ok(catalogs.classes.some(item => item.id === "wizard"));
     assert.ok(catalogs.classes.some(item => item.id === "bard"));

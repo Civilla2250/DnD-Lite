@@ -3,7 +3,7 @@
     "id": "race",
     "title": "Rasa",
     "intro": "Wybierz 1 rasę: określa pochodzenie i wrodzone zdolności bohatera, na przykład widzenie w ciemności.",
-    "help": "Otwórz podgląd, poznaj zdolności i zatwierdź wybór. Ilustracja jest tylko wyglądem — nie wpływa na zasady. Rasę możesz później zmienić."
+    "help": "Otwórz podgląd, poznaj zdolności i zatwierdź wybór. Ilustracja jest tylko wyglądem — nie wpływa na zasady. Linię pochodzenia, rozmiar i magię wybierzesz w Zdolnościach, a biegłości w Umiejętnościach. Zmiana rasy przelicza jej premie."
   },
   {
     "id": "class",
@@ -26,8 +26,8 @@
   {
     "id": "background",
     "title": "Pochodzenie",
-    "intro": "Wybierz 1 pochodzenie: kim bohater był przed przygodą. Może zapewnić umiejętności i przedmioty związane z jego wcześniejszym życiem.",
-    "help": "W podglądzie sprawdź, co otrzymasz. Wybierz historię, którą chcesz odgrywać — nie musisz znać świata gry."
+    "intro": "Wybierz, kim była twoja postać przed przygodą. Pochodzenie 2024 określa trzy cechy, talent i biegłości.",
+    "help": "Sprawdź biegłości i talent w podglądzie. Po wyborze wróć do Umiejętności, jeśli biegłości się powtarzają. Wędrowiec i Uczeń zachowują zasady archiwalne."
   },
   {
     "id": "attributes",
@@ -38,14 +38,14 @@
   {
     "id": "perk",
     "title": "Talent",
-    "intro": "Talent to dodatkowy atut, który wyróżnia bohatera. Wybierz liczbę talentów podaną nad katalogiem.",
-    "help": "Sprawdź efekt w podglądzie. Aby zamienić talent przy osiągniętym limicie, otwórz wybrany talent i użyj Usuń talent. Niektóre talenty mogą wymagać odpowiednich cech lub wcześniejszych wyborów."
+    "intro": "Pochodzenie 2024 przyznaje talent automatycznie. Tutaj wybierasz jego szczegóły.",
+    "help": "W przypadku Adepta magii wybierz cechę magii, dwie sztuczki i czar I kręgu. Przy archiwalnym pochodzeniu wybierz jeden talent z dawnej listy."
   },
   {
     "id": "equipment",
     "title": "Wyposażenie",
-    "intro": "Wybierz 1 gotowy zestaw dla swojej klasy. Zawiera broń, pancerz lub przedmioty przydatne podczas przygody.",
-    "help": "Podgląd pokazuje zawartość zestawu. Pancerz wpływa na trudność trafienia bohatera. Przedmioty otrzymane z pochodzenia zachowujesz również po wybraniu zestawu."
+    "intro": "Wybierz jeden zestaw swojej klasy. Każdy zawiera zwykłe ubranie i broń.",
+    "help": "Ubranie nie daje premii do pancerza. Jeżeli wybierzesz tarczę, zostanie założona automatycznie. W tej przygodzie nie wybierasz dodatkowego pakietu pochodzenia ani złota."
   },
   {
     "id": "identity",

@@ -3,7 +3,7 @@ import {reconcileRage} from './rage.js';
 import {spendMonkKi,activateMonkElement,recoverMonk,spendAbilityResource} from './classPlay.js';
 import {renderSpellcasting} from './spellcastingView.js';
 import {renderPaladinPlay} from './paladinView.js';
-import {playState,remainingResource,setResource,takeRest,grantTemporaryHp,activateForm,convertSorcery,startRage,endRage,recordRageAttack} from './classPlay.js';
+import {castRacialSpell,playState,remainingResource,setResource,takeRest,grantTemporaryHp,activateForm,convertSorcery,startRage,endRage,recordRageAttack} from './classPlay.js';
 
 export function renderClassPlay(parent,character,catalogs,onChange){
  let recoveryRoll=1;
@@ -14,6 +14,29 @@ export function renderClassPlay(parent,character,catalogs,onChange){
  function draw(){
   section.replaceChildren();const state=playState(character),computed=calculateCharacterStats(character,catalogs);
   node('h2','Karta podczas gry');node('p','Liczniki zapisują się z postacią. Koszty działań, koncentrację, czas i decyzje Mistrza Gry rozstrzygacie przy stole.');
+  for(const magic of [computed.ancestry,computed.originMagic]){
+   if(!magic.spells.length)continue;
+   const origin=magic===computed.originMagic;
+   node('h3',origin?'Magia pochodzenia':'Magia rasowa');
+   node('p',magic.lines.at(-2));
+   for(const spell of magic.spells){
+    const details=node('details','');
+    node('summary',spell.name,details);
+    node('p',[spell.castingTime,spell.range,spell.duration,spell.components].join(' • '),details);
+    node('p',spell.description,details);
+    const cast=(level)=>{if(!castRacialSpell(character,catalogs,spell.id,level,origin))alert('Nie możesz teraz rzucić tego czaru. Sprawdź zasoby, cechy i aktywne efekty.');};
+    const add=(label,level)=>{const b=action(label,()=>cast(level));details.append(b);};
+    add(origin?(spell.level?'Rzuć bez komórki — użycie talentu':'Rzuć sztuczkę talentu'):spell.level?'Rzuć bez komórki — zużyj użycie rasowe':'Rzuć sztuczkę rasową',0);
+    if(spell.level)for(const r of computed.resources.filter(r=>r.id.startsWith('spell-slots-'))){
+     const n=Number(r.id.split('-').at(-1));
+     if(n>=spell.level)add('Rzuć za komórkę — krąg '+n,n);
+    }
+   }
+   if(state.concentration?.racial && Boolean(state.concentration.originMagic)===origin){
+    node('p','Koncentracja: '+catalogs.spells.find(s=>s.id===state.concentration.spellId)?.name);
+    action(origin?'Zakończ koncentrację talentu':'Zakończ koncentrację rasową',()=>state.concentration=null);
+   }
+  }
   if(computed.rage.rule){
    node('h3',computed.rage.active?'Szał — aktywny':'Szał — nieaktywny');
    node('p','Możesz rozpocząć Szał również podczas eksploracji (free roam). Koszt: 1 użycie, akcja dodatkowa; maksymalnie 10 minut czasu w grze, odmierzanego z MG. W kolejności tur kończy się, gdy do końca własnej tury nie wykonasz ataku.');

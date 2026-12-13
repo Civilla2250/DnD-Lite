@@ -3,31 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#131512">
+    <meta name="theme-color" content="#091722">
     <title>D&amp;D Lite - Kreator postaci</title>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/creator.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/journey.css">
 </head>
 <body class="creator-page">
     <a class="skip-link" href="#section-title">Przejdź do bieżącego etapu</a>
     <header class="topbar creator-topbar">
-        <a class="logo" href="index.html">D&amp;D LITE</a>
-        <span>Kreator postaci</span>
-        <span class="version">v0.10.0</span>
+        <a class="brand" href="index.html">D&amp;D <span>Lite</span></a>
         <span class="save-status" id="save-status" role="status">Gotowy</span>
-        <a class="home-link" href="index.html">Strona główna</a>
+        <button id="open-files" class="quiet" type="button" aria-haspopup="dialog">Menu ☰</button>
+    </header>
+    <dialog id="files" aria-labelledby="file-title">
+        <h2 id="file-title">Menu postaci</h2>
         <div class="file-actions" aria-label="Plik postaci">
-            <button type="button" id="export-character">Eksportuj JSON</button>
-            <button type="button" id="import-character">Importuj JSON</button>
+            <button type="button" id="export-character">Pobierz zapis postaci (JSON)</button>
+            <button type="button" id="import-character">Wczytaj postać z pliku</button>
             <button type="button" id="new-character">Nowa postać</button>
             <input id="import-file" type="file" accept="application/json,.json" hidden>
         </div>
-    </header>
+        <a href="rules.html">Instrukcja gry</a>
+        <a href="index.html">Strona główna</a>
+        <button id="close-files" type="button">Zamknij</button>
+    </dialog>
 
     <div class="creator-layout">
         <aside class="navigation-panel">
-            <h2>Tworzenie postaci</h2>
+            <h2>Kreator postaci</h2>
             <nav id="creator-navigation" aria-label="Etapy tworzenia postaci"></nav>
         </aside>
 
@@ -41,7 +46,7 @@
         </div>
 
         <main class="main-panel">
-            <div class="section-header">
+            <div class="section-header"><div id="chapter" class="kicker"></div>
                 <div class="section-heading-row">
                     <h1 id="section-title" tabindex="-1"></h1>
                     <button class="info-button" id="info-toggle" type="button" aria-label="Wyjaśnienie etapu" aria-expanded="false" aria-controls="step-explanation">i</button>
@@ -63,33 +68,33 @@
             </div>
         </main>
 
-        <details class="summary-panel" id="summary-panel" open>
-            <summary class="summary-heading">Twoja postać <span class="summary-hint">Rozwiń podsumowanie</span></summary>
+        <dialog class="summary-panel" id="summary-panel" aria-label="Twoja postać">
+            <h2 class="summary-heading">Twoja postać</h2>
             <div class="summary-content">
-                <button id="back-to-step" type="button">Wróć do bieżącego etapu</button>
+                <button id="back-to-step" type="button">Zamknij kartę</button>
                 <div class="character-portrait" id="summary-portrait" aria-hidden="true">?</div>
                 <div class="character-identity">
                     <h2 id="summary-name">Bez imienia</h2>
                     <p id="summary-race">Nie wybrano rasy</p>
                     <p id="summary-class">Nie wybrano klasy</p>
                     <p id="summary-background">Nie wybrano pochodzenia</p>
-                    <span>Poziom 1</span>
+                    
                 </div>
-                <section class="summary-section"><h3>Informacje o bohaterze</h3><dl id="summary-identity" class="identity-summary"></dl></section>
+                <details class="summary-section"><summary>Informacje o bohaterze</summary><dl id="summary-identity" class="identity-summary"></dl></details>
                 <div class="character-stats" id="summary-stats"></div>
-                <section class="summary-section"><h3>Cechy</h3><div id="summary-attributes"></div></section>
-                <section class="summary-section"><h3>Umiejętności</h3><ul id="summary-skills" class="ability-list"></ul></section>
-                <section class="summary-section"><h3>Zaklęcia i sztuczki</h3><ul id="summary-spells" class="ability-list"></ul></section>
-                <section class="summary-section"><h3>Talenty</h3><ul id="summary-perks" class="ability-list"></ul></section>
-                <div id="summary-abilities"></div>
-                <section class="summary-section"><h3>Wyposażenie</h3><ul id="summary-equipment" class="ability-list"></ul></section>
-                <section class="summary-section" id="summary-resources-section" hidden><h3>Zasoby klasy</h3><ul id="summary-resources" class="ability-list"></ul></section>
-                <section class="summary-section" id="summary-choices-section" hidden><h3>Wybory</h3><ul id="summary-choices" class="ability-list"></ul></section>
-                <section class="summary-section"><h3>Kompletność</h3><ul id="summary-validation" class="validation-list"></ul></section>
+                <details class="summary-section"><summary>Cechy</summary><div id="summary-attributes"></div></details>
+                <details class="summary-section"><summary>Umiejętności</summary><ul id="summary-skills" class="ability-list"></ul></details>
+                <details class="summary-section"><summary>Zaklęcia i sztuczki</summary><ul id="summary-spells" class="ability-list"></ul></details>
+                <details class="summary-section"><summary>Talenty</summary><ul id="summary-perks" class="ability-list"></ul></details>
+                <details class="summary-section"><summary>Zdolności</summary><div id="summary-abilities"></div></details>
+                <details class="summary-section"><summary>Wyposażenie</summary><ul id="summary-equipment" class="ability-list"></ul></details>
+                <details class="summary-section" id="summary-resources-section" hidden><summary>Zasoby klasy</summary><ul id="summary-resources" class="ability-list"></ul></details>
+                <details class="summary-section" id="summary-choices-section" hidden><summary>Wybory</summary><ul id="summary-choices" class="ability-list"></ul></details>
+                <details class="summary-section"><summary>Kompletność</summary><ul id="summary-validation" class="validation-list"></ul></details>
                 <button type="button" id="print-character" class="print-button">Wydrukuj kartę postaci</button>
                 <button type="button" id="back-to-step-bottom" class="summary-return-button">Wróć do bieżącego etapu</button>
             </div>
-        </details>
+        </dialog>
     </div>
 
     <section class="print-sheet" id="print-sheet" aria-label="Karta postaci do druku"></section>
@@ -97,3 +102,4 @@
     <script type="module" src="js/creatorApp.js"></script>
 </body>
 </html>
+

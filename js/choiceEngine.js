@@ -106,6 +106,18 @@ export function getChoiceOptions(choice, catalogs, character) {
         candidates = candidates.filter(item => allowed.has(item.id));
     }
 
+    if (choice.optionsSource==='abilities') {
+        const owned=Object.values(character.abilities??{}).flat();
+        candidates=candidates.filter(item=>
+            (!item.excludedOriginPerkId || item.excludedOriginPerkId!==character.background?.originPerkId) &&
+            (!item.conflictingAbilityId || !owned.some(a=>a.id===item.conflictingAbilityId)));
+        if(choice.uniqueTraining){
+            const other = owned.filter(a=>a.sources?.some(s=>s.choiceId!==choice.id));
+            const tools=new Set(other.map(a=>catalogs.abilities.find(b=>b.id===a.id)?.proficientToolId).filter(Boolean));
+            candidates=candidates.filter(a=>!tools.has(a.proficientToolId) && !a.skillIds?.some(id=>
+                character.skills.some(skill=>skill.id===id && skill.sources?.some(s=>s.type!=='ability'||s.id!==a.id))));
+        }
+    }
     if (choice.spellKind) {
         candidates = candidates.filter(item => item.kind === choice.spellKind);
     }
@@ -165,6 +177,7 @@ export function applyChoiceSelection(character, abilityDefinitions, choice, sele
     sources.forEach(source => {
         const sourcedOwner = {...source, choiceId: choice.id};
 
+        if (choice.type === "innate_spell") return; // Retain racial casting separately from class preparations.
         if (choice.optionsSource === "abilities") {
             addAbilitySource(
                 character,
@@ -208,3 +221,4 @@ export function applyChoiceSelection(character, abilityDefinitions, choice, sele
 
     return {applied: true, message: "Wybór zapisany."};
 }
+

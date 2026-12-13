@@ -1,3 +1,4 @@
+import {chosenBonus} from './background.js';
 import {getChoiceOptions} from "./choiceEngine.js";
 import {selectionProblem, contentStatus} from "./catalogState.js";
 import {calculateCharacterStats} from "./statCalculator.js";
@@ -24,13 +25,21 @@ export function getStepIssues(character, catalogs, config, step) {
     if (step.renderer === "attributes" && config.attributeMethods?.[0]?.values) {
         const remaining = [...config.attributeMethods[0].values];
         for (const attribute of catalogs.attributes ?? []) {
-            const score = character.attributes?.[attribute.id];
+            const score = (character.baseAttributes ?? character.attributes)?.[attribute.id];
             if (!Number.isFinite(score)) continue;
             const index = remaining.indexOf(score);
             if (index < 0) { issues.push("Przydział cech nie pasuje do dostępnych wartości. Przydziel je ponownie."); break; }
             remaining.splice(index, 1);
         }
     }
+    if (step.id==='attributes' && character.background?.originPerkId) {
+        const bonus=chosenBonus(character);
+        if (!bonus) issues.push('Wybierz premie do cech z pochodzenia.');
+        else if(catalogs.attributes.some(a=>character.attributes[a.id]!==Math.min(20,character.baseAttributes?.[a.id]+(bonus[a.id]??0))))
+            issues.push('Sprawdź wartości bazowe i premie z pochodzenia.');
+    }
+    if(step.id==='perk' && character.background?.originPerkId && character.perks?.[0]?.id!==character.background.originPerkId)
+        issues.push('Brakuje talentu przypisanego do pochodzenia.');
     if (step.renderer === "equipment" && step.required && !character.equipment?.setId) issues.push("Wybierz zestaw wyposażenia.");
     if (step.renderer === "identity" && !character.name?.trim()) issues.push("Wpisz imię postaci.");
     if (step.id === "perk" && (character.perks ?? []).length < (config.choiceCounts?.perks ?? 0)) issues.push(`Wybierz ${config.choiceCounts.perks} talentów.`);

@@ -13,7 +13,7 @@ export function chooseFighter(c,data,suffix,ids){
 export function fighterFixture(data,style=fighterStyles[0],spec=fighterSpecs[0]){
  let c=createCharacter();
  Object.assign(c,{name:'Żaneta — '+data.abilities.find(a=>a.id===spec).name+' / '+data.abilities.find(a=>a.id===style).name,
-  race:data.races.find(r=>r.id==='elf'),class:data.classes.find(r=>r.id==='fighter'),background:data.backgrounds.find(r=>r.id==='traveler'),
+  race:data.races.find(r=>r.id==='halfling'),class:data.classes.find(r=>r.id==='fighter'),background:data.backgrounds.find(r=>r.id==='traveler'),
   attributes:{strength:15,dexterity:14,constitution:13,intelligence:12,wisdom:10,charisma:8},perks:[data.perks.find(r=>r.id==='toughness')]});
  const kit=data['equipment-sets'].find(k=>k.classIds?.includes('fighter')&&k.recommendedStyleIds?.includes(style));
  c.equipment.setId=kit.id;c.loadout=structuredClone(kit.defaultLoadout);

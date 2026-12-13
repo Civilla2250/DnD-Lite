@@ -102,7 +102,7 @@ test('armor training and shield bonuses follow current class and calling',()=>{
  c=casterChoose(c,d,'calling',['cleric-calling-taumaturg']);assert.equal(calculateCharacterStats(c,d).spellcasting.armorBlocked,true);
 });
 test('bard instrument item is granted once and is removed when the kit changes',()=>{
- let c=casterFixture(d,'bard');const instrument=c.pendingChoices.find(p=>p.id==='equipment:bard-kit:instrument').selection[0],tool=d.abilities.find(a=>a.id===instrument).itemIds[0];assert.equal(c.equipment.items.filter(i=>i.id===tool).length,1);
+ let c=casterFixture(d,'bard',0,'bard-kit');const instrument=c.pendingChoices.find(p=>p.id==='equipment:bard-kit:instrument').selection[0],tool=d.abilities.find(a=>a.id===instrument).itemIds[0];assert.equal(c.equipment.items.filter(i=>i.id===tool).length,1);
  c.equipment.setId='bard-gold-kit';c=reconcileCharacter(c,d);assert.ok(!c.equipment.items.some(i=>i.id===tool));assert.equal(c.pendingChoices.find(p=>p.id==='class:bard:instruments').selection.length,3);
 });
 test('approved Bard, Cleric, Artificer and Gunslinger costs use their own pool and cannot go negative',()=>{
@@ -124,7 +124,7 @@ for(const cls of d.classes){
   assert.ok(!card.includes('KARTA ROBOCZA'));
   assert.ok(card.includes(d.abilities.find(a=>a.id===spec).name));
   assert.equal(new Set(character.spells.map(s=>s.id)).size,character.spells.length);
-  if(cls.id==='gunslinger')assert.ok(calculateCharacterStats(character,d).attacks.some(a=>a.name==='Iskra eteru'));
+  if(cls.id==='gunslinger')assert.ok(calculateCharacterStats(character,d).attacks.some(a=>a.name==='Rewolwer'));
  });
 }
 test('Artificer bonuses follow active schemes and combat mode',()=>{

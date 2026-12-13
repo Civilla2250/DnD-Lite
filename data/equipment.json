@@ -1031,5 +1031,388 @@
     "abilityIds": [],
     "creationStatus": "ready",
     "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego"
+  },
+  {
+    "id": "bg-gold",
+    "name": "50 sztuk złota z pochodzenia",
+    "description": "Budżet zamiast pakietu pochodzenia. Zakupy ustal z MG.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-navigator",
+    "name": "Przyrządy nawigacyjne",
+    "description": "Przyrządy nawigacyjne",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-herbalism",
+    "name": "Zestaw zielarski",
+    "description": "Zestaw zielarski",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-forgery",
+    "name": "Zestaw fałszerski",
+    "description": "Zestaw fałszerski",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-dice",
+    "name": "Kości do gry",
+    "description": "Kości do gry",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-cards",
+    "name": "Karty do gry",
+    "description": "Karty do gry",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-chess",
+    "name": "Smocze szachy",
+    "description": "Smocze szachy",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-ante",
+    "name": "Trzy smoki",
+    "description": "Trzy smoki",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-dagger",
+    "name": "Sztylet",
+    "description": "Broń prosta według D&D 2024.",
+    "type": "weapon",
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k4",
+      "type": "kłute"
+    },
+    "weaponProfile": {
+      "kind": "melee",
+      "category": "simple",
+      "hands": 1,
+      "attributeIds": [
+        "strength",
+        "dexterity"
+      ],
+      "weaponKind": "dagger",
+      "light": true,
+      "thrownRange": 6,
+      "longRange": 18
+    }
+  },
+  {
+    "id": "bg-bow",
+    "name": "Krótki łuk",
+    "type": "weapon",
+    "description": "Profil gry D&D 2024.",
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k6",
+      "type": "kłute"
+    },
+    "weaponProfile": {
+      "kind": "ranged",
+      "hands": 2,
+      "category": "simple",
+      "attributeIds": [
+        "dexterity"
+      ],
+      "weaponKind": "shortbow",
+      "range": 24,
+      "longRange": 96
+    }
+  },
+  {
+    "id": "bg-crossbow",
+    "name": "Lekka kusza",
+    "type": "weapon",
+    "description": "Profil gry D&D 2024.",
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k8",
+      "type": "kłute"
+    },
+    "weaponProfile": {
+      "kind": "ranged",
+      "hands": 2,
+      "category": "simple",
+      "attributeIds": [
+        "dexterity"
+      ],
+      "weaponKind": "light-crossbow",
+      "range": 24,
+      "longRange": 96
+    }
+  },
+  {
+    "id": "bg-kit-acolyte",
+    "name": "Księga modlitw, 10 arkuszy pergaminu, szata • 8 szt. złota",
+    "description": "Pochodzenie — Akolita",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-artisan",
+    "name": "2 sakiewki, strój podróżny • 32 szt. złota",
+    "description": "Pochodzenie — Rzemieślnik",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-charlatan",
+    "name": "Kostium, elegancki strój • 15 szt. złota",
+    "description": "Pochodzenie — Szarlatan",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-criminal",
+    "name": "Łom, 2 sakiewki, strój podróżny • 16 szt. złota",
+    "description": "Pochodzenie — Przestępca",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-entertainer",
+    "name": "2 kostiumy, lustro, perfumy, strój podróżny • 11 szt. złota",
+    "description": "Pochodzenie — Artysta",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-farmer",
+    "name": "Zestaw uzdrowiciela, żelazny garnek, łopata, strój podróżny • 30 szt. złota",
+    "description": "Pochodzenie — Rolnik",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-guard",
+    "name": "20 bełtów, zakrywana latarnia, kajdany, kołczan, strój podróżny • 12 szt. złota",
+    "description": "Pochodzenie — Strażnik",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-guide",
+    "name": "20 strzał, posłanie, kołczan, namiot, strój podróżny • 3 szt. złota",
+    "description": "Pochodzenie — Przewodnik",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-hermit",
+    "name": "Posłanie, księga filozofii, lampa, 3 flaszki oliwy, strój podróżny • 16 szt. złota",
+    "description": "Pochodzenie — Pustelnik",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-merchant",
+    "name": "2 sakiewki, strój podróżny • 22 szt. złota",
+    "description": "Pochodzenie — Kupiec",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-noble",
+    "name": "Elegancki strój, perfumy • 29 szt. złota",
+    "description": "Pochodzenie — Szlachcic",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-sage",
+    "name": "Księga historii, 8 arkuszy pergaminu, szata • 8 szt. złota",
+    "description": "Pochodzenie — Mędrzec",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-sailor",
+    "name": "Lina, strój podróżny • 20 szt. złota",
+    "description": "Pochodzenie — Żeglarz",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-scribe",
+    "name": "Elegancki strój, lampa, 3 flaszki oliwy, 12 arkuszy pergaminu • 23 szt. złota",
+    "description": "Pochodzenie — Skryba",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-soldier",
+    "name": "20 strzał, zestaw uzdrowiciela, kołczan, strój podróżny • 14 szt. złota",
+    "description": "Pochodzenie — Żołnierz",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-kit-wayfarer",
+    "name": "Posłanie, 2 sakiewki, strój podróżny • 16 szt. złota",
+    "description": "Pochodzenie — Włóczęga",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bg-staff",
+    "name": "Kostur",
+    "description": "Broń prosta według D&D 2024.",
+    "type": "weapon",
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k6",
+      "type": "obuchowe"
+    },
+    "weaponProfile": {
+      "kind": "melee",
+      "category": "simple",
+      "hands": 1,
+      "attributeIds": [
+        "strength"
+      ],
+      "weaponKind": "quarterstaff",
+      "versatileDice": "1k8"
+    }
+  },
+  {
+    "id": "standard-clothes",
+    "name": "Zwykłe ubranie",
+    "type": "gear",
+    "description": "Codzienny strój. Nie jest pancerzem i nie zmienia klasy pancerza.",
+    "creationStatus": "ready",
+    "abilityIds": [],
+    "statModifiers": []
+  },
+  {
+    "id": "adventure-revolver",
+    "name": "Rewolwer",
+    "type": "weapon",
+    "description": "Fabularny wariant ataku Gunslingera. Korzysta z dotychczasowych zasad klasy.",
+    "damage": {
+      "dice": "1k8",
+      "type": "mocy"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "dexterity"
+      ],
+      "hands": 1,
+      "kind": "ranged",
+      "range": 18,
+      "longRange": 54
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego"
+  },
+  {
+    "id": "adventure-musket",
+    "name": "Muszkiet",
+    "type": "weapon",
+    "description": "Fabularny wariant ataku Gunslingera. Korzysta z dotychczasowych zasad klasy.",
+    "damage": {
+      "dice": "1k8",
+      "type": "mocy"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "dexterity"
+      ],
+      "hands": 2,
+      "kind": "ranged",
+      "range": 18,
+      "longRange": 54
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego"
+  },
+  {
+    "id": "adventure-scatter",
+    "name": "Strzelba",
+    "type": "weapon",
+    "description": "Fabularny wariant ataku Gunslingera. Korzysta z dotychczasowych zasad klasy.",
+    "damage": {
+      "dice": "1k8",
+      "type": "mocy"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "dexterity"
+      ],
+      "hands": 2,
+      "kind": "ranged",
+      "range": 18,
+      "longRange": 54
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego"
   }
 ]

@@ -1,4 +1,10 @@
-# Schematy danych D&D Lite 0.10.0
+# Schematy danych D&D Lite 0.12.0
+
+[Zestawy na przygodę — warianty i zgodność zapisów](ZESTAWY-PRZYGODA.md)
+
+[Pochodzenia, cechy i talenty startowe](POCHODZENIA-0.12.0.md)
+
+[Rasy, wybory i magia rasowa](RASY-0.11.0.md)
 
 [Aktualny stan 14 klas i 42 specjalizacji](KLASY-0.10.0.md)
 
@@ -296,5 +302,8 @@ Model postaci ma `schemaVersion:5`. `js/storage.js` migruje starsze dane do bie�
 - Zdolność ataku: `attackProfile: {dice, damageType, attributeIds, addDamageModifier, range}`. Pokazuje obliczoną premię i obrażenia bez efektów stylów broni. Koszt nadal w `resourceCost`.
 - Konfiguracja: `baseSpeed: 9`, `duplicateSkillPolicy: "replacement"`. Zastępcze pule są wyliczane ze źródeł biegłości, nie dodaje się ich ręcznie do katalogu.
 - Studio zachowuje te pola, udostępnia odwołania i sprawdza parametry nowego sprzętu. Schemat postaci pozostaje 5.
+
+
+
 
 

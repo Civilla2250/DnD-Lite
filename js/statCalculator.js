@@ -1,7 +1,7 @@
 import {calculateAttacks} from './attacks.js';
 import {rageDetails} from './rage.js';
 import {monkDetails} from './monk.js';
-import {spellcastingDetails} from './spellcasting.js';
+import {spellcastingDetails, racialSpellList} from './spellcasting.js';
 
 function getAttributeModifier(score, formula) {
     if (!Number.isFinite(score)) {
@@ -133,7 +133,7 @@ export function calculateCharacterStats(character, catalogs) {
 
     const baseSpeed = Number.isFinite(character.class?.baseSpeed)
         ? character.class.baseSpeed
-        : catalogs.config?.baseSpeed;
+        : character.race?.baseSpeed ?? catalogs.config?.baseSpeed;
     let speed = Number.isFinite(baseSpeed)
         ? applyModifiers(baseSpeed, modifiers, "stats.speed") + (combatModel?.combatSpeedBonus ?? 0)
         : null;
@@ -195,8 +195,9 @@ export function calculateCharacterStats(character, catalogs) {
         maxHp:a.companionStats.maxHp+definitions.reduce((n,d)=>n+(d.companionModifier?.maxHp??0),0),
         speed:a.companionStats.speed+definitions.reduce((n,d)=>n+(d.companionModifier?.speed??0),0)}));
 
+    const ancestry = racialTraits(character, catalogs, definitions, attributes, proficiencyBonus);
     return {
-        attributes,
+        ancestry, attributes, originMagic:racialTraits(character,catalogs,definitions,attributes,proficiencyBonus,true),
         stats: {
             maxHp,
             armorClass,
@@ -215,4 +216,26 @@ export function calculateCharacterStats(character, catalogs) {
             value:Number.isFinite(attributes[a.difficultyClass.attributeId]?.modifier)?a.difficultyClass.base+attributes[a.difficultyClass.attributeId].modifier+(a.difficultyClass.proficiency?proficiencyBonus??0:0):null})),
         status: "robocze"
     };
+}
+
+// A spell may be known both through ancestry and a class, with different casting abilities.
+function racialTraits(character, catalogs, definitions, attributes, proficiency, origin=false) {
+    const race = character.race;
+    const size = definitions.find(a => a.bodySize)?.bodySize ?? race?.size;
+    const range = Math.max(0, ...definitions.map(a => a.visionRange ?? 0));
+    const spells = racialSpellList(character,catalogs,definitions,origin);
+    const field=origin?'originAttribute':'innateAttribute';
+    const key = definitions.find(a => a[field])?.[field];
+    const attribute = catalogs.attributes?.find(a => a.id === key)?.name;
+    const modifier = attributes[key]?.modifier;
+    const bonus = Number.isFinite(modifier) && Number.isFinite(proficiency) ? modifier + proficiency : null;
+    const lines = [];
+    if (!origin && size) lines.push('Rozmiar: ' + size);
+    if (!origin && range) lines.push('Widzenie w ciemności: ' + range + ' m');
+    if (spells.length) {
+        lines.push((origin?'Magia pochodzenia — ':'Magia rasowa — ') + (attribute ?? 'wybierz cechę') + (bonus === null ? '' :
+            ', atak ' + (bonus >= 0 ? '+' : '') + bonus + ', trudność obrony ' + (8 + bonus)));
+        lines.push(spells.map(s => s.name).join(', '));
+    }
+    return {size, range, spells, attribute, bonus, lines};
 }

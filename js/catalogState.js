@@ -1,3 +1,4 @@
+import {applyBackground} from './background.js';
 import {createCharacter} from "./character.js";
 import {addAbilitySource, grantSourcedItem} from "./abilities.js";
 import {installClassChoices, getChoiceOptions, applyChoiceSelection, meetsRequirements} from "./choiceEngine.js";
@@ -52,12 +53,14 @@ export function reconcileCharacter(saved, catalogs) {
         if (saved[field] && !current) notices.push(`Usunięto z katalogu: ${saved[field].name || "wcześniejszy wybór"}. Wybierz ponownie.`);
         if (current && !selectionProblem(current, model, field)) owners.push([current, field]);
     }
-    model.perks = (saved.perks ?? []).map(p => clone(lookup("perks", p) ?? p));
+    applyBackground(model,saved,catalogs.perks??[]);
+    model.perks = model.perks.map(p => clone(lookup("perks", p) ?? p));
     model.perk = model.perks[0] ?? null;
     const set = lookup("equipment-sets", model.equipment.setId);
     if (set && (!set.classIds?.length || set.classIds.includes(model.class?.id)) && !selectionProblem(set, model)) owners.push([set, "equipment"]);
     else if (model.equipment.setId) notices.push("Poprzedni zestaw wyposażenia nie jest dostępny. Wybierz nowy zestaw.");
 
+    const keepOldKit = set && !set.adventureKit && owners.some(([,type])=>type==='equipment');
     const grant = (item, type, ownerId = item.id, includeItems = true) => {
         const source = {type, id: ownerId};
         addAbilitySource(model, catalogs.abilities, type, ownerId, item.automaticAbilityIds ?? item.abilityIds ?? []);
@@ -66,11 +69,12 @@ export function reconcileCharacter(saved, catalogs) {
         (item.statModifiers ?? []).forEach((m, index) => model.statModifiers.push({...clone(m), itemId: !includeItems ? item.id : undefined, id: `${type}:${ownerId}:${item.id}:${index}`, sources: [source]}));
         for (const resource of item.resourceGrants ?? []) grantSourcedItem(model.resources, resource.id, source, resource);
         for (const choice of item.pendingChoices ?? []) {
+            if(type==='background' && choice.step==='equipment' && !keepOldKit) continue;
             const id = `${type}:${ownerId}:${choice.id}`;
             grantSourcedItem(model.pendingChoices, id, source, {...clone(choice), id,
                 requiredCount: choice.requiredCount ?? choice.count ?? 0, maximumCount: choice.maximumCount ?? choice.requiredCount ?? choice.count ?? 0});
         }
-        if (includeItems) for (const id of item.itemIds ?? []) {
+        if (includeItems && (type!=='background' || keepOldKit)) for (const id of item.itemIds ?? []) {
             const equipment = lookup("equipment", id);
             if (!equipment) continue;
             grantSourcedItem(model.equipment.items, id, source);
@@ -112,7 +116,7 @@ export function reconcileCharacter(saved, catalogs) {
         for (const assignment of Object.values(model.abilities).flat()) {
             const item = lookup("abilities", assignment);
             if (!item || grantedAbilities.has(item.id)) continue;
-            if (item.abilityIds?.length || item.spellIds?.length || item.itemIds?.length || item.resourceGrants?.length || item.pendingChoices?.length)
+            if (item.skillIds?.length || item.abilityIds?.length || item.spellIds?.length || item.itemIds?.length || item.resourceGrants?.length || item.pendingChoices?.length)
                 grant({...item, statModifiers: []}, "ability");
             grantedAbilities.add(item.id); changed = true;
         }
@@ -194,9 +198,15 @@ export function reconcileCharacter(saved, catalogs) {
     reconcileRage(model,catalogs);
     if(set?.includeProficientTool&&owners.some(([item,type])=>item.id===set.id&&type==='equipment')){
         for(const assignment of Object.values(model.abilities).flat()){
-            const toolId=lookup('abilities',assignment)?.proficientToolId;
+            const ability=lookup('abilities',assignment);
+            const toolId=ability?.source?.some(s=>s.type==='class' && s.id===model.class?.id) && assignment.sources?.some(s=>s.type==='class'&&s.id===model.class?.id) ? ability.proficientToolId : null;
             if(toolId&&lookup('equipment',toolId))grantSourcedItem(model.equipment.items,toolId,{type:'equipment',id:set.id});
         }
+    }
+    const definitions = Object.values(model.abilities).flat().map(x=>lookup('abilities',x)).filter(Boolean);
+    if (definitions.some(a=>a.includeBackgroundTool)) {
+        const tool=definitions.find(a=>a.backgroundTool)?.proficientToolId;
+        if(tool && lookup('equipment',tool))grantSourcedItem(model.equipment.items,tool,{type:'background',id:model.background.id});
     }
     reconcileMonk(model,catalogs);
     reconcileSpellcasting(model,catalogs);

@@ -82,6 +82,12 @@ function checkReferences(issues, catalogs) {
 
     (catalogs.backgrounds ?? []).forEach((background, index) => {
         const path = `backgrounds[${index}]`;
+        if (background.originPerkId || background.boostAttributeIds) {
+            checkReference(issues,catalogs,'perks',background.originPerkId,path+'.originPerkId');
+            if (!Array.isArray(background.boostAttributeIds) || background.boostAttributeIds.length!==3 ||
+                new Set(background.boostAttributeIds).size!==3) addIssue(issues,path,'Pochodzenie 2024 wymaga trzech różnych cech.');
+            else for (const id of background.boostAttributeIds) checkReference(issues,catalogs,'attributes',id,path+'.boostAttributeIds');
+        }
         (background.skillIds ?? []).forEach(id => checkReference(issues, catalogs, "skills", id, `${path}.skillIds`));
         (background.abilityIds ?? []).forEach(id => checkReference(issues, catalogs, "abilities", id, `${path}.abilityIds`));
         (background.itemIds ?? []).forEach(id => checkReference(issues, catalogs, "equipment", id, `${path}.itemIds`));

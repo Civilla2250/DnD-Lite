@@ -2,9 +2,8 @@
   {
     "id": "human-versatility",
     "name": "Wszechstronność",
-    "shortDescription": "Wybierz jedną umiejętność, w której postać będzie biegła.",
-    "description": "Podczas etapu Umiejętności wybierz jedną umiejętność. Postać otrzyma w niej biegłość. Konkretna lista umiejętności i wpływ biegłości na testy będą obsługiwane w tym etapie.",
-    "image": "assets/icons/passive.svg",
+    "description": "Wybierz dodatkową umiejętność na etapie Umiejętności.",
+    "shortDescription": "Wybierz dodatkową umiejętność na etapie Umiejętności.",
     "source": [
       {
         "type": "race",
@@ -12,25 +11,23 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
     "pendingChoice": {
       "type": "skill_proficiency",
       "count": 1,
       "step": "skills",
       "optionsSource": "skills",
-      "label": "Wybierz umiejętność z biegłością"
-    },
-    "mechanicsStatus": "robocza"
+      "replacesDuplicateSkill": true,
+      "label": "Człowiek — wybierz dodatkową biegłość"
+    }
   },
   {
     "id": "human-determination",
-    "name": "Determinacja",
-    "shortDescription": "Raz na sesję powtórz nieudany test k20.",
-    "description": "Raz na sesję, po nieudanym teście k20, możesz powtórzyć rzut. Musisz zaakceptować nowy wynik.",
-    "image": "assets/icons/passive.svg",
+    "name": "Zaradność",
+    "description": "Po długim odpoczynku otrzymujesz heroiczną inspirację. Możesz ją wydać zaraz po rzucie dowolną kością, aby powtórzyć rzut i przyjąć nowy wynik. Możesz mieć jedną inspirację.",
+    "shortDescription": "Po długim odpoczynku otrzymujesz heroiczną inspirację. Możesz ją wydać zaraz po rzucie dowolną kością, aby powtórzyć rzut i przyjąć nowy wynik. Możesz mieć jedną inspirację.",
     "source": [
       {
         "type": "race",
@@ -38,26 +35,19 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": 1,
-    "recharge": "per_session",
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
   },
   {
     "id": "darkvision",
     "name": "Widzenie w ciemności",
-    "shortDescription": "Widzisz w zwykłej ciemności do 18 metrów, bez rozróżniania kolorów.",
-    "description": "W zwykłej ciemności widzisz do 18 metrów. Widzisz kształty i odcienie szarości, ale nie rozróżniasz kolorów.",
-    "image": "assets/icons/passive.svg",
+    "description": "Do 18 m traktujesz półmrok jak jasne światło, a ciemność jak półmrok. W ciemności rozpoznajesz odcienie szarości.",
+    "shortDescription": "Do 18 m traktujesz półmrok jak jasne światło, a ciemność jak półmrok. W ciemności rozpoznajesz odcienie szarości.",
     "source": [
       {
         "type": "race",
         "id": "elf"
-      },
-      {
-        "type": "race",
-        "id": "dwarf"
       },
       {
         "type": "race",
@@ -70,21 +60,31 @@
       {
         "type": "race",
         "id": "half-elf"
+      },
+      {
+        "type": "race",
+        "id": "gnome"
+      },
+      {
+        "type": "race",
+        "id": "dragonborn"
+      },
+      {
+        "type": "race",
+        "id": "aasimar"
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "visionRange": 18
   },
   {
     "id": "elf-sharp-senses",
     "name": "Wyostrzone zmysły",
-    "shortDescription": "+2 do Spostrzegawczości.",
-    "description": "Twoje wyostrzone zmysły dają +2 do Spostrzegawczości. Premia zostaje zapisana jako modyfikator i nie jest dodawana do wyniku, dopóki nie zostanie ustalona wartość bazowa.",
-    "image": "assets/icons/passive.svg",
+    "description": "Wybierz biegłość w Intuicji, Spostrzegawczości lub Przetrwaniu.",
+    "shortDescription": "Wybierz biegłość w Intuicji, Spostrzegawczości lub Przetrwaniu.",
     "source": [
       {
         "type": "race",
@@ -92,24 +92,15 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
-    "statModifiers": [
-      {
-        "target": "skills.perception",
-        "operation": "add",
-        "value": 2
-      }
-    ],
-    "mechanicsStatus": "robocza"
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
   },
   {
     "id": "dwarf-endurance",
     "name": "Krasnoludzka wytrzymałość",
-    "shortDescription": "+2 do maksymalnego zdrowia.",
-    "description": "Twoje maksymalne zdrowie zwiększa się o 2. Końcowa wartość zdrowia nie jest wyliczana, dopóki nie zostanie ustalona wartość bazowa.",
-    "image": "assets/icons/passive.svg",
+    "description": "Maksymalne zdrowie zwiększa się o 1 na poziom. W tym profilu otrzymujesz +3 HP.",
+    "shortDescription": "Maksymalne zdrowie zwiększa się o 1 na poziom. W tym profilu otrzymujesz +3 HP.",
     "source": [
       {
         "type": "race",
@@ -117,24 +108,21 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [
       {
         "target": "stats.maxHp",
         "operation": "add",
-        "value": 2
+        "value": 3
       }
     ],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
   },
   {
     "id": "dwarf-poison-resistance",
-    "name": "Odporność na trucizny",
-    "shortDescription": "Połowa obrażeń od trucizn i przewaga przy opieraniu się ich działaniu.",
-    "description": "Otrzymujesz połowę obrażeń od trucizn. Masz też przewagę podczas prób oparcia się działaniu trucizny.",
-    "image": "assets/icons/passive.svg",
+    "name": "Odporność na truciznę",
+    "description": "Otrzymujesz połowę obrażeń od trucizny. Masz przewagę w obronie przed zatruciem i przy jego kończeniu.",
+    "shortDescription": "Otrzymujesz połowę obrażeń od trucizny. Masz przewagę w obronie przed zatruciem i przy jego kończeniu.",
     "source": [
       {
         "type": "race",
@@ -142,18 +130,15 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
   },
   {
     "id": "tiefling-fire-resistance",
-    "name": "Ognista odporność",
-    "shortDescription": "Otrzymujesz połowę obrażeń od ognia.",
-    "description": "Gdy otrzymujesz obrażenia od ognia, ich wartość jest zmniejszana o połowę.",
-    "image": "assets/icons/passive.svg",
+    "name": "Piekielne",
+    "description": "Odporność na ogień. Ognisty pocisk i Piekielna nagana. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "shortDescription": "Odporność na ogień. Ognisty pocisk i Piekielna nagana. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
     "source": [
       {
         "type": "race",
@@ -161,18 +146,32 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateSpellIds": [
+      "fire-bolt",
+      "hellish-rebuke"
+    ],
+    "resourceGrants": [
+      {
+        "id": "innate-tiefling-hellish-rebuke",
+        "name": "Piekielna nagana bez komórki",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "resourceCost": {
+      "resourceId": "innate-tiefling-hellish-rebuke",
+      "amount": 1
+    }
   },
   {
     "id": "tiefling-hellish-legacy",
-    "name": "Piekielskie dziedzictwo",
-    "shortDescription": "Wybierz jedną dodatkową sztuczkę magiczną, niezależnie od klasy.",
-    "description": "Na etapie Zdolności wybierz jedną dodatkową sztuczkę magiczną, niezależnie od klasy. Lista sztuczek zostanie przygotowana później.",
-    "image": "assets/icons/passive.svg",
+    "name": "Nieziemska obecność",
+    "description": "Znasz sztuczkę Taumaturgia. Używa tej samej cechy co dziedzictwo.",
+    "shortDescription": "Znasz sztuczkę Taumaturgia. Używa tej samej cechy co dziedzictwo.",
     "source": [
       {
         "type": "race",
@@ -180,26 +179,18 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
-    "pendingChoice": {
-      "type": "cantrip",
-      "count": 1,
-      "step": "abilities",
-      "optionsSource": "spells",
-      "spellKind": "cantrip",
-      "label": "Wybierz dodatkową sztuczkę magiczną"
-    },
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateSpellIds": [
+      "thaumaturgy"
+    ]
   },
   {
     "id": "half-orc-relentless",
-    "name": "Niezłomność",
-    "shortDescription": "Raz na sesję pozostań przy 1 HP zamiast spaść do zera.",
-    "description": "Raz na sesję, gdy otrzymane obrażenia zmniejszyłyby Twoje zdrowie do zera, pozostajesz przy 1 HP.",
-    "image": "assets/icons/passive.svg",
+    "name": "Nieustępliwość",
+    "description": "Gdy spadasz do 0 HP bez natychmiastowej śmierci, możesz zamiast tego pozostać z 1 HP. Raz na długi odpoczynek.",
+    "shortDescription": "Gdy spadasz do 0 HP bez natychmiastowej śmierci, możesz zamiast tego pozostać z 1 HP. Raz na długi odpoczynek.",
     "source": [
       {
         "type": "race",
@@ -207,18 +198,29 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": 1,
-    "recharge": "per_session",
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2014 • opcja zgodna wstecznie bez premii do cech",
+    "resourceGrants": [
+      {
+        "id": "half-orc-survive",
+        "name": "Nieustępliwość",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "half-orc-survive",
+      "amount": 1
+    }
   },
   {
     "id": "half-orc-powerful-strike",
-    "name": "Potężne uderzenie",
-    "shortDescription": "Przy krytycznym trafieniu bronią w zwarciu dodaj kość obrażeń broni.",
-    "description": "Gdy trafisz krytycznie bronią w zwarciu, dodajesz jedną dodatkową kość obrażeń tej broni.",
-    "image": "assets/icons/passive.svg",
+    "name": "Dziki atak",
+    "description": "Po trafieniu krytycznym bronią w zwarciu dodaj jeszcze jeden rzut jedną kością obrażeń tej broni.",
+    "shortDescription": "Po trafieniu krytycznym bronią w zwarciu dodaj jeszcze jeden rzut jedną kością obrażeń tej broni.",
     "source": [
       {
         "type": "race",
@@ -226,18 +228,15 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2014 • opcja zgodna wstecznie bez premii do cech"
   },
   {
     "id": "halfling-luck",
     "name": "Szczęście",
-    "shortDescription": "Przy naturalnym 1 na k20 możesz powtórzyć rzut.",
-    "description": "Gdy wyrzucisz naturalne 1 na k20, możesz raz powtórzyć ten rzut. Musisz zaakceptować nowy wynik.",
-    "image": "assets/icons/passive.svg",
+    "description": "Po wyrzuceniu naturalnej 1 w teście k20 możesz przerzucić kość. Przyjmij nowy wynik.",
+    "shortDescription": "Po wyrzuceniu naturalnej 1 w teście k20 możesz przerzucić kość. Przyjmij nowy wynik.",
     "source": [
       {
         "type": "race",
@@ -245,18 +244,15 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
   },
   {
     "id": "halfling-bravery",
     "name": "Odwaga",
-    "shortDescription": "Masz przewagę podczas prób oparcia się strachowi.",
-    "description": "Masz przewagę podczas prób oparcia się strachowi.",
-    "image": "assets/icons/passive.svg",
+    "description": "Masz przewagę w obronie przeciw przerażeniu i przy jego kończeniu.",
+    "shortDescription": "Masz przewagę w obronie przeciw przerażeniu i przy jego kończeniu.",
     "source": [
       {
         "type": "race",
@@ -264,18 +260,15 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
   },
   {
     "id": "half-elf-natural-charm",
-    "name": "Naturalny urok",
-    "shortDescription": "+2 do Perswazji.",
-    "description": "Twój naturalny urok daje +2 do Perswazji. Premia nie jest dodawana do wyniku, dopóki nie zostanie ustalona wartość bazowa.",
-    "image": "assets/icons/passive.svg",
+    "name": "Pochodzenie fey",
+    "description": "Masz przewagę w obronie przed oczarowaniem. Magia nie może cię uśpić. Znasz wspólny, elfi i jeden dodatkowy język wybrany z MG.",
+    "shortDescription": "Masz przewagę w obronie przed oczarowaniem. Magia nie może cię uśpić. Znasz wspólny, elfi i jeden dodatkowy język wybrany z MG.",
     "source": [
       {
         "type": "race",
@@ -283,24 +276,15 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
-    "statModifiers": [
-      {
-        "target": "skills.persuasion",
-        "operation": "add",
-        "value": 2
-      }
-    ],
-    "mechanicsStatus": "robocza"
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2014 • opcja zgodna wstecznie bez premii do cech"
   },
   {
     "id": "gnome-cunning",
-    "name": "Gnomi spryt",
-    "shortDescription": "+2 do Śledztwa.",
-    "description": "Twój spryt daje +2 do Śledztwa. Premia nie jest dodawana do wyniku, dopóki nie zostanie ustalona wartość bazowa.",
-    "image": "assets/icons/passive.svg",
+    "name": "Gnom leśny",
+    "description": "Znasz Drobną iluzję. Rozmowę ze zwierzętami rzucasz dwa razy na długi odpoczynek bez komórki lub za komórkę.",
+    "shortDescription": "Znasz Drobną iluzję. Rozmowę ze zwierzętami rzucasz dwa razy na długi odpoczynek bez komórki lub za komórkę.",
     "source": [
       {
         "type": "race",
@@ -308,24 +292,32 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
-    "statModifiers": [
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateSpellIds": [
+      "minor-illusion",
+      "speak-with-animals"
+    ],
+    "resourceGrants": [
       {
-        "target": "skills.investigation",
-        "operation": "add",
-        "value": 2
+        "id": "innate-gnome-speak-with-animals",
+        "name": "Rozmowa ze zwierzętami bez komórki",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
       }
     ],
-    "mechanicsStatus": "robocza"
+    "resourceCost": {
+      "resourceId": "innate-gnome-speak-with-animals",
+      "amount": 1
+    }
   },
   {
     "id": "gnome-strong-mind",
-    "name": "Silny umysł",
-    "shortDescription": "Masz przewagę przeciw magicznej kontroli umysłu.",
-    "description": "Masz przewagę podczas prób oparcia się magicznej kontroli umysłu.",
-    "image": "assets/icons/passive.svg",
+    "name": "Gnomia przebiegłość",
+    "description": "Masz przewagę we wszystkich rzutach obronnych na Inteligencję, Mądrość i Charyzmę.",
+    "shortDescription": "Masz przewagę we wszystkich rzutach obronnych na Inteligencję, Mądrość i Charyzmę.",
     "source": [
       {
         "type": "race",
@@ -333,37 +325,51 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
   },
   {
     "id": "dragonborn-breath",
     "name": "Smoczy oddech",
-    "shortDescription": "Raz na walkę ziejesz ogniem w stożku 4,5 m.",
-    "description": "Raz na walkę używasz magicznego oddechu: ognisty stożek o długości 4,5 m. Cel wykonuje test obronny Zręczności o trudności 12. Przy nieudanym teście otrzymuje 2k6 obrażeń od ognia, a przy udanym połowę.",
-    "image": "assets/icons/main-action.svg",
+    "description": "W swojej turze zastąp jeden atak akcji Atak oddechem. Za każdym razem wybierz stożek 4,5 m lub linię 9 m szeroką na 1,5 m. Obrona Zręcznością. Porażka oznacza 1k10 obrażeń przodka, sukces połowę. Dwa użycia na długi odpoczynek.",
+    "shortDescription": "W swojej turze zastąp jeden atak akcji Atak oddechem. Za każdym razem wybierz stożek 4,5 m lub linię 9 m szeroką na 1,5 m. Obrona Zręcznością. Porażka oznacza 1k10 obrażeń przodka, sukces połowę. Dwa użycia na długi odpoczynek.",
     "source": [
       {
         "type": "race",
         "id": "dragonborn"
       }
     ],
-    "type": "main_action",
-    "resourceCost": null,
-    "uses": 1,
-    "recharge": "per_combat",
+    "type": "passive",
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "dragon-breath",
+        "name": "Oddech",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "dragon-breath",
+      "amount": 1
+    },
+    "difficultyClass": {
+      "attributeId": "constitution",
+      "base": 8,
+      "proficiency": true,
+      "label": "trudność obrony przed oddechem"
+    }
   },
   {
     "id": "dragonborn-resistance",
     "name": "Smocza odporność",
-    "shortDescription": "Otrzymujesz połowę obrażeń od ognia.",
-    "description": "Otrzymujesz połowę obrażeń od żywiołu swojego oddechu. W tej roboczej wersji jest to ogień.",
-    "image": "assets/icons/passive.svg",
+    "description": "Otrzymujesz połowę obrażeń typu wskazanego przez przodka.",
+    "shortDescription": "Otrzymujesz połowę obrażeń typu wskazanego przez przodka.",
     "source": [
       {
         "type": "race",
@@ -371,37 +377,15 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
   },
   {
     "id": "aasimar-healing-touch",
-    "name": "Uzdrawiający dotyk",
-    "shortDescription": "Raz na sesję przywróć sobie lub sojusznikowi k6 + 2 zdrowia.",
-    "description": "Raz na sesję możesz dotknąć siebie lub sojusznika i przywrócić k6 + 2 punktów zdrowia.",
-    "image": "assets/icons/main-action.svg",
-    "source": [
-      {
-        "type": "race",
-        "id": "aasimar"
-      }
-    ],
-    "type": "main_action",
-    "resourceCost": null,
-    "uses": 1,
-    "recharge": "per_session",
-    "statModifiers": [],
-    "mechanicsStatus": "robocza"
-  },
-  {
-    "id": "aasimar-celestial-resistance",
-    "name": "Niebiańska odporność",
-    "shortDescription": "Otrzymujesz połowę obrażeń nekrotycznych i promienistych.",
-    "description": "Otrzymujesz połowę obrażeń nekrotycznych i promienistych.",
-    "image": "assets/icons/passive.svg",
+    "name": "Leczący dotyk",
+    "description": "Akcją magii dotknij stworzenia i przywróć mu 2k4 HP. Raz na długi odpoczynek.",
+    "shortDescription": "Akcją magii dotknij stworzenia i przywróć mu 2k4 HP. Raz na długi odpoczynek.",
     "source": [
       {
         "type": "race",
@@ -409,11 +393,43 @@
       }
     ],
     "type": "passive",
-    "resourceCost": null,
-    "uses": null,
-    "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "robocza"
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "healing-touch",
+        "name": "Leczący dotyk",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "healing-touch",
+      "amount": 1
+    }
+  },
+  {
+    "id": "aasimar-celestial-resistance",
+    "name": "Niebiańska odporność i światło",
+    "description": "Odporność na obrażenia promieniste i nekrotyczne. Znasz Światło, używając Charyzmy.",
+    "shortDescription": "Odporność na obrażenia promieniste i nekrotyczne. Znasz Światło, używając Charyzmy.",
+    "source": [
+      {
+        "type": "race",
+        "id": "aasimar"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateSpellIds": [
+      "light"
+    ],
+    "innateAttribute": "charisma"
   },
   {
     "id": "fighter-guard",
@@ -8751,7 +8767,9 @@
       }
     ],
     "creationStatus": "ready",
-    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego"
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
+    "excludedOriginPerkId": "origin-alert",
+    "conflictingAbilityId": "human-alert"
   },
   {
     "id": "ancient-gift-lucky",
@@ -8767,6 +8785,4019 @@
     "type": "passive",
     "statModifiers": [],
     "creationStatus": "ready",
-    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego"
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
+    "excludedOriginPerkId": "origin-lucky",
+    "conflictingAbilityId": "human-lucky"
+  },
+  {
+    "id": "human-size-0",
+    "name": "Rozmiar mały",
+    "description": "Twoja postać ma rozmiar mały.",
+    "shortDescription": "Twoja postać ma rozmiar mały.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "bodySize": "mały"
+  },
+  {
+    "id": "human-size-1",
+    "name": "Rozmiar średni",
+    "description": "Twoja postać ma rozmiar średni.",
+    "shortDescription": "Twoja postać ma rozmiar średni.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "bodySize": "średni"
+  },
+  {
+    "id": "human-alert",
+    "name": "Czujność",
+    "description": "Dodaj biegłość (+2) do inicjatywy. Po rzucie możesz zamienić inicjatywę z chętnym sojusznikiem, jeśli oboje możecie działać.",
+    "shortDescription": "Dodaj biegłość (+2) do inicjatywy. Po rzucie możesz zamienić inicjatywę z chętnym sojusznikiem, jeśli oboje możecie działać.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [
+      {
+        "target": "stats.initiative",
+        "operation": "add",
+        "value": 2
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "excludedOriginPerkId": "origin-alert"
+  },
+  {
+    "id": "human-lucky",
+    "name": "Szczęściarz",
+    "description": "Wydaj punkt na przewagę we własnym teście k20 albo utrudnienie ataku przeciw tobie. Odzyskaj oba po długim odpoczynku.",
+    "shortDescription": "Wydaj punkt na przewagę we własnym teście k20 albo utrudnienie ataku przeciw tobie. Odzyskaj oba po długim odpoczynku.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "human-luck",
+        "name": "Punkty szczęścia",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "human-luck",
+      "amount": 1
+    },
+    "excludedOriginPerkId": "origin-lucky"
+  },
+  {
+    "id": "human-tough",
+    "name": "Twardziel",
+    "description": "Maksymalne zdrowie rośnie o 2 na poziom, czyli o 6 w tym profilu.",
+    "shortDescription": "Maksymalne zdrowie rośnie o 2 na poziom, czyli o 6 w tym profilu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [
+      {
+        "target": "stats.maxHp",
+        "operation": "add",
+        "value": 6
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "excludedOriginPerkId": "origin-tough"
+  },
+  {
+    "id": "human-skilled",
+    "name": "Wszechstronnie wyszkolony",
+    "description": "Wybierz trzy dodatkowe biegłości w umiejętnościach z katalogu DnD-Lite.",
+    "shortDescription": "Wybierz trzy dodatkowe biegłości w umiejętnościach z katalogu DnD-Lite.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "training",
+        "label": "Dodatkowe trzy biegłości",
+        "optionIds": [
+          "athletics",
+          "stealth",
+          "survival",
+          "investigation",
+          "perception",
+          "persuasion",
+          "acrobatics",
+          "intimidation",
+          "nature",
+          "animal-handling",
+          "deception",
+          "insight",
+          "sleight-of-hand",
+          "arcana",
+          "history",
+          "medicine",
+          "religion",
+          "performance"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3,
+        "optionsSource": "skills",
+        "step": "skills",
+        "type": "skill_proficiency",
+        "replacesDuplicateSkill": true
+      }
+    ]
+  },
+  {
+    "id": "human-savage",
+    "name": "Zaciekły napastnik",
+    "description": "Raz na turę po trafieniu bronią możesz dwukrotnie rzucić kośćmi obrażeń broni i wybrać jeden zestaw.",
+    "shortDescription": "Raz na turę po trafieniu bronią możesz dwukrotnie rzucić kośćmi obrażeń broni i wybrać jeden zestaw.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "excludedOriginPerkId": "origin-savage"
+  },
+  {
+    "id": "elf-trance",
+    "name": "Trans i pochodzenie fey",
+    "description": "Masz przewagę w obronie przed oczarowaniem i przy jego kończeniu. Nie potrzebujesz snu i magia nie może cię uśpić. Cztery godziny świadomej medytacji wystarczą na długi odpoczynek.",
+    "shortDescription": "Masz przewagę w obronie przed oczarowaniem i przy jego kończeniu. Nie potrzebujesz snu i magia nie może cię uśpić. Cztery godziny świadomej medytacji wystarczą na długi odpoczynek.",
+    "source": [
+      {
+        "type": "race",
+        "id": "elf"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "elf-drow",
+    "name": "Drow",
+    "description": "Widzenie w ciemności do 36 m zamiast 18 m. Tańczące światła i Faeryczny ogień. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "shortDescription": "Widzenie w ciemności do 36 m zamiast 18 m. Tańczące światła i Faeryczny ogień. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "elf"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateSpellIds": [
+      "dancing-lights",
+      "faerie-fire"
+    ],
+    "resourceGrants": [
+      {
+        "id": "innate-elf-faerie-fire",
+        "name": "Faeryczny ogień bez komórki",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "resourceCost": {
+      "resourceId": "innate-elf-faerie-fire",
+      "amount": 1
+    },
+    "visionRange": 36
+  },
+  {
+    "id": "elf-high",
+    "name": "Elf wysoki",
+    "description": "Wykrycie magii i sztuczka Maga. W podręczniku zaczynasz z Kuglarstwem. Po długim odpoczynku możesz ją zastąpić inną sztuczką Maga. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "shortDescription": "Wykrycie magii i sztuczka Maga. Podstawową opcją jest Kuglarstwo. Po długim odpoczynku możesz ją zastąpić inną sztuczką Maga. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "elf"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateSpellIds": [
+      "detect-magic"
+    ],
+    "resourceGrants": [
+      {
+        "id": "innate-elf-detect-magic",
+        "name": "Wykrycie magii bez komórki",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "resourceCost": {
+      "resourceId": "innate-elf-detect-magic",
+      "amount": 1
+    },
+    "pendingChoices": [
+      {
+        "id": "wizard-cantrip",
+        "label": "Wybierz sztuczkę Maga",
+        "optionIds": [
+          "light",
+          "mending",
+          "acid-splash",
+          "chill-touch",
+          "dancing-lights",
+          "elementalism",
+          "fire-bolt",
+          "mage-hand",
+          "message",
+          "minor-illusion",
+          "poison-spray",
+          "prestidigitation",
+          "ray-of-frost",
+          "shocking-grasp",
+          "true-strike",
+          "blade-ward",
+          "friends",
+          "mind-sliver",
+          "toll-the-dead",
+          "thunderclap"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "spells",
+        "step": "abilities",
+        "type": "innate_spell"
+      }
+    ]
+  },
+  {
+    "id": "elf-wood",
+    "name": "Elf leśny",
+    "description": "Ruch zwiększony o 1,5 m. Druidzkie sztuczki i Długi krok. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "shortDescription": "Ruch zwiększony o 1,5 m. Druidzkie sztuczki i Długi krok. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "elf"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [
+      {
+        "target": "stats.speed",
+        "operation": "add",
+        "value": 1.5
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateSpellIds": [
+      "druidcraft",
+      "longstrider"
+    ],
+    "resourceGrants": [
+      {
+        "id": "innate-elf-longstrider",
+        "name": "Długi krok bez komórki",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "resourceCost": {
+      "resourceId": "innate-elf-longstrider",
+      "amount": 1
+    }
+  },
+  {
+    "id": "elf-intelligence",
+    "name": "Magia rasowa — Inteligencja",
+    "description": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "shortDescription": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "source": [
+      {
+        "type": "race",
+        "id": "elf"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "intelligence"
+  },
+  {
+    "id": "elf-wisdom",
+    "name": "Magia rasowa — Mądrość",
+    "description": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "shortDescription": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "source": [
+      {
+        "type": "race",
+        "id": "elf"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "wisdom"
+  },
+  {
+    "id": "elf-charisma",
+    "name": "Magia rasowa — Charyzma",
+    "description": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "shortDescription": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "source": [
+      {
+        "type": "race",
+        "id": "elf"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "charisma"
+  },
+  {
+    "id": "darkvision-36",
+    "name": "Widzenie w ciemności",
+    "description": "Do 36 m traktujesz półmrok jak jasne światło, a ciemność jak półmrok. W ciemności rozpoznajesz odcienie szarości.",
+    "shortDescription": "Do 36 m traktujesz półmrok jak jasne światło, a ciemność jak półmrok. W ciemności rozpoznajesz odcienie szarości.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dwarf"
+      },
+      {
+        "type": "race",
+        "id": "orc"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "visionRange": 36
+  },
+  {
+    "id": "dwarf-stone",
+    "name": "Kamienny zmysł",
+    "description": "Akcją dodatkową zyskujesz na 10 minut wyczucie drgań do 18 m. Musisz dotykać kamienia naturalnego lub obrobionego. Dwa użycia na długi odpoczynek.",
+    "shortDescription": "Akcją dodatkową zyskujesz na 10 minut wyczucie drgań do 18 m. Musisz dotykać kamienia naturalnego lub obrobionego. Dwa użycia na długi odpoczynek.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dwarf"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "stone-sense",
+        "name": "Kamienny zmysł",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "stone-sense",
+      "amount": 1
+    }
+  },
+  {
+    "id": "tiefling-size-0",
+    "name": "Rozmiar mały",
+    "description": "Twoja postać ma rozmiar mały.",
+    "shortDescription": "Twoja postać ma rozmiar mały.",
+    "source": [
+      {
+        "type": "race",
+        "id": "tiefling"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "bodySize": "mały"
+  },
+  {
+    "id": "tiefling-size-1",
+    "name": "Rozmiar średni",
+    "description": "Twoja postać ma rozmiar średni.",
+    "shortDescription": "Twoja postać ma rozmiar średni.",
+    "source": [
+      {
+        "type": "race",
+        "id": "tiefling"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "bodySize": "średni"
+  },
+  {
+    "id": "tiefling-intelligence",
+    "name": "Magia rasowa — Inteligencja",
+    "description": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "shortDescription": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "source": [
+      {
+        "type": "race",
+        "id": "tiefling"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "intelligence"
+  },
+  {
+    "id": "tiefling-wisdom",
+    "name": "Magia rasowa — Mądrość",
+    "description": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "shortDescription": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "source": [
+      {
+        "type": "race",
+        "id": "tiefling"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "wisdom"
+  },
+  {
+    "id": "tiefling-charisma",
+    "name": "Magia rasowa — Charyzma",
+    "description": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "shortDescription": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "source": [
+      {
+        "type": "race",
+        "id": "tiefling"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "charisma"
+  },
+  {
+    "id": "tiefling-abyss",
+    "name": "Otchłanne",
+    "description": "Odporność na truciznę. Trujący rozprysk i Promień choroby. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "shortDescription": "Odporność na truciznę. Trujący rozprysk i Promień choroby. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "tiefling"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateSpellIds": [
+      "poison-spray",
+      "ray-of-sickness"
+    ],
+    "resourceGrants": [
+      {
+        "id": "innate-tiefling-ray-of-sickness",
+        "name": "Promień choroby bez komórki",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "resourceCost": {
+      "resourceId": "innate-tiefling-ray-of-sickness",
+      "amount": 1
+    }
+  },
+  {
+    "id": "tiefling-chthonic",
+    "name": "Chtoniczne",
+    "description": "Odporność na obrażenia nekrotyczne. Dotyk grobu i Fałszywe życie. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "shortDescription": "Odporność na obrażenia nekrotyczne. Dotyk grobu i Fałszywe życie. Czary I kręgu rzucasz raz bez komórki na długi odpoczynek lub z odpowiedniej komórki. Sztuczki są bez limitu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "tiefling"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateSpellIds": [
+      "chill-touch",
+      "false-life"
+    ],
+    "resourceGrants": [
+      {
+        "id": "innate-tiefling-false-life",
+        "name": "Fałszywe życie bez komórki",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "resourceCost": {
+      "resourceId": "innate-tiefling-false-life",
+      "amount": 1
+    }
+  },
+  {
+    "id": "halfling-nimble",
+    "name": "Zwinność i naturalne skradanie",
+    "description": "Możesz przejść przez pole większej istoty, ale nie możesz tam zakończyć ruchu. Możesz się ukryć, gdy zasłania cię tylko istota co najmniej o rozmiar większa.",
+    "shortDescription": "Możesz przejść przez pole większej istoty, ale nie możesz tam zakończyć ruchu. Możesz się ukryć, gdy zasłania cię tylko istota co najmniej o rozmiar większa.",
+    "source": [
+      {
+        "type": "race",
+        "id": "halfling"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "gnome-intelligence",
+    "name": "Magia rasowa — Inteligencja",
+    "description": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "shortDescription": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "source": [
+      {
+        "type": "race",
+        "id": "gnome"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "intelligence"
+  },
+  {
+    "id": "gnome-wisdom",
+    "name": "Magia rasowa — Mądrość",
+    "description": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "shortDescription": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "source": [
+      {
+        "type": "race",
+        "id": "gnome"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "wisdom"
+  },
+  {
+    "id": "gnome-charisma",
+    "name": "Magia rasowa — Charyzma",
+    "description": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "shortDescription": "Ta cecha określa atak i trudność obrony przed twoimi czarami rasowymi.",
+    "source": [
+      {
+        "type": "race",
+        "id": "gnome"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "charisma"
+  },
+  {
+    "id": "gnome-rock",
+    "name": "Gnom skalny",
+    "description": "Znasz Naprawę i Kuglarstwo. W 10 minut tworzysz maleńki mechanizm (KP 5, 1 HP) z jednym ustalonym efektem Kuglarstwa. Aktywacja dotykiem jako akcja dodatkowa. Maksymalnie trzy naraz. Rozpada się po 8 godzinach lub po rozmontowaniu akcją użytkową.",
+    "shortDescription": "Znasz Naprawę i Kuglarstwo. W 10 minut tworzysz maleńki mechanizm (KP 5, 1 HP) z jednym ustalonym efektem Kuglarstwa. Aktywacja dotykiem jako akcja dodatkowa. Maksymalnie trzy naraz. Rozpada się po 8 godzinach lub po rozmontowaniu akcją użytkową.",
+    "source": [
+      {
+        "type": "race",
+        "id": "gnome"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateSpellIds": [
+      "mending",
+      "prestidigitation"
+    ]
+  },
+  {
+    "id": "dragonborn-black",
+    "name": "Czarny smok",
+    "description": "Oddech i odporność — kwas.",
+    "shortDescription": "Oddech i odporność — kwas.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "dragonborn-blue",
+    "name": "Niebieski smok",
+    "description": "Oddech i odporność — błyskawice.",
+    "shortDescription": "Oddech i odporność — błyskawice.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "dragonborn-brass",
+    "name": "Mosiężny smok",
+    "description": "Oddech i odporność — ogień.",
+    "shortDescription": "Oddech i odporność — ogień.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "dragonborn-bronze",
+    "name": "Brązowy smok",
+    "description": "Oddech i odporność — błyskawice.",
+    "shortDescription": "Oddech i odporność — błyskawice.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "dragonborn-copper",
+    "name": "Miedziany smok",
+    "description": "Oddech i odporność — kwas.",
+    "shortDescription": "Oddech i odporność — kwas.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "dragonborn-gold",
+    "name": "Złoty smok",
+    "description": "Oddech i odporność — ogień.",
+    "shortDescription": "Oddech i odporność — ogień.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "dragonborn-green",
+    "name": "Zielony smok",
+    "description": "Oddech i odporność — trucizna.",
+    "shortDescription": "Oddech i odporność — trucizna.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "dragonborn-red",
+    "name": "Czerwony smok",
+    "description": "Oddech i odporność — ogień.",
+    "shortDescription": "Oddech i odporność — ogień.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "dragonborn-silver",
+    "name": "Srebrny smok",
+    "description": "Oddech i odporność — zimno.",
+    "shortDescription": "Oddech i odporność — zimno.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "dragonborn-white",
+    "name": "Biały smok",
+    "description": "Oddech i odporność — zimno.",
+    "shortDescription": "Oddech i odporność — zimno.",
+    "source": [
+      {
+        "type": "race",
+        "id": "dragonborn"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "aasimar-size-0",
+    "name": "Rozmiar mały",
+    "description": "Twoja postać ma rozmiar mały.",
+    "shortDescription": "Twoja postać ma rozmiar mały.",
+    "source": [
+      {
+        "type": "race",
+        "id": "aasimar"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "bodySize": "mały"
+  },
+  {
+    "id": "aasimar-size-1",
+    "name": "Rozmiar średni",
+    "description": "Twoja postać ma rozmiar średni.",
+    "shortDescription": "Twoja postać ma rozmiar średni.",
+    "source": [
+      {
+        "type": "race",
+        "id": "aasimar"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "bodySize": "średni"
+  },
+  {
+    "id": "aasimar-revelation",
+    "name": "Niebiańskie objawienie",
+    "description": "Akcja dodatkowa raz na długi odpoczynek. Trwa minutę lub do zakończenia bez akcji. Raz w swojej turze dodaj 2 obrażenia jednemu celowi zranionemu atakiem lub zaklęciem. Przy aktywacji wybierz formę. Skrzydła dają lot równy ruchowi. Blask daje jasne światło do 3 m, słabe przez kolejne 3 m i na koniec twojej tury zadaje 2 promieniste każdemu stworzeniu do 3 m. Obie formy dodają obrażenia promieniste. Całun dodaje nekrotyczne i przy aktywacji przeraża istoty poza sojusznikami do 3 m do końca twojej następnej tury, chyba że obronią się Charyzmą.",
+    "shortDescription": "Akcja dodatkowa raz na długi odpoczynek. Trwa minutę lub do zakończenia bez akcji. Raz w swojej turze dodaj 2 obrażenia jednemu celowi zranionemu atakiem lub zaklęciem. Przy aktywacji wybierz formę. Skrzydła dają lot równy ruchowi. Blask daje jasne światło do 3 m, słabe przez kolejne 3 m i na koniec twojej tury zadaje 2 promieniste każdemu stworzeniu do 3 m. Obie formy dodają obrażenia promieniste. Całun dodaje nekrotyczne i przy aktywacji przeraża istoty poza sojusznikami do 3 m do końca twojej następnej tury, chyba że obronią się Charyzmą.",
+    "source": [
+      {
+        "type": "race",
+        "id": "aasimar"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "revelation",
+        "name": "Objawienie",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "revelation",
+      "amount": 1
+    },
+    "difficultyClass": {
+      "attributeId": "charisma",
+      "base": 8,
+      "proficiency": true,
+      "label": "trudność obrony przed całunem"
+    }
+  },
+  {
+    "id": "orc-adrenaline",
+    "name": "Przypływ adrenaliny",
+    "description": "Akcją dodatkową wykonaj Sprint i zyskaj 2 tymczasowe HP. Dwa użycia na krótki lub długi odpoczynek.",
+    "shortDescription": "Akcją dodatkową wykonaj Sprint i zyskaj 2 tymczasowe HP. Dwa użycia na krótki lub długi odpoczynek.",
+    "source": [
+      {
+        "type": "race",
+        "id": "orc"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "adrenaline",
+        "name": "Adrenalina",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "shortRestRecovery": 2,
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "adrenaline",
+      "amount": 1
+    }
+  },
+  {
+    "id": "orc-relentless",
+    "name": "Nieustępliwość",
+    "description": "Gdy spadasz do 0 HP bez natychmiastowej śmierci, możesz zamiast tego pozostać z 1 HP. Raz na długi odpoczynek.",
+    "shortDescription": "Gdy spadasz do 0 HP bez natychmiastowej śmierci, możesz zamiast tego pozostać z 1 HP. Raz na długi odpoczynek.",
+    "source": [
+      {
+        "type": "race",
+        "id": "orc"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "orc-survive",
+        "name": "Nieustępliwość",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "orc-survive",
+      "amount": 1
+    }
+  },
+  {
+    "id": "goliath-build",
+    "name": "Potężna budowa",
+    "description": "Na potrzeby udźwigu liczysz się jako większy o jeden rozmiar. Masz przewagę w testach cech wykonywanych, by uwolnić się z pochwycenia.",
+    "shortDescription": "Na potrzeby udźwigu liczysz się jako większy o jeden rozmiar. Masz przewagę w testach cech wykonywanych, by uwolnić się z pochwycenia.",
+    "source": [
+      {
+        "type": "race",
+        "id": "goliath"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)"
+  },
+  {
+    "id": "giant-cloud",
+    "name": "Dar — Chmury",
+    "description": "Akcją dodatkową teleportuj się na wolne widoczne miejsce do 9 m. Dwa użycia na długi odpoczynek.",
+    "shortDescription": "Akcją dodatkową teleportuj się na wolne widoczne miejsce do 9 m. Dwa użycia na długi odpoczynek.",
+    "source": [
+      {
+        "type": "race",
+        "id": "goliath"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "giant-gift",
+        "name": "Dar olbrzymów",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "giant-gift",
+      "amount": 1
+    }
+  },
+  {
+    "id": "giant-fire",
+    "name": "Dar — Ogień",
+    "description": "Gdy trafisz rzutem ataku i zadasz obrażenia, dodaj 1k10 obrażeń od ognia. Dwa użycia na długi odpoczynek.",
+    "shortDescription": "Gdy trafisz rzutem ataku i zadasz obrażenia, dodaj 1k10 obrażeń od ognia. Dwa użycia na długi odpoczynek.",
+    "source": [
+      {
+        "type": "race",
+        "id": "goliath"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "giant-gift",
+        "name": "Dar olbrzymów",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "giant-gift",
+      "amount": 1
+    }
+  },
+  {
+    "id": "giant-frost",
+    "name": "Dar — Mróz",
+    "description": "Gdy trafisz rzutem ataku i zadasz obrażenia, dodaj 1k6 zimna i zmniejsz ruch celu o 3 m do początku twojej następnej tury. Dwa użycia na długi odpoczynek.",
+    "shortDescription": "Gdy trafisz rzutem ataku i zadasz obrażenia, dodaj 1k6 zimna i zmniejsz ruch celu o 3 m do początku twojej następnej tury. Dwa użycia na długi odpoczynek.",
+    "source": [
+      {
+        "type": "race",
+        "id": "goliath"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "giant-gift",
+        "name": "Dar olbrzymów",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "giant-gift",
+      "amount": 1
+    }
+  },
+  {
+    "id": "giant-hill",
+    "name": "Dar — Wzgórza",
+    "description": "Gdy trafisz rzutem ataku i zadasz obrażenia celowi dużemu lub mniejszemu, możesz go przewrócić. Dwa użycia na długi odpoczynek.",
+    "shortDescription": "Gdy trafisz rzutem ataku i zadasz obrażenia celowi dużemu lub mniejszemu, możesz go przewrócić. Dwa użycia na długi odpoczynek.",
+    "source": [
+      {
+        "type": "race",
+        "id": "goliath"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "giant-gift",
+        "name": "Dar olbrzymów",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "giant-gift",
+      "amount": 1
+    }
+  },
+  {
+    "id": "giant-stone",
+    "name": "Dar — Kamień",
+    "description": "Gdy otrzymasz obrażenia, reakcją zmniejsz je o 1k12 + modyfikator Kondycji. Dwa użycia na długi odpoczynek.",
+    "shortDescription": "Gdy otrzymasz obrażenia, reakcją zmniejsz je o 1k12 + modyfikator Kondycji. Dwa użycia na długi odpoczynek.",
+    "source": [
+      {
+        "type": "race",
+        "id": "goliath"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "giant-gift",
+        "name": "Dar olbrzymów",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "giant-gift",
+      "amount": 1
+    }
+  },
+  {
+    "id": "giant-storm",
+    "name": "Dar — Burza",
+    "description": "Gdy stworzenie do 18 m zada ci obrażenia, reakcją zadaj mu 1k8 obrażeń od grzmotu. Dwa użycia na długi odpoczynek.",
+    "shortDescription": "Gdy stworzenie do 18 m zada ci obrażenia, reakcją zadaj mu 1k8 obrażeń od grzmotu. Dwa użycia na długi odpoczynek.",
+    "source": [
+      {
+        "type": "race",
+        "id": "goliath"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "giant-gift",
+        "name": "Dar olbrzymów",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "giant-gift",
+      "amount": 1
+    }
+  },
+  {
+    "id": "human-crafter",
+    "name": "Rzemieślnik",
+    "description": "Wybierz trzy biegłości rzemieślnicze. Kupujesz niemagiczne przedmioty o 20% taniej. Po długim odpoczynku możesz stworzyć prosty przedmiot z tabeli szybkiego wytwarzania, jeśli masz odpowiednie narzędzia. Działa do następnego długiego odpoczynku.",
+    "shortDescription": "Wybierz trzy biegłości rzemieślnicze. Kupujesz niemagiczne przedmioty o 20% taniej. Po długim odpoczynku możesz stworzyć prosty przedmiot z tabeli szybkiego wytwarzania, jeśli masz odpowiednie narzędzia. Działa do następnego długiego odpoczynku.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "tools",
+        "label": "Wybierz trzy narzędzia",
+        "optionIds": [
+          "monk-proficiency-alchemist",
+          "monk-proficiency-brewer",
+          "monk-proficiency-calligrapher",
+          "monk-proficiency-carpenter",
+          "monk-proficiency-cartographer",
+          "monk-proficiency-cobbler",
+          "monk-proficiency-cook",
+          "monk-proficiency-glassblower",
+          "monk-proficiency-jeweler",
+          "monk-proficiency-leatherworker",
+          "monk-proficiency-mason",
+          "monk-proficiency-painter",
+          "monk-proficiency-potter",
+          "monk-proficiency-smith",
+          "monk-proficiency-tinker",
+          "monk-proficiency-weaver",
+          "monk-proficiency-woodcarver"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      }
+    ],
+    "excludedOriginPerkId": "origin-crafter"
+  },
+  {
+    "id": "human-musician",
+    "name": "Muzyk",
+    "description": "Po krótkim lub długim odpoczynku zagraj na instrumencie, w którym masz biegłość. Do dwóch słyszących cię sojuszników zyskuje heroiczną inspirację.",
+    "shortDescription": "Po krótkim lub długim odpoczynku zagraj na instrumencie, w którym masz biegłość. Do dwóch słyszących cię sojuszników zyskuje heroiczną inspirację.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "instruments",
+        "label": "Wybierz trzy instrumenty",
+        "optionIds": [
+          "monk-proficiency-bagpipes",
+          "monk-proficiency-drum",
+          "monk-proficiency-dulcimer",
+          "monk-proficiency-flute",
+          "monk-proficiency-horn",
+          "monk-proficiency-lute",
+          "monk-proficiency-lyre",
+          "monk-proficiency-pan-flute",
+          "monk-proficiency-shawm",
+          "monk-proficiency-viol"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      }
+    ],
+    "excludedOriginPerkId": "origin-musician"
+  },
+  {
+    "id": "human-healer",
+    "name": "Uzdrowiciel",
+    "description": "Akcją użytkową zużyj jedno użycie zestawu uzdrowiciela. Stworzenie do 1,5 m może wydać kość zdrowia i odzyskać wynik +2 HP. Przy leczeniu w ten sposób lub zaklęciem możesz przerzucić jedynki, zachowując nowy wynik. Kości zdrowia rozlicz z MG.",
+    "shortDescription": "Akcją użytkową zużyj jedno użycie zestawu uzdrowiciela. Stworzenie do 1,5 m może wydać kość zdrowia i odzyskać wynik +2 HP. Przy leczeniu w ten sposób lub zaklęciem możesz przerzucić jedynki, zachowując nowy wynik. Kości zdrowia rozlicz z MG.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "excludedOriginPerkId": "origin-healer"
+  },
+  {
+    "id": "human-brawler",
+    "name": "Karczemny zabijaka",
+    "description": "Przy obrażeniach z ciosu bez broni możesz użyć 1k4 + modyfikator Siły i przerzucić jedynkę na kości obrażeń, zachowując nowy wynik. Masz biegłość w broni improwizowanej. Raz na własną turę po trafieniu bez broni w akcji Atak możesz też odepchnąć cel o 1,5 m.",
+    "shortDescription": "Przy obrażeniach z ciosu bez broni możesz użyć 1k4 + modyfikator Siły i przerzucić jedynkę na kości obrażeń, zachowując nowy wynik. Masz biegłość w broni improwizowanej. Raz na własną turę po trafieniu bez broni w akcji Atak możesz też odepchnąć cel o 1,5 m.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "excludedOriginPerkId": "origin-brawler"
+  },
+  {
+    "id": "initiate-cleric",
+    "name": "Lista czarów — Kapłan",
+    "description": "Dwie sztuczki i jedno zaklęcie I kręgu.",
+    "shortDescription": "Dwie sztuczki i jedno zaklęcie I kręgu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "cantrips",
+        "label": "Wybierz dwie sztuczki",
+        "optionIds": [
+          "light",
+          "mending",
+          "guidance",
+          "resistance",
+          "sacred-flame",
+          "spare-the-dying",
+          "thaumaturgy",
+          "toll-the-dead",
+          "word-of-radiance"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "step": "abilities",
+        "type": "innate_spell"
+      },
+      {
+        "id": "spells",
+        "label": "Wybierz zaklęcie I kręgu",
+        "optionIds": [
+          "guiding-bolt",
+          "cure-wounds",
+          "healing-word",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "bless",
+          "command",
+          "detect-evil-and-good",
+          "protection-from-evil-and-good",
+          "purify-food-and-drink",
+          "shield-of-faith",
+          "bane",
+          "create-or-destroy-water",
+          "inflict-wounds",
+          "sanctuary"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "spells",
+        "step": "abilities",
+        "type": "innate_spell"
+      }
+    ],
+    "excludedOriginPerkId": "origin-cleric"
+  },
+  {
+    "id": "initiate-druid",
+    "name": "Lista czarów — Druid",
+    "description": "Dwie sztuczki i jedno zaklęcie I kręgu.",
+    "shortDescription": "Dwie sztuczki i jedno zaklęcie I kręgu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "cantrips",
+        "label": "Wybierz dwie sztuczki",
+        "optionIds": [
+          "mending",
+          "druidcraft",
+          "elementalism",
+          "guidance",
+          "message",
+          "poison-spray",
+          "produce-flame",
+          "resistance",
+          "shillelagh",
+          "spare-the-dying",
+          "starry-wisp",
+          "thorn-whip",
+          "thunderclap"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "step": "abilities",
+        "type": "innate_spell"
+      },
+      {
+        "id": "spells",
+        "label": "Wybierz zaklęcie I kręgu",
+        "optionIds": [
+          "charm-person",
+          "faerie-fire",
+          "jump",
+          "longstrider",
+          "cure-wounds",
+          "goodberry",
+          "healing-word",
+          "thunderwave",
+          "speak-with-animals",
+          "animal-friendship",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "entangle",
+          "fog-cloud",
+          "protection-from-evil-and-good",
+          "purify-food-and-drink",
+          "create-or-destroy-water",
+          "ice-knife"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "spells",
+        "step": "abilities",
+        "type": "innate_spell"
+      }
+    ],
+    "excludedOriginPerkId": "origin-druid"
+  },
+  {
+    "id": "initiate-wizard",
+    "name": "Lista czarów — Mag",
+    "description": "Dwie sztuczki i jedno zaklęcie I kręgu.",
+    "shortDescription": "Dwie sztuczki i jedno zaklęcie I kręgu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "cantrips",
+        "label": "Wybierz dwie sztuczki",
+        "optionIds": [
+          "light",
+          "mending",
+          "acid-splash",
+          "chill-touch",
+          "dancing-lights",
+          "elementalism",
+          "fire-bolt",
+          "mage-hand",
+          "message",
+          "minor-illusion",
+          "poison-spray",
+          "prestidigitation",
+          "ray-of-frost",
+          "shocking-grasp",
+          "true-strike",
+          "blade-ward",
+          "friends",
+          "mind-sliver",
+          "toll-the-dead",
+          "thunderclap"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "step": "abilities",
+        "type": "innate_spell"
+      },
+      {
+        "id": "spells",
+        "label": "Wybierz zaklęcie I kręgu",
+        "optionIds": [
+          "burning-hands",
+          "charm-person",
+          "jump",
+          "longstrider",
+          "ray-of-sickness",
+          "shield",
+          "grease",
+          "thunderwave",
+          "alarm",
+          "detect-magic",
+          "fog-cloud",
+          "protection-from-evil-and-good",
+          "chromatic-orb",
+          "color-spray",
+          "comprehend-languages",
+          "disguise-self",
+          "expeditious-retreat",
+          "false-life",
+          "feather-fall",
+          "find-familiar",
+          "floating-disk",
+          "hideous-laughter",
+          "ice-knife",
+          "identify",
+          "illusory-script",
+          "mage-armor",
+          "magic-missile",
+          "silent-image",
+          "sleep",
+          "unseen-servant",
+          "witch-bolt"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "spells",
+        "step": "abilities",
+        "type": "innate_spell"
+      }
+    ],
+    "excludedOriginPerkId": "origin-wizard"
+  },
+  {
+    "id": "initiate-intelligence",
+    "name": "Inteligencja",
+    "description": "Cecha rzucania zaklęć talentu.",
+    "shortDescription": "Cecha rzucania zaklęć talentu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "intelligence"
+  },
+  {
+    "id": "initiate-wisdom",
+    "name": "Mądrość",
+    "description": "Cecha rzucania zaklęć talentu.",
+    "shortDescription": "Cecha rzucania zaklęć talentu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "wisdom"
+  },
+  {
+    "id": "initiate-charisma",
+    "name": "Charyzma",
+    "description": "Cecha rzucania zaklęć talentu.",
+    "shortDescription": "Cecha rzucania zaklęć talentu.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "innateAttribute": "charisma"
+  },
+  {
+    "id": "human-initiate",
+    "name": "Adept magii",
+    "description": "Z jednej listy wybierz dwie sztuczki i czar I kręgu. Raz na długi odpoczynek rzuć go bez komórki. Możesz również użyć komórki.",
+    "shortDescription": "Z jednej listy wybierz dwie sztuczki i czar I kręgu. Raz na długi odpoczynek rzuć go bez komórki. Możesz również użyć komórki.",
+    "source": [
+      {
+        "type": "race",
+        "id": "human"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "list",
+        "label": "Wybierz listę magii",
+        "optionIds": [
+          "initiate-cleric",
+          "initiate-druid",
+          "initiate-wizard"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      },
+      {
+        "id": "casting",
+        "label": "Wybierz cechę magii talentu",
+        "optionIds": [
+          "initiate-intelligence",
+          "initiate-wisdom",
+          "initiate-charisma"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      }
+    ],
+    "resourceGrants": [
+      {
+        "id": "innate-human",
+        "name": "Adept magii bez komórki",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ]
+  },
+  {
+    "id": "origin-intelligence",
+    "name": "Inteligencja",
+    "description": "Cecha magii talentu pochodzenia.",
+    "shortDescription": "Cecha magii talentu pochodzenia.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [],
+    "creationStatus": "ready",
+    "originAttribute": "intelligence"
+  },
+  {
+    "id": "origin-wisdom",
+    "name": "Mądrość",
+    "description": "Cecha magii talentu pochodzenia.",
+    "shortDescription": "Cecha magii talentu pochodzenia.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [],
+    "creationStatus": "ready",
+    "originAttribute": "wisdom"
+  },
+  {
+    "id": "origin-charisma",
+    "name": "Charyzma",
+    "description": "Cecha magii talentu pochodzenia.",
+    "shortDescription": "Cecha magii talentu pochodzenia.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [],
+    "creationStatus": "ready",
+    "originAttribute": "charisma"
+  },
+  {
+    "id": "bg-acolyte-monk-tool-calligrapher",
+    "name": "Biegłość: Przybory kaligrafa",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "acolyte"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-calligrapher",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-acolyte",
+    "name": "Pakiet — Akolita",
+    "description": "Święty symbol, Przybory kaligrafa, Księga modlitw, 10 arkuszy pergaminu, szata, 8 szt. złota",
+    "shortDescription": "Święty symbol, Przybory kaligrafa, Księga modlitw, 10 arkuszy pergaminu, szata, 8 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "acolyte"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "holy-symbol",
+      "bg-kit-acolyte"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-acolyte",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "acolyte"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "feat-crafter",
+    "name": "Rzemieślnik",
+    "description": "Wybierz trzy biegłości rzemieślnicze. Kupujesz niemagiczne przedmioty o 20% taniej. Po długim odpoczynku możesz stworzyć prosty przedmiot z tabeli szybkiego wytwarzania, jeśli masz odpowiednie narzędzia. Działa do następnego długiego odpoczynku.",
+    "shortDescription": "Wybierz trzy biegłości rzemieślnicze. Kupujesz niemagiczne przedmioty o 20% taniej. Po długim odpoczynku możesz stworzyć prosty przedmiot z tabeli szybkiego wytwarzania, jeśli masz odpowiednie narzędzia. Działa do następnego długiego odpoczynku.",
+    "source": [],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "tools",
+        "label": "Wybierz trzy narzędzia",
+        "optionIds": [
+          "monk-proficiency-alchemist",
+          "monk-proficiency-brewer",
+          "monk-proficiency-calligrapher",
+          "monk-proficiency-carpenter",
+          "monk-proficiency-cartographer",
+          "monk-proficiency-cobbler",
+          "monk-proficiency-cook",
+          "monk-proficiency-glassblower",
+          "monk-proficiency-jeweler",
+          "monk-proficiency-leatherworker",
+          "monk-proficiency-mason",
+          "monk-proficiency-painter",
+          "monk-proficiency-potter",
+          "monk-proficiency-smith",
+          "monk-proficiency-tinker",
+          "monk-proficiency-weaver",
+          "monk-proficiency-woodcarver"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3,
+        "optionsSource": "abilities",
+        "step": "perk",
+        "type": "ability",
+        "uniqueTraining": true
+      }
+    ],
+    "originFeat": "crafter"
+  },
+  {
+    "id": "bg-artisan-monk-tool-alchemist",
+    "name": "Biegłość: Przybory alchemika",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-alchemist",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-brewer",
+    "name": "Biegłość: Przybory piwowara",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-brewer",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-calligrapher",
+    "name": "Biegłość: Przybory kaligrafa",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-calligrapher",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-carpenter",
+    "name": "Biegłość: Narzędzia cieśli",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-carpenter",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-cartographer",
+    "name": "Biegłość: Narzędzia kartografa",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-cartographer",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-cobbler",
+    "name": "Biegłość: Narzędzia szewca",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-cobbler",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-cook",
+    "name": "Biegłość: Przybory kucharza",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-cook",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-glassblower",
+    "name": "Biegłość: Narzędzia szklarza",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-glassblower",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-jeweler",
+    "name": "Biegłość: Narzędzia jubilera",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-jeweler",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-leatherworker",
+    "name": "Biegłość: Narzędzia garbarza",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-leatherworker",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-mason",
+    "name": "Biegłość: Narzędzia kamieniarza",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-mason",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-painter",
+    "name": "Biegłość: Przybory malarza",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-painter",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-potter",
+    "name": "Biegłość: Narzędzia garncarza",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-potter",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-smith",
+    "name": "Biegłość: Narzędzia kowala",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-smith",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-tinker",
+    "name": "Biegłość: Narzędzia majsterkowicza",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-tinker",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-weaver",
+    "name": "Biegłość: Narzędzia tkacza",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-weaver",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-artisan-monk-tool-woodcarver",
+    "name": "Biegłość: Narzędzia snycerza",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-woodcarver",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-artisan",
+    "name": "Pakiet — Rzemieślnik",
+    "description": "narzędzia rzemieślnicze, 2 sakiewki, strój podróżny, 32 szt. złota",
+    "shortDescription": "narzędzia rzemieślnicze, 2 sakiewki, strój podróżny, 32 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-kit-artisan"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-artisan",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "artisan"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "feat-skilled",
+    "name": "Wszechstronnie wyszkolony",
+    "description": "Wybierz trzy biegłości w dowolnym połączeniu umiejętności i narzędzi.",
+    "shortDescription": "Wybierz trzy biegłości w dowolnym połączeniu umiejętności i narzędzi.",
+    "source": [],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "training",
+        "label": "Wybierz trzy umiejętności lub narzędzia",
+        "type": "ability",
+        "step": "perk",
+        "optionsSource": "abilities",
+        "optionIds": [
+          "trained-skill-athletics",
+          "trained-skill-stealth",
+          "trained-skill-survival",
+          "trained-skill-investigation",
+          "trained-skill-perception",
+          "trained-skill-persuasion",
+          "trained-skill-acrobatics",
+          "trained-skill-intimidation",
+          "trained-skill-nature",
+          "trained-skill-animal-handling",
+          "trained-skill-deception",
+          "trained-skill-insight",
+          "trained-skill-sleight-of-hand",
+          "trained-skill-arcana",
+          "trained-skill-history",
+          "trained-skill-medicine",
+          "trained-skill-religion",
+          "trained-skill-performance",
+          "trained-tool-thieves-tools",
+          "trained-tool-monk-tool-alchemist",
+          "trained-tool-monk-tool-brewer",
+          "trained-tool-monk-tool-calligrapher",
+          "trained-tool-monk-tool-carpenter",
+          "trained-tool-monk-tool-cartographer",
+          "trained-tool-monk-tool-cobbler",
+          "trained-tool-monk-tool-cook",
+          "trained-tool-monk-tool-glassblower",
+          "trained-tool-monk-tool-jeweler",
+          "trained-tool-monk-tool-leatherworker",
+          "trained-tool-monk-tool-mason",
+          "trained-tool-monk-tool-painter",
+          "trained-tool-monk-tool-potter",
+          "trained-tool-monk-tool-smith",
+          "trained-tool-monk-tool-tinker",
+          "trained-tool-monk-tool-weaver",
+          "trained-tool-monk-tool-woodcarver",
+          "trained-tool-monk-tool-bagpipes",
+          "trained-tool-monk-tool-drum",
+          "trained-tool-monk-tool-dulcimer",
+          "trained-tool-monk-tool-flute",
+          "trained-tool-monk-tool-horn",
+          "trained-tool-monk-tool-lute",
+          "trained-tool-monk-tool-lyre",
+          "trained-tool-monk-tool-pan-flute",
+          "trained-tool-monk-tool-shawm",
+          "trained-tool-monk-tool-viol",
+          "trained-tool-bg-navigator",
+          "trained-tool-bg-herbalism",
+          "trained-tool-bg-forgery",
+          "trained-tool-bg-dice",
+          "trained-tool-bg-cards",
+          "trained-tool-bg-chess",
+          "trained-tool-bg-ante"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3,
+        "uniqueTraining": true
+      }
+    ],
+    "originFeat": "skilled"
+  },
+  {
+    "id": "bg-charlatan-bg-forgery",
+    "name": "Biegłość: Zestaw fałszerski",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "charlatan"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-forgery",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-charlatan",
+    "name": "Pakiet — Szarlatan",
+    "description": "Zestaw fałszerski, Kostium, elegancki strój, 15 szt. złota",
+    "shortDescription": "Zestaw fałszerski, Kostium, elegancki strój, 15 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "charlatan"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-kit-charlatan"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-charlatan",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "charlatan"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "feat-alert",
+    "name": "Czujność",
+    "description": "Dodaj biegłość (+2) do inicjatywy. Po rzucie możesz zamienić inicjatywę z chętnym sojusznikiem, jeśli oboje możecie działać.",
+    "shortDescription": "Dodaj biegłość (+2) do inicjatywy. Po rzucie możesz zamienić inicjatywę z chętnym sojusznikiem, jeśli oboje możecie działać.",
+    "source": [],
+    "type": "passive",
+    "statModifiers": [
+      {
+        "target": "stats.initiative",
+        "operation": "add",
+        "value": 2
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "originFeat": "alert"
+  },
+  {
+    "id": "bg-criminal-thieves-tools",
+    "name": "Biegłość: Narzędzia złodziejskie",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "criminal"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "thieves-tools",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-criminal",
+    "name": "Pakiet — Przestępca",
+    "description": "2 sztylety, Narzędzia złodziejskie, Łom, 2 sakiewki, strój podróżny, 16 szt. złota",
+    "shortDescription": "2 sztylety, Narzędzia złodziejskie, Łom, 2 sakiewki, strój podróżny, 16 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "criminal"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "caster-daggers",
+      "bg-kit-criminal"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-criminal",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "criminal"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "feat-musician",
+    "name": "Muzyk",
+    "description": "Po krótkim lub długim odpoczynku zagraj na instrumencie, w którym masz biegłość. Do dwóch słyszących cię sojuszników zyskuje heroiczną inspirację.",
+    "shortDescription": "Po krótkim lub długim odpoczynku zagraj na instrumencie, w którym masz biegłość. Do dwóch słyszących cię sojuszników zyskuje heroiczną inspirację.",
+    "source": [],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "instruments",
+        "label": "Wybierz trzy instrumenty",
+        "optionIds": [
+          "monk-proficiency-bagpipes",
+          "monk-proficiency-drum",
+          "monk-proficiency-dulcimer",
+          "monk-proficiency-flute",
+          "monk-proficiency-horn",
+          "monk-proficiency-lute",
+          "monk-proficiency-lyre",
+          "monk-proficiency-pan-flute",
+          "monk-proficiency-shawm",
+          "monk-proficiency-viol"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3,
+        "optionsSource": "abilities",
+        "step": "perk",
+        "type": "ability",
+        "uniqueTraining": true
+      }
+    ],
+    "originFeat": "musician"
+  },
+  {
+    "id": "bg-entertainer-monk-tool-bagpipes",
+    "name": "Biegłość: Dudy",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-bagpipes",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-entertainer-monk-tool-drum",
+    "name": "Biegłość: Bęben",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-drum",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-entertainer-monk-tool-dulcimer",
+    "name": "Biegłość: Cymbały",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-dulcimer",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-entertainer-monk-tool-flute",
+    "name": "Biegłość: Flet",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-flute",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-entertainer-monk-tool-horn",
+    "name": "Biegłość: Róg",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-horn",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-entertainer-monk-tool-lute",
+    "name": "Biegłość: Lutnia",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-lute",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-entertainer-monk-tool-lyre",
+    "name": "Biegłość: Lira",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-lyre",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-entertainer-monk-tool-pan-flute",
+    "name": "Biegłość: Fletnia Pana",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-pan-flute",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-entertainer-monk-tool-shawm",
+    "name": "Biegłość: Szałamaja",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-shawm",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-entertainer-monk-tool-viol",
+    "name": "Biegłość: Wiola",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-viol",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-entertainer",
+    "name": "Pakiet — Artysta",
+    "description": "instrument muzyczny, 2 kostiumy, lustro, perfumy, strój podróżny, 11 szt. złota",
+    "shortDescription": "instrument muzyczny, 2 kostiumy, lustro, perfumy, strój podróżny, 11 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-kit-entertainer"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-entertainer",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "entertainer"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "feat-tough",
+    "name": "Twardziel",
+    "description": "Maksymalne zdrowie rośnie o 2 na poziom, czyli o 6 w tym profilu.",
+    "shortDescription": "Maksymalne zdrowie rośnie o 2 na poziom, czyli o 6 w tym profilu.",
+    "source": [],
+    "type": "passive",
+    "statModifiers": [
+      {
+        "target": "stats.maxHp",
+        "operation": "add",
+        "value": 6
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "originFeat": "tough"
+  },
+  {
+    "id": "bg-farmer-monk-tool-carpenter",
+    "name": "Biegłość: Narzędzia cieśli",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "farmer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-carpenter",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-farmer",
+    "name": "Pakiet — Rolnik",
+    "description": "Sierp, Narzędzia cieśli, Zestaw uzdrowiciela, żelazny garnek, łopata, strój podróżny, 30 szt. złota",
+    "shortDescription": "Sierp, Narzędzia cieśli, Zestaw uzdrowiciela, żelazny garnek, łopata, strój podróżny, 30 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "farmer"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "caster-sickle",
+      "bg-kit-farmer"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-farmer",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "farmer"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "bg-guard-bg-dice",
+    "name": "Biegłość: Kości do gry",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "guard"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-dice",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-guard-bg-cards",
+    "name": "Biegłość: Karty do gry",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "guard"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-cards",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-guard-bg-chess",
+    "name": "Biegłość: Smocze szachy",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "guard"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-chess",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-guard-bg-ante",
+    "name": "Biegłość: Trzy smoki",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "guard"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-ante",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-guard",
+    "name": "Pakiet — Strażnik",
+    "description": "Włócznia, Lekka kusza, zestaw do gry, 20 bełtów, zakrywana latarnia, kajdany, kołczan, strój podróżny, 12 szt. złota",
+    "shortDescription": "Włócznia, Lekka kusza, zestaw do gry, 20 bełtów, zakrywana latarnia, kajdany, kołczan, strój podróżny, 12 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "guard"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-spear",
+      "bg-crossbow",
+      "bg-kit-guard"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-guard",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "guard"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "bg-guide-monk-tool-cartographer",
+    "name": "Biegłość: Narzędzia kartografa",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "guide"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-cartographer",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-guide",
+    "name": "Pakiet — Przewodnik",
+    "description": "Krótki łuk, Narzędzia kartografa, 20 strzał, posłanie, kołczan, namiot, strój podróżny, 3 szt. złota",
+    "shortDescription": "Krótki łuk, Narzędzia kartografa, 20 strzał, posłanie, kołczan, namiot, strój podróżny, 3 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "guide"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-bow",
+      "bg-kit-guide"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-guide",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "guide"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "feat-healer",
+    "name": "Uzdrowiciel",
+    "description": "Akcją użytkową zużyj jedno użycie zestawu uzdrowiciela. Stworzenie do 1,5 m może wydać kość zdrowia i odzyskać wynik +2 HP. Przy leczeniu w ten sposób lub zaklęciem możesz przerzucić jedynki, zachowując nowy wynik. Kości zdrowia rozlicz z MG.",
+    "shortDescription": "Akcją użytkową zużyj jedno użycie zestawu uzdrowiciela. Stworzenie do 1,5 m może wydać kość zdrowia i odzyskać wynik +2 HP. Przy leczeniu w ten sposób lub zaklęciem możesz przerzucić jedynki, zachowując nowy wynik. Kości zdrowia rozlicz z MG.",
+    "source": [],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "originFeat": "healer"
+  },
+  {
+    "id": "bg-hermit-bg-herbalism",
+    "name": "Biegłość: Zestaw zielarski",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "hermit"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-herbalism",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-hermit",
+    "name": "Pakiet — Pustelnik",
+    "description": "Kostur, Zestaw zielarski, Posłanie, księga filozofii, lampa, 3 flaszki oliwy, strój podróżny, 16 szt. złota",
+    "shortDescription": "Kostur, Zestaw zielarski, Posłanie, księga filozofii, lampa, 3 flaszki oliwy, strój podróżny, 16 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "hermit"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-staff",
+      "bg-kit-hermit"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-hermit",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "hermit"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "feat-lucky",
+    "name": "Szczęściarz",
+    "description": "Wydaj punkt na przewagę we własnym teście k20 albo utrudnienie ataku przeciw tobie. Odzyskaj oba po długim odpoczynku.",
+    "shortDescription": "Wydaj punkt na przewagę we własnym teście k20 albo utrudnienie ataku przeciw tobie. Odzyskaj oba po długim odpoczynku.",
+    "source": [],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "resourceGrants": [
+      {
+        "id": "origin-lucky",
+        "name": "Punkty szczęścia",
+        "maximum": 2,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "manualUse": true,
+    "resourceCost": {
+      "resourceId": "origin-lucky",
+      "amount": 1
+    },
+    "originFeat": "lucky"
+  },
+  {
+    "id": "bg-merchant-bg-navigator",
+    "name": "Biegłość: Przyrządy nawigacyjne",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "merchant"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-navigator",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-merchant",
+    "name": "Pakiet — Kupiec",
+    "description": "Przyrządy nawigacyjne, 2 sakiewki, strój podróżny, 22 szt. złota",
+    "shortDescription": "Przyrządy nawigacyjne, 2 sakiewki, strój podróżny, 22 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "merchant"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-kit-merchant"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-merchant",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "merchant"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "bg-noble-bg-dice",
+    "name": "Biegłość: Kości do gry",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "noble"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-dice",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-noble-bg-cards",
+    "name": "Biegłość: Karty do gry",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "noble"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-cards",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-noble-bg-chess",
+    "name": "Biegłość: Smocze szachy",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "noble"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-chess",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-noble-bg-ante",
+    "name": "Biegłość: Trzy smoki",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "noble"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-ante",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-noble",
+    "name": "Pakiet — Szlachcic",
+    "description": "zestaw do gry, Elegancki strój, perfumy, 29 szt. złota",
+    "shortDescription": "zestaw do gry, Elegancki strój, perfumy, 29 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "noble"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-kit-noble"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-noble",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "noble"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "bg-sage-monk-tool-calligrapher",
+    "name": "Biegłość: Przybory kaligrafa",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "sage"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-calligrapher",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-sage",
+    "name": "Pakiet — Mędrzec",
+    "description": "Kostur, Przybory kaligrafa, Księga historii, 8 arkuszy pergaminu, szata, 8 szt. złota",
+    "shortDescription": "Kostur, Przybory kaligrafa, Księga historii, 8 arkuszy pergaminu, szata, 8 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "sage"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-staff",
+      "bg-kit-sage"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-sage",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "sage"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "feat-brawler",
+    "name": "Karczemny zabijaka",
+    "description": "Przy obrażeniach z ciosu bez broni możesz użyć 1k4 + modyfikator Siły i przerzucić jedynkę na kości obrażeń, zachowując nowy wynik. Masz biegłość w broni improwizowanej. Raz na własną turę po trafieniu bez broni w akcji Atak możesz też odepchnąć cel o 1,5 m.",
+    "shortDescription": "Przy obrażeniach z ciosu bez broni możesz użyć 1k4 + modyfikator Siły i przerzucić jedynkę na kości obrażeń, zachowując nowy wynik. Masz biegłość w broni improwizowanej. Raz na własną turę po trafieniu bez broni w akcji Atak możesz też odepchnąć cel o 1,5 m.",
+    "source": [],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "originFeat": "brawler"
+  },
+  {
+    "id": "bg-sailor-bg-navigator",
+    "name": "Biegłość: Przyrządy nawigacyjne",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "sailor"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-navigator",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-sailor",
+    "name": "Pakiet — Żeglarz",
+    "description": "Sztylet, Przyrządy nawigacyjne, Lina, strój podróżny, 20 szt. złota",
+    "shortDescription": "Sztylet, Przyrządy nawigacyjne, Lina, strój podróżny, 20 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "sailor"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-dagger",
+      "bg-kit-sailor"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-sailor",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "sailor"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "bg-scribe-monk-tool-calligrapher",
+    "name": "Biegłość: Przybory kaligrafa",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "scribe"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "monk-tool-calligrapher",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-scribe",
+    "name": "Pakiet — Skryba",
+    "description": "Przybory kaligrafa, Elegancki strój, lampa, 3 flaszki oliwy, 12 arkuszy pergaminu, 23 szt. złota",
+    "shortDescription": "Przybory kaligrafa, Elegancki strój, lampa, 3 flaszki oliwy, 12 arkuszy pergaminu, 23 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "scribe"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-kit-scribe"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-scribe",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "scribe"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "feat-savage",
+    "name": "Zaciekły napastnik",
+    "description": "Raz na turę po trafieniu bronią możesz dwukrotnie rzucić kośćmi obrażeń broni i wybrać jeden zestaw.",
+    "shortDescription": "Raz na turę po trafieniu bronią możesz dwukrotnie rzucić kośćmi obrażeń broni i wybrać jeden zestaw.",
+    "source": [],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "originFeat": "savage"
+  },
+  {
+    "id": "bg-soldier-bg-dice",
+    "name": "Biegłość: Kości do gry",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "soldier"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-dice",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-soldier-bg-cards",
+    "name": "Biegłość: Karty do gry",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "soldier"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-cards",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-soldier-bg-chess",
+    "name": "Biegłość: Smocze szachy",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "soldier"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-chess",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-soldier-bg-ante",
+    "name": "Biegłość: Trzy smoki",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "soldier"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "bg-ante",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-soldier",
+    "name": "Pakiet — Żołnierz",
+    "description": "Włócznia, Krótki łuk, zestaw do gry, 20 strzał, zestaw uzdrowiciela, kołczan, strój podróżny, 14 szt. złota",
+    "shortDescription": "Włócznia, Krótki łuk, zestaw do gry, 20 strzał, zestaw uzdrowiciela, kołczan, strój podróżny, 14 szt. złota",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "soldier"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-spear",
+      "bg-bow",
+      "bg-kit-soldier"
+    ],
+    "includeBackgroundTool": true
+  },
+  {
+    "id": "bg-cash-soldier",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "soldier"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "bg-wayfarer-thieves-tools",
+    "name": "Biegłość: Narzędzia złodziejskie",
+    "description": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "shortDescription": "Dodaj premię z biegłości do odpowiednich testów. Nie dodawaj jej drugi raz.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "wayfarer"
+      }
+    ],
+    "creationStatus": "ready",
+    "proficientToolId": "thieves-tools",
+    "backgroundTool": true
+  },
+  {
+    "id": "bg-pack-wayfarer",
+    "name": "Pakiet — Włóczęga",
+    "description": "2 sztylety, Narzędzia złodziejskie, Posłanie, 2 sakiewki, strój podróżny, 16 szt. złota i zestaw do gry do wyboru.",
+    "shortDescription": "2 sztylety, Narzędzia złodziejskie, Posłanie, 2 sakiewki, strój podróżny, 16 szt. złota i zestaw do gry do wyboru.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "wayfarer"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "caster-daggers",
+      "bg-kit-wayfarer"
+    ],
+    "includeBackgroundTool": true,
+    "pendingChoices": [
+      {
+        "id": "game",
+        "label": "Wybierz zestaw do gry",
+        "optionIds": [
+          "wayfarer-bg-dice",
+          "wayfarer-bg-cards",
+          "wayfarer-bg-chess",
+          "wayfarer-bg-ante"
+        ],
+        "step": "equipment",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      }
+    ]
+  },
+  {
+    "id": "wayfarer-bg-dice",
+    "name": "Kości do gry",
+    "description": "Przedmiot bez dodatkowej biegłości.",
+    "shortDescription": "Przedmiot bez dodatkowej biegłości.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "wayfarer"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-dice"
+    ]
+  },
+  {
+    "id": "wayfarer-bg-cards",
+    "name": "Karty do gry",
+    "description": "Przedmiot bez dodatkowej biegłości.",
+    "shortDescription": "Przedmiot bez dodatkowej biegłości.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "wayfarer"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-cards"
+    ]
+  },
+  {
+    "id": "wayfarer-bg-chess",
+    "name": "Smocze szachy",
+    "description": "Przedmiot bez dodatkowej biegłości.",
+    "shortDescription": "Przedmiot bez dodatkowej biegłości.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "wayfarer"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-chess"
+    ]
+  },
+  {
+    "id": "wayfarer-bg-ante",
+    "name": "Trzy smoki",
+    "description": "Przedmiot bez dodatkowej biegłości.",
+    "shortDescription": "Przedmiot bez dodatkowej biegłości.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "wayfarer"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-ante"
+    ]
+  },
+  {
+    "id": "bg-cash-wayfarer",
+    "name": "50 sztuk złota",
+    "description": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "shortDescription": "Zamiast pakietu. Zachowujesz biegłość i wyposażenie klasy.",
+    "type": "passive",
+    "statModifiers": [],
+    "source": [
+      {
+        "type": "background",
+        "id": "wayfarer"
+      }
+    ],
+    "creationStatus": "ready",
+    "itemIds": [
+      "bg-gold"
+    ]
+  },
+  {
+    "id": "trained-skill-athletics",
+    "name": "Biegłość: Atletyka",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "athletics"
+    ]
+  },
+  {
+    "id": "trained-skill-stealth",
+    "name": "Biegłość: Skradanie",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "stealth"
+    ]
+  },
+  {
+    "id": "trained-skill-survival",
+    "name": "Biegłość: Przetrwanie",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "survival"
+    ]
+  },
+  {
+    "id": "trained-skill-investigation",
+    "name": "Biegłość: Śledztwo",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "investigation"
+    ]
+  },
+  {
+    "id": "trained-skill-perception",
+    "name": "Biegłość: Spostrzegawczość",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "perception"
+    ]
+  },
+  {
+    "id": "trained-skill-persuasion",
+    "name": "Biegłość: Perswazja",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "persuasion"
+    ]
+  },
+  {
+    "id": "trained-skill-acrobatics",
+    "name": "Biegłość: Akrobatyka",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "acrobatics"
+    ]
+  },
+  {
+    "id": "trained-skill-intimidation",
+    "name": "Biegłość: Zastraszanie",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "intimidation"
+    ]
+  },
+  {
+    "id": "trained-skill-nature",
+    "name": "Biegłość: Natura",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "nature"
+    ]
+  },
+  {
+    "id": "trained-skill-animal-handling",
+    "name": "Biegłość: Opieka nad zwierzętami",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "animal-handling"
+    ]
+  },
+  {
+    "id": "trained-skill-deception",
+    "name": "Biegłość: Oszustwo",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "deception"
+    ]
+  },
+  {
+    "id": "trained-skill-insight",
+    "name": "Biegłość: Intuicja",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "insight"
+    ]
+  },
+  {
+    "id": "trained-skill-sleight-of-hand",
+    "name": "Biegłość: Zwinne dłonie",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "sleight-of-hand"
+    ]
+  },
+  {
+    "id": "trained-skill-arcana",
+    "name": "Biegłość: Wiedza tajemna",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "arcana"
+    ]
+  },
+  {
+    "id": "trained-skill-history",
+    "name": "Biegłość: Historia",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "history"
+    ]
+  },
+  {
+    "id": "trained-skill-medicine",
+    "name": "Biegłość: Medycyna",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "medicine"
+    ]
+  },
+  {
+    "id": "trained-skill-religion",
+    "name": "Biegłość: Religia",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "religion"
+    ]
+  },
+  {
+    "id": "trained-skill-performance",
+    "name": "Biegłość: Występy",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "skillIds": [
+      "performance"
+    ]
+  },
+  {
+    "id": "trained-tool-thieves-tools",
+    "name": "Biegłość: Narzędzia złodziejskie",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "thieves-tools"
+  },
+  {
+    "id": "trained-tool-monk-tool-alchemist",
+    "name": "Biegłość: Przybory alchemika",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-alchemist"
+  },
+  {
+    "id": "trained-tool-monk-tool-brewer",
+    "name": "Biegłość: Przybory piwowara",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-brewer"
+  },
+  {
+    "id": "trained-tool-monk-tool-calligrapher",
+    "name": "Biegłość: Przybory kaligrafa",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-calligrapher"
+  },
+  {
+    "id": "trained-tool-monk-tool-carpenter",
+    "name": "Biegłość: Narzędzia cieśli",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-carpenter"
+  },
+  {
+    "id": "trained-tool-monk-tool-cartographer",
+    "name": "Biegłość: Narzędzia kartografa",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-cartographer"
+  },
+  {
+    "id": "trained-tool-monk-tool-cobbler",
+    "name": "Biegłość: Narzędzia szewca",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-cobbler"
+  },
+  {
+    "id": "trained-tool-monk-tool-cook",
+    "name": "Biegłość: Przybory kucharza",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-cook"
+  },
+  {
+    "id": "trained-tool-monk-tool-glassblower",
+    "name": "Biegłość: Narzędzia szklarza",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-glassblower"
+  },
+  {
+    "id": "trained-tool-monk-tool-jeweler",
+    "name": "Biegłość: Narzędzia jubilera",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-jeweler"
+  },
+  {
+    "id": "trained-tool-monk-tool-leatherworker",
+    "name": "Biegłość: Narzędzia garbarza",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-leatherworker"
+  },
+  {
+    "id": "trained-tool-monk-tool-mason",
+    "name": "Biegłość: Narzędzia kamieniarza",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-mason"
+  },
+  {
+    "id": "trained-tool-monk-tool-painter",
+    "name": "Biegłość: Przybory malarza",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-painter"
+  },
+  {
+    "id": "trained-tool-monk-tool-potter",
+    "name": "Biegłość: Narzędzia garncarza",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-potter"
+  },
+  {
+    "id": "trained-tool-monk-tool-smith",
+    "name": "Biegłość: Narzędzia kowala",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-smith"
+  },
+  {
+    "id": "trained-tool-monk-tool-tinker",
+    "name": "Biegłość: Narzędzia majsterkowicza",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-tinker"
+  },
+  {
+    "id": "trained-tool-monk-tool-weaver",
+    "name": "Biegłość: Narzędzia tkacza",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-weaver"
+  },
+  {
+    "id": "trained-tool-monk-tool-woodcarver",
+    "name": "Biegłość: Narzędzia snycerza",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-woodcarver"
+  },
+  {
+    "id": "trained-tool-monk-tool-bagpipes",
+    "name": "Biegłość: Dudy",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-bagpipes"
+  },
+  {
+    "id": "trained-tool-monk-tool-drum",
+    "name": "Biegłość: Bęben",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-drum"
+  },
+  {
+    "id": "trained-tool-monk-tool-dulcimer",
+    "name": "Biegłość: Cymbały",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-dulcimer"
+  },
+  {
+    "id": "trained-tool-monk-tool-flute",
+    "name": "Biegłość: Flet",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-flute"
+  },
+  {
+    "id": "trained-tool-monk-tool-horn",
+    "name": "Biegłość: Róg",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-horn"
+  },
+  {
+    "id": "trained-tool-monk-tool-lute",
+    "name": "Biegłość: Lutnia",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-lute"
+  },
+  {
+    "id": "trained-tool-monk-tool-lyre",
+    "name": "Biegłość: Lira",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-lyre"
+  },
+  {
+    "id": "trained-tool-monk-tool-pan-flute",
+    "name": "Biegłość: Fletnia Pana",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-pan-flute"
+  },
+  {
+    "id": "trained-tool-monk-tool-shawm",
+    "name": "Biegłość: Szałamaja",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-shawm"
+  },
+  {
+    "id": "trained-tool-monk-tool-viol",
+    "name": "Biegłość: Wiola",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "monk-tool-viol"
+  },
+  {
+    "id": "trained-tool-bg-navigator",
+    "name": "Biegłość: Przyrządy nawigacyjne",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "bg-navigator"
+  },
+  {
+    "id": "trained-tool-bg-herbalism",
+    "name": "Biegłość: Zestaw zielarski",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "bg-herbalism"
+  },
+  {
+    "id": "trained-tool-bg-forgery",
+    "name": "Biegłość: Zestaw fałszerski",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "bg-forgery"
+  },
+  {
+    "id": "trained-tool-bg-dice",
+    "name": "Biegłość: Kości do gry",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "bg-dice"
+  },
+  {
+    "id": "trained-tool-bg-cards",
+    "name": "Biegłość: Karty do gry",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "bg-cards"
+  },
+  {
+    "id": "trained-tool-bg-chess",
+    "name": "Biegłość: Smocze szachy",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "bg-chess"
+  },
+  {
+    "id": "trained-tool-bg-ante",
+    "name": "Biegłość: Trzy smoki",
+    "type": "passive",
+    "description": "Dodaj premię z biegłości do odpowiednich testów.",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "source": [],
+    "proficientToolId": "bg-ante"
   }
 ]

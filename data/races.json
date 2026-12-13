@@ -1,93 +1,475 @@
-
 [
-    {
-        "id": "human",
-        "name": "Człowiek",
-        "storyDescription": "Wszechstronny, ambitny i zdolny do przystosowania się do niemal każdych warunków.",
-        "beginnerDescription": "Bohater o ludzkim pochodzeniu, którego historia może rozwinąć się w wielu kierunkach.",
-        "image": "assets/races/human.webp",
-        "descriptionStatus": "roboczy",
-        "abilityIds": ["human-versatility", "human-determination"]
-    },
-    {
-        "id": "elf",
-        "name": "Elf",
-        "storyDescription": "Długowieczna istota posiadająca naturalną więź z magią i wyostrzone zmysły.",
-        "beginnerDescription": "Długowieczna postać, której opowieść może być związana z magią i wyostrzonymi zmysłami.",
-        "image": "assets/races/elf.webp",
-        "descriptionStatus": "roboczy",
-        "abilityIds": ["darkvision", "elf-sharp-senses"]
-    },
-    {
-        "id": "dwarf",
-        "name": "Krasnolud",
-        "storyDescription": "Wytrzymały i odporny lud słynący z odwagi, rzemiosła i przywiązania do tradycji.",
-        "beginnerDescription": "Postać związana z odwagą, rzemiosłem i tradycją; szczegóły pozostają robocze.",
-        "image": "assets/races/dwarf.webp",
-        "descriptionStatus": "roboczy",
-        "abilityIds": ["dwarf-endurance", "dwarf-poison-resistance"]
-    },
-    {
-        "id": "tiefling",
-        "name": "Diabelstwo",
-        "storyDescription": "Istota o piekielskim dziedzictwie, charakterystycznych rogach i naturalnym talencie magicznym.",
-        "beginnerDescription": "Postać o piekielnym dziedzictwie, rozpoznawalnym wyglądzie i związku z magią.",
-        "image": "assets/races/tiefling.webp",
-        "descriptionStatus": "roboczy",
-        "abilityIds": ["tiefling-fire-resistance", "tiefling-hellish-legacy"]
-    },
-    {
-        "id": "half-orc",
-        "name": "Półork",
-        "storyDescription": "Silny i wytrzymały bohater, który potrafi przetrwać nawet najtrudniejsze sytuacje.",
-        "beginnerDescription": "Bohater przedstawiany jako silny i wytrzymały; jego zdolności są na razie robocze.",
-        "image": "assets/races/half-orc.webp",
-        "descriptionStatus": "roboczy",
-        "abilityIds": ["half-orc-relentless", "half-orc-powerful-strike"]
-    },
-    {
-        "id": "halfling",
-        "name": "Niziołek",
-        "storyDescription": "Niewielki, zwinny i odważny podróżnik, któremu często sprzyja szczęście.",
-        "beginnerDescription": "Niewielki podróżnik kojarzony ze zwinnością, odwagą i szczęściem.",
-        "image": "assets/races/halfling.webp",
-        "descriptionStatus": "roboczy",
-        "abilityIds": ["halfling-luck", "halfling-bravery"]
-    },
-    {
-        "id": "half-elf",
-        "name": "Półelf",
-        "storyDescription": "Łączy ludzką wszechstronność z elfim dziedzictwem i często odnajduje się pomiędzy różnymi społecznościami.",
-        "beginnerDescription": "Postać łącząca ludzkie i elfie pochodzenie, odnajdująca własne miejsce w świecie.",
-        "image": "assets/races/half-elf.webp",
-        "descriptionStatus": "roboczy",
-        "abilityIds": ["half-elf-natural-charm", "darkvision"]
-    },
-    {
-        "id": "gnome",
-        "name": "Gnom",
-        "storyDescription": "Pomysłowy i ciekawy świata podróżnik, który lubi odkrywać, jak działają rzeczy wokół niego.",
-        "beginnerDescription": "Pomysłowy podróżnik, którego ciekawość kieruje ku odkrywaniu otaczającego świata.",
-        "image": "assets/races/gnome.webp",
-        "descriptionStatus": "roboczy",
-        "abilityIds": ["gnome-cunning", "gnome-strong-mind"]
-    },
-    {
-        "id": "dragonborn",
-        "name": "Drakon",
-        "storyDescription": "Postać o smoczym wyglądzie i dziedzictwie, które wyróżnia ją wśród innych mieszkańców świata.",
-        "beginnerDescription": "Bohater o smoczym wyglądzie i dziedzictwie, które wyróżnia go w opowieści.",
-        "image": "assets/races/dragonborn.webp",
-        "descriptionStatus": "roboczy",
-        "abilityIds": ["dragonborn-breath", "dragonborn-resistance"]
-    },
-    {
-        "id": "aasimar",
-        "name": "Aasimar",
-        "storyDescription": "Bohater o niebiańskim dziedzictwie, często kojarzonym ze światłem i opieką.",
-        "beginnerDescription": "Bohater o niebiańskim pochodzeniu, kojarzonym ze światłem i opieką.",
-        "image": "assets/races/aasimar.webp",
-        "descriptionStatus": "roboczy",
-        "abilityIds": ["aasimar-healing-touch", "aasimar-celestial-resistance"]
-    }
+  {
+    "id": "human",
+    "name": "Człowiek",
+    "storyDescription": "Wszechstronny, ambitny i zdolny do przystosowania się do niemal każdych warunków.",
+    "beginnerDescription": "Wybierz rozmiar, dodatkowy talent pochodzenia i dowolną biegłość. Talent rasowy jest niezależny od talentu postaci. Rozmiar: mały lub średni. Ruch podstawowy: 9 m.",
+    "image": "assets/races/human.webp",
+    "descriptionStatus": "ready",
+    "abilityIds": [
+      "human-versatility",
+      "human-determination"
+    ],
+    "size": "mały lub średni",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "size",
+        "label": "Wybierz rozmiar postaci",
+        "optionIds": [
+          "human-size-0",
+          "human-size-1"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      },
+      {
+        "id": "origin-feat",
+        "label": "Wybierz dodatkowy talent pochodzenia człowieka",
+        "optionIds": [
+          "human-alert",
+          "human-lucky",
+          "human-tough",
+          "human-skilled",
+          "human-savage",
+          "human-crafter",
+          "human-musician",
+          "human-healer",
+          "human-brawler",
+          "human-initiate"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      }
+    ],
+    "rulesText": "Humanoid. Wybierz rozmiar, dodatkowy talent pochodzenia i dowolną biegłość. Talent rasowy jest niezależny od talentu postaci. Rozmiar: mały lub średni. Ruch podstawowy: 9 m. Wybierz rozmiar postaci (1). Wybierz dodatkowy talent pochodzenia człowieka (1).",
+    "catalogHint": "Talent i dodatkowa biegłość"
+  },
+  {
+    "id": "elf",
+    "name": "Elf",
+    "storyDescription": "Długowieczna istota posiadająca naturalną więź z magią i wyostrzone zmysły.",
+    "beginnerDescription": "Wybierz linię elfów, cechę magii i jedną biegłość z trzech. Linia zmienia zaklęcia, ruch lub zasięg widzenia. Rozmiar: średni. Ruch podstawowy: 9 m.",
+    "image": "assets/races/elf.webp",
+    "descriptionStatus": "ready",
+    "abilityIds": [
+      "darkvision",
+      "elf-sharp-senses",
+      "elf-trance"
+    ],
+    "size": "średni",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "senses",
+        "label": "Elf — wybierz jedną biegłość",
+        "optionIds": [
+          "insight",
+          "perception",
+          "survival"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "skills",
+        "step": "skills",
+        "type": "skill_proficiency",
+        "replacesDuplicateSkill": true
+      },
+      {
+        "id": "lineage",
+        "label": "Wybierz linię elfów",
+        "optionIds": [
+          "elf-drow",
+          "elf-high",
+          "elf-wood"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      },
+      {
+        "id": "innate",
+        "label": "Wybierz cechę magii rasowej",
+        "optionIds": [
+          "elf-intelligence",
+          "elf-wisdom",
+          "elf-charisma"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      }
+    ],
+    "rulesText": "Humanoid. Wybierz linię elfów, cechę magii i jedną biegłość z trzech. Linia zmienia zaklęcia, ruch lub zasięg widzenia. Rozmiar: średni. Ruch podstawowy: 9 m. Elf — wybierz jedną biegłość (1). Wybierz linię elfów (1). Wybierz cechę magii rasowej (1).",
+    "catalogHint": "Trzy linie elfiej magii"
+  },
+  {
+    "id": "dwarf",
+    "name": "Krasnolud",
+    "storyDescription": "Wytrzymały i odporny lud słynący z odwagi, rzemiosła i przywiązania do tradycji.",
+    "beginnerDescription": "Masz więcej zdrowia, odporność na truciznę i wykrywasz drgania kamienia. Rozmiar: średni. Ruch podstawowy: 9 m.",
+    "image": "assets/races/dwarf.webp",
+    "descriptionStatus": "ready",
+    "abilityIds": [
+      "darkvision-36",
+      "dwarf-endurance",
+      "dwarf-poison-resistance",
+      "dwarf-stone"
+    ],
+    "size": "średni",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [],
+    "rulesText": "Humanoid. Masz więcej zdrowia, odporność na truciznę i wykrywasz drgania kamienia. Rozmiar: średni. Ruch podstawowy: 9 m. ",
+    "catalogHint": "Wytrzymałość i zmysł kamienia"
+  },
+  {
+    "id": "tiefling",
+    "name": "Diabelstwo",
+    "storyDescription": "Istota o piekielskim dziedzictwie, charakterystycznych rogach i naturalnym talencie magicznym.",
+    "beginnerDescription": "Wybierz rozmiar, dziedzictwo i cechę magii. Dziedzictwo określa twoją odporność i czary. Rozmiar: mały lub średni. Ruch podstawowy: 9 m.",
+    "image": "assets/races/tiefling.webp",
+    "descriptionStatus": "ready",
+    "abilityIds": [
+      "darkvision",
+      "tiefling-hellish-legacy"
+    ],
+    "size": "mały lub średni",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "size",
+        "label": "Wybierz rozmiar postaci",
+        "optionIds": [
+          "tiefling-size-0",
+          "tiefling-size-1"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      },
+      {
+        "id": "innate",
+        "label": "Wybierz cechę magii rasowej",
+        "optionIds": [
+          "tiefling-intelligence",
+          "tiefling-wisdom",
+          "tiefling-charisma"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      },
+      {
+        "id": "legacy",
+        "label": "Wybierz dziedzictwo",
+        "optionIds": [
+          "tiefling-fire-resistance",
+          "tiefling-abyss",
+          "tiefling-chthonic"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      }
+    ],
+    "rulesText": "Humanoid. Wybierz rozmiar, dziedzictwo i cechę magii. Dziedzictwo określa twoją odporność i czary. Rozmiar: mały lub średni. Ruch podstawowy: 9 m. Wybierz rozmiar postaci (1). Wybierz cechę magii rasowej (1). Wybierz dziedzictwo (1).",
+    "catalogHint": "Magia i odporność na żywioły"
+  },
+  {
+    "id": "half-orc",
+    "name": "Półork",
+    "storyDescription": "Silny i wytrzymały bohater, który potrafi przetrwać nawet najtrudniejsze sytuacje.",
+    "beginnerDescription": "Zyskujesz Zastraszanie, silniejsze trafienia krytyczne i szansę na przetrwanie ciosu. Rozmiar: średni. Ruch podstawowy: 9 m. Wariant z 2014 r. bez premii rasowych do cech.",
+    "image": "assets/races/half-orc.webp",
+    "descriptionStatus": "ready",
+    "abilityIds": [
+      "darkvision",
+      "half-orc-relentless",
+      "half-orc-powerful-strike"
+    ],
+    "size": "średni",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2014 • opcja zgodna wstecznie bez premii do cech",
+    "pendingChoices": [],
+    "skillIds": [
+      "intimidation"
+    ],
+    "rulesText": "Humanoid. Zyskujesz Zastraszanie, silniejsze trafienia krytyczne i szansę na przetrwanie ciosu. Rozmiar: średni. Ruch podstawowy: 9 m. Wariant z 2014 r. bez premii rasowych do cech. ",
+    "catalogHint": "Siła i nieustępliwość"
+  },
+  {
+    "id": "halfling",
+    "name": "Niziołek",
+    "storyDescription": "Niewielki, zwinny i odważny podróżnik, któremu często sprzyja szczęście.",
+    "beginnerDescription": "Możesz przerzucać pechowe jedynki i chować się za większymi istotami. Rozmiar: mały. Ruch podstawowy: 9 m.",
+    "image": "assets/races/halfling.webp",
+    "descriptionStatus": "ready",
+    "abilityIds": [
+      "halfling-luck",
+      "halfling-bravery",
+      "halfling-nimble"
+    ],
+    "size": "mały",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [],
+    "rulesText": "Humanoid. Możesz przerzucać pechowe jedynki i chować się za większymi istotami. Rozmiar: mały. Ruch podstawowy: 9 m. ",
+    "catalogHint": "Szczęście i skradanie"
+  },
+  {
+    "id": "half-elf",
+    "name": "Półelf",
+    "storyDescription": "Łączy ludzką wszechstronność z elfim dziedzictwem i często odnajduje się pomiędzy różnymi społecznościami.",
+    "beginnerDescription": "Wybierz dwie dowolne umiejętności. Masz odporność na magiczny sen i łatwiej odpierasz oczarowanie. Rozmiar: średni. Ruch podstawowy: 9 m. Wariant z 2014 r. bez premii rasowych do cech.",
+    "image": "assets/races/half-elf.webp",
+    "descriptionStatus": "ready",
+    "abilityIds": [
+      "darkvision",
+      "half-elf-natural-charm"
+    ],
+    "size": "średni",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2014 • opcja zgodna wstecznie bez premii do cech",
+    "pendingChoices": [
+      {
+        "id": "versatility",
+        "label": "Półelf — wybierz dwie biegłości",
+        "optionIds": [
+          "athletics",
+          "stealth",
+          "survival",
+          "investigation",
+          "perception",
+          "persuasion",
+          "acrobatics",
+          "intimidation",
+          "nature",
+          "animal-handling",
+          "deception",
+          "insight",
+          "sleight-of-hand",
+          "arcana",
+          "history",
+          "medicine",
+          "religion",
+          "performance"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "skills",
+        "step": "skills",
+        "type": "skill_proficiency",
+        "replacesDuplicateSkill": true
+      }
+    ],
+    "rulesText": "Humanoid. Wybierz dwie dowolne umiejętności. Masz odporność na magiczny sen i łatwiej odpierasz oczarowanie. Rozmiar: średni. Ruch podstawowy: 9 m. Wariant z 2014 r. bez premii rasowych do cech. Półelf — wybierz dwie biegłości (2).",
+    "catalogHint": "Dwie dowolne biegłości"
+  },
+  {
+    "id": "gnome",
+    "name": "Gnom",
+    "storyDescription": "Pomysłowy i ciekawy świata podróżnik, który lubi odkrywać, jak działają rzeczy wokół niego.",
+    "beginnerDescription": "Wybierz linię i cechę magii. Możesz rozmawiać ze zwierzętami lub tworzyć drobne mechanizmy. Rozmiar: mały. Ruch podstawowy: 9 m.",
+    "image": "assets/races/gnome.webp",
+    "descriptionStatus": "ready",
+    "abilityIds": [
+      "darkvision",
+      "gnome-strong-mind"
+    ],
+    "size": "mały",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "innate",
+        "label": "Wybierz cechę magii rasowej",
+        "optionIds": [
+          "gnome-intelligence",
+          "gnome-wisdom",
+          "gnome-charisma"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      },
+      {
+        "id": "lineage",
+        "label": "Wybierz linię gnomów",
+        "optionIds": [
+          "gnome-cunning",
+          "gnome-rock"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      }
+    ],
+    "rulesText": "Humanoid. Wybierz linię i cechę magii. Możesz rozmawiać ze zwierzętami lub tworzyć drobne mechanizmy. Rozmiar: mały. Ruch podstawowy: 9 m. Wybierz cechę magii rasowej (1). Wybierz linię gnomów (1).",
+    "catalogHint": "Iluzje lub wynalazki"
+  },
+  {
+    "id": "dragonborn",
+    "name": "Drakon",
+    "storyDescription": "Postać o smoczym wyglądzie i dziedzictwie, które wyróżnia ją wśród innych mieszkańców świata.",
+    "beginnerDescription": "Wybierz jednego z dziesięciu smoczych przodków. Od tego zależą obrażenia oddechu i odporność. Rozmiar: średni. Ruch podstawowy: 9 m.",
+    "image": "assets/races/dragonborn.webp",
+    "descriptionStatus": "ready",
+    "abilityIds": [
+      "darkvision",
+      "dragonborn-breath",
+      "dragonborn-resistance"
+    ],
+    "size": "średni",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "ancestry",
+        "label": "Wybierz smoczego przodka",
+        "optionIds": [
+          "dragonborn-black",
+          "dragonborn-blue",
+          "dragonborn-brass",
+          "dragonborn-bronze",
+          "dragonborn-copper",
+          "dragonborn-gold",
+          "dragonborn-green",
+          "dragonborn-red",
+          "dragonborn-silver",
+          "dragonborn-white"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      }
+    ],
+    "rulesText": "Humanoid. Wybierz jednego z dziesięciu smoczych przodków. Od tego zależą obrażenia oddechu i odporność. Rozmiar: średni. Ruch podstawowy: 9 m. Wybierz smoczego przodka (1).",
+    "catalogHint": "Smoczy oddech i odporność"
+  },
+  {
+    "id": "aasimar",
+    "name": "Aasimar",
+    "storyDescription": "Bohater o niebiańskim dziedzictwie, często kojarzonym ze światłem i opieką.",
+    "beginnerDescription": "Wybierz rozmiar. Potrafisz leczyć dotykiem, świecić i przywołać jedną z trzech manifestacji. Rozmiar: mały lub średni. Ruch podstawowy: 9 m.",
+    "image": "assets/races/aasimar.webp",
+    "descriptionStatus": "ready",
+    "abilityIds": [
+      "darkvision",
+      "aasimar-healing-touch",
+      "aasimar-celestial-resistance",
+      "aasimar-revelation"
+    ],
+    "size": "mały lub średni",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "pendingChoices": [
+      {
+        "id": "size",
+        "label": "Wybierz rozmiar postaci",
+        "optionIds": [
+          "aasimar-size-0",
+          "aasimar-size-1"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      }
+    ],
+    "rulesText": "Humanoid. Wybierz rozmiar. Potrafisz leczyć dotykiem, świecić i przywołać jedną z trzech manifestacji. Rozmiar: mały lub średni. Ruch podstawowy: 9 m. Wybierz rozmiar postaci (1).",
+    "catalogHint": "Leczenie i moc światła"
+  },
+  {
+    "id": "orc",
+    "name": "Ork",
+    "storyDescription": "Możesz przyspieszyć w kluczowym momencie i przetrwać cios, który zwykle pozbawiłby cię przytomności.",
+    "image": "",
+    "size": "średni",
+    "baseSpeed": 9,
+    "creationStatus": "ready",
+    "descriptionStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "beginnerDescription": "Możesz przyspieszyć w kluczowym momencie i przetrwać cios, który zwykle pozbawiłby cię przytomności. Rozmiar: średni. Ruch podstawowy: 9 m.",
+    "abilityIds": [
+      "darkvision-36",
+      "orc-adrenaline",
+      "orc-relentless"
+    ],
+    "pendingChoices": [],
+    "rulesText": "Humanoid. Możesz przyspieszyć w kluczowym momencie i przetrwać cios, który zwykle pozbawiłby cię przytomności. Rozmiar: średni. Ruch podstawowy: 9 m. ",
+    "catalogHint": "Adrenalina i przetrwanie"
+  },
+  {
+    "id": "goliath",
+    "name": "Goliat",
+    "storyDescription": "Wybierz jeden z sześciu darów olbrzymów. Masz większy udźwig i łatwiej wyrywasz się z pochwycenia.",
+    "image": "",
+    "size": "średni",
+    "baseSpeed": 10.5,
+    "creationStatus": "ready",
+    "descriptionStatus": "ready",
+    "mechanicsStatus": "D&D 2024 • profil DnD-Lite (odpowiednik 3. poziomu)",
+    "beginnerDescription": "Wybierz jeden z sześciu darów olbrzymów. Masz większy udźwig i łatwiej wyrywasz się z pochwycenia. Rozmiar: średni. Ruch podstawowy: 10,5 m.",
+    "abilityIds": [
+      "goliath-build"
+    ],
+    "pendingChoices": [
+      {
+        "id": "giant",
+        "label": "Wybierz dar olbrzymów",
+        "optionIds": [
+          "giant-cloud",
+          "giant-fire",
+          "giant-frost",
+          "giant-hill",
+          "giant-stone",
+          "giant-storm"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "step": "abilities",
+        "type": "ability"
+      }
+    ],
+    "rulesText": "Humanoid. Wybierz jeden z sześciu darów olbrzymów. Masz większy udźwig i łatwiej wyrywasz się z pochwycenia. Rozmiar: średni. Ruch podstawowy: 10,5 m. Wybierz dar olbrzymów (1).",
+    "catalogHint": "Sześć darów olbrzymów"
+  }
 ]

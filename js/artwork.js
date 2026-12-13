@@ -1,3 +1,4 @@
+import {emblem} from './emblems.js';
 export function artworkVariants(item) {
     const variants = [
         ["male", "Wariant męski", item.images?.male],
@@ -17,12 +18,9 @@ export function createArtwork(item, {compact = false} = {}) {
     wrapper.appendChild(frame);
     const show = index => {
         frame.replaceChildren();
+        wrapper.classList.toggle('artwork-empty', variants.length === 0);
         if (!variants.length) {
-            const placeholder = document.createElement("span");
-            placeholder.className = "artwork-placeholder";
-            placeholder.textContent = compact ? (item.name || "?").charAt(0) : "Ilustracja w przygotowaniu";
-            if (compact) placeholder.setAttribute("aria-hidden", "true");
-            frame.appendChild(placeholder);
+            frame.appendChild(emblem(item));
             return;
         }
         const [key, label, src] = variants[index];
@@ -30,10 +28,9 @@ export function createArtwork(item, {compact = false} = {}) {
         img.src = src;
         img.alt = compact ? "" : `${item.name} — ${label.toLowerCase()}`;
         img.addEventListener("error", () => {
-            const fallback = document.createElement("span");
-            fallback.textContent = "Nie udało się wczytać ilustracji";
-            fallback.className = "artwork-placeholder";
-            img.replaceWith(fallback);
+            if (img.parentNode !== frame) return;
+            wrapper.classList.add('artwork-empty');
+            img.replaceWith(emblem(item));
         }, {once: true});
         frame.appendChild(img);
         wrapper.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.variant === key)));

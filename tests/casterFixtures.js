@@ -19,8 +19,8 @@ export function fillCasterChoices(c,d){
 export function casterFixture(d,id='wizard',specIndex=0,kitIndex=0,overrides={}){
  let c=createCharacter();const cls=d.classes.find(x=>x.id===id);
  const scores=[15,14,13,12,10,8],order=[...(cls.suggestedAttributes??[]),...d.attributes.map(a=>a.id)].filter((x,i,a)=>a.indexOf(x)===i);
- Object.assign(c,{name:cls.name+' — profil regresji',class:cls,race:d.races.find(x=>x.id==='elf'),background:d.backgrounds.find(x=>x.id==='traveler'),perks:[d.perks.find(x=>x.id==='toughness')],attributes:Object.fromEntries(order.map((a,i)=>[a,scores[i]]))});
- const kit=d['equipment-sets'].find(s=>s.id===cls.equipmentSetIds[kitIndex]);if(kit){c.equipment.setId=kit.id;c.loadout=structuredClone(kit.defaultLoadout??{armorId:null,shieldId:null});}
+ Object.assign(c,{name:cls.name+' — profil regresji',class:cls,race:d.races.find(x=>x.id==='halfling'),background:d.backgrounds.find(x=>x.id==='traveler'),perks:[d.perks.find(x=>x.id==='toughness')],attributes:Object.fromEntries(order.map((a,i)=>[a,scores[i]]))});
+ const kit=d['equipment-sets'].find(s=>s.id===(typeof kitIndex==="string"?kitIndex:cls.equipmentSetIds[kitIndex]));if(kit){c.equipment.setId=kit.id;c.loadout=structuredClone(kit.defaultLoadout??{armorId:null,shieldId:null});}
  c=reconcileCharacter(c,d);c=casterChoose(c,d,'specialization',[cls.selectableAbilityPools.find(p=>p.id==='specialization').abilityIds[specIndex]]);
  for(const [suffix,ids] of Object.entries(overrides))c=casterChoose(c,d,suffix,ids);
  return fillCasterChoices(c,d);

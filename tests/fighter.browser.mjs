@@ -19,13 +19,13 @@ try{
  // One full mobile flow from an empty save, through the actual forms.
  const go=async step=>{if(await page.locator('#mobile-step-select').isVisible())await page.locator('#mobile-step-select').selectOption(step);else await page.locator(`#creator-navigation [data-step="${step}"]`).click();};
  const pick=async id=>{await page.locator(`[data-id="${id}"] button`).click();await page.locator('.confirm-selection-button').click();};
- await pick('elf');await go('class');await pick('fighter');await go('abilities');
+ await pick('halfling');await go('class');await pick('fighter');await go('abilities');
  for(const [pool,id] of [['specialization','fighter-spec-magiczny-rycerz'],['fighting-style','style-tarczownik']]){const group=page.locator(`[data-choice-id="class:fighter:${pool}"]`);await group.locator(`input[value="${id}"]`).check();await group.locator('.save-choice-button').click();}
  const mastery=page.locator('[data-choice-id="class:fighter:weapon-mastery"]');for(const id of ['mastery-longsword','mastery-greatsword','mastery-scimitar'])await mastery.locator(`input[value="${id}"]`).check();await mastery.locator('.save-choice-button').click();
  await go('skills');const skills=page.locator('[data-choice-id="class:fighter:skills"]');for(const id of ['athletics','survival'])await skills.locator(`input[value="${id}"]`).check();await skills.locator('.save-choice-button').click();
  await go('background');await pick('traveler');await go('skills');const duplicate=page.locator('[data-choice-id^="replacement:"]');await duplicate.locator('input[value="arcana"]').check();await duplicate.locator('.save-choice-button').click();
  await go('attributes');await page.getByRole('button',{name:'Przydziel sugestie klasy'}).click();await go('perk');await pick('toughness');
- await go('equipment');assert.ok(await page.getByText('Polecany do wybranego stylu',{exact:true}).count());await pick('fighter-kit');
+ await go('equipment');assert.ok(await page.getByText('Polecany do wybranego stylu',{exact:true}).count());await pick('start-fighter-fighter-sword');
  await go('identity');await page.locator('[data-identity-key="name"]').fill('Wojownik — pełny przebieg mobilny');await go('summary');
  assert.equal(await page.getByRole('button',{name:'Pobierz kartę postaci PDF',exact:true}).isEnabled(),true);
  await page.screenshot({path:path.join(out,'mobile-summary.png'),fullPage:true});

@@ -1,4 +1,455 @@
 [
-  {"id":"toughness","name":"Hart ducha","description":"Robocza propozycja: zwiększa maksymalne zdrowie o 2.","abilityIds":[],"skillIds":[],"statModifiers":[{"target":"stats.maxHp","operation":"add","value":2}],"resourceGrants":[],"spellIds":[],"pendingChoices":[],"mechanicsStatus":"robocza"},
-  {"id":"keen-study","name":"Uważny badacz","description":"Robocza propozycja: zapewnia biegłość w Śledztwie.","abilityIds":[],"skillIds":["investigation"],"statModifiers":[],"resourceGrants":[],"spellIds":[],"pendingChoices":[],"mechanicsStatus":"robocza"}
+  {
+    "id": "toughness",
+    "name": "Hart ducha",
+    "description": "Robocza propozycja: zwiększa maksymalne zdrowie o 2.",
+    "abilityIds": [],
+    "skillIds": [],
+    "statModifiers": [
+      {
+        "target": "stats.maxHp",
+        "operation": "add",
+        "value": 2
+      }
+    ],
+    "resourceGrants": [],
+    "spellIds": [],
+    "pendingChoices": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "keen-study",
+    "name": "Uważny badacz",
+    "description": "Robocza propozycja: zapewnia biegłość w Śledztwie.",
+    "abilityIds": [],
+    "skillIds": [
+      "investigation"
+    ],
+    "statModifiers": [],
+    "resourceGrants": [],
+    "spellIds": [],
+    "pendingChoices": [],
+    "mechanicsStatus": "robocza"
+  },
+  {
+    "id": "origin-cleric",
+    "name": "Adept magii — Kapłan",
+    "description": "Wybierz dwie sztuczki i jedno zaklęcie I kręgu z przypisanej listy oraz cechę magii. Jedno rzucenie zaklęcia bez komórki na długi odpoczynek. Możesz również użyć komórki.",
+    "abilityIds": [],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [
+      {
+        "id": "origin-magic",
+        "name": "Adept magii — Kapłan",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "statModifiers": [],
+    "pendingChoices": [
+      {
+        "id": "casting",
+        "label": "Wybierz cechę magii pochodzenia",
+        "optionIds": [
+          "origin-intelligence",
+          "origin-wisdom",
+          "origin-charisma"
+        ],
+        "step": "perk",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      },
+      {
+        "id": "cantrips",
+        "label": "Wybierz dwie sztuczki",
+        "optionIds": [
+          "light",
+          "mending",
+          "guidance",
+          "resistance",
+          "sacred-flame",
+          "spare-the-dying",
+          "thaumaturgy",
+          "toll-the-dead",
+          "word-of-radiance"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "step": "perk",
+        "type": "innate_spell",
+        "originMagic": true
+      },
+      {
+        "id": "spells",
+        "label": "Wybierz zaklęcie I kręgu",
+        "optionIds": [
+          "guiding-bolt",
+          "cure-wounds",
+          "healing-word",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "bless",
+          "command",
+          "detect-evil-and-good",
+          "protection-from-evil-and-good",
+          "purify-food-and-drink",
+          "shield-of-faith",
+          "bane",
+          "create-or-destroy-water",
+          "inflict-wounds",
+          "sanctuary"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "spells",
+        "step": "perk",
+        "type": "innate_spell",
+        "originMagic": true
+      }
+    ]
+  },
+  {
+    "id": "origin-crafter",
+    "name": "Rzemieślnik",
+    "description": "Wybierz trzy biegłości rzemieślnicze. Kupujesz niemagiczne przedmioty o 20% taniej. Po długim odpoczynku możesz stworzyć prosty przedmiot z tabeli szybkiego wytwarzania, jeśli masz odpowiednie narzędzia. Działa do następnego długiego odpoczynku.",
+    "abilityIds": [
+      "feat-crafter"
+    ],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [],
+    "statModifiers": [],
+    "pendingChoices": []
+  },
+  {
+    "id": "origin-skilled",
+    "name": "Wszechstronnie wyszkolony",
+    "description": "Wybierz trzy biegłości w dowolnym połączeniu umiejętności i narzędzi.",
+    "abilityIds": [
+      "feat-skilled"
+    ],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [],
+    "statModifiers": [],
+    "pendingChoices": []
+  },
+  {
+    "id": "origin-alert",
+    "name": "Czujność",
+    "description": "Dodaj biegłość (+2) do inicjatywy. Po rzucie możesz zamienić inicjatywę z chętnym sojusznikiem, jeśli oboje możecie działać.",
+    "abilityIds": [
+      "feat-alert"
+    ],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [],
+    "statModifiers": [],
+    "pendingChoices": []
+  },
+  {
+    "id": "origin-musician",
+    "name": "Muzyk",
+    "description": "Po krótkim lub długim odpoczynku zagraj na instrumencie, w którym masz biegłość. Do dwóch słyszących cię sojuszników zyskuje heroiczną inspirację.",
+    "abilityIds": [
+      "feat-musician"
+    ],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [],
+    "statModifiers": [],
+    "pendingChoices": []
+  },
+  {
+    "id": "origin-tough",
+    "name": "Twardziel",
+    "description": "Maksymalne zdrowie rośnie o 2 na poziom, czyli o 6 w tym profilu.",
+    "abilityIds": [
+      "feat-tough"
+    ],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [],
+    "statModifiers": [],
+    "pendingChoices": []
+  },
+  {
+    "id": "origin-druid",
+    "name": "Adept magii — Druid",
+    "description": "Wybierz dwie sztuczki i jedno zaklęcie I kręgu z przypisanej listy oraz cechę magii. Jedno rzucenie zaklęcia bez komórki na długi odpoczynek. Możesz również użyć komórki.",
+    "abilityIds": [],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [
+      {
+        "id": "origin-magic",
+        "name": "Adept magii — Druid",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "statModifiers": [],
+    "pendingChoices": [
+      {
+        "id": "casting",
+        "label": "Wybierz cechę magii pochodzenia",
+        "optionIds": [
+          "origin-intelligence",
+          "origin-wisdom",
+          "origin-charisma"
+        ],
+        "step": "perk",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      },
+      {
+        "id": "cantrips",
+        "label": "Wybierz dwie sztuczki",
+        "optionIds": [
+          "mending",
+          "druidcraft",
+          "elementalism",
+          "guidance",
+          "message",
+          "poison-spray",
+          "produce-flame",
+          "resistance",
+          "shillelagh",
+          "spare-the-dying",
+          "starry-wisp",
+          "thorn-whip",
+          "thunderclap"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "step": "perk",
+        "type": "innate_spell",
+        "originMagic": true
+      },
+      {
+        "id": "spells",
+        "label": "Wybierz zaklęcie I kręgu",
+        "optionIds": [
+          "charm-person",
+          "faerie-fire",
+          "jump",
+          "longstrider",
+          "cure-wounds",
+          "goodberry",
+          "healing-word",
+          "thunderwave",
+          "speak-with-animals",
+          "animal-friendship",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "entangle",
+          "fog-cloud",
+          "protection-from-evil-and-good",
+          "purify-food-and-drink",
+          "create-or-destroy-water",
+          "ice-knife"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "spells",
+        "step": "perk",
+        "type": "innate_spell",
+        "originMagic": true
+      }
+    ]
+  },
+  {
+    "id": "origin-healer",
+    "name": "Uzdrowiciel",
+    "description": "Akcją użytkową zużyj jedno użycie zestawu uzdrowiciela. Stworzenie do 1,5 m może wydać kość zdrowia i odzyskać wynik +2 HP. Przy leczeniu w ten sposób lub zaklęciem możesz przerzucić jedynki, zachowując nowy wynik. Kości zdrowia rozlicz z MG.",
+    "abilityIds": [
+      "feat-healer"
+    ],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [],
+    "statModifiers": [],
+    "pendingChoices": []
+  },
+  {
+    "id": "origin-lucky",
+    "name": "Szczęściarz",
+    "description": "Wydaj punkt na przewagę we własnym teście k20 albo utrudnienie ataku przeciw tobie. Odzyskaj oba po długim odpoczynku.",
+    "abilityIds": [
+      "feat-lucky"
+    ],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [],
+    "statModifiers": [],
+    "pendingChoices": []
+  },
+  {
+    "id": "origin-wizard",
+    "name": "Adept magii — Mag",
+    "description": "Wybierz dwie sztuczki i jedno zaklęcie I kręgu z przypisanej listy oraz cechę magii. Jedno rzucenie zaklęcia bez komórki na długi odpoczynek. Możesz również użyć komórki.",
+    "abilityIds": [],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [
+      {
+        "id": "origin-magic",
+        "name": "Adept magii — Mag",
+        "maximum": 1,
+        "recharge": "long_rest",
+        "status": "ready"
+      }
+    ],
+    "statModifiers": [],
+    "pendingChoices": [
+      {
+        "id": "casting",
+        "label": "Wybierz cechę magii pochodzenia",
+        "optionIds": [
+          "origin-intelligence",
+          "origin-wisdom",
+          "origin-charisma"
+        ],
+        "step": "perk",
+        "type": "ability",
+        "optionsSource": "abilities",
+        "requiredCount": 1,
+        "maximumCount": 1
+      },
+      {
+        "id": "cantrips",
+        "label": "Wybierz dwie sztuczki",
+        "optionIds": [
+          "light",
+          "mending",
+          "acid-splash",
+          "chill-touch",
+          "dancing-lights",
+          "elementalism",
+          "fire-bolt",
+          "mage-hand",
+          "message",
+          "minor-illusion",
+          "poison-spray",
+          "prestidigitation",
+          "ray-of-frost",
+          "shocking-grasp",
+          "true-strike",
+          "blade-ward",
+          "friends",
+          "mind-sliver",
+          "toll-the-dead",
+          "thunderclap"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "step": "perk",
+        "type": "innate_spell",
+        "originMagic": true
+      },
+      {
+        "id": "spells",
+        "label": "Wybierz zaklęcie I kręgu",
+        "optionIds": [
+          "burning-hands",
+          "charm-person",
+          "jump",
+          "longstrider",
+          "ray-of-sickness",
+          "shield",
+          "grease",
+          "thunderwave",
+          "alarm",
+          "detect-magic",
+          "fog-cloud",
+          "protection-from-evil-and-good",
+          "chromatic-orb",
+          "color-spray",
+          "comprehend-languages",
+          "disguise-self",
+          "expeditious-retreat",
+          "false-life",
+          "feather-fall",
+          "find-familiar",
+          "floating-disk",
+          "hideous-laughter",
+          "ice-knife",
+          "identify",
+          "illusory-script",
+          "mage-armor",
+          "magic-missile",
+          "silent-image",
+          "sleep",
+          "unseen-servant",
+          "witch-bolt"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "spells",
+        "step": "perk",
+        "type": "innate_spell",
+        "originMagic": true
+      }
+    ]
+  },
+  {
+    "id": "origin-brawler",
+    "name": "Karczemny zabijaka",
+    "description": "Przy obrażeniach z ciosu bez broni możesz użyć 1k4 + modyfikator Siły i przerzucić jedynkę na kości obrażeń, zachowując nowy wynik. Masz biegłość w broni improwizowanej. Raz na własną turę po trafieniu bez broni w akcji Atak możesz też odepchnąć cel o 1,5 m.",
+    "abilityIds": [
+      "feat-brawler"
+    ],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [],
+    "statModifiers": [],
+    "pendingChoices": []
+  },
+  {
+    "id": "origin-savage",
+    "name": "Zaciekły napastnik",
+    "description": "Raz na turę po trafieniu bronią możesz dwukrotnie rzucić kośćmi obrażeń broni i wybrać jeden zestaw.",
+    "abilityIds": [
+      "feat-savage"
+    ],
+    "originOnly": true,
+    "creationStatus": "ready",
+    "skillIds": [],
+    "spellIds": [],
+    "resourceGrants": [],
+    "statModifiers": [],
+    "pendingChoices": []
+  }
 ]

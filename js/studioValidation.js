@@ -24,10 +24,13 @@ function validate(catalogs) {
   if(v.huntersMark!==undefined){const p=v.huntersMark;if(!object(p)||!/^1k[1-9]\d*$/.test(p.dice??'')||typeof p.freeResourceId!=='string')add(path+'.huntersMark','Znak wymaga kości, zaklęcia i zasobu darmowych rzuceń.');else{ref('spells',p.spellId,path+'.huntersMark.spellId');if(!(catalogs.classes??[]).some(c=>c.resources?.some(r=>r.id===p.freeResourceId)))add(path+'.huntersMark.freeResourceId','Brak zasobu darmowych rzuceń.');}}
   if(v.freeSpellCast!==undefined){const p=v.freeSpellCast;if(!object(p)||typeof p.freeResourceId!=='string')add(path+'.freeSpellCast','Wymagane zaklęcie i zasób darmowych rzuceń.');else{ref('spells',p.spellId,path+'.freeSpellCast.spellId');if(!(catalogs.classes??[]).some(c=>c.resources?.some(r=>r.id===p.freeResourceId)))add(path+'.freeSpellCast.freeResourceId','Brak zasobu darmowych rzuceń.');}}
   if(v.huntersMarkDice!==undefined&&!/^1k[1-9]\d*$/.test(v.huntersMarkDice))add(path+'.huntersMarkDice','Podaj kość obrażeń Znaku.');
-  for(const key of ['concentration','ritual','uniqueSpells','blocksSpellcasting','requiresTarget','createExtraSlots','manualUse'])if(v[key]!==undefined&&typeof v[key]!=='boolean')add(path+'.'+key,'Wymagana wartość logiczna.');
+  for(const key of ['concentration','ritual','adventureKit','uniqueSpells','blocksSpellcasting','requiresTarget','createExtraSlots','manualUse'])if(v[key]!==undefined&&typeof v[key]!=='boolean')add(path+'.'+key,'Wymagana wartość logiczna.');
   for(const key of ['innateResourceId','improvisationResourceId'])if(v[key]!==undefined&&!(catalogs.classes??[]).some(c=>c.resources?.some(r=>r.id===v[key])))add(path+'.'+key,'Brak zasobu klasy.');
   if(v.armorTraining!==undefined&&(!Array.isArray(v.armorTraining)||v.armorTraining.some(x=>!['light','medium','heavy','shield'].includes(x))))add(path+'.armorTraining','Dozwolone kategorie: light, medium, heavy, shield.');
   for(const key of ['combatSpeedBonus','combatArmorBonus','spellAttackBonus'])if(v[key]!==undefined&&(!Number.isInteger(v[key])||v[key]<0))add(path+'.'+key,'Premia musi być nieujemną liczbą całkowitą.');
+  if(v.visionRange!==undefined&&(!Number.isFinite(v.visionRange)||v.visionRange<0))add(path+'.visionRange','Podaj zasięg widzenia w metrach.');
+  if(v.type==='innate_spell'&&v.optionsSource!=='spells')add(path+'.optionsSource','Magia rasowa wymaga katalogu zaklęć.');
+  if(v.innateAttribute!==undefined&&!['intelligence','wisdom','charisma'].includes(v.innateAttribute))add(path+'.innateAttribute','Wybierz Inteligencję, Mądrość lub Charyzmę.');
   if(v.pactSlotLevel!==undefined&&(!Number.isInteger(v.pactSlotLevel)||v.pactSlotLevel<1||v.pactSlotLevel>9))add(path+'.pactSlotLevel','Krąg komórki musi być liczbą 1–9.');
   if(v.concentrationEffect!==undefined&&(!object(v.concentrationEffect)||typeof v.concentrationEffect.resourceId!=='string'||typeof v.concentrationEffect.duration!=='string'))add(path+'.concentrationEffect','Efekt wymaga zasobu i czasu trwania.');
   if(v.recovery!==undefined&&path.endsWith('.spellcasting')&&(!object(v.recovery)||!Array.isArray(v.recovery.slotLevels)||v.recovery.slotLevels.some(n=>!Number.isInteger(n)||n<1||n>9)||!Number.isInteger(v.recovery.levelBudget)||v.recovery.levelBudget<1))add(path+'.recovery','Odnowienie wymaga listy kręgów i dodatniego budżetu.');
@@ -94,7 +97,7 @@ function validate(catalogs) {
     if(pool[idsKey].filter(id=>catalogs.spells?.some(s=>s.id===id&&s.kind===kind)).length<(pool.requiredCount??0))add(path+'.'+key,'Za mało zaklęć pasujących do rodzaju puli.');
    }
   }
-  for(const choice of [v.pendingChoice,...(Array.isArray(v.pendingChoices)?v.pendingChoices:[])].filter(Boolean))if(!object(choice)||!['skills','abilities','spells'].includes(choice.optionsSource)||!['skill_proficiency','skill_expertise','ability','cantrip','spell'].includes(choice.type))add(path,'Nieprawidłowa definicja dodatkowego wyboru.');
+  for(const choice of [v.pendingChoice,...(Array.isArray(v.pendingChoices)?v.pendingChoices:[])].filter(Boolean))if(!object(choice)||!['skills','abilities','spells'].includes(choice.optionsSource)||!['skill_proficiency','skill_expertise','ability','cantrip','spell','innate_spell'].includes(choice.type))add(path,'Nieprawidłowa definicja dodatkowego wyboru.');
  }
  for(const [name,items] of Object.entries(catalogs)){
   if(name==='config'){if(!object(items))add(name,'Konfiguracja musi być obiektem.');else {
@@ -112,6 +115,11 @@ function validate(catalogs) {
    if(typeof item.id!=='string'||!item.id.trim())add(p+'.id','Identyfikator jest wymagany.');
    const title=['tutorials','rules'].includes(name)?'title':'name';if(typeof item[title]!=='string'||!item[title].trim())add(p+'.'+title,'Nazwa lub tytuł jest wymagany.');
    if(name==='classes'&&item.creationStatus!=='preview'&&(!Number.isFinite(item.baseHealth)||item.baseHealth<=0))add(p+'.baseHealth','Klasa gotowa lub testowa wymaga dodatniego zdrowia.');
+   if(name==='backgrounds' && (item.originPerkId || item.boostAttributeIds)){
+    if(!Array.isArray(item.boostAttributeIds)||item.boostAttributeIds.length!==3||new Set(item.boostAttributeIds).size!==3)add(p,'Wybierz trzy różne cechy pochodzenia.');
+    if(!catalogs.perks?.some(t=>t.id===item.originPerkId && t.originOnly))add(p,'Wybierz talent pochodzenia.');
+    if(!Array.isArray(item.skillIds)||new Set(item.skillIds).size!==2||item.skillIds.length!==2)add(p,'Wybierz dwie różne umiejętności.');
+   }
    if(name==='classes'){
     if(!item.skillsPending&&(item.skillChoiceCount??0)>new Set(Array.isArray(item.availableSkillIds)?item.availableSkillIds:[]).size)add(p+'.skillChoiceCount','Za mało dostępnych umiejętności.');
     const pools=[...(Array.isArray(item.selectableAbilityPools)?item.selectableAbilityPools:[]),...(Array.isArray(item.spellChoicePools)?item.spellChoicePools:[])];
@@ -126,3 +134,4 @@ function validate(catalogs) {
  try{issues.push(...validateCatalogs(catalogs).issues);}catch{add('catalogs','Nieprawidłowa struktura zagnieżdżona uniemożliwia pełną kontrolę odwołań.');}
  return {valid:issues.length===0,issues:issues.filter((x,i,a)=>a.findIndex(y=>y.path===x.path&&y.message===x.message)===i)};
 }
+

@@ -93,9 +93,9 @@
     ],
     "skillChoiceCount": 3,
     "equipmentSetIds": [
-      "barbarian-heavy-kit",
-      "barbarian-shield-kit",
-      "barbarian-dual-kit"
+      "start-barbarian-fighter-greatsword",
+      "start-barbarian-fighter-paired-blades",
+      "start-barbarian-fighter-sword"
     ],
     "resources": [
       {
@@ -233,12 +233,9 @@
     ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "fighter-kit",
-      "fighter-finesse-kit",
-      "fighter-heavy-kit",
-      "fighter-dual-kit",
-      "fighter-ranged-kit",
-      "fighter-unarmed-kit"
+      "start-fighter-fighter-greatsword",
+      "start-fighter-fighter-paired-blades",
+      "start-fighter-fighter-sword"
     ],
     "resources": [
       {
@@ -379,9 +376,9 @@
     ],
     "skillChoiceCount": 4,
     "equipmentSetIds": [
-      "rogue-finesse-kit",
-      "rogue-dual-kit",
-      "rogue-ranged-kit"
+      "start-rogue-rogue-rapier",
+      "start-rogue-rogue-paired-blades",
+      "start-rogue-rogue-shortbow"
     ],
     "resources": [],
     "creationStatus": "ready",
@@ -437,7 +434,7 @@
     "name": "Mnich",
     "image": null,
     "storyDescription": "Mistrz pięści i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz 2 umiejętności, 1 biegłość w narzędziach lub instrumencie, 1 specjalizację i wyposażenie albo złoto. Mistrz żywiołów wybiera dodatkowo żywioł. Sztuki walki wymagają braku pancerza i tarczy.",
+    "beginnerDescription": "Wybierz 2 umiejętności, 1 biegłość w narzędziach lub instrumencie, 1 specjalizację i zestaw startowy. Mistrz żywiołów wybiera dodatkowo żywioł. Sztuki walki wymagają braku pancerza i tarczy.",
     "playStyle": "Mobilność, sztuki walki i energia wewnętrzna • Trudność 3–4/5",
     "difficulty": "3–4/5",
     "baseHealth": 18,
@@ -517,8 +514,9 @@
     ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "monk-kit",
-      "monk-gold-kit"
+      "start-monk-bg-staff",
+      "start-monk-monk-spear",
+      "start-monk-monk-daggers"
     ],
     "resources": [
       {
@@ -551,7 +549,7 @@
       12,
       13
     ],
-    "rulesText": "Uzupełnienia 0.9.4: standardowe braki według D&D 2024, autorskie specjalizacje zachowane. Zdrowie 18 + 3 × modyfikator Kondycji; 3 Ki; bez mistrzostwa broni przyznawanego przez klasę. Wybierz 2 z: Akrobatyka, Atletyka, Historia, Intuicja, Religia, Skradanie. Wybierz narzędzia lub instrument. Wyposażenie: zestaw podróżny z wybranym narzędziem albo 50 sztuk złota. Bez pancerza i tarczy, gdy walczysz bez broni albo używasz wyłącznie broni mnicha: możesz używać Zręczności zamiast Siły do ataku i obrażeń oraz 1k6 zamiast zwykłej kości. Broń mnicha to prosta broń do walki wręcz i lekka bojowa broń do walki wręcz. Akcją dodatkową wykonujesz jeden cios bez broni; nie wymaga wcześniejszej akcji Atak. Grad ciosów zastępuje tę opcję dwoma ciosami za 1 Ki, nie dodaje trzeciego. Przy chwytaniu i pchaniu możesz użyć Zręczności zamiast Siły do trudności obrony. Naturalna obrona — KP = 10 + mod. ZRĘ + mod. MĄD, bez pancerza i tarczy. Niezwykła mobilność — +3 m prędkości bez pancerza i tarczy. Grad ciosów — 1 Ki, akcja dodatkowa: dwa ataki bez broni zamiast jednego. Cierpliwa obrona — akcja dodatkowa: Wycofanie za 0 Ki; za 1 Ki dodatkowo Unik. Krok wiatru — akcja dodatkowa: Sprint za 0 Ki; za 1 Ki dodatkowo Wycofanie i podwojenie odległości skoków w tej turze. Wewnętrzna regeneracja — raz na długi odpoczynek przy rzucie na inicjatywę odnawia całe Ki i leczy 1k6 + 3 HP. Reakcja po trafieniu obejmującym obrażenia obuchowe, kłute lub cięte: zmniejsz całkowite obrażenia ataku o 1k10 + modyfikator Zręczności + 3. Gdy spadną do zera, możesz zużyć 1 Ki na przekierowanie. Po ataku wręcz wybierz widoczną istotę do 1,5 m od siebie; po dystansowym — widoczną istotę do 18 m, bez całkowitej osłony. Obrona na Zręczność: 8 + biegłość + Mądrość. Porażka: 2k6 + Zręczność obrażeń typu pierwotnego ataku; sukces: bez obrażeń. Samo odparcie nie kosztuje Ki. Mistrz pięści — ofensywa i kontrola Mistrzowska kombinacja — jeśli podczas własnej tury trafisz ten sam cel co najmniej dwoma atakami bez broni, drugie trafienie zadaje +1k4 obrażeń; maks. raz na turę. Doskonała technika — raz na dany Grad ciosów po trafieniu, bez dodatkowego Ki, wybierz: Powalony (nieudany rzut obronny ZRĘ), odepchnięcie do 3 m (nieudany rzut SIŁ) albo brak ataków okazyjnych celu do początku kolejnej tury mnicha. Trudność obrony technik: 8 + biegłość + Mądrość. Stan Powalony trwa do wstania: koszt połowy prędkości, niemożliwe przy prędkości 0. Mistrz równowagi — mobilne leczenie Przepływ energii — akcja i 1 Ki, dotyk: leczy 1k6 + mod. MĄD HP. Może zastąpić jeden atak Gradu ciosów tym leczeniem bez dodatkowego kosztu Ki. Harmonia — akcja, dotyk, raz na długi odpoczynek: usuwa Zatrucie, Przerażenie lub Zauroczenie (jeden wybrany stan). Mistrz żywiołów — wybierz 1 z 4 żywiołów Wzmocnienie żywiołem — 1 Ki, akcja dodatkowa, 1 minuta: zasięg ataków bez broni 4,5 m, możliwość zmiany typu obrażeń i efekt zależny od wybranego żywiołu. Żywioł Typ obrażeń Efekt wzmocnienia Ogień Ogień +1k4 obrażeń po trafieniu, raz na turę. Woda Zimno Raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha. Ziemia Obuchowe +1 KP podczas wzmocnienia. Powietrze Grzmot +3 m prędkości podczas wzmocnienia. Więź z żywiołem — bez Ki, drobne, niebojowe manipulacje wybranym żywiołem (np. światło świecy, niewielka ilość wody, luźna ziemia, lekki podmuch). Nie zadaje obrażeń ani nie zastępuje pełnych zaklęć. MG rozstrzyga nietypowe zastosowania.",
+    "rulesText": "Uzupełnienia 0.9.4: standardowe braki według D&D 2024, autorskie specjalizacje zachowane. Zdrowie 18 + 3 × modyfikator Kondycji; 3 Ki; bez mistrzostwa broni przyznawanego przez klasę. Wybierz 2 z: Akrobatyka, Atletyka, Historia, Intuicja, Religia, Skradanie. Wybierz narzędzia lub instrument. Wybierz zestaw z ubraniem. Bez pancerza i tarczy, gdy walczysz bez broni albo używasz wyłącznie broni mnicha: możesz używać Zręczności zamiast Siły do ataku i obrażeń oraz 1k6 zamiast zwykłej kości. Broń mnicha to prosta broń do walki wręcz i lekka bojowa broń do walki wręcz. Akcją dodatkową wykonujesz jeden cios bez broni; nie wymaga wcześniejszej akcji Atak. Grad ciosów zastępuje tę opcję dwoma ciosami za 1 Ki, nie dodaje trzeciego. Przy chwytaniu i pchaniu możesz użyć Zręczności zamiast Siły do trudności obrony. Naturalna obrona — KP = 10 + mod. ZRĘ + mod. MĄD, bez pancerza i tarczy. Niezwykła mobilność — +3 m prędkości bez pancerza i tarczy. Grad ciosów — 1 Ki, akcja dodatkowa: dwa ataki bez broni zamiast jednego. Cierpliwa obrona — akcja dodatkowa: Wycofanie za 0 Ki; za 1 Ki dodatkowo Unik. Krok wiatru — akcja dodatkowa: Sprint za 0 Ki; za 1 Ki dodatkowo Wycofanie i podwojenie odległości skoków w tej turze. Wewnętrzna regeneracja — raz na długi odpoczynek przy rzucie na inicjatywę odnawia całe Ki i leczy 1k6 + 3 HP. Reakcja po trafieniu obejmującym obrażenia obuchowe, kłute lub cięte: zmniejsz całkowite obrażenia ataku o 1k10 + modyfikator Zręczności + 3. Gdy spadną do zera, możesz zużyć 1 Ki na przekierowanie. Po ataku wręcz wybierz widoczną istotę do 1,5 m od siebie; po dystansowym — widoczną istotę do 18 m, bez całkowitej osłony. Obrona na Zręczność: 8 + biegłość + Mądrość. Porażka: 2k6 + Zręczność obrażeń typu pierwotnego ataku; sukces: bez obrażeń. Samo odparcie nie kosztuje Ki. Mistrz pięści — ofensywa i kontrola Mistrzowska kombinacja — jeśli podczas własnej tury trafisz ten sam cel co najmniej dwoma atakami bez broni, drugie trafienie zadaje +1k4 obrażeń; maks. raz na turę. Doskonała technika — raz na dany Grad ciosów po trafieniu, bez dodatkowego Ki, wybierz: Powalony (nieudany rzut obronny ZRĘ), odepchnięcie do 3 m (nieudany rzut SIŁ) albo brak ataków okazyjnych celu do początku kolejnej tury mnicha. Trudność obrony technik: 8 + biegłość + Mądrość. Stan Powalony trwa do wstania: koszt połowy prędkości, niemożliwe przy prędkości 0. Mistrz równowagi — mobilne leczenie Przepływ energii — akcja i 1 Ki, dotyk: leczy 1k6 + mod. MĄD HP. Może zastąpić jeden atak Gradu ciosów tym leczeniem bez dodatkowego kosztu Ki. Harmonia — akcja, dotyk, raz na długi odpoczynek: usuwa Zatrucie, Przerażenie lub Zauroczenie (jeden wybrany stan). Mistrz żywiołów — wybierz 1 z 4 żywiołów Wzmocnienie żywiołem — 1 Ki, akcja dodatkowa, 1 minuta: zasięg ataków bez broni 4,5 m, możliwość zmiany typu obrażeń i efekt zależny od wybranego żywiołu. Żywioł Typ obrażeń Efekt wzmocnienia Ogień Ogień +1k4 obrażeń po trafieniu, raz na turę. Woda Zimno Raz na turę trafienie zmniejsza prędkość celu o 3 m do początku kolejnej tury mnicha. Ziemia Obuchowe +1 KP podczas wzmocnienia. Powietrze Grzmot +3 m prędkości podczas wzmocnienia. Więź z żywiołem — bez Ki, drobne, niebojowe manipulacje wybranym żywiołem (np. światło świecy, niewielka ilość wody, luźna ziemia, lekki podmuch). Nie zadaje obrażeń ani nie zastępuje pełnych zaklęć. MG rozstrzyga nietypowe zastosowania.",
     "pendingChoices": [],
     "completionIssues": [],
     "equipmentProficiencies": "Broń prosta oraz lekka broń bojowa. Bez biegłości w pancerzach i tarczach. Broń mnicha: prosta do walki wręcz oraz lekka bojowa do walki wręcz."
@@ -727,8 +725,9 @@
     ],
     "skillChoiceCount": 3,
     "equipmentSetIds": [
-      "ranger-kit",
-      "ranger-gold-kit"
+      "start-ranger-fighter-bow",
+      "start-ranger-rogue-paired-blades",
+      "start-ranger-monk-spear"
     ],
     "resources": [
       {
@@ -761,7 +760,7 @@
       6,
       7
     ],
-    "rulesText": "Łowca DnD-Lite: HP 22 + 3 × modyfikator Kondycji; rzuty obronne Siła i Zręczność. 3 biegłości z listy klasy, 1 ekspertyza, 2 dodatkowe języki. Broń prosta i bojowa, lekkie i średnie pancerze oraz tarcze. 1 z 6 wspólnych stylów; mistrzostwo 2 rodzajów broni. 4 zaklęcia 1. kręgu plus Znak łowcy, 3 komórki i 2 bezpłatne Znaki; Mądrość. Łowca potworów: kość Znaku 1k8 zamiast 1k6, poznawanie odporności i przewaga przy identyfikacji stworzeń. Władca bestii wybiera jednego towarzysza. Traper ma trzy ładunki. Zachowano 4 archetypy i ich zatwierdzone statystyki. Wyposażenie A: ćwiekowana skórzana zbroja, krótki miecz i sejmitar, łuk, 20 strzał i kołczan, ognisko druidyczne, pakiet odkrywcy, 7 sztuk złota. B: 150 sztuk złota. Parametry istniejącej broni DnD-Lite bez zmian.",
+    "rulesText": "Łowca DnD-Lite: HP 22 + 3 × modyfikator Kondycji; rzuty obronne Siła i Zręczność. 3 biegłości z listy klasy, 1 ekspertyza, 2 dodatkowe języki. Broń prosta i bojowa, lekkie i średnie pancerze oraz tarcze. 1 z 6 wspólnych stylów; mistrzostwo 2 rodzajów broni. 4 zaklęcia 1. kręgu plus Znak łowcy, 3 komórki i 2 bezpłatne Znaki; Mądrość. Łowca potworów: kość Znaku 1k8 zamiast 1k6, poznawanie odporności i przewaga przy identyfikacji stworzeń. Władca bestii wybiera jednego towarzysza. Traper ma trzy ładunki. Zachowano 4 archetypy i ich zatwierdzone statystyki. Wybierz jeden zestaw startowy. Parametry istniejącej broni DnD-Lite bez zmian.",
     "pendingChoices": [
       {
         "id": "expertise",
@@ -959,8 +958,9 @@
     ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "paladin-kit",
-      "paladin-gold-kit"
+      "start-paladin-fighter-sword",
+      "start-paladin-fighter-greatsword",
+      "start-paladin-caster-mace"
     ],
     "resources": [
       {
@@ -1230,8 +1230,8 @@
     ],
     "skillChoiceCount": 3,
     "equipmentSetIds": [
-      "bard-kit",
-      "bard-gold-kit"
+      "start-bard-fighter-rapier",
+      "start-bard-caster-daggers"
     ],
     "resources": [
       {
@@ -1510,8 +1510,8 @@
     ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "cleric-kit",
-      "cleric-gold-kit"
+      "start-cleric-caster-mace",
+      "start-cleric-bg-staff"
     ],
     "resources": [
       {
@@ -1746,8 +1746,8 @@
     ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "warlock-kit",
-      "warlock-gold-kit"
+      "start-warlock-caster-quarterstaff",
+      "start-warlock-caster-sickle"
     ],
     "resources": [
       {
@@ -2039,8 +2039,8 @@
     ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "druid-kit",
-      "druid-gold-kit"
+      "start-druid-bg-staff",
+      "start-druid-caster-sickle"
     ],
     "resources": [
       {
@@ -2402,8 +2402,8 @@
     ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "wizard-kit",
-      "wizard-gold-kit"
+      "start-wizard-caster-quarterstaff",
+      "start-wizard-bg-dagger"
     ],
     "resources": [
       {
@@ -2721,8 +2721,8 @@
     ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "sorcerer-kit",
-      "sorcerer-gold-kit"
+      "start-sorcerer-caster-quarterstaff",
+      "start-sorcerer-bg-dagger"
     ],
     "resources": [
       {
@@ -2942,7 +2942,8 @@
     ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "artificer-kit"
+      "start-artificer-bg-crossbow",
+      "start-artificer-caster-mace"
     ],
     "resources": [
       {
@@ -3066,7 +3067,7 @@
     "name": "Gunslinger",
     "image": null,
     "storyDescription": "Gambler i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz specjalizację, trzy umiejętności i zestaw. Zimna krew pozwala poprawić nieudany rzut. Iskra eteru obsługuje wszystkie trzy specjalizacje.",
+    "beginnerDescription": "Wybierz specjalizację, trzy umiejętności i zestaw. Zimna krew pozwala poprawić nieudany rzut. Wybierz rewolwer, muszkiet lub strzelbę.",
     "playStyle": "Refleks i precyzja • Trudność 2/5 • Autorska klasa D&D Lite",
     "difficulty": "2/5",
     "baseHealth": 18,
@@ -3107,7 +3108,9 @@
     ],
     "skillChoiceCount": 3,
     "equipmentSetIds": [
-      "gunslinger-kit"
+      "start-gunslinger-adventure-revolver",
+      "start-gunslinger-adventure-musket",
+      "start-gunslinger-adventure-scatter"
     ],
     "resources": [
       {
@@ -3131,7 +3134,7 @@
     "rulesPages": [
       5
     ],
-    "rulesText": "04 / KLASA ŁATWA Gunslinger Refleks i precyzja • Trudność 2/5 • Autorska klasa D&D Lite Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; główna ZRĘ, drugorzędna KON lub CHA Rzuty obronne ZRĘ, CHA Biegłości i sprzęt 3 biegłości klasowe; broń prosta, broń palna, ręczne kusze; lekkie pancerze Zdolności wspólne Zimna krew — po nieudanym ataku z broni palnej można dodać 1k4 do rzutu trafienia. 2 użycia, odnawiane w całości po krótkim lub długim odpoczynku; bez dodatkowej akcji. Szybki refleks — +2 do inicjatywy. Szybkie dobycie — raz na własną turę dodatkowa możliwość dobycia lub schowania broni bez zużywania akcji. Oko strzelca — przewaga w testach Percepcji dotyczących odległych obiektów, stworzeń lub szczegółów. Specjalizacje — zasady rozgrywki fikcyjnej Gambler (Hazardzista) — Szczęśliwa dziewiętnastka: krytyk przy naturalnym 19 lub 20 na k20 w atakach bronią palną. As w rękawie: zużyj Zimną krew zamiast jej standardowego efektu, aby przerzucić własne k20 (atak, test umiejętności, rzut obronny); obowiązuje nowy wynik. Strzelec wyborowy — Mistrz dalekiego dystansu: raz we własnej turze po trafieniu bronią palną w grze celu odległego o co najmniej 9 m, +1k6 obrażeń. Niezachwiana precyzja: jeśli postać nie ruszyła się w turze, nie otrzymuje utrudnienia z dalekiego zasięgu broni w grze. Rewolwerowiec — Walka w zwarciu: brak utrudnienia do ataków bronią palną wynikającego z obecności sąsiedniego przeciwnika. Nieustanny ruch: raz we własnej turze po ataku na cel do 3 m, dodatkowe 3 m ruchu bez ataku okazyjnego tego celu; trafienie niewymagane. Błyskawiczny strzał: 1 dodatkowy atak jako akcja dodatkowa na cel do 3 m, raz na krótki/długi odpoczynek. Kreator i zależności Wybór wyposażenia (proponowane: rewolwer, długi karabin, dwa rewolwery, strzelba) nie jest drugim stylem walki. Wybierz 1 z 3 specjalizacji. Archetypy mają się odróżniać na poziomie mechaniki gry, bez symulacji obsługi prawdziwego uzbrojenia.\nAktualne parametry znajdziesz na kartach wybranych zdolności i zaklęć. Iskra eteru jest magicznym odpowiednikiem sprzętu klasy na potrzeby wszystkich jej efektów. Nie wymaga ewidencji amunicji.",
+    "rulesText": "04 / KLASA ŁATWA Gunslinger Refleks i precyzja • Trudność 2/5 • Autorska klasa D&D Lite Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; główna ZRĘ, drugorzędna KON lub CHA Rzuty obronne ZRĘ, CHA Biegłości i sprzęt 3 biegłości klasowe; broń prosta, broń palna, ręczne kusze; lekkie pancerze Zdolności wspólne Zimna krew — po nieudanym ataku z broni palnej można dodać 1k4 do rzutu trafienia. 2 użycia, odnawiane w całości po krótkim lub długim odpoczynku; bez dodatkowej akcji. Szybki refleks — +2 do inicjatywy. Szybkie dobycie — raz na własną turę dodatkowa możliwość dobycia lub schowania broni bez zużywania akcji. Oko strzelca — przewaga w testach Percepcji dotyczących odległych obiektów, stworzeń lub szczegółów. Specjalizacje — zasady rozgrywki fikcyjnej Gambler (Hazardzista) — Szczęśliwa dziewiętnastka: krytyk przy naturalnym 19 lub 20 na k20 w atakach bronią palną. As w rękawie: zużyj Zimną krew zamiast jej standardowego efektu, aby przerzucić własne k20 (atak, test umiejętności, rzut obronny); obowiązuje nowy wynik. Strzelec wyborowy — Mistrz dalekiego dystansu: raz we własnej turze po trafieniu bronią palną w grze celu odległego o co najmniej 9 m, +1k6 obrażeń. Niezachwiana precyzja: jeśli postać nie ruszyła się w turze, nie otrzymuje utrudnienia z dalekiego zasięgu broni w grze. Rewolwerowiec — Walka w zwarciu: brak utrudnienia do ataków bronią palną wynikającego z obecności sąsiedniego przeciwnika. Nieustanny ruch: raz we własnej turze po ataku na cel do 3 m, dodatkowe 3 m ruchu bez ataku okazyjnego tego celu; trafienie niewymagane. Błyskawiczny strzał: 1 dodatkowy atak jako akcja dodatkowa na cel do 3 m, raz na krótki/długi odpoczynek. Kreator i zależności Wybór wyposażenia (proponowane: rewolwer, długi karabin, dwa rewolwery, strzelba) nie jest drugim stylem walki. Wybierz 1 z 3 specjalizacji. Archetypy mają się odróżniać na poziomie mechaniki gry, bez symulacji obsługi prawdziwego uzbrojenia.\nAktualne parametry znajdziesz na kartach wybranych zdolności i zaklęć. Wszystkie trzy zestawy działają z każdą specjalizacją.",
     "pendingChoices": [],
     "equipmentProficiencies": "Broń prosta, fikcyjna broń palna, ręczne kusze; lekkie pancerze.",
     "armorTraining": [

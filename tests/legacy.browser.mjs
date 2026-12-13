@@ -1,0 +1,13 @@
+import {createRequire} from 'node:module';import fs from 'node:fs/promises';import http from 'node:http';import path from 'node:path';import assert from 'node:assert/strict';
+import {casterFixture,remainingClasses} from './casterFixtures.js';
+const require=createRequire(import.meta.url),{chromium}=require('playwright'),root=path.resolve(import.meta.dirname,'..');
+const out=path.join(root,'output/races/legacy');await fs.mkdir(out,{recursive:true});
+const read=async n=>JSON.parse(await fs.readFile(path.join(root,'data',n),'utf8')),m=await read('manifest.json'),d=Object.fromEntries(await Promise.all(Object.entries(m.catalogs).map(async([k,v])=>[k,await read(v)])));d.config=await read(m.config);
+const server=http.createServer(async(req,res)=>{try{const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/DnD-Lite\//,'/'),file=path.resolve(root,'.'+rel);if(!file.startsWith(root+path.sep))throw Error();res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.pdf':'application/pdf'})[path.extname(file)]??'application/octet-stream');res.end(await fs.readFile(file));}catch{res.statusCode=404;res.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${server.address().port}/DnD-Lite`;
+const result={flows:[],views:[],pdfs:[],errors:[]};let browser;
+try{
+ browser=await chromium.launch({channel:'chrome',headless:true});const context=await browser.newContext({viewport:{width:390,height:900}}),page=await context.newPage();page.on('pageerror',e=>result.errors.push(e.message));page.on('dialog',dialog=>dialog.accept());page.setDefaultTimeout(25000);
+ await page.goto(base+'/tests/browser.html');await page.waitForFunction(()=>document.querySelector('#test-summary')?.textContent.includes('testów zaliczonych'));result.legacyBrowser=await page.locator('#test-summary').textContent();assert.match(result.legacyBrowser,/8\/8/);
+ await page.goto(base+'/tests/pdf.html');await page.waitForFunction(()=>window.pdfTestsDone,{},{timeout:55000});result.legacyPdf=await page.evaluate(()=>window.pdfTestResults);assert.equal(result.legacyPdf.filter(x=>x.passed).length,8);assert.deepEqual(result.errors,[]);result.ok=true;
+}catch(error){result.ok=false;result.failure=error.stack;const page=browser?.contexts()[0]?.pages()[0];if(page){await page.screenshot({path:path.join(out,'failure.png')});result.ui=await page.locator('body').innerText();}throw error;}
+finally{await fs.writeFile(path.join(out,'results.json'),JSON.stringify(result,null,2));await browser?.close();server.closeAllConnections();await new Promise(r=>server.close(r));console.log(JSON.stringify(result,null,2));}

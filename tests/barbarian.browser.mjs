@@ -9,10 +9,10 @@ try{
  await page.goto(base+'/creator.html');await page.locator('#mobile-step-select').waitFor();
  const go=async step=>page.locator('#mobile-step-select').selectOption(step);
  const pick=async id=>{await page.locator(`[data-id="${id}"] button`).click();await page.locator('.confirm-selection-button').click();};
- await pick('elf');await go('class');await pick('barbarian');await go('abilities');
+ await pick('halfling');await go('class');await pick('barbarian');await go('abilities');
  for(const [suffix,ids] of [['specialization',['barbarian-spec-nieugiety']],['weapon-mastery',['mastery-shortsword','mastery-scimitar']]]){const p=page.locator(`[data-choice-id="class:barbarian:${suffix}"]`);for(const id of ids)await p.locator(`input[value="${id}"]`).check();await p.locator('.save-choice-button').click();}
  await go('skills');const p=page.locator('[data-choice-id="class:barbarian:skills"]');for(const id of ['athletics','intimidation','nature'])await p.locator(`input[value="${id}"]`).check();await p.locator('.save-choice-button').click();
- await go('background');await pick('traveler');await go('attributes');await page.getByRole('button',{name:'Przydziel sugestie klasy'}).click();await go('perk');await pick('toughness');await go('equipment');await pick('barbarian-dual-kit');await go('identity');await page.locator('[data-identity-key="name"]').fill('Barbarzyńca — pełny przebieg mobilny');await go('summary');assert.equal(await page.getByRole('button',{name:'Pobierz kartę postaci PDF',exact:true}).isEnabled(),true);
+ await go('background');await pick('traveler');await go('attributes');await page.getByRole('button',{name:'Przydziel sugestie klasy'}).click();await go('perk');await pick('toughness');await go('equipment');await pick('start-barbarian-fighter-paired-blades');await go('identity');await page.locator('[data-identity-key="name"]').fill('Barbarzyńca — pełny przebieg mobilny');await go('summary');assert.equal(await page.getByRole('button',{name:'Pobierz kartę postaci PDF',exact:true}).isEnabled(),true);
  await page.screenshot({path:path.join(out,'mobile-summary.png'),fullPage:true});result.mobileCreation=true;
  for(const spec of ['berserker','nieugiety','zelota'])for(const kit of ['heavy','shield','dual']){
   await page.goto(base+'/index.html');

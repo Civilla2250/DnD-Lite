@@ -196,3 +196,25 @@ export function convertSorcery(character,catalogs,level,direction){
     }
     return false;
 }
+
+export function castRacialSpell(character,catalogs,id,level=0,origin=false) {
+    const computed=calculateCharacterStats(character,catalogs);
+    const magic=origin?computed.originMagic:computed.ancestry;
+    const spell=magic.spells.find(s=>s.id===id);
+    const info=computed.spellcasting;
+    const armor=catalogs.equipment?.find(i=>i.id===character.loadout?.armorId);
+    if(!info && armor?.armorCategory && character.class?.armorTraining && !character.class.armorTraining.includes(armor.armorCategory))return false;
+    if(!spell || !character.class || magic.bonus===null ||
+       info?.formBlocked || info?.armorBlocked || computed.rage?.active ||
+       !Number.isInteger(level) || level<0 || (level && !spell.level))return false;
+    if(spell.level){
+        if(level && (level<spell.level || (info?.pactSlotLevel && level!==info.pactSlotLevel)))return false;
+        const resource=computed.resources.find(r=>level ? r.id==='spell-slots-'+level : origin ? r.id==='origin-magic' : r.id.startsWith('innate-'));
+        const left=resource && remainingResource(character,resource);
+        if(!resource || !(left>0) || !setResource(character,catalogs,resource.id,left-1))return false;
+    }
+    const state=playState(character);
+    if(spell.concentration)state.concentration={spellId:id,ownerClassId:character.class.id,target:'',racial:true,originMagic:origin,castLevel:level||spell.level};
+    else if(/^\d+ (minut|godzin)/.test(spell.castingTime))state.concentration=null;
+    return true;
+}
