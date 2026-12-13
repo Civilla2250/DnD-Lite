@@ -20,13 +20,20 @@
 <p>Wybierz bohatera, odkryj jego zdolności i zabierz gotową kartę na sesję.</p>
 <a id="start" href="creator.html">Stwórz postać <span aria-hidden="true">→</span></a>
 <p id="resume-note" hidden></p>
+<nav class="panel-links" aria-label="Twoje postacie">
+<a class="quiet" href="library.html">Zapisane postacie</a>
+<a class="quiet" href="guide.html">Jak stworzyć postać?</a>
+</nav>
 </div>
 </main>
 <footer><span>D&amp;D Lite · 0.12.0</span><a href="docs/SRD-ATTRIBUTION.md">Źródła zasad</a></footer>
-<script>
+<script type="module">
+import {entries,slotUrl} from "./js/library.js";
 try {
- const c=JSON.parse(localStorage.getItem('dnd-lite-character-v5'));
- if(c?.name||c?.race||c?.class||c?.background) {
+ const record=entries().find(item=>item.hero);
+ const c=record?.hero;
+ if(record)document.getElementById('start').href=slotUrl(record.id);
+ if(c) {
   document.getElementById('start').firstChild.textContent='Kontynuuj tworzenie ';
   const note=document.getElementById('resume-note');
   note.textContent='Zapis na tym urządzeniu · '+[c.name,c.race?.name,c.class?.name].filter(Boolean).join(' · ');

@@ -1,3 +1,4 @@
+import {openSlot,remember} from './library.js';
 import {chosenBonus,bonusOptions} from './background.js';
 import {reconcileCharacter, selectionProblem, contentStatus, statusLabel} from "./catalogState.js";
 import {createArtwork} from "./artwork.js";
@@ -61,7 +62,8 @@ async function loadData() {
         throw new Error(`Katalogi zawierają błędy:\n${details}`);
     }
 
-    storageKey = config.storageKey ?? DEFAULT_STORAGE_KEY;
+    const slot=new URLSearchParams(location.search).get('slot');
+    storageKey = slot ? openSlot(slot) : config.storageKey ?? DEFAULT_STORAGE_KEY;
 }
 
 function replaceObject(target, source) {
@@ -85,7 +87,13 @@ function notify(message, isError = false) {
 
 function persistCharacter() {
     if (saveBlocked) return;
+    if(!character.race && !character.class && !character.background && !character.name &&
+        !character.perks?.length && !Object.keys(character.attributeAssignments??{}).length &&
+         !Object.values(character.identity??{}).some(Boolean) && !character.skills?.length) {
+        try { if(!localStorage.getItem(storageKey)) return; } catch { /* saveCharacter reports storage errors */ }
+    }
     const result = saveCharacter(character, storageKey);
+    if(result.saved) remember(storageKey);
     saveStatus.textContent = result.saved ? "Zapisano" : "Błąd zapisu";
     saveStatus.classList.toggle("save-error", !result.saved);
     if (!result.saved) {
@@ -1157,7 +1165,9 @@ function exportCharacter() {
 
 function importCharacterText(text) {
     const imported = parseCharacterFile(text);
-    backupCurrentSave();
+    persistCharacter();
+    if(saveStatus.classList.contains("save-error")) throw Error("Najpierw pobierz kopię obecnej postaci.");
+    storageKey=openSlot("new");
     saveBlocked = false;
     choicePage=null;
     replaceObject(character, imported);
@@ -1170,11 +1180,12 @@ function importCharacterText(text) {
 }
 
 function startNewCharacter() {
-    if (!window.confirm("Rozpocząć nową postać? Bieżące wybory zostaną zastąpione.")) return;
+    persistCharacter();
+    if(saveStatus.classList.contains('save-error')) return;
+    storageKey=openSlot('new');
     choicePage=null;
     replaceObject(character, createCharacter());
     saveBlocked = false;
-    try { localStorage.removeItem(storageKey); } catch { notify("Nie można wyczyścić zapisu przeglądarki.", true); }
     refreshCatalogState();
     currentStepIndex = 0;
     renderCurrentStep();

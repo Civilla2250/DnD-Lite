@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zapisane postacie · D&amp;D Lite</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/journey.css">
+</head>
+<body class="shelf">
+<header class="journey-top">
+<a class="brand" href="index.html">D&amp;D <span>Lite</span></a>
+<a class="quiet" href="guide.html">Jak stworzyć postać?</a>
+</header>
+<main>
+<p class="kicker">Twoja drużyna</p>
+<h1>Zapisane postacie</h1>
+<p>Zapisy zostają w tej przeglądarce na tym urządzeniu. Pobierz kopię, zanim usuniesz dane przeglądarki lub zmienisz telefon.</p>
+<div class="panel-links">
+<a class="quiet" href="creator.html?slot=new">+ Nowa postać</a>
+<button class="quiet" id="import">Wczytaj z pliku</button>
+<input type="file" id="file" accept=".json,application/json" hidden>
+</div>
+<p id="message" role="status"></p>
+<div id="entries"></div>
+</main>
+<script type="module" src="js/shelf.js"></script>
+</body></html>
