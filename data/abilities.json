@@ -492,8 +492,8 @@
     "uses": null,
     "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "Profil testowy 0.8 — zastąpiony raportem klas 0.3",
-    "creationStatus": "preview"
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
+    "creationStatus": "ready"
   },
   {
     "id": "bard-encouragement",
@@ -512,8 +512,8 @@
     "uses": null,
     "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "Profil testowy 0.8 — zastąpiony raportem klas 0.3",
-    "creationStatus": "preview"
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
+    "creationStatus": "ready"
   },
   {
     "id": "warlock-ward",
@@ -532,8 +532,8 @@
     "uses": null,
     "recharge": null,
     "statModifiers": [],
-    "mechanicsStatus": "Profil testowy 0.8 — zastąpiony raportem klas 0.3",
-    "creationStatus": "preview"
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
+    "creationStatus": "ready"
   },
   {
     "id": "barbarian-spec-berserker",
@@ -752,8 +752,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization"
   },
@@ -770,8 +770,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization"
   },
@@ -788,8 +788,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -806,8 +806,8 @@
   {
     "id": "ranger-spec-wladca-bestii",
     "name": "Władca bestii",
-    "description": "Specjalizacja: Władca bestii Wybiera jednego towarzysza spośród czterech szablonów; wygląd gatunkowy dowolny w granicach archetypu. Towarzysz działa w turze łowcy; polecenie wykonania akcji kosztuje akcję dodatkową. Poza walką polecenia swobodne, jeśli zwierzę może je zrozumieć i wykonać. Archetyp HP / KP Atak / obrażenia Ruch Drapieżnik (np. wilk) 18 / 13 +4 / 1k6+2 12 m Obrońca (np. niedźwiedź) 24 / 14 +4 / 1k4+2 9 m Zwiadowca (np. kruk) 10 / 12 +4 / 1k4+1 15 m lotu Spryciarz (np. fretka) 12 / 13 +4 / 1k4+1 12 m Nieukończona specjalizacja: brak pełnych zasad działania, obron i odzyskania towarzysza. Dostępny tylko roboczy PDF.",
-    "shortDescription": "Specjalizacja: Władca bestii Wybiera jednego towarzysza spośród czterech szablonów; wygląd gatunkowy dowolny w granicach archetypu. Towarzysz działa w turze łow…",
+    "description": "Specjalizacja: Władca bestii Wybiera jednego towarzysza spośród czterech szablonów; wygląd gatunkowy dowolny w granicach archetypu. Towarzysz działa w turze łowcy; polecenie wykonania akcji kosztuje akcję dodatkową. Poza walką polecenia swobodne, jeśli zwierzę może je zrozumieć i wykonać. Archetyp HP / KP Atak / obrażenia Ruch Drapieżnik (np. wilk) 18 / 13 +4 / 1k6+2 12 m Obrońca (np. niedźwiedź) 24 / 14 +4 / 1k4+2 9 m Zwiadowca (np. kruk) 10 / 12 +4 / 1k4+1 15 m lotu Spryciarz (np. fretka) 12 / 13 +4 / 1k4+1 12 m Bez rozkazu towarzysz może się poruszyć, wykonać Unik i reagować. Gdy Łowca nie może działać, broni go według decyzji MG. Przy 0 HP znika. Akcją wydaj komórkę I kręgu w ciągu godziny od utraty bestii, by po minucie wróciła z pełnym zdrowiem. Nowego towarzysza można przywołać po długim odpoczynku.",
+    "shortDescription": "Specjalizacja: Władca bestii Wybiera jednego towarzysza spośród czterech szablonów; wygląd gatunkowy dowolny w granicach archetypu. Towarzysz działa w…",
     "type": "passive",
     "source": [
       {
@@ -816,8 +816,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "pendingChoices": [
@@ -836,9 +836,6 @@
         "type": "ability",
         "step": "abilities"
       }
-    ],
-    "completionIssues": [
-      "Władca bestii: do zatwierdzenia pozostają unikalne zdolności czterech archetypów, rzuty obronne, zachowanie bez polecenia, leczenie, utrata i odzyskanie towarzysza."
     ]
   },
   {
@@ -864,8 +861,8 @@
   {
     "id": "ranger-spec-traper",
     "name": "Traper",
-    "description": "Traper 3 ładunki trapera na długi odpoczynek. Użycie efektu kosztuje 1 ładunek i akcję dodatkową. Efekty to abstrakcyjne mechaniki RPG na mapie, nie instrukcje fizycznego wykonywania pułapek. ST = 8 + premia z biegłości (+2) + mod. MĄD. Efekt Mechanika na mapie gry Pułapka unieruchamiająca Po aktywacji: rzut obronny ZRĘ; porażka = prędkość 0 do końca następnej tury celu. Nieprzyjazny teren Obszar trudnego terenu 4,5 × 4,5 m, spowalniający stworzenia. Zasłona dymna Obszar o promieniu 3 m, ograniczona widoczność przez maks. 1 minutę. Pułapka alarmowa Ostrzega łowcę, gdy niepożądane stworzenie wejdzie w zabezpieczony obszar. Gracz może proponować inne fikcyjne zastosowania, a MG rozstrzyga efekt i koszt. Celem jest kontrola obszaru i użytkowość, nie nowa lista ataków. OTWARTE: zasięg umieszczania efektów, rozmiar i czas trwania alarmu, czas trwania trudnego terenu, warunki aktywacji, zauważania i neutralizacji efektów na mapie. Nie implementować nieustalonych parametrów jako ostatecznych.",
-    "shortDescription": "Traper 3 ładunki trapera na długi odpoczynek. Użycie efektu kosztuje 1 ładunek i akcję dodatkową. Efekty to abstrakcyjne mechaniki RPG na mapie, nie instrukcje …",
+    "description": "Traper 3 ładunki trapera na długi odpoczynek. Użycie efektu kosztuje 1 ładunek i akcję dodatkową. Efekty to abstrakcyjne mechaniki RPG na mapie, nie instrukcje fizycznego wykonywania pułapek. ST = 8 + premia z biegłości (+2) + mod. MĄD. Efekt Mechanika na mapie gry Pułapka unieruchamiająca Po aktywacji: rzut obronny ZRĘ; porażka = prędkość 0 do końca następnej tury celu. Nieprzyjazny teren Obszar trudnego terenu 4,5 × 4,5 m, spowalniający stworzenia. Zasłona dymna Obszar o promieniu 3 m, ograniczona widoczność przez maks. 1 minutę. Pułapka alarmowa Ostrzega łowcę, gdy niepożądane stworzenie wejdzie w zabezpieczony obszar. Gracz może proponować inne fikcyjne zastosowania, a MG rozstrzyga efekt i koszt. Celem jest kontrola obszaru i użytkowość, nie nowa lista ataków. Wskaż widoczne pole do 9 m. Unieruchomienie obejmuje pole 1,5 m przez godzinę i znika po pierwszym wejściu niezależnie od obrony. Teren i dym trwają minutę. Silny wiatr rozprasza dym. Alarm obejmuje sześcian o boku 6 m przez 8 godzin, powiadamia Łowcę w promieniu 1,6 km przy każdym wejściu poza wskazanymi sojusznikami. MG rozstrzyga nietypowe interakcje.",
+    "shortDescription": "Traper 3 ładunki trapera na długi odpoczynek. Użycie efektu kosztuje 1 ładunek i akcję dodatkową. Efekty to abstrakcyjne mechaniki RPG na mapie, nie…",
     "type": "passive",
     "source": [
       {
@@ -874,8 +871,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -888,9 +885,6 @@
         "status": "robocza — raport 0.3"
       }
     ],
-    "completionIssues": [
-      "Traper: do zatwierdzenia pozostają zasięg umieszczania, czas i obszar alarmu, czas trudnego terenu oraz aktywacja, zauważanie i neutralizacja efektów."
-    ],
     "difficultyClass": {
       "base": 8,
       "attributeId": "wisdom",
@@ -901,8 +895,8 @@
   {
     "id": "paladin-spec-swiety-straznik",
     "name": "Święty strażnik",
-    "description": "Święty strażnik Rola: magiczna ochrona drużyny. Główna zdolność — Aura ochronna: wspiera rzuty obronne pobliskich sojuszników i chroni przed negatywnymi efektami. Nie jest prowokacją Obrońcy wojownika. OTWARTE: premia, zasięg, czas trwania, dokładna lista chronionych stanów, koszt aktywacji, czy aura obejmuje paladyna.",
-    "shortDescription": "Święty strażnik Rola: magiczna ochrona drużyny. Główna zdolność — Aura ochronna: wspiera rzuty obronne pobliskich sojuszników i chroni przed negatywnymi efektam…",
+    "description": "Przysięga: Święty strażnik — Aura ochronna. akcja dodatkowa, koszt 1 Kanalizowania, czas 1 minuta, promień 3 m, bez koncentracji. Paladyn i wybrani przez niego sojusznicy w aurze zyskują +2 do rzutów obronnych oraz przewagę w rzutach przeciw Oczarowaniu i Przerażeniu. Aura nie usuwa już działających stanów; przewaga dotyczy również kolejnych obron pozwalających je zakończyć. Wychodząc z aury traci się korzyści. Aura kończy się przy utracie zdolności działania przez Paladyna; ponowna aktywacja zastępuje poprzednią. Nakładające się takie aury nie sumują bonusów. Nie wymusza atakowania Paladyna. Trudność obrony jak dla magii Paladyna.",
+    "shortDescription": "Święty strażnik — Aura ochronna. akcja dodatkowa, koszt 1 Kanalizowania, czas 1 minuta, promień 3 m, bez koncentracji. Paladyn i wybrani przez niego…",
     "type": "passive",
     "source": [
       {
@@ -911,20 +905,25 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "Koncepcja — propozycja w docs/PALADYN-0.9.6.md, nieaktywna",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
-    "completionIssues": [
-      "Przysięga Święty strażnik: działanie zdolności i zaklęcia przysięgi do zatwierdzenia. Podstawy działają; eksport wyłącznie roboczy."
+    "spellIds": [
+      "protection-from-evil-and-good",
+      "shield-of-faith"
     ],
-    "agreementStatus": "concept"
+    "resourceCost": {
+      "resourceId": "channel-divinity",
+      "amount": 1
+    },
+    "manualUse": true
   },
   {
     "id": "paladin-spec-msciciel",
     "name": "Mściciel",
-    "description": "Mściciel Rola: ofensywa i potężne ograniczone zasobami boskie uderzenia. Główna zdolność — Ulepszone boskie uderzenie: wzmacnia Divine Smite albo nadaje dodatkowy efekt (rozważano osłabienie lub oślepienie). Nie powiela Znaku łowcy. OTWARTE: wartość wzmocnienia, wybór efektów, ST, czas trwania i koszt.",
-    "shortDescription": "Mściciel Rola: ofensywa i potężne ograniczone zasobami boskie uderzenia. Główna zdolność — Ulepszone boskie uderzenie: wzmacnia Divine Smite albo nadaje dodatko…",
+    "description": "Przysięga: Mściciel — Ulepszone boskie uderzenie. przy rzucaniu Boskiego uderzenia można wydać dodatkowo 1 Kanalizowanie, bez kolejnej akcji. Wybierz jeden efekt: +1k8 promienistych albo oślepienie. Wariant oślepienia wymaga nieudanego rzutu obronnego celu na Kondycję i trwa do końca następnej tury Paladyna; sukces oznacza brak oślepienia i brak dodatkowej kości. Zwykłe obrażenia Boskiego uderzenia pozostają w obu przypadkach. Jedno wzmocnienie na rzucenie. Koszt samego zaklęcia (darmowe użycie lub komórka) jest niezależny. Nie działa z Palącym, Gromowym ani Gniewnym uderzeniem. Trudność obrony jak dla magii Paladyna.",
+    "shortDescription": "Mściciel — Ulepszone boskie uderzenie. przy rzucaniu Boskiego uderzenia można wydać dodatkowo 1 Kanalizowanie, bez kolejnej akcji. Wybierz jeden…",
     "type": "passive",
     "source": [
       {
@@ -933,20 +932,25 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "Koncepcja — propozycja w docs/PALADYN-0.9.6.md, nieaktywna",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
-    "completionIssues": [
-      "Przysięga Mściciel: działanie zdolności i zaklęcia przysięgi do zatwierdzenia. Podstawy działają; eksport wyłącznie roboczy."
+    "spellIds": [
+      "compelled-duel",
+      "thunderous-smite"
     ],
-    "agreementStatus": "concept"
+    "resourceCost": {
+      "resourceId": "channel-divinity",
+      "amount": 1
+    },
+    "manualUse": true
   },
   {
     "id": "paladin-spec-upadly-paladyn",
     "name": "Upadły paladyn",
-    "description": "Upadły paladyn Rola: mroczna magia i osłabianie przeciwników. Główna zdolność — Mroczne piętno: nekrotyczna energia, strach i klątwy. Inspiracja Oathbreaker, ale wersja autorska; nie wymaga grania złą postacią. OTWARTE: dokładny efekt piętna, aktywacja, zasięg, ST, koszt i czas trwania. Nie kopiować oficjalnej podklasy jako zastępstwa.",
-    "shortDescription": "Upadły paladyn Rola: mroczna magia i osłabianie przeciwników. Główna zdolność — Mroczne piętno: nekrotyczna energia, strach i klątwy. Inspiracja Oathbreaker, al…",
+    "description": "Przysięga: Upadły paladyn — Mroczne piętno. akcja, koszt 1 Kanalizowanie, jedno widoczne stworzenie do 9 m. Cel broni się Mądrością. Porażka: 2k6 obrażeń nekrotycznych oraz Przerażenie Paladynem na maksymalnie 1 minutę. Sukces: połowa obrażeń, bez Przerażenia. Przerażony cel ponawia obronę na końcu każdej swojej tury i kończy efekt po sukcesie. Bez koncentracji; Przerażenie kończy się także po utracie zdolności działania przez Paladyna. Jedno aktywne piętno naraz; nowe kończy stare. Nie dokłada obrażeń do kolejnych ataków i nie daje automatycznej zmiany charakteru moralnego. Trudność obrony jak dla magii Paladyna.",
+    "shortDescription": "Upadły paladyn — Mroczne piętno. akcja, koszt 1 Kanalizowanie, jedno widoczne stworzenie do 9 m. Cel broni się Mądrością. Porażka: 2k6 obrażeń…",
     "type": "passive",
     "source": [
       {
@@ -955,19 +959,24 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "Koncepcja — propozycja w docs/PALADYN-0.9.6.md, nieaktywna",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
-    "completionIssues": [
-      "Przysięga Upadły paladyn: działanie zdolności i zaklęcia przysięgi do zatwierdzenia. Podstawy działają; eksport wyłącznie roboczy."
+    "spellIds": [
+      "wrathful-smite",
+      "command"
     ],
-    "agreementStatus": "concept"
+    "resourceCost": {
+      "resourceId": "channel-divinity",
+      "amount": 1
+    },
+    "manualUse": true
   },
   {
     "id": "cleric-spec-domena-zycia",
     "name": "Domena życia",
-    "description": "Domena życia Uczeń życia — zaklęcie lecznicze zużywające komórkę przywraca dodatkowo 2 + krąg komórki HP (+3 / +4). Przypływ życia — akcja, 1 Boska moc. Rozdziel 15 HP pomiędzy wybrane stworzenia w promieniu 9 m, wliczając siebie. Nie można podnieść HP celu ponad połowę jego maksymalnego HP.",
+    "description": "Domena życia Uczeń życia — zaklęcie lecznicze zużywające komórkę przywraca dodatkowo 2 + krąg komórki HP (+3 / +4). Przypływ życia — akcja, 1 Boska moc. Rozdziel 15 HP pomiędzy wybrane stworzenia w promieniu 9 m, wliczając siebie. Nie można podnieść HP celu ponad połowę jego maksymalnego HP. Uczeń życia działa w turze rzucenia zaklęcia (nie przy późniejszym leczeniu). Zaklęcia domeny, dodatkowo: Wsparcie, Błogosławieństwo, Leczenie ran, Mniejsze przywrócenie.",
     "shortDescription": "Domena życia Uczeń życia — zaklęcie lecznicze zużywające komórkę przywraca dodatkowo 2 + krąg komórki HP (+3 / +4). Przypływ życia — akcja, 1 Boska moc. Rozdzie…",
     "type": "passive",
     "source": [
@@ -977,16 +986,22 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "spellIds": [
+      "aid",
+      "bless",
+      "cure-wounds",
+      "lesser-restoration"
+    ]
   },
   {
     "id": "cleric-spec-domena-swiatla",
     "name": "Domena światła",
-    "description": "Domena światła Błogosławiona ochrona — po rzuceniu zaklęcia zużywającego komórkę, które leczy lub wzmacnia sojusznika, jeden z celów otrzymuje 3 tymczasowe HP; nie sumują się; bez dodatkowej akcji. Boska bariera — reakcja, 1 Boska moc. Gdy Ty lub sojusznik do 9 m otrzymuje obrażenia, zmniejsz je o 1k8 + mod. MĄD. Światło przewodnie — święty symbol emituje jasne światło do 6 m i słabe przez kolejne 6 m; bez limitu; można zgasić w dowolnym momencie.",
-    "shortDescription": "Domena światła Błogosławiona ochrona — po rzuceniu zaklęcia zużywającego komórkę, które leczy lub wzmacnia sojusznika, jeden z celów otrzymuje 3 tymczasowe HP; …",
+    "description": "Domena światła Błogosławiona ochrona — po rzuceniu zaklęcia zużywającego komórkę, które leczy lub wzmacnia sojusznika, jeden z celów otrzymuje 3 tymczasowe HP; nie sumują się; bez dodatkowej akcji. Boska bariera — reakcja, 1 Boska moc. Gdy Ty lub sojusznik do 9 m otrzymuje obrażenia, zmniejsz je o 1k8 + mod. MĄD. Światło przewodnie — święty symbol emituje jasne światło do 6 m i słabe przez kolejne 6 m; bez limitu; można zgasić w dowolnym momencie. Wzmocnienie oznacza zwiększenie KP, punktów zdrowia lub premii do rzutu innego sojusznika. Jeden cel na rzucenie.",
+    "shortDescription": "Domena światła Błogosławiona ochrona — po rzuceniu zaklęcia zużywającego komórkę, które leczy lub wzmacnia sojusznika, jeden z celów otrzymuje 3…",
     "type": "passive",
     "source": [
       {
@@ -995,16 +1010,22 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "spellIds": [
+      "burning-hands",
+      "faerie-fire",
+      "scorching-ray",
+      "see-invisibility"
+    ]
   },
   {
     "id": "cleric-spec-domena-cienia",
     "name": "Domena cienia",
-    "description": "Domena cienia — wersja aktualna, inspirowana WoW Forma cienia — akcja dodatkowa, 1 Boska moc, 1 minuta. Raz na własną turę +1k6 obrażeń przy zadaniu zaklęciem obrażeń psychicznych lub nekrotycznych; ukrywanie jako akcja dodatkowa w półmroku lub ciemności; widmowa postać. Pożerająca zaraza — 3 użycia na długi odpoczynek, bez dodatkowej akcji. Gdy widoczny przeciwnik w promieniu 9 m nie zda rzutu obronnego, możesz zadać +1k8 nekrotycznych; odzyskujesz HP równe rzeczywiście zadanym obrażeniom tej zdolności. Wzrok cienia — widzenie w ciemności 18 m; jeśli już posiadasz, zwiększ zasięg o 9 m. Zaklęcia domenowe (robocze) Krąg / charakter Słowo cienia: Ból 1 / obrażenia psychiczne w czasie Eksplozja umysłu 1 / bezpośrednie obrażenia psychiczne Wampiryczne objęcie 2 / obrażenia i regeneracja Psychiczny horror 2 / strach",
-    "shortDescription": "Domena cienia — wersja aktualna, inspirowana WoW Forma cienia — akcja dodatkowa, 1 Boska moc, 1 minuta. Raz na własną turę +1k6 obrażeń przy zadaniu zaklęciem o…",
+    "description": "Domena cienia — wersja aktualna, inspirowana WoW Forma cienia — akcja dodatkowa, 1 Boska moc, 1 minuta. Raz na własną turę +1k6 obrażeń przy zadaniu zaklęciem obrażeń psychicznych lub nekrotycznych; ukrywanie jako akcja dodatkowa w półmroku lub ciemności; widmowa postać. Pożerająca zaraza — 3 użycia na długi odpoczynek, bez dodatkowej akcji. Gdy widoczny przeciwnik w promieniu 9 m nie zda rzutu obronnego, możesz zadać +1k8 nekrotycznych; odzyskujesz HP równe rzeczywiście zadanym obrażeniom tej zdolności. Wzrok cienia — widzenie w ciemności 18 m; jeśli już posiadasz, zwiększ zasięg o 9 m. Premia ma typ zadanych obrażeń, przy dwóch typach wybierz jeden. Zaraza może zadziałać po każdym osobnym nieudanym rzucie, również w tej samej turze, do wyczerpania użyć. Cztery czary to adaptacja DnD-Lite inspirowana D&D: World of Warcraft.",
+    "shortDescription": "Domena cienia — wersja aktualna, inspirowana WoW Forma cienia — akcja dodatkowa, 1 Boska moc, 1 minuta. Raz na własną turę +1k6 obrażeń przy zadaniu…",
     "type": "passive",
     "source": [
       {
@@ -1013,8 +1034,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -1136,8 +1157,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -1154,7 +1175,7 @@
   {
     "id": "bard-spec-manipulator",
     "name": "Manipulator",
-    "description": "Manipulator Cięty język — reakcja, 1 inspiracja. Gdy widoczny przeciwnik w promieniu 18 m wykonuje atak, test umiejętności lub rzut obrażeń, odejmij od wyniku 1k6. Kontrola emocji — akcja, 1 inspiracja. Stworzenie do 9 m wykonuje rzut obronny MĄD. Przy porażce wybierz jeden z efektów: Przerażony, Zauroczony lub utrudnienie przy następnym rzucie ataku. Do końca następnej tury celu; poza walką ok. 6 sekund. Nie jest pełną kontrolą umysłu.",
+    "description": "Manipulator Cięty język — reakcja, 1 inspiracja. Gdy widoczny przeciwnik w promieniu 18 m wykonuje atak, test umiejętności lub rzut obrażeń, odejmij od wyniku 1k6. Kontrola emocji — akcja, 1 inspiracja. Stworzenie do 9 m wykonuje rzut obronny MĄD. Przy porażce wybierz jeden z efektów: Przerażony, Zauroczony lub utrudnienie przy następnym rzucie ataku. Do końca następnej tury celu; poza walką ok. 6 sekund. Nie jest pełną kontrolą umysłu. Cięty język stosujesz po rzucie, zanim MG rozstrzygnie jego skutki.",
     "shortDescription": "Manipulator Cięty język — reakcja, 1 inspiracja. Gdy widoczny przeciwnik w promieniu 18 m wykonuje atak, test umiejętności lub rzut obrażeń, odejmij od wyniku 1…",
     "type": "passive",
     "source": [
@@ -1164,10 +1185,16 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "difficultyClass": {
+      "base": 8,
+      "attributeId": "charisma",
+      "proficiency": true,
+      "label": "Kontrola emocji — obrona na Mądrość"
+    }
   },
   {
     "id": "bard-spec-bard-bojowy",
@@ -1182,10 +1209,14 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "armorTraining": [
+      "medium",
+      "shield"
+    ]
   },
   {
     "id": "wizard-spec-mistrz-zywiolow",
@@ -1200,10 +1231,35 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
+    "pendingChoices": [
+      {
+        "id": "bonus-spells",
+        "label": "Dodatkowe zaklęcia specjalizacji",
+        "optionIds": [
+          "burning-hands",
+          "scorching-ray",
+          "thunderwave",
+          "acid-arrow",
+          "chromatic-orb",
+          "continual-flame",
+          "darkness",
+          "gust-of-wind",
+          "magic-missile",
+          "shatter",
+          "witch-bolt"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "type": "spell",
+        "step": "abilities",
+        "uniqueSpells": true
+      }
+    ],
     "spellSelection": {
       "additionalCount": 2,
       "schools": [
@@ -1224,13 +1280,97 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceOverrides": {
       "magic-improvisation": 2
     },
+    "pendingChoices": [
+      {
+        "id": "bonus-spells",
+        "label": "Dodatkowe zaklęcia specjalizacji",
+        "optionIds": [
+          "burning-hands",
+          "scorching-ray",
+          "suggestion",
+          "charm-person",
+          "misty-step",
+          "invisibility",
+          "detect-thoughts",
+          "phantasmal-force",
+          "jump",
+          "longstrider",
+          "enhance-ability",
+          "flaming-sphere",
+          "ray-of-sickness",
+          "shield",
+          "grease",
+          "thunderwave",
+          "alarm",
+          "detect-magic",
+          "fog-cloud",
+          "protection-from-evil-and-good",
+          "acid-arrow",
+          "alter-self",
+          "arcane-lock",
+          "arcanists-magic-aura",
+          "augury",
+          "blindness-deafness",
+          "blur",
+          "chromatic-orb",
+          "color-spray",
+          "comprehend-languages",
+          "continual-flame",
+          "darkness",
+          "darkvision",
+          "disguise-self",
+          "dragons-breath",
+          "enlarge-reduce",
+          "expeditious-retreat",
+          "false-life",
+          "feather-fall",
+          "find-familiar",
+          "floating-disk",
+          "gentle-repose",
+          "gust-of-wind",
+          "hideous-laughter",
+          "hold-person",
+          "ice-knife",
+          "identify",
+          "illusory-script",
+          "knock",
+          "levitate",
+          "locate-object",
+          "mage-armor",
+          "magic-missile",
+          "magic-mouth",
+          "magic-weapon",
+          "mind-spike",
+          "mirror-image",
+          "ray-of-enfeeblement",
+          "rope-trick",
+          "see-invisibility",
+          "shatter",
+          "silent-image",
+          "sleep",
+          "spider-climb",
+          "unseen-servant",
+          "web",
+          "witch-bolt",
+          "arcane-vigor",
+          "cloud-of-daggers",
+          "crown-of-madness"
+        ],
+        "requiredCount": 4,
+        "maximumCount": 4,
+        "optionsSource": "spells",
+        "type": "spell",
+        "step": "abilities",
+        "uniqueSpells": true
+      }
+    ],
     "spellSelection": {
       "additionalCount": 4
     }
@@ -1238,8 +1378,8 @@
   {
     "id": "wizard-spec-nekromanta",
     "name": "Nekromanta",
-    "description": "Nekromanta — 10 zaklęć Przywołanie nieumarłego — Raz na długi odpoczynek, akcja, maks. 1 minuta, koncentracja. Nie wymaga zwłok; sługa działa w turze maga, polecenie akcji wymaga akcji dodatkowej. Wybierz jeden archetyp przy tworzeniu postaci. Sługa HP / KP Atak / obrażenia Ruch Szkielet 12 / 13 +4 / 1k6+2 9 m Zombie 18 / 10 +4 / 1k4+2 6 m Widmo 8 / 12 +4 / 1k4+2 12 m Energia śmierci — Po pokonaniu przeciwnika w rzeczywistej walce zaklęciem zużywającym komórkę odzyskaj 1k4 HP, maks. raz na turę. Zakazana wiedza — Dwa dodatkowe zaklęcia nekromancji.",
-    "shortDescription": "Nekromanta — 10 zaklęć Przywołanie nieumarłego — Raz na długi odpoczynek, akcja, maks. 1 minuta, koncentracja. Nie wymaga zwłok; sługa działa w turze maga, pole…",
+    "description": "Nekromanta — 10 zaklęć Przywołanie nieumarłego — Raz na długi odpoczynek, akcja, maks. 1 minuta, koncentracja. Nie wymaga zwłok; sługa działa w turze maga, polecenie akcji wymaga akcji dodatkowej. Wybierz jeden archetyp przy tworzeniu postaci. Sługa HP / KP Atak / obrażenia Ruch Szkielet 12 / 13 +4 / 1k6+2 9 m Zombie 18 / 10 +4 / 1k4+2 6 m Widmo 8 / 12 +4 / 1k4+2 12 m Energia śmierci — Po pokonaniu przeciwnika w rzeczywistej walce zaklęciem zużywającym komórkę odzyskaj 1k4 HP, maks. raz na turę. Zakazana wiedza — Dwa dodatkowe zaklęcia nekromancji. Bez polecenia sługa wykonuje Unik. Widzi w ciemności do 18 m. Siła/Zręczność/Kondycja dla szkieletu 10/14/12, zombie 14/8/16, widma 6/14/10. Widmo lata bez przenikania ścian. Sługa znika przy 0 HP lub utracie koncentracji.",
+    "shortDescription": "Nekromanta — 10 zaklęć Przywołanie nieumarłego — Raz na długi odpoczynek, akcja, maks. 1 minuta, koncentracja. Nie wymaga zwłok; sługa działa w turze…",
     "type": "passive",
     "source": [
       {
@@ -1248,8 +1388,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -1276,8 +1416,31 @@
         "optionsSource": "abilities",
         "type": "ability",
         "step": "abilities"
+      },
+      {
+        "id": "bonus-spells",
+        "label": "Dodatkowe zaklęcia specjalizacji",
+        "optionIds": [
+          "ray-of-sickness",
+          "false-life",
+          "gentle-repose",
+          "ray-of-enfeeblement"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "type": "spell",
+        "step": "abilities",
+        "uniqueSpells": true
       }
     ],
+    "concentrationEffect": {
+      "resourceId": "summon-undead",
+      "name": "Przywołanie nieumarłego",
+      "requiresTarget": false,
+      "duration": "do 1 minuty",
+      "description": "Rozlicz warunki i cel według opisu zdolności. Rozpoczęcie efektu kończy wcześniejszą koncentrację. Piętno aktywuj po nieudanej obronie celu; przy udanej obronie zużyj użycie ręcznie w liczniku."
+    },
     "spellSelection": {
       "additionalCount": 2,
       "schools": [
@@ -1288,8 +1451,8 @@
   {
     "id": "sorcerer-spec-smoczy-dziedzic",
     "name": "Smoczy dziedzic",
-    "description": "Smoczy dziedzic Smocza wytrzymałość — +3 maks. HP; bez pancerza KP = 10 + mod. ZRĘ + mod. CHA. Smocze przebudzenie — W czasie Wrodzonej magii odporność na typ związany z dziedzictwem; raz na własną turę +1k4 obrażeń zaklęcia tego typu. Smocze dziedzictwo — Dwa dodatkowe zaklęcia smocze lub żywiołowe. Wybierz: czerwony/złoty — ogień; biały/srebrny — zimno; niebieski/brązowy — błyskawice; czarny/miedziany — kwas; zielony — trucizna.",
-    "shortDescription": "Smoczy dziedzic Smocza wytrzymałość — +3 maks. HP; bez pancerza KP = 10 + mod. ZRĘ + mod. CHA. Smocze przebudzenie — W czasie Wrodzonej magii odporność na typ z…",
+    "description": "Smoczy dziedzic Smocza wytrzymałość — +3 maks. HP; bez pancerza KP = 10 + mod. ZRĘ + mod. CHA. Smocze przebudzenie — W czasie Wrodzonej magii odporność na typ związany z dziedzictwem; raz na własną turę +1k4 obrażeń zaklęcia tego typu. Smocze dziedzictwo — Dwa dodatkowe zaklęcia smocze lub żywiołowe. Wybierz: czerwony/złoty — ogień; biały/srebrny — zimno; niebieski/brązowy — błyskawice; czarny/miedziany — kwas; zielony — trucizna. Wybierz dwa dodatkowe czary z puli specjalizacji poza zwykłym limitem.",
+    "shortDescription": "Smoczy dziedzic Smocza wytrzymałość — +3 maks. HP; bez pancerza KP = 10 + mod. ZRĘ + mod. CHA. Smocze przebudzenie — W czasie Wrodzonej magii…",
     "type": "passive",
     "source": [
       {
@@ -1304,8 +1467,8 @@
         "value": 3
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "unarmoredDefense": {
@@ -1331,14 +1494,34 @@
         "optionsSource": "abilities",
         "type": "ability",
         "step": "abilities"
+      },
+      {
+        "id": "bonus-spells",
+        "label": "Zaklęcia specjalizacji",
+        "optionIds": [
+          "alter-self",
+          "chromatic-orb",
+          "command",
+          "dragons-breath",
+          "burning-hands",
+          "scorching-ray",
+          "ice-knife",
+          "thunderwave"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "type": "spell",
+        "step": "abilities",
+        "uniqueSpells": true
       }
     ]
   },
   {
     "id": "sorcerer-spec-tkacz-chaosu",
     "name": "Tkacz chaosu",
-    "description": "Tkacz chaosu Erupcja dzikiej magii — Po rzuceniu zaklęcia z komórki rzuć k20 (maks. raz na turę). Wynik 20 wywołuje erupcję; podczas Wrodzonej magii 18–20. Następnie rzuć k20 na efekt (str. 20). Fala chaosu — Zapewnij sobie przewagę na dowolny test k20. Początkowo 1 użycie na długi odpoczynek; następne zaklęcie z komórki wywołuje erupcję automatycznie i odnawia użycie Fali.\n\nk20 Efekt 1 Tracisz 1k4 HP. 2 Prędkość spada o połowę do końca następnej tury. 3 Włosy zmieniają kolor na godzinę. 4 Głos staje się nienaturalnie wysoki przez minutę. 5 Wokół Ciebie pojawiają się iluzoryczne motyle. 6 Skóra zaczyna świecić przez minutę. 7 W pobliżu rozlega się tajemnicza muzyka. 8 Przez minutę pozostawiasz kolorowe ślady. 9 Otrzymujesz 1k4 tymczasowych HP. 10 Odzyskujesz 1k4 HP. 11 Prędkość wzrasta o 3 m na minutę. 12 Możesz natychmiast magicznie przemieścić się o 3 m na wolne pole. 13 +1 KP do początku następnej tury. 14 Przewaga w następnym teście umiejętności w ciągu minuty. 15 Przewaga w następnym rzucie obronnym w ciągu minuty. 16 Najbliższy sojusznik odzyskuje 1k4 HP. 17 Odzyskujesz 1 punkt magii. 18 Następne zaklęcie z obrażeniami w ciągu minuty zada dodatkowe 1k6. 19 Odzyskujesz jedną wykorzystaną komórkę I kręgu. 20 Odzyskujesz wszystkie punkty magii.",
-    "shortDescription": "Tkacz chaosu Erupcja dzikiej magii — Po rzuceniu zaklęcia z komórki rzuć k20 (maks. raz na turę). Wynik 20 wywołuje erupcję; podczas Wrodzonej magii 18–20. Nast…",
+    "description": "Tkacz chaosu Erupcja dzikiej magii — Po rzuceniu zaklęcia z komórki rzuć k20 (maks. raz na turę). Wynik 20 wywołuje erupcję; podczas Wrodzonej magii 18–20. Następnie rzuć k20 na efekt (str. 20). Fala chaosu — Zapewnij sobie przewagę na dowolny test k20. Początkowo 1 użycie na długi odpoczynek; następne zaklęcie z komórki wywołuje erupcję automatycznie i odnawia użycie Fali.\n\nk20 Efekt 1 Tracisz 1k4 HP. 2 Prędkość spada o połowę do końca następnej tury. 3 Włosy zmieniają kolor na godzinę. 4 Głos staje się nienaturalnie wysoki przez minutę. 5 Wokół Ciebie pojawiają się iluzoryczne motyle. 6 Skóra zaczyna świecić przez minutę. 7 W pobliżu rozlega się tajemnicza muzyka. 8 Przez minutę pozostawiasz kolorowe ślady. 9 Otrzymujesz 1k4 tymczasowych HP. 10 Odzyskujesz 1k4 HP. 11 Prędkość wzrasta o 3 m na minutę. 12 Możesz natychmiast magicznie przemieścić się o 3 m na wolne pole. 13 +1 KP do początku następnej tury. 14 Przewaga w następnym teście umiejętności w ciągu minuty. 15 Przewaga w następnym rzucie obronnym w ciągu minuty. 16 Najbliższy sojusznik odzyskuje 1k4 HP. 17 Odzyskujesz 1 punkt magii. 18 Następne zaklęcie z obrażeniami w ciągu minuty zada dodatkowe 1k6. 19 Odzyskujesz jedną wykorzystaną komórkę I kręgu. 20 Odzyskujesz wszystkie punkty magii. Automatyczna erupcja zastępuje losowanie. Maksymalnie jedna na rzucenie. Efekty kosmetyczne bez podanego czasu trwają minutę. Przy równych odległościach losuj cel spośród najbliższych.",
+    "shortDescription": "Tkacz chaosu Erupcja dzikiej magii — Po rzuceniu zaklęcia z komórki rzuć k20 (maks. raz na turę). Wynik 20 wywołuje erupcję; podczas Wrodzonej magii…",
     "type": "passive",
     "source": [
       {
@@ -1347,8 +1530,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -1365,8 +1548,8 @@
   {
     "id": "sorcerer-spec-psionik",
     "name": "Psionik",
-    "description": "Psionik Telepatyczna więź — Komunikacja z jednym chętnym stworzeniem do 18 m, wspólny język, bez punktów. Telekineza — Manipuluj niezajętym przedmiotem do 10 kg w 9 m; 1 pkt zwiększa limit do 50 kg na jedną akcję. Nie zadaje bezpośrednio obrażeń ani nie przejmuje trzymanych przedmiotów. Psioniczna dominacja — Podczas Wrodzonej magii raz na własną turę za 1 pkt: cel trafiony zaklęciem lub po nieudanej obronie otrzymuje +1k6 psychicznych albo utrudnienie następnego ataku przed początkiem kolejnej tury zaklinacza. Wiedza psioniczna — Dwa dodatkowe zaklęcia związane z umysłem, emocjami lub telekinezą.",
-    "shortDescription": "Psionik Telepatyczna więź — Komunikacja z jednym chętnym stworzeniem do 18 m, wspólny język, bez punktów. Telekineza — Manipuluj niezajętym przedmiotem do 10 kg…",
+    "description": "Psionik Telepatyczna więź — Komunikacja z jednym chętnym stworzeniem do 18 m, wspólny język, bez punktów. Telekineza — Manipuluj niezajętym przedmiotem do 10 kg w 9 m; 1 pkt zwiększa limit do 50 kg na jedną akcję. Nie zadaje bezpośrednio obrażeń ani nie przejmuje trzymanych przedmiotów. Psioniczna dominacja — Podczas Wrodzonej magii raz na własną turę za 1 pkt: cel trafiony zaklęciem lub po nieudanej obronie otrzymuje +1k6 psychicznych albo utrudnienie następnego ataku przed początkiem kolejnej tury zaklinacza. Wiedza psioniczna — Dwa dodatkowe zaklęcia związane z umysłem, emocjami lub telekinezą. Wybierz dwa dodatkowe czary z puli specjalizacji poza zwykłym limitem.",
+    "shortDescription": "Psionik Telepatyczna więź — Komunikacja z jednym chętnym stworzeniem do 18 m, wspólny język, bez punktów. Telekineza — Manipuluj niezajętym…",
     "type": "passive",
     "source": [
       {
@@ -1375,10 +1558,32 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
-    "role": "specialization"
+    "role": "specialization",
+    "pendingChoices": [
+      {
+        "id": "bonus-spells",
+        "label": "Zaklęcia specjalizacji",
+        "optionIds": [
+          "arms-of-hadar",
+          "dissonant-whispers",
+          "calm-emotions",
+          "detect-thoughts",
+          "mind-spike",
+          "charm-person",
+          "suggestion",
+          "hideous-laughter"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "type": "spell",
+        "step": "abilities",
+        "uniqueSpells": true
+      }
+    ]
   },
   {
     "id": "warlock-spec-piekielny-patron",
@@ -1393,8 +1598,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "spellIds": [
@@ -1407,8 +1612,8 @@
   {
     "id": "warlock-spec-patron-fey",
     "name": "Patron Fey",
-    "description": "Patron Fey Krok Fey — Akcja dodatkowa, 3 użycia na długi odpoczynek. Teleportacja do widocznego, niezajętego miejsca w promieniu 9 m bez komórki. Wybierz jeden efekt: Efekt Mechanika Kojący krok Ty lub sojusznik w promieniu 3 m otrzymuje 1k6 tymczasowych HP. Zwodniczy krok Przeciwnik w 3 m: utrudnienie następnego ataku przed początkiem Twojej kolejnej tury. Wspólny krok Zamiast siebie teleportuj sąsiadującego chętnego sojusznika; sam pozostajesz na miejscu. Dar Feywild — Charm Person, Faerie Fire (I); Misty Step, Invisibility (II).",
-    "shortDescription": "Patron Fey Krok Fey — Akcja dodatkowa, 3 użycia na długi odpoczynek. Teleportacja do widocznego, niezajętego miejsca w promieniu 9 m bez komórki. Wybierz jeden …",
+    "description": "Patron Fey Krok Fey — Akcja dodatkowa, 3 użycia na długi odpoczynek. Teleportacja do widocznego, niezajętego miejsca w promieniu 9 m bez komórki. Wybierz jeden efekt: Efekt Mechanika Kojący krok Ty lub sojusznik w promieniu 3 m otrzymuje 1k6 tymczasowych HP. Zwodniczy krok Przeciwnik w 3 m: utrudnienie następnego ataku przed początkiem Twojej kolejnej tury. Wspólny krok Zamiast siebie teleportuj sąsiadującego chętnego sojusznika; sam pozostajesz na miejscu. Dar Feywild — Charm Person, Faerie Fire (I); Misty Step, Invisibility (II). Promień 3 m mierz od miejsca lądowania.",
+    "shortDescription": "Patron Fey Krok Fey — Akcja dodatkowa, 3 użycia na długi odpoczynek. Teleportacja do widocznego, niezajętego miejsca w promieniu 9 m bez komórki.…",
     "type": "passive",
     "source": [
       {
@@ -1417,8 +1622,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -1451,8 +1656,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -1470,13 +1675,20 @@
       "arms-of-hadar",
       "detect-thoughts",
       "phantasmal-force"
-    ]
+    ],
+    "concentrationEffect": {
+      "resourceId": "ancient-mark",
+      "name": "Piętno Przedwiecznego",
+      "requiresTarget": true,
+      "duration": "do 1 minuty",
+      "description": "Rozlicz warunki i cel według opisu zdolności. Rozpoczęcie efektu kończy wcześniejszą koncentrację. Piętno aktywuj po nieudanej obronie celu; przy udanej obronie zużyj użycie ręcznie w liczniku."
+    }
   },
   {
     "id": "druid-spec-krag-dzikosci",
     "name": "Krąg dzikości",
-    "description": "Krąg dzikości Mistrz przemian — 3 użycia przemiany, wszystkie 6 podstawowych archetypów, 9 tymczasowych HP zamiast 3. KP w formie minimum 13 + mod. MĄD. Pierwotne formy bojowe — Dwie dodatkowe formy do wyboru przy przemianie. Zmiana formy kosztuje akcję dodatkową i kolejne użycie. Forma Ruch Atak / obrażenia Dodatkowy efekt Drapieżnik 12 m Biegłość + MĄD / 1k10+MĄD +1k4 po trafieniu, raz na turę. Niedźwiedź 9 m Biegłość + MĄD / 1k8+MĄD −2 otrzymywanych obrażeń fizycznych, min. 0. Instynkt natury — Przewaga w Percepcji opartej na słuchu lub węchu w zwierzęcej formie. Zaklęcia kręgu — Jump, Longstrider (I); Barkskin, Enhance Ability (II).",
-    "shortDescription": "Krąg dzikości Mistrz przemian — 3 użycia przemiany, wszystkie 6 podstawowych archetypów, 9 tymczasowych HP zamiast 3. KP w formie minimum 13 + mod. MĄD. Pierwot…",
+    "description": "Krąg dzikości Mistrz przemian — 3 użycia przemiany, wszystkie 6 podstawowych archetypów, 9 tymczasowych HP zamiast 3. KP w formie minimum 13 + mod. MĄD. Pierwotne formy bojowe — Dwie dodatkowe formy do wyboru przy przemianie. Zmiana formy kosztuje akcję dodatkową i kolejne użycie. Forma Ruch Atak / obrażenia Dodatkowy efekt Drapieżnik 12 m Biegłość + MĄD / 1k10+MĄD +1k4 po trafieniu, raz na turę. Niedźwiedź 9 m Biegłość + MĄD / 1k8+MĄD −2 otrzymywanych obrażeń fizycznych, min. 0. Instynkt natury — Przewaga w Percepcji opartej na słuchu lub węchu w zwierzęcej formie. Zaklęcia kręgu — Jump, Longstrider (I); Barkskin, Enhance Ability (II). Przyjmij większą wartość tymczasowych HP bez sumowania. Obrońca w tym kręgu ma 9.",
+    "shortDescription": "Krąg dzikości Mistrz przemian — 3 użycia przemiany, wszystkie 6 podstawowych archetypów, 9 tymczasowych HP zamiast 3. KP w formie minimum 13 + mod.…",
     "type": "passive",
     "source": [
       {
@@ -1485,8 +1697,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceOverrides": {
@@ -1527,8 +1739,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "abilityIds": [
@@ -1554,8 +1766,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -1584,7 +1796,14 @@
       "goodberry",
       "lesser-restoration",
       "aid"
-    ]
+    ],
+    "concentrationEffect": {
+      "resourceId": "life-bloom",
+      "name": "Rozkwit życia",
+      "requiresTarget": false,
+      "duration": "do 1 minuty",
+      "description": "Rozlicz warunki i cel według opisu zdolności. Rozpoczęcie efektu kończy wcześniejszą koncentrację. Piętno aktywuj po nieudanej obronie celu; przy udanej obronie zużyj użycie ręcznie w liczniku."
+    }
   },
   {
     "id": "artificer-spec-alchemik",
@@ -1599,8 +1818,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "spellIds": [
@@ -1636,7 +1855,7 @@
       {
         "id": "mixture-6",
         "name": "Przemiany",
-        "description": "Jak Disguise Self na godzinę; pełne reguły zaklęcia otwarte"
+        "description": "Na godzinę zmień pozorny wygląd ciała i ubioru. Zachowaj układ kończyn i wzrost w granicach 30 cm różnicy. Dotyk zdradza iluzję. Akcja badania i udane Śledztwo przeciw trudności magii Artificera ujawniają przebranie."
       },
       {
         "id": "mixture-7",
@@ -1673,8 +1892,8 @@
   {
     "id": "artificer-spec-konstruktor",
     "name": "Konstruktor",
-    "description": "Konstruktor Jeden stały automat; wybierz archetyp i moduł. Działa w turze właściciela; sam się porusza, akcja na polecenie wymaga akcji dodatkowej Artificera, bez niej Unik. Atak: biegłość + INT. Tryb kompaktowy: mały, przenośny, użytkowy, nie atakuje; aktywny: pełne statystyki. Przełączenie akcją dodatkową bez kosztu; wspólne HP. Automat HP / KP / ruch Obrażenia / cecha Strażnik 24 / 14 / 9 m 1k4+INT; reakcja utrudnia atak na sąsiedniego sojusznika. Egzekutor 16 / 13 / 9 m 1k8+INT; 1 pkt za +1k6 mocy po trafieniu, raz na turę. Asystent 12 / 12 / 12 m 1k4+INT; przewaga w odpowiednich testach, gdy może pomóc. Naprawa terenowa — Akcja + 1 pkt: 2k6+INT HP automatu. Mending: 1k6 HP maks. 2 razy na długi odpoczynek. Odbudowa po długim odpoczynku lub awaryjnie 1/długi odpoczynek, 2 pkt i 5 min, połowa maks. HP. Moduł — Wybierz: +4 maks. HP, +3 m ruchu, widzenie w ciemności 18 m lub biegłość w narzędziu. Zaklęcia: Shield i Grease.",
-    "shortDescription": "Konstruktor Jeden stały automat; wybierz archetyp i moduł. Działa w turze właściciela; sam się porusza, akcja na polecenie wymaga akcji dodatkowej Artificera, b…",
+    "description": "Konstruktor Jeden stały automat; wybierz archetyp i moduł. Działa w turze właściciela; sam się porusza, akcja na polecenie wymaga akcji dodatkowej Artificera, bez niej Unik. Atak: biegłość + INT. Tryb kompaktowy: mały, przenośny, użytkowy, nie atakuje; aktywny: pełne statystyki. Przełączenie akcją dodatkową bez kosztu; wspólne HP. Automat HP / KP / ruch Obrażenia / cecha Strażnik 24 / 14 / 9 m 1k4+INT; reakcja utrudnia atak na sąsiedniego sojusznika. Egzekutor 16 / 13 / 9 m 1k8+INT; 1 pkt za +1k6 mocy po trafieniu, raz na turę. Asystent 12 / 12 / 12 m 1k4+INT; przewaga w odpowiednich testach, gdy może pomóc. Naprawa terenowa — Akcja + 1 pkt: 2k6+INT HP automatu. Mending: 1k6 HP maks. 2 razy na długi odpoczynek. Odbudowa po długim odpoczynku lub awaryjnie 1/długi odpoczynek, 2 pkt i 5 min, połowa maks. HP. Moduł — Wybierz: +4 maks. HP, +3 m ruchu, widzenie w ciemności 18 m lub biegłość w narzędziu. Zaklęcia: Shield i Grease. W trybie kompaktowym KP 12, ruch 6 m, zwykłe zmysły oraz wybrany moduł. Pełna odbudowa przywraca wszystkie HP. Naprawa działa tylko na sprawny automat.",
+    "shortDescription": "Konstruktor Jeden stały automat; wybierz archetyp i moduł. Działa w turze właściciela; sam się porusza, akcja na polecenie wymaga akcji dodatkowej…",
     "type": "passive",
     "source": [
       {
@@ -1683,8 +1902,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -1744,8 +1963,8 @@
   {
     "id": "artificer-spec-mistrz-technomagii",
     "name": "Mistrz technomagii",
-    "description": "Mistrz technomagii Pancerz arkaniczny: ciężkie pancerze, brak wymogu SIŁ, ognisko magii, zakładanie/zdejmowanie akcją, fabularne zastąpienie kończyny. Tryb reprezentacyjny: elegancki strój, KP 10+ZRĘ, bez bojowych zdolności modelu. Tryb bojowy: pełna ochrona i cechy modelu. Przełączenie akcją dodatkową bez kosztu, widoczne. Model Zdolność Bastion +1 KP; 1 pkt + akcja dodatkowa = 1k8+INT tymczasowych HP. Szturmowiec Magiczny atak energią 9 m, 1k8+INT mocy; 1 pkt po trafieniu +1k6. Infiltrator +3 m i przewaga Skradania; 1 pkt = niewidzialność do początku następnej tury, kończy się przy ataku/czarowaniu. Rozbudowana technologia — 6 schematów, 3 aktywne; pancerz poza limitem. Model zmieniany po długim odpoczynku. Awaryjne przeciążenie — Akcja dodatkowa, 1/długi odpoczynek: odzyskaj 1 pkt. Zaklęcia: Thunderwave i Longstrider.",
-    "shortDescription": "Mistrz technomagii Pancerz arkaniczny: ciężkie pancerze, brak wymogu SIŁ, ognisko magii, zakładanie/zdejmowanie akcją, fabularne zastąpienie kończyny. Tryb repr…",
+    "description": "Mistrz technomagii Pancerz arkaniczny: ciężkie pancerze, brak wymogu SIŁ, ognisko magii, zakładanie/zdejmowanie akcją, fabularne zastąpienie kończyny. Tryb reprezentacyjny: elegancki strój, KP 10+ZRĘ, bez bojowych zdolności modelu. Tryb bojowy: pełna ochrona i cechy modelu. Przełączenie akcją dodatkową bez kosztu, widoczne. Model Zdolność Bastion +1 KP; 1 pkt + akcja dodatkowa = 1k8+INT tymczasowych HP. Szturmowiec Magiczny atak energią 9 m, 1k8+INT mocy; 1 pkt po trafieniu +1k6. Infiltrator +3 m i przewaga Skradania; 1 pkt = niewidzialność do początku następnej tury, kończy się przy ataku/czarowaniu. Rozbudowana technologia — 6 schematów, 3 aktywne; pancerz poza limitem. Model zmieniany po długim odpoczynku. Awaryjne przeciążenie — Akcja dodatkowa, 1/długi odpoczynek: odzyskaj 1 pkt. Zaklęcia: Thunderwave i Longstrider. Atak Szturmowca jest akcją, trafienie według ataku zaklęciem. Niewidzialność wymaga akcji dodatkowej. W trybie bojowym stosuj KP noszonego pancerza i najwyższą premię konstrukcyjną, maksymalnie +1.",
+    "shortDescription": "Mistrz technomagii Pancerz arkaniczny: ciężkie pancerze, brak wymogu SIŁ, ognisko magii, zakładanie/zdejmowanie akcją, fabularne zastąpienie kończyny.…",
     "type": "passive",
     "source": [
       {
@@ -1754,8 +1973,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "specialization",
     "resourceGrants": [
@@ -1787,6 +2006,9 @@
     "spellIds": [
       "thunderwave",
       "longstrider"
+    ],
+    "armorTraining": [
+      "heavy"
     ]
   },
   {
@@ -2061,9 +2283,14 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
-    "rulesVersion": "classes-0.3"
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
+    "rulesVersion": "classes-0.3",
+    "resourceCost": {
+      "resourceId": "cool-head",
+      "amount": 1
+    },
+    "manualUse": true
   },
   {
     "id": "gunslinger-szybki-refleks",
@@ -2084,8 +2311,8 @@
         "value": 2
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2101,8 +2328,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2118,8 +2345,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2242,8 +2469,8 @@
   {
     "id": "paladin-magia-boska",
     "name": "Magia boska",
-    "description": "Wybierasz 4 zaklęcia 1. kręgu. Boskie uderzenie znasz dodatkowo. Masz 3 komórki 1. kręgu, wspólne dla wybranych zaklęć i kolejnych użyć Boskiego uderzenia. Cecha magii: Charyzma; atak zaklęciem = premia z biegłości + Charyzma, trudność obrony = 8 + premia z biegłości + Charyzma. Możesz używać świętego symbolu jako ogniska dla niezużywanych składników materialnych bez podanej ceny. Składniki słowne wymagają mowy, gesty wolnej ręki; ręka trzymająca składnik lub ognisko może wykonywać gesty tego samego zaklęcia. Rytuał wybranego zaklęcia trwa o 10 minut dłużej, bez komórki. W jednej turze możesz zużyć tylko jedną komórkę na rzucanie zaklęć. Jednocześnie utrzymujesz tylko jedną koncentrację; obrażenia wymagają obrony na Kondycję (ST 10 lub połowa obrażeń, wyższa wartość, maks. 30). Koncentracja kończy się też po utracie zdolności działania, śmierci, nowej koncentracji lub dobrowolnie. Czas i rzuty rozstrzyga gracz z MG. Po długim odpoczynku możesz wymienić jedno z czterech wybranych zaklęć; komórki odnawiają się w całości. Święty symbol musi być trzymany, widocznie noszony lub umieszczony na tarczy. Zaklęcia wymagające gestów bez składnika materialnego nadal wymagają wolnej ręki — miecz i tarcza nie zastępują jej. Zaklęcia przysięgi pozostają nieprzyznane do zatwierdzenia.",
-    "shortDescription": "Wybierasz 4 zaklęcia 1. kręgu. Boskie uderzenie znasz dodatkowo. Masz 3 komórki 1. kręgu, wspólne dla wybranych zaklęć i kolejnych użyć Boskiego uderzenia. Cecha magii: Charyzma; atak zaklęciem = premia z biegłości + Charyzma, trudność obrony = 8 + premia z biegłości + Charyzma. Możesz używać świętego symbolu jako ogniska dla niezużywanych składników materialnych bez podanej ceny. Składniki słowne wymagają mowy, gesty wolnej ręki; ręka trzymająca składnik lub ognisko może wykonywać gesty tego samego zaklęcia. Rytuał wybranego zaklęcia trwa o 10 minut dłużej, bez komórki. W jednej turze możesz zużyć tylko jedną komórkę na rzucanie zaklęć. Jednocześnie utrzymujesz tylko jedną koncentrację; obrażenia wymagają obrony na Kondycję (ST 10 lub połowa obrażeń, wyższa wartość, maks. 30). Koncentracja kończy się też po utracie zdolności działania, śmierci, nowej koncentracji lub dobrowolnie. Czas i rzuty rozstrzyga gracz z MG. Po długim odpoczynku możesz wymienić jedno z czterech wybranych zaklęć; komórki odnawiają się w całości. Święty symbol musi być trzymany, widocznie noszony lub umieszczony na tarczy. Zaklęcia wymagające gestów bez składnika materialnego nadal wymagają wolnej ręki — miecz i tarcza nie zastępują jej. Zaklęcia przysięgi pozostają nieprzyznane do zatwierdzenia.",
+    "description": "Wybierasz 4 zaklęcia 1. kręgu. Boskie uderzenie znasz dodatkowo. Masz 3 komórki 1. kręgu, wspólne dla wybranych zaklęć i kolejnych użyć Boskiego uderzenia. Cecha magii: Charyzma; atak zaklęciem = premia z biegłości + Charyzma, trudność obrony = 8 + premia z biegłości + Charyzma. Możesz używać świętego symbolu jako ogniska dla niezużywanych składników materialnych bez podanej ceny. Składniki słowne wymagają mowy, gesty wolnej ręki; ręka trzymająca składnik lub ognisko może wykonywać gesty tego samego zaklęcia. Rytuał wybranego zaklęcia trwa o 10 minut dłużej, bez komórki. W jednej turze możesz zużyć tylko jedną komórkę na rzucanie zaklęć. Jednocześnie utrzymujesz tylko jedną koncentrację; obrażenia wymagają obrony na Kondycję (ST 10 lub połowa obrażeń, wyższa wartość, maks. 30). Koncentracja kończy się też po utracie zdolności działania, śmierci, nowej koncentracji lub dobrowolnie. Czas i rzuty rozstrzyga gracz z MG. Po długim odpoczynku możesz wymienić jedno z czterech wybranych zaklęć; komórki odnawiają się w całości. Święty symbol musi być trzymany, widocznie noszony lub umieszczony na tarczy. Zaklęcia wymagające gestów bez składnika materialnego nadal wymagają wolnej ręki — miecz i tarcza nie zastępują jej. Przysięga zapewnia dwa dodatkowe zaklęcia poza limitem czterech. Używają zwykłych komórek.",
+    "shortDescription": "Wybierasz 4 zaklęcia 1. kręgu. Boskie uderzenie znasz dodatkowo. Masz 3 komórki 1. kręgu, wspólne dla wybranych zaklęć i kolejnych użyć Boskiego…",
     "type": "passive",
     "source": [
       {
@@ -2253,7 +2480,7 @@
     ],
     "statModifiers": [],
     "creationStatus": "ready",
-    "mechanicsStatus": "DnD-Lite — uzupełnienie D&D 2024",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2326,18 +2553,25 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
       "amount": 1,
       "resourceId": "divine-power"
-    }
+    },
+    "difficultyClass": {
+      "base": 8,
+      "attributeId": "wisdom",
+      "proficiency": true,
+      "label": "Trudność obrony na Kondycję"
+    },
+    "manualUse": true
   },
   {
     "id": "cleric-odpedzenie-nieumarlych",
     "name": "Odpędzenie nieumarłych",
-    "description": "Odpędzenie nieumarłych — akcja, 1 Boska moc. Wybrani nieumarli do 9 m wykonują rzut obronny MĄD; porażka = ucieczka i brak akcji do 1 minuty, otrzymanie obrażeń kończy efekt na danym celu.",
+    "description": "Akcja magiczna, 1 Boska moc. Pokazujesz święty symbol; wybrani nieumarli do 9 m wykonują obronę na Mądrość. Porażka: przerażenie i obezwładnienie na 1 minutę; w turze starają się oddalić od Ciebie najdalej jak mogą. Obrażenia celu, Twoje obezwładnienie lub śmierć kończą efekt. Nie wymaga koncentracji.",
     "shortDescription": "Odpędzenie nieumarłych — akcja, 1 Boska moc. Wybrani nieumarli do 9 m wykonują rzut obronny MĄD; porażka = ucieczka i brak akcji do 1 minuty, otrzymanie obrażeń…",
     "type": "main_action",
     "source": [
@@ -2347,13 +2581,20 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
       "amount": 1,
       "resourceId": "divine-power"
-    }
+    },
+    "difficultyClass": {
+      "base": 8,
+      "attributeId": "wisdom",
+      "proficiency": true,
+      "label": "Trudność obrony na Mądrość"
+    },
+    "manualUse": true
   },
   {
     "id": "cleric-magia-boska",
@@ -2368,8 +2609,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2552,13 +2793,14 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
       "amount": 1,
       "resourceId": "inspiration"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "bard-ekspertyza",
@@ -2573,8 +2815,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2590,8 +2832,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "untrainedSkillBonus": 1
   },
@@ -2608,8 +2850,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2625,8 +2867,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2642,8 +2884,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2659,8 +2901,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2676,8 +2918,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2693,8 +2935,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2710,8 +2952,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2727,8 +2969,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2744,8 +2986,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2761,8 +3003,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2778,8 +3020,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2795,8 +3037,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2812,8 +3054,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2829,14 +3071,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
       "amount": 1,
       "resourceId": "inventor-genius"
     },
-    "uses": 2
+    "uses": 2,
+    "manualUse": true
   },
   {
     "id": "sorcerer-wrodzona-magia",
@@ -2851,8 +3094,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
       "amount": 1,
@@ -2863,7 +3106,7 @@
   {
     "id": "sorcerer-zrodlo-magii",
     "name": "Źródło magii",
-    "description": "Źródło magii — 3 punkty magii; wszystkie odnawiane na długi odpoczynek. Można przechowywać maks. 3 punkty. Punkty służą konwersji i Metamagii. Konwersja Koszt / efekt Aktywacja Komórka I → punkty 1 punkt Bez akcji Komórka II → punkty 2 punkty Bez akcji Punkty → komórka I 2 punkty Akcja dodatkowa Punkty → komórka II 3 punkty Akcja dodatkowa",
+    "description": "Źródło magii — 3 punkty magii; wszystkie odnawiane na długi odpoczynek. Można przechowywać maks. 3 punkty. Punkty służą konwersji i Metamagii. Konwersja Koszt / efekt Aktywacja Komórka I → punkty 1 punkt Bez akcji Komórka II → punkty 2 punkty Bez akcji Punkty → komórka I 2 punkty Akcja dodatkowa Punkty → komórka II 3 punkty Akcja dodatkowa Na jedno zaklęcie stosujesz jedną Metamagię, z wyjątkami Wzmocnionej i Precyzyjnej. Każda opcja zużywa własny koszt.",
     "shortDescription": "Źródło magii — 3 punkty magii; wszystkie odnawiane na długi odpoczynek. Można przechowywać maks. 3 punkty. Punkty służą konwersji i Metamagii. Konwersja Koszt /…",
     "type": "passive",
     "source": [
@@ -2873,8 +3116,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2890,8 +3133,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "resourceCost": {
       "amount": 1,
@@ -2901,8 +3144,8 @@
   {
     "id": "druid-dziki-towarzysz",
     "name": "Dziki towarzysz",
-    "description": "Dziki towarzysz — Akcja i komórka zaklęcia lub użycie Dzikiej przemiany. Przywołaj jednego ducha natury do zwiadu, pomocy i przekazywania informacji; nie atakuje. Znika po długim odpoczynku albo utracie wszystkich HP. Maks. jeden naraz.",
-    "shortDescription": "Dziki towarzysz — Akcja i komórka zaklęcia lub użycie Dzikiej przemiany. Przywołaj jednego ducha natury do zwiadu, pomocy i przekazywania informacji; nie atakuj…",
+    "description": "Dziki towarzysz — Akcja i komórka zaklęcia lub użycie Dzikiej przemiany. Przywołaj jednego ducha natury do zwiadu, pomocy i przekazywania informacji; nie atakuje. Znika po długim odpoczynku albo utracie wszystkich HP. Maks. jeden naraz. Wydaj dowolną komórkę lub użycie przemiany. Duch sowy ma KP 11, 1 HP, ruch 1,5 m, lot 18 m i widzenie w ciemności 36 m. Działa po tobie. Odlatując nie prowokuje ataku okazyjnego.",
+    "shortDescription": "Dziki towarzysz — Akcja i komórka zaklęcia lub użycie Dzikiej przemiany. Przywołaj jednego ducha natury do zwiadu, pomocy i przekazywania informacji;…",
     "type": "main_action",
     "source": [
       {
@@ -2911,8 +3154,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -2928,15 +3171,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3"
   },
   {
     "id": "artificer-schematy-wynalazkow",
     "name": "Schematy wynalazków",
-    "description": "Schematy wynalazków — Poznaj 4, utrzymuj 2 aktywne (Technomag: 6/3). Start z gotowymi wynalazkami. Zmiana jednej konfiguracji: 1 minuta + 1 pkt inżynierii lub odpoczynek (pierwotnie jedna zmiana po krótkim, pełna po długim).",
-    "shortDescription": "Schematy wynalazków — Poznaj 4, utrzymuj 2 aktywne (Technomag: 6/3). Start z gotowymi wynalazkami. Zmiana jednej konfiguracji: 1 minuta + 1 pkt inżynierii lub o…",
+    "description": "Schematy wynalazków — Poznaj 4, utrzymuj 2 aktywne (Technomag: 6/3). Start z gotowymi wynalazkami. Zmiana jednej konfiguracji: 1 minuta + 1 pkt inżynierii lub odpoczynek (pierwotnie jedna zmiana po krótkim, pełna po długim). Jedna zmiana zastępuje jeden aktywny schemat innym znanym. Pasywne efekty trwają do odłączenia. Pozostałe wymagają akcji, a Stabilizator upadku reakcji. Gdy brak zasięgu użyj dotyku. Przemieszczenie jest jednorazowe, komunikacja trwa do odłączenia, czary stosują czas i koncentrację odpowiednika. Ekspander mieści 100 kg nieożywionych przedmiotów. Po wyłączeniu zawartość pojawia się obok.",
+    "shortDescription": "Schematy wynalazków — Poznaj 4, utrzymuj 2 aktywne (Technomag: 6/3). Start z gotowymi wynalazkami. Zmiana jednej konfiguracji: 1 minuta + 1 pkt…",
     "type": "passive",
     "source": [
       {
@@ -2945,8 +3188,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3"
   },
   {
@@ -3139,10 +3382,13 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "calling"
+    "role": "calling",
+    "armorTraining": [
+      "heavy"
+    ]
   },
   {
     "id": "cleric-calling-taumaturg",
@@ -3157,8 +3403,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "calling",
     "skillAttributeBonuses": [
@@ -3172,9 +3418,6 @@
         "attributeId": "wisdom",
         "minimum": 1
       }
-    ],
-    "completionIssues": [
-      "Dodatkowa sztuczka wymaga zatwierdzonego katalogu magii."
     ]
   },
   {
@@ -3190,10 +3433,13 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "calling"
+    "role": "calling",
+    "armorTraining": [
+      "medium"
+    ]
   },
   {
     "id": "druid-calling-mistyk-natury",
@@ -3208,8 +3454,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "calling",
     "skillAttributeBonuses": [
@@ -3223,9 +3469,6 @@
         "attributeId": "wisdom",
         "minimum": 1
       }
-    ],
-    "completionIssues": [
-      "Dodatkowa sztuczka wymaga zatwierdzonego katalogu magii."
     ]
   },
   {
@@ -3337,8 +3580,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "ancestry"
   },
@@ -3355,8 +3598,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "ancestry"
   },
@@ -3373,8 +3616,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "ancestry"
   },
@@ -3391,8 +3634,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "ancestry"
   },
@@ -3409,16 +3652,16 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "ancestry"
   },
   {
     "id": "sorcerer-metamagic-dalekie",
     "name": "Dalekie",
-    "description": "Podwój zasięg lub zamień dotyk na 9 m.",
-    "shortDescription": "Podwój zasięg lub zamień dotyk na 9 m.",
+    "description": "Przy rzucaniu podwajasz zasięg co najmniej 1,5 m albo zmieniasz dotyk na 9 m.",
+    "shortDescription": "Przy rzucaniu podwajasz zasięg co najmniej 1,5 m albo zmieniasz dotyk na 9 m.",
     "type": "passive",
     "source": [
       {
@@ -3427,20 +3670,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "metamagic",
     "resourceCost": {
       "amount": 1,
       "resourceId": "sorcery-points"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "sorcerer-metamagic-wzmocnione",
     "name": "Wzmocnione",
-    "description": "Przerzuć do mod. CHA kości obrażeń (min. 1).",
-    "shortDescription": "Przerzuć do mod. CHA kości obrażeń (min. 1).",
+    "description": "Przy rzucie obrażeń przerzuć do modyfikatora Charyzmy kości (minimum 1); musisz użyć nowych wyników. Możesz połączyć z inną Metamagią.",
+    "shortDescription": "Przy rzucie obrażeń przerzuć do modyfikatora Charyzmy kości (minimum 1); musisz użyć nowych wyników. Możesz połączyć z inną Metamagią.",
     "type": "passive",
     "source": [
       {
@@ -3449,20 +3693,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "metamagic",
     "resourceCost": {
       "amount": 1,
       "resourceId": "sorcery-points"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "sorcerer-metamagic-przedluzone",
     "name": "Przedłużone",
-    "description": "Podwój czas zaklęcia trwającego co najmniej minutę; ułatwia koncentrację.",
-    "shortDescription": "Podwój czas zaklęcia trwającego co najmniej minutę; ułatwia koncentrację.",
+    "description": "Przy rzucaniu podwajasz czas co najmniej 1 minuty, maksymalnie do 24 godzin. Jeśli wymaga koncentracji, masz ułatwienie jej obrony.",
+    "shortDescription": "Przy rzucaniu podwajasz czas co najmniej 1 minuty, maksymalnie do 24 godzin. Jeśli wymaga koncentracji, masz ułatwienie jej obrony.",
     "type": "passive",
     "source": [
       {
@@ -3471,20 +3716,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "metamagic",
     "resourceCost": {
       "amount": 1,
       "resourceId": "sorcery-points"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "sorcerer-metamagic-subtelne",
     "name": "Subtelne",
-    "description": "Bez słów, gestów i zwykłych komponentów. Zachowaj kosztowne komponenty.",
-    "shortDescription": "Bez słów, gestów i zwykłych komponentów. Zachowaj kosztowne komponenty.",
+    "description": "Przy rzucaniu pomijasz słowa, gesty i składniki materialne oprócz zużywanych albo mających podany koszt.",
+    "shortDescription": "Przy rzucaniu pomijasz słowa, gesty i składniki materialne oprócz zużywanych albo mających podany koszt.",
     "type": "passive",
     "source": [
       {
@@ -3493,20 +3739,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "metamagic",
     "resourceCost": {
       "amount": 1,
       "resourceId": "sorcery-points"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "sorcerer-metamagic-transmutowane",
     "name": "Transmutowane",
-    "description": "Zmień typ obrażeń żywiołowych.",
-    "shortDescription": "Zmień typ obrażeń żywiołowych.",
+    "description": "Przy rzucaniu zamieniasz jeden typ obrażeń z listy na inny z niej: kwas, zimno, ogień, błyskawice, trucizna, grzmot.",
+    "shortDescription": "Przy rzucaniu zamieniasz jeden typ obrażeń z listy na inny z niej: kwas, zimno, ogień, błyskawice, trucizna, grzmot.",
     "type": "passive",
     "source": [
       {
@@ -3515,20 +3762,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "metamagic",
     "resourceCost": {
       "amount": 1,
       "resourceId": "sorcery-points"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "sorcerer-metamagic-precyzyjne",
     "name": "Precyzyjne",
-    "description": "Przerzuć k20 po nieudanym ataku zaklęciem.",
-    "shortDescription": "Przerzuć k20 po nieudanym ataku zaklęciem.",
+    "description": "Po chybieniu atakiem zaklęciem przerzucasz k20; obowiązuje nowy wynik. Możesz połączyć z inną Metamagią.",
+    "shortDescription": "Po chybieniu atakiem zaklęciem przerzucasz k20; obowiązuje nowy wynik. Możesz połączyć z inną Metamagią.",
     "type": "passive",
     "source": [
       {
@@ -3537,20 +3785,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "metamagic",
     "resourceCost": {
       "amount": 1,
       "resourceId": "sorcery-points"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "sorcerer-metamagic-bezpieczne",
     "name": "Bezpieczne",
-    "description": "Chroń wybrane stworzenia przed własnym zaklęciem z rzutem obronnym.",
-    "shortDescription": "Chroń wybrane stworzenia przed własnym zaklęciem z rzutem obronnym.",
+    "description": "Przy rzucaniu wybierz do modyfikatora Charyzmy stworzeń objętych obroną (minimum 1). Automatycznie zdają obronę i nie otrzymują obrażeń, jeśli sukces normalnie oznacza połowę.",
+    "shortDescription": "Przy rzucaniu wybierz do modyfikatora Charyzmy stworzeń objętych obroną (minimum 1). Automatycznie zdają obronę i nie otrzymują obrażeń, jeśli sukces normalnie oznacza połowę.",
     "type": "passive",
     "source": [
       {
@@ -3559,20 +3808,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "metamagic",
     "resourceCost": {
       "amount": 1,
       "resourceId": "sorcery-points"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "sorcerer-metamagic-podwojne",
     "name": "Podwójne",
-    "description": "Dodaj cel, jeśli zaklęcie pozwala na to przy wyższej komórce.",
-    "shortDescription": "Dodaj cel, jeśli zaklęcie pozwala na to przy wyższej komórce.",
+    "description": "Przy rzucaniu zaklęcia, które z wyższej komórki dodaje cel, zwiększasz efektywny krąg o 1 za 1 punkt magii. Nie działa na każde zaklęcie z jednym celem.",
+    "shortDescription": "Przy rzucaniu zaklęcia, które z wyższej komórki dodaje cel, zwiększasz efektywny krąg o 1 za 1 punkt magii. Nie działa na każde zaklęcie z jednym celem.",
     "type": "passive",
     "source": [
       {
@@ -3581,20 +3831,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "metamagic",
     "resourceCost": {
       "amount": 1,
       "resourceId": "sorcery-points"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "sorcerer-metamagic-przyspieszone",
     "name": "Przyspieszone",
-    "description": "Zamień akcję rzucania na akcję dodatkową.",
-    "shortDescription": "Zamień akcję rzucania na akcję dodatkową.",
+    "description": "Przy rzucaniu zmieniasz czas z akcji na akcję dodatkową. Nie wolno użyć, jeśli już rzuciłeś w tej turze zaklęcie kręgu 1.+; po użyciu też nie rzucasz w tej turze zaklęcia kręgu 1.+.",
+    "shortDescription": "Przy rzucaniu zmieniasz czas z akcji na akcję dodatkową. Nie wolno użyć, jeśli już rzuciłeś w tej turze zaklęcie kręgu 1.+; po użyciu też nie rzucasz w tej turze zaklęcia kręgu 1.+.",
     "type": "passive",
     "source": [
       {
@@ -3603,20 +3854,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "metamagic",
     "resourceCost": {
       "amount": 2,
       "resourceId": "sorcery-points"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "sorcerer-metamagic-nieuchronne",
     "name": "Nieuchronne",
-    "description": "Wybrany cel ma utrudnienie w obronie przeciw zaklęciu.",
-    "shortDescription": "Wybrany cel ma utrudnienie w obronie przeciw zaklęciu.",
+    "description": "Przy rzucaniu wybierasz jeden cel: ma utrudnienie rzutów obronnych przeciw temu zaklęciu.",
+    "shortDescription": "Przy rzucaniu wybierasz jeden cel: ma utrudnienie rzutów obronnych przeciw temu zaklęciu.",
     "type": "passive",
     "source": [
       {
@@ -3625,19 +3877,20 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "metamagic",
     "resourceCost": {
       "amount": 2,
       "resourceId": "sorcery-points"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "warlock-pact-ostrza",
     "name": "Ostrza",
-    "description": "Ostrza — Przywołaj magiczną broń białą; CHA zamiast SIŁ/ZRĘ do ataku i możliwość typu nekrotycznego, psychicznego lub promienistego.",
+    "description": "Akcją dodatkową przywołujesz prostą lub bojową broń do walki wręcz albo wiążesz się z dotykaną magiczną bronią. Nie możesz związać broni dostrojonej do innej osoby lub związanej z innym Czarnoksiężnikiem. Masz biegłość w broni paktu i używasz jej jako ogniska magii. Możesz używać Charyzmy do ataku i obrażeń oraz zmieniać obrażenia na nekrotyczne, psychiczne lub promieniste. Więź kończy się przy ponownym użyciu tej akcji dodatkowej, po minucie oddalenia broni ponad 1,5 m lub Twojej śmierci; przywołana broń wtedy znika. Wybierz na karcie aktualny profil; zmiana profilu nie jest dodatkowym atakiem. Magiczną broń o własnych bonusach rozlicz z MG.",
     "shortDescription": "Ostrza — Przywołaj magiczną broń białą; CHA zamiast SIŁ/ZRĘ do ataku i możliwość typu nekrotycznego, psychicznego lub promienistego.",
     "type": "passive",
     "source": [
@@ -3647,16 +3900,57 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "pact"
+    "role": "pact",
+    "pendingChoices": [
+      {
+        "id": "pact-weapon",
+        "label": "Aktualna przywołana broń paktu",
+        "optionIds": [
+          "warlock-pact-weapon-club",
+          "warlock-pact-weapon-dagger",
+          "warlock-pact-weapon-greatclub",
+          "warlock-pact-weapon-handaxe",
+          "warlock-pact-weapon-javelin",
+          "warlock-pact-weapon-light-hammer",
+          "warlock-pact-weapon-mace",
+          "warlock-pact-weapon-quarterstaff",
+          "warlock-pact-weapon-sickle",
+          "warlock-pact-weapon-spear",
+          "warlock-pact-weapon-battleaxe",
+          "warlock-pact-weapon-flail",
+          "warlock-pact-weapon-glaive",
+          "warlock-pact-weapon-greataxe",
+          "warlock-pact-weapon-greatsword",
+          "warlock-pact-weapon-halberd",
+          "warlock-pact-weapon-lance",
+          "warlock-pact-weapon-longsword",
+          "warlock-pact-weapon-maul",
+          "warlock-pact-weapon-morningstar",
+          "warlock-pact-weapon-pike",
+          "warlock-pact-weapon-rapier",
+          "warlock-pact-weapon-scimitar",
+          "warlock-pact-weapon-shortsword",
+          "warlock-pact-weapon-trident",
+          "warlock-pact-weapon-warhammer",
+          "warlock-pact-weapon-war-pick",
+          "warlock-pact-weapon-whip"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "abilities"
+      }
+    ]
   },
   {
     "id": "warlock-pact-lancucha",
     "name": "Łańcucha",
-    "description": "Łańcucha — Nadnaturalny chowaniec do zwiadu, eksploracji, pomocy i wsparcia bojowego; statystyki otwarte.",
-    "shortDescription": "Łańcucha — Nadnaturalny chowaniec do zwiadu, eksploracji, pomocy i wsparcia bojowego; statystyki otwarte.",
+    "description": "Malutki duch. KP 13, 7 HP, ruch 9 m, lot 12 m, widzenie w ciemności 18 m. Działa po tobie. Może pomagać i prowadzić zwiad. Nie atakuje samodzielnie. Przy 0 HP znika. Ponowne przywołanie trwa godzinę i zastępuje poprzedniego ducha.",
+    "shortDescription": "Malutki duch. KP 13, 7 HP, ruch 9 m, lot 12 m, widzenie w ciemności 18 m. Działa po tobie. Może pomagać i prowadzić zwiad. Nie atakuje samodzielnie.…",
     "type": "passive",
     "source": [
       {
@@ -3665,13 +3959,10 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
-    "role": "pact",
-    "completionIssues": [
-      "Statystyki chowańca są otwarte."
-    ]
+    "role": "pact"
   },
   {
     "id": "warlock-pact-zakazanej-wiedzy",
@@ -3686,12 +3977,81 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "pact",
-    "completionIssues": [
-      "Wybór 3 dodatkowych sztuczek i 2 rytuałów I kręgu wymaga katalogu magii."
+    "pendingChoices": [
+      {
+        "id": "bonus-cantrips",
+        "label": "Pakt: 3 dodatkowe sztuczki z dowolnej listy",
+        "optionIds": [
+          "light",
+          "eldritch-blast",
+          "mending",
+          "acid-splash",
+          "chill-touch",
+          "dancing-lights",
+          "druidcraft",
+          "elementalism",
+          "fire-bolt",
+          "guidance",
+          "mage-hand",
+          "message",
+          "minor-illusion",
+          "poison-spray",
+          "prestidigitation",
+          "produce-flame",
+          "ray-of-frost",
+          "resistance",
+          "sacred-flame",
+          "shillelagh",
+          "shocking-grasp",
+          "sorcerous-burst",
+          "spare-the-dying",
+          "starry-wisp",
+          "thaumaturgy",
+          "true-strike",
+          "vicious-mockery",
+          "blade-ward",
+          "friends",
+          "mind-sliver",
+          "toll-the-dead",
+          "thorn-whip",
+          "thunderclap",
+          "word-of-radiance"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3,
+        "optionsSource": "spells",
+        "type": "cantrip",
+        "step": "abilities",
+        "uniqueSpells": true,
+        "spellKind": "cantrip"
+      },
+      {
+        "id": "bonus-rituals",
+        "label": "Pakt: 2 rytuały 1. kręgu z dowolnej listy",
+        "optionIds": [
+          "speak-with-animals",
+          "alarm",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "purify-food-and-drink",
+          "comprehend-languages",
+          "find-familiar",
+          "floating-disk",
+          "identify",
+          "illusory-script",
+          "unseen-servant"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "optionsSource": "spells",
+        "type": "spell",
+        "step": "abilities",
+        "uniqueSpells": true
+      }
     ]
   },
   {
@@ -3707,8 +4067,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "invocation"
   },
@@ -3725,8 +4085,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "invocation"
   },
@@ -3743,15 +4103,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "invocation"
   },
   {
     "id": "warlock-invocation-pancerz-cieni",
     "name": "Pancerz cieni",
-    "description": "Mage Armor na siebie bez komórki.",
+    "description": "Mage Armor na siebie bez komórki. Rzucasz bez komórki na 1. kręgu, z normalnym czasem rzucania.",
     "shortDescription": "Mage Armor na siebie bez komórki.",
     "type": "passive",
     "source": [
@@ -3761,15 +4121,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "invocation"
+    "role": "invocation",
+    "spellIds": [
+      "mage-armor"
+    ],
+    "atWillSpellIds": [
+      "mage-armor"
+    ]
   },
   {
     "id": "warlock-invocation-maska-wielu-twarzy",
     "name": "Maska wielu twarzy",
-    "description": "Disguise Self bez komórki.",
+    "description": "Disguise Self bez komórki. Rzucasz bez komórki na 1. kręgu, z normalnym czasem rzucania.",
     "shortDescription": "Disguise Self bez komórki.",
     "type": "passive",
     "source": [
@@ -3779,15 +4145,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "invocation"
+    "role": "invocation",
+    "spellIds": [
+      "disguise-self"
+    ],
+    "atWillSpellIds": [
+      "disguise-self"
+    ]
   },
   {
     "id": "warlock-invocation-mistyczne-wizje",
     "name": "Mistyczne wizje",
-    "description": "Silent Image bez komórki.",
+    "description": "Silent Image bez komórki. Rzucasz bez komórki na 1. kręgu, z normalnym czasem rzucania.",
     "shortDescription": "Silent Image bez komórki.",
     "type": "passive",
     "source": [
@@ -3797,10 +4169,16 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "invocation"
+    "role": "invocation",
+    "spellIds": [
+      "silent-image"
+    ],
+    "atWillSpellIds": [
+      "silent-image"
+    ]
   },
   {
     "id": "warlock-invocation-nadnaturalny-umysl",
@@ -3815,15 +4193,15 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "invocation"
   },
   {
     "id": "warlock-invocation-nadnaturalny-skok",
     "name": "Nadnaturalny skok",
-    "description": "Jump na siebie bez komórki.",
+    "description": "Jump na siebie bez komórki. Rzucasz bez komórki na 1. kręgu, z normalnym czasem rzucania.",
     "shortDescription": "Jump na siebie bez komórki.",
     "type": "passive",
     "source": [
@@ -3833,15 +4211,21 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "invocation"
+    "role": "invocation",
+    "spellIds": [
+      "jump"
+    ],
+    "atWillSpellIds": [
+      "jump"
+    ]
   },
   {
     "id": "warlock-invocation-diabelska-wytrzymalosc",
     "name": "Diabelska wytrzymałość",
-    "description": "False Life na siebie bez komórki.",
+    "description": "False Life na siebie bez komórki. Rzucasz bez komórki na 1. kręgu, z normalnym czasem rzucania. W tym darmowym rzuceniu na siebie uzyskujesz 12 tymczasowych punktów zdrowia (maksimum kości); nie sumują się.",
     "shortDescription": "False Life na siebie bez komórki.",
     "type": "passive",
     "source": [
@@ -3851,16 +4235,22 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
-    "role": "invocation"
+    "role": "invocation",
+    "spellIds": [
+      "false-life"
+    ],
+    "atWillSpellIds": [
+      "false-life"
+    ]
   },
   {
     "id": "warlock-invocation-dar-pradawnych",
     "name": "Dar pradawnych",
-    "description": "Dodatkowy talent ogólny z odpowiedniej listy. Lista pozostaje otwarta.",
-    "shortDescription": "Dodatkowy talent ogólny z odpowiedniej listy. Lista pozostaje otwarta.",
+    "description": "Wybierz jeden talent pochodzenia z puli Daru. Premia do inicjatywy jest liczona automatycznie.",
+    "shortDescription": "Wybierz jeden talent pochodzenia z puli Daru. Premia do inicjatywy jest liczona automatycznie.",
     "type": "passive",
     "source": [
       {
@@ -3869,19 +4259,31 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "invocation",
-    "completionIssues": [
-      "Lista talentów Daru pradawnych nie jest ustalona."
+    "pendingChoices": [
+      {
+        "id": "ancient-gift",
+        "label": "Wybierz talent Daru pradawnych",
+        "optionIds": [
+          "ancient-gift-alert",
+          "ancient-gift-lucky"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "abilities"
+      }
     ]
   },
   {
     "id": "ranger-companion-drapieznik",
     "name": "Drapieżnik",
-    "description": "HP 18; KP 13; ruch 12 m; atak +4; obrażenia 1k6+2. ",
-    "shortDescription": "HP 18; KP 13; ruch 12 m; atak +4; obrażenia 1k6+2. ",
+    "description": "HP 18; KP 13; ruch 12 m; atak +4; obrażenia 1k6+2. Rzuty obronne +2, wyjątek Zręczność +4. Raz w turze po trafieniu może przewrócić cel do dużego rozmiaru, jeśli cel nie obroni się Siłą przeciw magii Łowcy.",
+    "shortDescription": "HP 18; KP 13; ruch 12 m; atak +4; obrażenia 1k6+2. Rzuty obronne +2, wyjątek Zręczność +4. Raz w turze po trafieniu może przewrócić cel do dużego…",
     "type": "passive",
     "source": [
       {
@@ -3890,8 +4292,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "companion",
     "companionStats": {
@@ -3905,8 +4307,8 @@
   {
     "id": "ranger-companion-obronca",
     "name": "Obrońca",
-    "description": "HP 24; KP 14; ruch 9 m; atak +4; obrażenia 1k4+2. ",
-    "shortDescription": "HP 24; KP 14; ruch 9 m; atak +4; obrażenia 1k4+2. ",
+    "description": "HP 24; KP 14; ruch 9 m; atak +4; obrażenia 1k4+2. Rzuty obronne +2, wyjątek Kondycja +4. Reakcją utrudnia jeden atak widocznego przeciwnika na innego sojusznika w promieniu 1,5 m.",
+    "shortDescription": "HP 24; KP 14; ruch 9 m; atak +4; obrażenia 1k4+2. Rzuty obronne +2, wyjątek Kondycja +4. Reakcją utrudnia jeden atak widocznego przeciwnika na innego…",
     "type": "passive",
     "source": [
       {
@@ -3915,8 +4317,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "companion",
     "companionStats": {
@@ -3930,8 +4332,8 @@
   {
     "id": "ranger-companion-zwiadowca",
     "name": "Zwiadowca",
-    "description": "HP 10; KP 12; ruch 15 m; atak +4; obrażenia 1k4+1. Ruch to lot.",
-    "shortDescription": "HP 10; KP 12; ruch 15 m; atak +4; obrażenia 1k4+1. Ruch to lot.",
+    "description": "HP 10; KP 12; ruch 15 m; atak +4; obrażenia 1k4+1. Ruch to lot. Rzuty obronne +2, wyjątek Zręczność +4. Odlatując nie prowokuje reakcji od celu, który właśnie zaatakował.",
+    "shortDescription": "HP 10; KP 12; ruch 15 m; atak +4; obrażenia 1k4+1. Ruch to lot. Rzuty obronne +2, wyjątek Zręczność +4. Odlatując nie prowokuje reakcji od celu, który…",
     "type": "passive",
     "source": [
       {
@@ -3940,8 +4342,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "companion",
     "companionStats": {
@@ -3955,8 +4357,8 @@
   {
     "id": "ranger-companion-spryciarz",
     "name": "Spryciarz",
-    "description": "HP 12; KP 13; ruch 12 m; atak +4; obrażenia 1k4+1. ",
-    "shortDescription": "HP 12; KP 13; ruch 12 m; atak +4; obrażenia 1k4+1. ",
+    "description": "HP 12; KP 13; ruch 12 m; atak +4; obrażenia 1k4+1. Rzuty obronne +2, wyjątek Zręczność +4. Zamiast ataku może pomóc sojusznikowi przeciw celowi w odległości do 1,5 m.",
+    "shortDescription": "HP 12; KP 13; ruch 12 m; atak +4; obrażenia 1k4+1. Rzuty obronne +2, wyjątek Zręczność +4. Zamiast ataku może pomóc sojusznikowi przeciw celowi w…",
     "type": "passive",
     "source": [
       {
@@ -3965,8 +4367,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "companion",
     "companionStats": {
@@ -3990,8 +4392,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "servant",
     "companionStats": {
@@ -4015,8 +4417,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "servant",
     "companionStats": {
@@ -4040,8 +4442,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "servant",
     "companionStats": {
@@ -4065,8 +4467,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "automaton",
     "companionStats": {
@@ -4091,8 +4493,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "automaton",
     "companionStats": {
@@ -4117,8 +4519,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "automaton",
     "companionStats": {
@@ -4143,8 +4545,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "module",
     "companionModifier": {
@@ -4164,8 +4566,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "module",
     "companionModifier": {
@@ -4185,8 +4587,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "module",
     "companionModifier": {}
@@ -4204,8 +4606,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "module",
     "companionModifier": {}
@@ -4223,11 +4625,12 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "armor-model",
-    "armorModel": "bastion"
+    "armorModel": "bastion",
+    "combatArmorBonus": 1
   },
   {
     "id": "artificer-armor-model-szturmowiec",
@@ -4242,8 +4645,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "armor-model",
     "armorModel": "szturmowiec"
@@ -4261,17 +4664,18 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "armor-model",
-    "armorModel": "infiltrator"
+    "armorModel": "infiltrator",
+    "combatSpeedBonus": 3
   },
   {
     "id": "druid-form-drapieznik",
     "name": "Drapieżnik",
-    "description": "KP 13; ruch 12 m; atak +4; obrażenia 1k8+2. Przewaga tropienia węchem.",
-    "shortDescription": "KP 13; ruch 12 m; atak +4; obrażenia 1k8+2. Przewaga tropienia węchem.",
+    "description": "KP 13; ruch 12 m; atak +4; obrażenia 1k8+2. Przewaga tropienia węchem. Rozmiar i cechy (Siła/Zręczność/Kondycja) — średni 14/16/12. Zachowujesz biegłości bez sumowania. Tymczasowe HP poza Kręgiem dzikości: 3.",
+    "shortDescription": "KP 13; ruch 12 m; atak +4; obrażenia 1k8+2. Przewaga tropienia węchem. Rozmiar i cechy (Siła/Zręczność/Kondycja) — średni 14/16/12. Zachowujesz…",
     "type": "passive",
     "source": [
       {
@@ -4280,8 +4684,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "form",
     "formStats": {
@@ -4291,13 +4695,14 @@
       "damage": "1k8+2"
     },
     "formResource": "wild-shape",
-    "formTemporaryHp": 3
+    "formTemporaryHp": 3,
+    "blocksSpellcasting": true
   },
   {
     "id": "druid-form-obronca",
     "name": "Obrońca",
-    "description": "KP 14; ruch 9 m; atak +4; obrażenia 1k6+2. +3 tymczasowe HP; interakcja z Kręgiem dzikości otwarta.",
-    "shortDescription": "KP 14; ruch 9 m; atak +4; obrażenia 1k6+2. +3 tymczasowe HP; interakcja z Kręgiem dzikości otwarta.",
+    "description": "KP 14; ruch 9 m; atak +4; obrażenia 1k6+2.  Rozmiar i cechy (Siła/Zręczność/Kondycja) — duży 16/10/16. Zachowujesz biegłości bez sumowania. Tymczasowe HP poza Kręgiem dzikości: 6.",
+    "shortDescription": "KP 14; ruch 9 m; atak +4; obrażenia 1k6+2.  Rozmiar i cechy (Siła/Zręczność/Kondycja) — duży 16/10/16. Zachowujesz biegłości bez sumowania. Tymczasowe…",
     "type": "passive",
     "source": [
       {
@@ -4306,8 +4711,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "form",
     "formStats": {
@@ -4317,13 +4722,14 @@
       "damage": "1k6+2"
     },
     "formResource": "wild-shape",
-    "formTemporaryHp": 6
+    "formTemporaryHp": 6,
+    "blocksSpellcasting": true
   },
   {
     "id": "druid-form-zwiadowca",
     "name": "Zwiadowca",
-    "description": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Mały; przewaga Skradania.",
-    "shortDescription": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Mały; przewaga Skradania.",
+    "description": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Mały; przewaga Skradania. Rozmiar i cechy (Siła/Zręczność/Kondycja) — malutki 4/16/10. Zachowujesz biegłości bez sumowania. Tymczasowe HP poza Kręgiem dzikości: 3.",
+    "shortDescription": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Mały; przewaga Skradania. Rozmiar i cechy (Siła/Zręczność/Kondycja) — malutki 4/16/10. Zachowujesz…",
     "type": "passive",
     "source": [
       {
@@ -4332,8 +4738,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "form",
     "formStats": {
@@ -4343,13 +4749,14 @@
       "damage": "1k4+2"
     },
     "formResource": "wild-shape",
-    "formTemporaryHp": 3
+    "formTemporaryHp": 3,
+    "blocksSpellcasting": true
   },
   {
     "id": "druid-form-wedrowiec",
     "name": "Wędrowiec",
-    "description": "KP 12; ruch 18 m; atak +4; obrażenia 1k6+2. Przewozi odpowiednio małego sojusznika.",
-    "shortDescription": "KP 12; ruch 18 m; atak +4; obrażenia 1k6+2. Przewozi odpowiednio małego sojusznika.",
+    "description": "KP 12; ruch 18 m; atak +4; obrażenia 1k6+2. Przewozi odpowiednio małego sojusznika. Rozmiar i cechy (Siła/Zręczność/Kondycja) — duży 16/12/14. Zachowujesz biegłości bez sumowania. Tymczasowe HP poza Kręgiem dzikości: 3.",
+    "shortDescription": "KP 12; ruch 18 m; atak +4; obrażenia 1k6+2. Przewozi odpowiednio małego sojusznika. Rozmiar i cechy (Siła/Zręczność/Kondycja) — duży 16/12/14.…",
     "type": "passive",
     "source": [
       {
@@ -4358,8 +4765,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "form",
     "formStats": {
@@ -4369,13 +4776,14 @@
       "damage": "1k6+2"
     },
     "formResource": "wild-shape",
-    "formTemporaryHp": 3
+    "formTemporaryHp": 3,
+    "blocksSpellcasting": true
   },
   {
     "id": "druid-form-plywak",
     "name": "Pływak",
-    "description": "KP 12; ruch 6 m; atak +4; obrażenia 1k4+2. Pływa 12 m; oddech 30 min.",
-    "shortDescription": "KP 12; ruch 6 m; atak +4; obrażenia 1k4+2. Pływa 12 m; oddech 30 min.",
+    "description": "KP 12; ruch 6 m; atak +4; obrażenia 1k4+2. Pływa 12 m; oddech 30 min. Rozmiar i cechy (Siła/Zręczność/Kondycja) — średni 14/14/12. Zachowujesz biegłości bez sumowania. Tymczasowe HP poza Kręgiem dzikości: 3.",
+    "shortDescription": "KP 12; ruch 6 m; atak +4; obrażenia 1k4+2. Pływa 12 m; oddech 30 min. Rozmiar i cechy (Siła/Zręczność/Kondycja) — średni 14/14/12. Zachowujesz…",
     "type": "passive",
     "source": [
       {
@@ -4384,8 +4792,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "form",
     "formStats": {
@@ -4395,13 +4803,14 @@
       "damage": "1k4+2"
     },
     "formResource": "wild-shape",
-    "formTemporaryHp": 3
+    "formTemporaryHp": 3,
+    "blocksSpellcasting": true
   },
   {
     "id": "druid-form-wspinacz",
     "name": "Wspinacz",
-    "description": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Wspinanie z normalną prędkością.",
-    "shortDescription": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Wspinanie z normalną prędkością.",
+    "description": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Wspinanie z normalną prędkością. Rozmiar i cechy (Siła/Zręczność/Kondycja) — mały 10/16/12. Zachowujesz biegłości bez sumowania. Tymczasowe HP poza Kręgiem dzikości: 3.",
+    "shortDescription": "KP 13; ruch 9 m; atak +4; obrażenia 1k4+2. Wspinanie z normalną prędkością. Rozmiar i cechy (Siła/Zręczność/Kondycja) — mały 10/16/12. Zachowujesz…",
     "type": "passive",
     "source": [
       {
@@ -4410,8 +4819,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "form",
     "formStats": {
@@ -4421,13 +4830,14 @@
       "damage": "1k4+2"
     },
     "formResource": "wild-shape",
-    "formTemporaryHp": 3
+    "formTemporaryHp": 3,
+    "blocksSpellcasting": true
   },
   {
     "id": "druid-form-pierwotny-drapieznik",
     "name": "Pierwotny drapieżnik",
-    "description": "Atak: biegłość + MĄD. Obrażenia 1k10+MĄD. +1k4 po trafieniu, raz na turę.",
-    "shortDescription": "Atak: biegłość + MĄD. Obrażenia 1k10+MĄD. +1k4 po trafieniu, raz na turę.",
+    "description": "Atak: biegłość + MĄD. Obrażenia 1k10+MĄD. +1k4 po trafieniu, raz na turę. Rozmiar i cechy (Siła/Zręczność/Kondycja) — duży 16/16/14. Zachowujesz biegłości bez sumowania. Tymczasowe HP poza Kręgiem dzikości: 9.",
+    "shortDescription": "Atak: biegłość + MĄD. Obrażenia 1k10+MĄD. +1k4 po trafieniu, raz na turę. Rozmiar i cechy (Siła/Zręczność/Kondycja) — duży 16/16/14. Zachowujesz…",
     "type": "passive",
     "source": [
       {
@@ -4436,8 +4846,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "form",
     "formStats": {
@@ -4447,13 +4857,14 @@
       "damage": "1k10+MĄD"
     },
     "formResource": "wild-shape",
-    "formTemporaryHp": 9
+    "formTemporaryHp": 9,
+    "blocksSpellcasting": true
   },
   {
     "id": "druid-form-pierwotny-niedzwiedz",
     "name": "Pierwotny niedźwiedź",
-    "description": "Atak: biegłość + MĄD. Obrażenia 1k8+MĄD. −2 otrzymywanych obrażeń fizycznych, minimum 0.",
-    "shortDescription": "Atak: biegłość + MĄD. Obrażenia 1k8+MĄD. −2 otrzymywanych obrażeń fizycznych, minimum 0.",
+    "description": "Atak: biegłość + MĄD. Obrażenia 1k8+MĄD. −2 otrzymywanych obrażeń fizycznych, minimum 0. Rozmiar i cechy (Siła/Zręczność/Kondycja) — duży 18/10/16. Zachowujesz biegłości bez sumowania. Tymczasowe HP poza Kręgiem dzikości: 9.",
+    "shortDescription": "Atak: biegłość + MĄD. Obrażenia 1k8+MĄD. −2 otrzymywanych obrażeń fizycznych, minimum 0. Rozmiar i cechy (Siła/Zręczność/Kondycja) — duży 18/10/16.…",
     "type": "passive",
     "source": [
       {
@@ -4462,8 +4873,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "form",
     "formStats": {
@@ -4473,7 +4884,8 @@
       "damage": "1k8+MĄD"
     },
     "formResource": "wild-shape",
-    "formTemporaryHp": 9
+    "formTemporaryHp": 9,
+    "blocksSpellcasting": true
   },
   {
     "id": "druid-form-forma-astralna",
@@ -4488,8 +4900,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "form",
     "formStats": {},
@@ -4509,8 +4921,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Przyjęte — profil DnD-Lite, standardowe uzupełnienia D&D 2024",
     "rulesVersion": "classes-0.3",
     "role": "form",
     "formStats": {},
@@ -4530,8 +4942,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -4554,8 +4966,8 @@
         "value": 1
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -4582,8 +4994,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -4600,8 +5012,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -4613,7 +5025,8 @@
     "resourceCost": {
       "amount": 0,
       "resourceId": "engineering"
-    }
+    },
+    "spellAttackBonus": 1
   },
   {
     "id": "artificer-scheme-stabilizator",
@@ -4628,8 +5041,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -4646,8 +5059,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -4674,8 +5087,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -4692,8 +5105,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -4720,8 +5133,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -4738,8 +5151,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -4766,8 +5179,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -4784,8 +5197,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -4797,7 +5210,8 @@
     "resourceCost": {
       "amount": 1,
       "resourceId": "engineering"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "artificer-scheme-projektor-iluzji",
@@ -4812,8 +5226,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -4830,8 +5244,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -4843,7 +5257,8 @@
     "resourceCost": {
       "amount": 1,
       "resourceId": "engineering"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "artificer-scheme-generator-bariery",
@@ -4858,8 +5273,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -4876,8 +5291,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -4889,7 +5304,8 @@
     "resourceCost": {
       "amount": 1,
       "resourceId": "engineering"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "artificer-scheme-rezonator",
@@ -4904,8 +5320,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -4922,8 +5338,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -4935,7 +5351,8 @@
     "resourceCost": {
       "amount": 1,
       "resourceId": "engineering"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "artificer-scheme-modul-komunikacyjny",
@@ -4950,8 +5367,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -4968,8 +5385,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -4996,8 +5413,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -5014,8 +5431,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -5027,7 +5444,8 @@
     "resourceCost": {
       "amount": 1,
       "resourceId": "engineering"
-    }
+    },
+    "manualUse": true
   },
   {
     "id": "artificer-scheme-ekspander-przestrzeni",
@@ -5042,8 +5460,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "scheme"
   },
@@ -5060,8 +5478,8 @@
       }
     ],
     "statModifiers": [],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "rulesVersion": "classes-0.3",
     "role": "active-scheme",
     "requirements": [
@@ -7209,5 +7627,1146 @@
     "statModifiers": [],
     "creationStatus": "ready",
     "rulesVersion": "classes-0.3"
+  },
+  {
+    "id": "bard-instrument-bagpipes",
+    "name": "Biegłość: Dudy",
+    "description": "Dodajesz premię biegłości do odpowiednich testów gry na tym instrumencie. Instrument może być ogniskiem magii Barda.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-starting-instrument-bagpipes",
+    "name": "Dudy",
+    "description": "Instrument w zestawie startowym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-tool-bagpipes"
+    ],
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "bard-instrument-bagpipes"
+      }
+    ]
+  },
+  {
+    "id": "bard-instrument-drum",
+    "name": "Biegłość: Bęben",
+    "description": "Dodajesz premię biegłości do odpowiednich testów gry na tym instrumencie. Instrument może być ogniskiem magii Barda.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-starting-instrument-drum",
+    "name": "Bęben",
+    "description": "Instrument w zestawie startowym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-tool-drum"
+    ],
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "bard-instrument-drum"
+      }
+    ]
+  },
+  {
+    "id": "bard-instrument-dulcimer",
+    "name": "Biegłość: Cymbały",
+    "description": "Dodajesz premię biegłości do odpowiednich testów gry na tym instrumencie. Instrument może być ogniskiem magii Barda.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-starting-instrument-dulcimer",
+    "name": "Cymbały",
+    "description": "Instrument w zestawie startowym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-tool-dulcimer"
+    ],
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "bard-instrument-dulcimer"
+      }
+    ]
+  },
+  {
+    "id": "bard-instrument-flute",
+    "name": "Biegłość: Flet",
+    "description": "Dodajesz premię biegłości do odpowiednich testów gry na tym instrumencie. Instrument może być ogniskiem magii Barda.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-starting-instrument-flute",
+    "name": "Flet",
+    "description": "Instrument w zestawie startowym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-tool-flute"
+    ],
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "bard-instrument-flute"
+      }
+    ]
+  },
+  {
+    "id": "bard-instrument-horn",
+    "name": "Biegłość: Róg",
+    "description": "Dodajesz premię biegłości do odpowiednich testów gry na tym instrumencie. Instrument może być ogniskiem magii Barda.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-starting-instrument-horn",
+    "name": "Róg",
+    "description": "Instrument w zestawie startowym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-tool-horn"
+    ],
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "bard-instrument-horn"
+      }
+    ]
+  },
+  {
+    "id": "bard-instrument-lute",
+    "name": "Biegłość: Lutnia",
+    "description": "Dodajesz premię biegłości do odpowiednich testów gry na tym instrumencie. Instrument może być ogniskiem magii Barda.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-starting-instrument-lute",
+    "name": "Lutnia",
+    "description": "Instrument w zestawie startowym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-tool-lute"
+    ],
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "bard-instrument-lute"
+      }
+    ]
+  },
+  {
+    "id": "bard-instrument-lyre",
+    "name": "Biegłość: Lira",
+    "description": "Dodajesz premię biegłości do odpowiednich testów gry na tym instrumencie. Instrument może być ogniskiem magii Barda.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-starting-instrument-lyre",
+    "name": "Lira",
+    "description": "Instrument w zestawie startowym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-tool-lyre"
+    ],
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "bard-instrument-lyre"
+      }
+    ]
+  },
+  {
+    "id": "bard-instrument-pan-flute",
+    "name": "Biegłość: Fletnia Pana",
+    "description": "Dodajesz premię biegłości do odpowiednich testów gry na tym instrumencie. Instrument może być ogniskiem magii Barda.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-starting-instrument-pan-flute",
+    "name": "Fletnia Pana",
+    "description": "Instrument w zestawie startowym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-tool-pan-flute"
+    ],
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "bard-instrument-pan-flute"
+      }
+    ]
+  },
+  {
+    "id": "bard-instrument-shawm",
+    "name": "Biegłość: Szałamaja",
+    "description": "Dodajesz premię biegłości do odpowiednich testów gry na tym instrumencie. Instrument może być ogniskiem magii Barda.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-starting-instrument-shawm",
+    "name": "Szałamaja",
+    "description": "Instrument w zestawie startowym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-tool-shawm"
+    ],
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "bard-instrument-shawm"
+      }
+    ]
+  },
+  {
+    "id": "bard-instrument-viol",
+    "name": "Biegłość: Wiola",
+    "description": "Dodajesz premię biegłości do odpowiednich testów gry na tym instrumencie. Instrument może być ogniskiem magii Barda.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-starting-instrument-viol",
+    "name": "Wiola",
+    "description": "Instrument w zestawie startowym.",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "bard"
+      }
+    ],
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "itemIds": [
+      "monk-tool-viol"
+    ],
+    "requirements": [
+      {
+        "type": "ability",
+        "id": "bard-instrument-viol"
+      }
+    ]
+  },
+  {
+    "id": "warlock-pact-weapon-club",
+    "name": "Broń paktu — Maczuga",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k4",
+      "damageType": "obuchowe",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-dagger",
+    "name": "Broń paktu — Sztylet",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: finezyjna, lekka, rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: finezyjna, lekka, rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k4",
+      "damageType": "kłute",
+      "attributeIds": [
+        "charisma",
+        "strength",
+        "dexterity"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: finezyjna, lekka, rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-greatclub",
+    "name": "Broń paktu — Wielka maczuga",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k8",
+      "damageType": "obuchowe",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-handaxe",
+    "name": "Broń paktu — Toporek",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: lekka, rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: lekka, rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k6",
+      "damageType": "cięte",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: lekka, rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-javelin",
+    "name": "Broń paktu — Oszczep",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: rzut 9/36 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: rzut 9/36 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k6",
+      "damageType": "kłute",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: rzut 9/36 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-light-hammer",
+    "name": "Broń paktu — Lekki młot",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: lekka, rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: lekka, rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k4",
+      "damageType": "obuchowe",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: lekka, rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-mace",
+    "name": "Broń paktu — Buzdygan",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k6",
+      "damageType": "obuchowe",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-quarterstaff",
+    "name": "Broń paktu — Kostur",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k8 + ten sam modyfikator, bez tarczy.",
+    "shortDescription": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k8 + ten sam modyfikator, bez tarczy.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k6",
+      "damageType": "obuchowe",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k8 + ten sam modyfikator, bez tarczy."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-sickle",
+    "name": "Broń paktu — Sierp",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k4",
+      "damageType": "cięte",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-spear",
+    "name": "Broń paktu — Włócznia",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k8 + ten sam modyfikator, bez tarczy.",
+    "shortDescription": "Broń paktu: rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k8 + ten sam modyfikator, bez tarczy.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k6",
+      "damageType": "kłute",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k8 + ten sam modyfikator, bez tarczy."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-battleaxe",
+    "name": "Broń paktu — Topór bojowy",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy.",
+    "shortDescription": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k8",
+      "damageType": "cięte",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-flail",
+    "name": "Broń paktu — Korbacz",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k8",
+      "damageType": "obuchowe",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-glaive",
+    "name": "Broń paktu — Glewia",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: ciężka, oburęczna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "shortDescription": "Broń paktu: ciężka, oburęczna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k10",
+      "damageType": "cięte",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 3,
+      "notes": "Broń paktu: ciężka, oburęczna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-greataxe",
+    "name": "Broń paktu — Wielki topór",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: ciężka, oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "shortDescription": "Broń paktu: ciężka, oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k12",
+      "damageType": "cięte",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: ciężka, oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-greatsword",
+    "name": "Broń paktu — Wielki miecz",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: ciężka, oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "shortDescription": "Broń paktu: ciężka, oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "2k6",
+      "damageType": "cięte",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: ciężka, oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-halberd",
+    "name": "Broń paktu — Halabarda",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: ciężka, oburęczna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "shortDescription": "Broń paktu: ciężka, oburęczna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k10",
+      "damageType": "cięte",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 3,
+      "notes": "Broń paktu: ciężka, oburęczna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-lance",
+    "name": "Broń paktu — Kopia",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: ciężka, oburęczna poza jazdą na wierzchowcu, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "shortDescription": "Broń paktu: ciężka, oburęczna poza jazdą na wierzchowcu, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k10",
+      "damageType": "kłute",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 3,
+      "notes": "Broń paktu: ciężka, oburęczna poza jazdą na wierzchowcu, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-longsword",
+    "name": "Broń paktu — Miecz długi",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy.",
+    "shortDescription": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k8",
+      "damageType": "cięte",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-maul",
+    "name": "Broń paktu — Młot dwuręczny",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: ciężka, oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "shortDescription": "Broń paktu: ciężka, oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "2k6",
+      "damageType": "obuchowe",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: ciężka, oburęczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-morningstar",
+    "name": "Broń paktu — Morgenstern",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k8",
+      "damageType": "kłute",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-pike",
+    "name": "Broń paktu — Pika",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: ciężka, oburęczna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "shortDescription": "Broń paktu: ciężka, oburęczna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k10",
+      "damageType": "kłute",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 3,
+      "notes": "Broń paktu: ciężka, oburęczna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Przy Sile poniżej 13 atak ciężką bronią wręcz ma utrudnienie."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-rapier",
+    "name": "Broń paktu — Rapier",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: finezyjna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: finezyjna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k8",
+      "damageType": "kłute",
+      "attributeIds": [
+        "charisma",
+        "strength",
+        "dexterity"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: finezyjna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-scimitar",
+    "name": "Broń paktu — Sejmitar",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: finezyjna, lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: finezyjna, lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k6",
+      "damageType": "cięte",
+      "attributeIds": [
+        "charisma",
+        "strength",
+        "dexterity"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: finezyjna, lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-shortsword",
+    "name": "Broń paktu — Krótki miecz",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: finezyjna, lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: finezyjna, lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k6",
+      "damageType": "kłute",
+      "attributeIds": [
+        "charisma",
+        "strength",
+        "dexterity"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: finezyjna, lekka. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-trident",
+    "name": "Broń paktu — Trójząb",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy.",
+    "shortDescription": "Broń paktu: rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k8",
+      "damageType": "kłute",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: rzut 6/18 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-warhammer",
+    "name": "Broń paktu — Młot bojowy",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy.",
+    "shortDescription": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k8",
+      "damageType": "obuchowe",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-war-pick",
+    "name": "Broń paktu — Kilof bojowy",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy.",
+    "shortDescription": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k8",
+      "damageType": "kłute",
+      "attributeIds": [
+        "charisma",
+        "strength"
+      ],
+      "addDamageModifier": true,
+      "range": 1.5,
+      "notes": "Broń paktu: jednoręczna. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni. Oburącz: 1k10 + ten sam modyfikator, bez tarczy."
+    }
+  },
+  {
+    "id": "warlock-pact-weapon-whip",
+    "name": "Broń paktu — Bicz",
+    "type": "passive",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "creationStatus": "ready",
+    "description": "Broń paktu: finezyjna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "shortDescription": "Broń paktu: finezyjna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni.",
+    "statModifiers": [],
+    "attackProfile": {
+      "dice": "1k4",
+      "damageType": "cięte",
+      "attributeIds": [
+        "charisma",
+        "strength",
+        "dexterity"
+      ],
+      "addDamageModifier": true,
+      "range": 3,
+      "notes": "Broń paktu: finezyjna, zasięg 3 m. Możesz zamiast zwykłych obrażeń wybrać nekrotyczne, psychiczne albo promieniste. Przywołanie: akcja dodatkowa; atak nie zużywa zasobu. Nie otrzymujesz mistrzostwa broni."
+    }
+  },
+  {
+    "id": "ancient-gift-alert",
+    "name": "Czujność",
+    "description": "Dodaj biegłość (+2) do inicjatywy. Tuż po rzucie możesz zamienić inicjatywę z chętnym sojusznikiem, jeśli oboje możecie działać.",
+    "shortDescription": "Dodaj biegłość (+2) do inicjatywy. Tuż po rzucie możesz zamienić inicjatywę z chętnym sojusznikiem, jeśli oboje możecie działać.",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [
+      {
+        "target": "stats.initiative",
+        "operation": "add",
+        "value": 2
+      }
+    ],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego"
+  },
+  {
+    "id": "ancient-gift-lucky",
+    "name": "Szczęściarz",
+    "description": "Masz dwa punkty szczęścia. Wydaj jeden na przewagę w swoim teście k20 albo utrudnienie ataku przeciw tobie. Odzyskujesz je po długim odpoczynku. Zaznacz użycia w notatkach.",
+    "shortDescription": "Masz dwa punkty szczęścia. Wydaj jeden na przewagę w swoim teście k20 albo utrudnienie ataku przeciw tobie. Odzyskujesz je po długim odpoczynku. Zaznacz użycia w notatkach.",
+    "source": [
+      {
+        "type": "class",
+        "id": "warlock"
+      }
+    ],
+    "type": "passive",
+    "statModifiers": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego"
   }
 ]

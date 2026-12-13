@@ -387,9 +387,17 @@ function renderChoiceGroup(choice) {
 
     const optionList = document.createElement("div");
     optionList.className = "choice-options";
+    let searchInput,levelFilter;
+    if(choice.optionsSource==='spells'&&options.length>8){
+        const searchLabel=appendText(group,'label','Szukaj zaklęcia w tej puli');
+        searchInput=document.createElement('input');searchInput.type='search';searchInput.placeholder='Polska lub angielska nazwa';searchLabel.append(searchInput);
+        const levelLabel=appendText(group,'label','Pokaż krąg zaklęć');levelFilter=document.createElement('select');levelLabel.append(levelFilter);
+        for(const [value,text] of [['','Wszystkie'],['0','Sztuczki'],['1','1. krąg'],['2','2. krąg']]){const o=appendText(levelFilter,'option',text);o.value=value;}
+    }
     options.forEach(option => {
         const label = document.createElement("label");
         label.className = "choice-option";
+        label.dataset.optionId=option.id;
         const input = document.createElement("input");
         input.type = "checkbox";
         input.value = option.id;
@@ -400,19 +408,21 @@ function renderChoiceGroup(choice) {
         const text = document.createElement("span");
         text.textContent = itemName(option);
         label.append(input, text);
-        if (!allowed) appendText(label, "small", contentStatus(option) === "preview" ? "Tylko podgląd — mechanika w przygotowaniu." : "Niedostępne: nie spełniasz wymagań tego wyboru.", "selection-problem");
+        if (!allowed) appendText(label, "small", contentStatus(option) === "preview" ? "Tylko podgląd — mechanika w przygotowaniu." : choice.uniqueSpells?'Niedostępne: zaklęcie otrzymujesz już z innego źródła lub nie spełnia wymagań puli.':"Niedostępne: nie spełniasz wymagań tego wyboru.", "selection-problem");
         if (option.description || option.shortDescription) {
             appendText(label, "small", option.shortDescription ?? option.description);
         }
         optionList.appendChild(label);
         if (option.rulesVersion || option.kind === 'spell' || option.kind === 'cantrip') {
             const info = appendText(optionList, "details", "", "choice-rule-details");
+            info.dataset.optionId=option.id;
             appendText(info, "summary", `Pełne zasady: ${itemName(option)}`);
             appendText(info, "p", option.description);
             for(const line of itemDetailLines(option,character.resources))appendText(info,'p',line);
             for(const issue of option.completionIssues??[])appendText(info,'p',issue,'selection-problem');
         }
     });
+    if(searchInput){const filter=()=>{const query=searchInput.value.trim().toLocaleLowerCase('pl');for(const option of options){const selected=optionList.querySelector(`input[value="${CSS.escape(option.id)}"]`)?.checked;const matches=selected||((!levelFilter.value||String(option.level)===levelFilter.value)&&`${option.name} ${option.sourceName??option.englishName??''}`.toLocaleLowerCase('pl').includes(query));for(const node of optionList.querySelectorAll(`[data-option-id="${CSS.escape(option.id)}"]`))node.hidden=!matches;}};searchInput.addEventListener('input',filter);levelFilter.addEventListener('change',filter);}
     const updateCount = () => {
         const selected = optionList.querySelectorAll("input:checked").length;
         count.textContent = `Zaznaczono: ${selected}. Wymagane: ${choice.requiredCount ?? 0}. Maksymalnie: ${choice.maximumCount ?? choice.requiredCount ?? 0}. Zatwierdź przyciskiem „Zapisz wybór”.`;
@@ -618,6 +628,7 @@ function renderEquipment(step) {
             appendText(card,'p','Polecany do wybranego stylu');
         optionsContainer.appendChild(card);
     });
+    choicesForStep(step).forEach(choice=>optionsContainer.appendChild(renderChoiceGroup(choice)));
 }
 
 function renderSummaryStep() {

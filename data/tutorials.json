@@ -9,7 +9,7 @@
     "id": "class",
     "title": "Klasa",
     "intro": "Wybierz 1 klasę, czyli sposób działania bohatera. Wojownik polega na broni, a Mag na zaklęciach. Następnie wybierzesz jedną z trzech specjalizacji.",
-    "help": "Klasy korzystają z raportu 0.3. W podglądzie znajdziesz pełne reguły i kwestie otwarte. Możesz tworzyć i testować postać oraz pobrać PDF roboczy. Brakujące listy magii, biegłości i wyposażenie wymagają ustalenia przed finalną kartą."
+    "help": "Porównaj klasy i wybierz jedną z trzech specjalizacji. Każda zmienia dostępne zdolności. Uzupełnij wybory wskazane w podsumowaniu, aby pobrać pełną kartę PDF."
   },
   {
     "id": "abilities",

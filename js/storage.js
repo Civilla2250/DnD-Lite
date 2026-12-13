@@ -36,7 +36,11 @@ export function validateCharacterData(value) {
         const p=value.playState;
         if(!p||typeof p!=="object"||Array.isArray(p))issues.push("Nieprawidłowy stan gry.");
         else {
-            for(const key of ['rageActive','rageUseStrength','monkNonMonkWeapon'])if(p[key]!==undefined&&typeof p[key]!=='boolean')issues.push('Nieprawidłowy przełącznik stanu gry.');
+            for(const key of ['rageActive','rageUseStrength','monkNonMonkWeapon','innateMagicActive'])if(p[key]!==undefined&&typeof p[key]!=='boolean')issues.push('Nieprawidłowy przełącznik stanu gry.');
+            if(p.createdSpellSlots!==undefined&&(!p.createdSpellSlots||typeof p.createdSpellSlots!=='object'||Array.isArray(p.createdSpellSlots)||Object.entries(p.createdSpellSlots).some(([id,n])=>!['spell-slots-1','spell-slots-2'].includes(id)||!Number.isSafeInteger(n)||n<0)))issues.push('Nieprawidłowe dodatkowe komórki zaklęć.');
+            if(p.concentration?.abilityId!==undefined&&typeof p.concentration.abilityId!=='string')issues.push('Nieprawidłowa zdolność koncentracji.');
+            if(p.concentration?.improvised!==undefined&&typeof p.concentration.improvised!=='boolean')issues.push('Nieprawidłowa Improwizacja koncentracji.');
+            if(p.concentration?.castLevel!==undefined&&(!Number.isInteger(p.concentration.castLevel)||p.concentration.castLevel<0||p.concentration.castLevel>9))issues.push('Nieprawidłowy krąg koncentracji.');
             if(p.activeMonkElementId!=null&&typeof p.activeMonkElementId!=='string')issues.push('Nieprawidłowy aktywny żywioł.');
             if(p.concentration!=null&&(!p.concentration||typeof p.concentration!=='object'||Array.isArray(p.concentration)||['spellId','target','ownerClassId'].some(k=>typeof p.concentration[k]!=='string')))issues.push('Nieprawidłowy zapis koncentracji.');
             if(p.temporaryHpSource!==undefined&&!['rage','other'].includes(p.temporaryHpSource))issues.push('Nieprawidłowe źródło tymczasowego zdrowia.');

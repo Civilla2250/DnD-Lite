@@ -5,18 +5,18 @@ import {castPreparedSpell,setResource,takeRest,useLayOnHands,useDivineSense} fro
 import {validateCompletion} from '../js/completion.js';import {buildPdfDefinition} from '../js/pdfExport.js';
 import {serializeCharacter,parseCharacterFile} from '../js/storage.js';import {validateStudio} from '../js/studioValidation.js';
 const read=n=>JSON.parse(fs.readFileSync(new URL('../data/'+n,import.meta.url)));const m=read('manifest.json'),d=Object.fromEntries(Object.entries(m.catalogs).map(([k,v])=>[k,read(v)]));d.config=read(m.config);
-for(const spec of paladinSpecs)for(const style of paladinStyles)for(const kit of paladinKits)test(`paladin base + draft oath: ${spec}/${style}/${kit}`,()=>{
+for(const spec of paladinSpecs)for(const style of paladinStyles)for(const kit of paladinKits)test(`paladin base + complete oath: ${spec}/${style}/${kit}`,()=>{
  const c=paladinFixture(d,style,kit,spec),s=calculateCharacterStats(c,d),v=validateCompletion(c,d);
- assert.equal(v.valid,false);assert.equal(v.issues.length,1);assert.match(v.issues[0].message,/Przysięga/);
+ assert.deepEqual(v.issues,[]);assert.equal(v.valid,true);
  assert.equal(s.stats.maxHp,27);assert.equal(s.stats.armorClass,kit==='paladin-kit'?(style==='tarczownik'?19:18):10);
- assert.equal(s.spellcasting.saveDc,12);assert.equal(s.spellcasting.attackBonus,4);assert.equal(s.spellcasting.attributeId,'charisma');assert.equal(s.spellcasting.armorBlocked,false);assert.equal(c.spells.length,5);
+ assert.equal(s.spellcasting.saveDc,12);assert.equal(s.spellcasting.attackBonus,4);assert.equal(s.spellcasting.attributeId,'charisma');assert.equal(s.spellcasting.armorBlocked,false);assert.equal(c.spells.length,7);
  assert.deepEqual(reconcileCharacter(parseCharacterFile(serializeCharacter(c)),d),c);
- assert.throws(()=>buildPdfDefinition(c,d));const pdf=JSON.stringify(buildPdfDefinition(c,d,{draft:true}));for(const text of ['KARTA ROBOCZA','Boskie uderzenie','Nałożenie rąk','trudność obrony: 12','Składniki'])assert.ok(pdf.includes(text),text);
+ const pdf=JSON.stringify(buildPdfDefinition(c,d));assert.ok(!pdf.includes('KARTA ROBOCZA'));for(const text of ['Boskie uderzenie','Nałożenie rąk','trudność obrony: 12','Składniki'])assert.ok(pdf.includes(text),text);
  if(kit==='paladin-kit'){assert.match(s.attacks.find(a=>a.name==='Miecz jednoręczny').notes,/utrudnienie na następny atak/);assert.match(s.attacks.find(a=>a.name==='6 oszczepów').notes,/3 m/);assert.match(s.attacks.find(a=>a.name==='6 oszczepów').notes,/9\/36 m/);}
 });
 test('paladin: all 15 choices cast and automatic Smite does not consume a preparation',()=>{
  const cls=d.classes.find(c=>c.id==='paladin'),ids=cls.spellChoicePools[0].spellIds;assert.equal(ids.length,15);assert.ok(!ids.includes('divine-smite'));
- for(const id of ids){const c=paladinFixture(d,'szermierz','paladin-kit','msciciel',[id,...ids.filter(x=>x!==id).slice(0,3)]),s=d.spells.find(s=>s.id===id);assert.equal(c.spells.length,5);assert.equal(s.creationStatus,'ready');for(const key of ['description','components','duration','castingTime','range','sourceUrl'])assert.ok(s[key]);assert.ok(castPreparedSpell(c,d,id));assert.equal(c.playState.resources['paladin:spell-slots-1'],2);if(s.concentration)assert.equal(c.playState.concentration.spellId,id);}
+ for(const id of ids){const c=paladinFixture(d,'szermierz','paladin-kit','msciciel',['compelled-duel','thunderous-smite'].includes(id)?['bless','cure-wounds','detect-magic','searing-smite']:[id,...ids.filter(x=>x!==id&&!['compelled-duel','thunderous-smite'].includes(x)).slice(0,3)]),s=d.spells.find(s=>s.id===id);assert.equal(c.spells.length,7);assert.equal(s.creationStatus,'ready');for(const key of ['description','components','duration','castingTime','range','sourceUrl'])assert.ok(s[key]);assert.ok(castPreparedSpell(c,d,id));assert.equal(c.playState.resources['paladin:spell-slots-1'],2);if(s.concentration)assert.equal(c.playState.concentration.spellId,id);}
 });
 test('paladin: Smite free and slot are exclusive; no slot cost or loss of concentration for free casting',()=>{
  const c=paladinFixture(d);assert.ok(castPreparedSpell(c,d,'bless'));assert.ok(castPreparedSpell(c,d,'divine-smite','free'));assert.equal(c.playState.resources['paladin:smite-free'],0);assert.equal(c.playState.resources['paladin:spell-slots-1'],2);assert.equal(c.playState.concentration.spellId,'bless');
@@ -36,11 +36,11 @@ test('paladin: Divine Sense independent costs and standard rest baseline',()=>{
 test('paladin: current CHA, current catalog and old saves revalidate without losing identity',()=>{
  let c=paladinFixture(d);castPreparedSpell(c,d,'bless');c.attributes.charisma=18;c=reconcileCharacter(c,d);assert.equal(calculateCharacterStats(c,d).spellcasting.saveDc,14);
  c=choosePaladin(c,d,'divine-spells',['heroism','command','detect-magic','searing-smite']);assert.equal(c.playState.concentration,null);assert.ok(c.catalogNotices.some(n=>n.includes('koncentracj')));
- const old=structuredClone(c);old.choiceSelections=old.choiceSelections.filter(p=>!p.id.endsWith(':weapon-mastery'));old.pendingChoices=old.pendingChoices.filter(p=>!p.id.endsWith(':weapon-mastery'));const restored=reconcileCharacter(old,d);assert.equal(restored.name,c.name);assert.ok(validateCompletion(restored,d).issues.length>1);
+ const old=structuredClone(c);old.choiceSelections=old.choiceSelections.filter(p=>!p.id.endsWith(':weapon-mastery'));old.pendingChoices=old.pendingChoices.filter(p=>!p.id.endsWith(':weapon-mastery'));const restored=reconcileCharacter(old,d);assert.equal(restored.name,c.name);assert.ok(validateCompletion(restored,d).issues.some(i=>/mistrz/i.test(i.message)));
  const altered=structuredClone(d);altered.spells=altered.spells.filter(s=>s.id!=='divine-smite');assert.equal(castPreparedSpell(reconcileCharacter(c,altered),altered,'divine-smite','free'),false);
 });
 test('paladin: all mastery choices and Studio reference validation',()=>{
  const ids=d.classes.find(c=>c.id==='paladin').selectableAbilityPools.find(p=>p.id==='weapon-mastery').abilityIds;
- for(const id of ids){const c=choosePaladin(paladinFixture(d),d,'weapon-mastery',[id,ids.find(x=>x!==id)]);assert.equal(validateCompletion(c,d).issues.length,1);}
+ for(const id of ids){const c=choosePaladin(paladinFixture(d),d,'weapon-mastery',[id,ids.find(x=>x!==id)]);assert.equal(validateCompletion(c,d).issues.length,0);}
  assert.deepEqual(validateStudio(d).issues,[]);const bad=structuredClone(d);bad.abilities.find(a=>a.freeSpellCast).freeSpellCast={spellId:'missing',freeResourceId:'missing'};assert.equal(validateStudio(bad).valid,false);
 });

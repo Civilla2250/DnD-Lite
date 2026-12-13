@@ -1,12 +1,16 @@
-# Schematy danych D&D Lite 0.9.6
+# Schematy danych D&D Lite 0.10.0
+
+[Aktualny stan 14 klas i 42 specjalizacji](KLASY-0.10.0.md)
+
+Opcjonalne pola zdolności spellAttackBonus, combatArmorBonus i combatSpeedBonus to nieujemne liczby całkowite. Premia do ataku zaklęciem nie zmienia trudności obrony. Premie modelu pancerza działają tylko w trybie bojowym. Bastion i Wzmacniacz pancerza dają razem maksymalnie +1 KP.
 
 ## Paladyn 0.9.6
 
-Gotowe podstawy, wybór 4 zaklęć spośród 15 plus automatyczne Boskie uderzenie, 2 mistrzostwa, 2 biegłości i 2 zestawy startowe. Trzy autorskie przysięgi pozostają robocze i blokują pełny PDF. Opcjonalne `abilities[].freeSpellCast = {spellId, freeResourceId}` wskazuje alternatywny koszt znanego zaklęcia. Studio waliduje odwołania. Liczniki nadal w istniejącym `playState.resources`, schemat zapisu 5. Szczegóły, ograniczenia i niewdrożone propozycje: [PALADYN-0.9.6.md](PALADYN-0.9.6.md).
+Gotowe podstawy, wybór 4 zaklęć spośród 15 plus automatyczne Boskie uderzenie, 2 mistrzostwa, 2 biegłości i 2 zestawy startowe. W 0.10.0 każda przysięga przyznaje dwa odrębne zaklęcia. Opcjonalne `abilities[].freeSpellCast = {spellId, freeResourceId}` wskazuje alternatywny koszt znanego zaklęcia. Studio waliduje odwołania. Liczniki nadal w istniejącym `playState.resources`, schemat zapisu 5. Szczegóły, ograniczenia i niewdrożone propozycje: [PALADYN-0.9.6.md](PALADYN-0.9.6.md).
 
 ## Łowca 0.9.5
 
-Gotowe podstawy klasy, Łowca potworów oraz 14 zaklęć pierwszego kręgu z polskimi opisami. Władca bestii i Traper mają jawne braki blokujące pełny PDF. Nowe opcjonalne pola magii, koncentracji, Znaku oraz propozycje dalszych ustaleń opisuje [LOWCA-0.9.5.md](LOWCA-0.9.5.md). Schemat zapisu nadal 5, klucze postaci i Studio bez zmian.
+Gotowe podstawy klasy, Łowca potworów oraz 14 zaklęć pierwszego kręgu z polskimi opisami. W 0.10.0 Władca bestii i Traper obsługują pełny PDF. Nowe opcjonalne pola magii, koncentracji, Znaku oraz propozycje dalszych ustaleń opisuje [LOWCA-0.9.5.md](LOWCA-0.9.5.md). Schemat zapisu nadal 5, klucze postaci i Studio bez zmian.
 
 ## Mnich 0.9.4
 
@@ -292,3 +296,5 @@ Model postaci ma `schemaVersion:5`. `js/storage.js` migruje starsze dane do bie�
 - Zdolność ataku: `attackProfile: {dice, damageType, attributeIds, addDamageModifier, range}`. Pokazuje obliczoną premię i obrażenia bez efektów stylów broni. Koszt nadal w `resourceCost`.
 - Konfiguracja: `baseSpeed: 9`, `duplicateSkillPolicy: "replacement"`. Zastępcze pule są wyliczane ze źródeł biegłości, nie dodaje się ich ręcznie do katalogu.
 - Studio zachowuje te pola, udostępnia odwołania i sprawdza parametry nowego sprzętu. Schemat postaci pozostaje 5.
+
+

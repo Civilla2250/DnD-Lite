@@ -561,7 +561,7 @@
     "name": "Łowca",
     "image": null,
     "storyDescription": "Tropiciel, który łączy broń, wiedzę o stworzeniach i magię natury.",
-    "beginnerDescription": "Wybierz 3 umiejętności, 1 ekspertyzę, 2 języki, styl walki, mistrzostwo 2 rodzajów broni, 4 zaklęcia i wyposażenie. Znak łowcy otrzymujesz dodatkowo. Łowca potworów jest gotowy; Władca bestii i Traper mają jawne braki i tylko roboczy PDF.",
+    "beginnerDescription": "Wybierz 3 umiejętności, 1 ekspertyzę, 2 języki, styl walki, mistrzostwo 2 rodzajów broni, 4 zaklęcia i wyposażenie. Znak łowcy otrzymujesz dodatkowo. Władca bestii wybiera także towarzysza. Traper kontroluje teren, a Łowca potworów wzmacnia Znak łowcy.",
     "playStyle": "Natura, tropienie, kontrola otoczenia • Trudność 2–3/5",
     "difficulty": "2–3/5",
     "baseHealth": 22,
@@ -761,7 +761,7 @@
       6,
       7
     ],
-    "rulesText": "Łowca DnD-Lite: HP 22 + 3 × modyfikator Kondycji; rzuty obronne Siła i Zręczność. 3 biegłości z listy klasy, 1 ekspertyza, 2 dodatkowe języki. Broń prosta i bojowa, lekkie i średnie pancerze oraz tarcze. 1 z 6 wspólnych stylów; mistrzostwo 2 rodzajów broni. 4 zaklęcia 1. kręgu plus Znak łowcy, 3 komórki i 2 bezpłatne Znaki; Mądrość. Łowca potworów: kość Znaku 1k8 zamiast 1k6, poznawanie odporności i przewaga przy identyfikacji stworzeń. Władca bestii i Traper pozostają nieukończone — szczegóły w opisach specjalizacji. Zachowano 4 archetypy i ich zatwierdzone statystyki. Wyposażenie A: ćwiekowana skórzana zbroja, krótki miecz i sejmitar, łuk, 20 strzał i kołczan, ognisko druidyczne, pakiet odkrywcy, 7 sztuk złota. B: 150 sztuk złota. Parametry istniejącej broni DnD-Lite bez zmian.",
+    "rulesText": "Łowca DnD-Lite: HP 22 + 3 × modyfikator Kondycji; rzuty obronne Siła i Zręczność. 3 biegłości z listy klasy, 1 ekspertyza, 2 dodatkowe języki. Broń prosta i bojowa, lekkie i średnie pancerze oraz tarcze. 1 z 6 wspólnych stylów; mistrzostwo 2 rodzajów broni. 4 zaklęcia 1. kręgu plus Znak łowcy, 3 komórki i 2 bezpłatne Znaki; Mądrość. Łowca potworów: kość Znaku 1k8 zamiast 1k6, poznawanie odporności i przewaga przy identyfikacji stworzeń. Władca bestii wybiera jednego towarzysza. Traper ma trzy ładunki. Zachowano 4 archetypy i ich zatwierdzone statystyki. Wyposażenie A: ćwiekowana skórzana zbroja, krótki miecz i sejmitar, łuk, 20 strzał i kołczan, ognisko druidyczne, pakiet odkrywcy, 7 sztuk złota. B: 150 sztuk złota. Parametry istniejącej broni DnD-Lite bez zmian.",
     "pendingChoices": [
       {
         "id": "expertise",
@@ -812,7 +812,7 @@
     "name": "Paladyn",
     "image": null,
     "storyDescription": "Wojownik przysięgi łączący broń, leczenie i boską magię. Przysięga może wynikać z przekonań, bez służby bóstwu.",
-    "beginnerDescription": "Wybierz 2 umiejętności, styl walki, mistrzostwo 2 rodzajów broni, 4 zaklęcia i wyposażenie. Boskie uderzenie otrzymujesz dodatkowo. Podstawy są gotowe; wszystkie trzy przysięgi oczekują zatwierdzenia, dlatego dostępna jest tylko karta robocza.",
+    "beginnerDescription": "Wybierz 2 umiejętności, styl walki, mistrzostwo 2 rodzajów broni, 4 zaklęcia i wyposażenie. Boskie uderzenie otrzymujesz dodatkowo. Każda przysięga zapewnia dwa dodatkowe zaklęcia.",
     "playStyle": "Przysięga, boska moc, ochrona • Trudność 3/5 roboczo",
     "difficulty": "3/5",
     "baseHealth": 22,
@@ -945,7 +945,8 @@
           "wrathful-smite"
         ],
         "requiredCount": 4,
-        "maximumCount": 4
+        "maximumCount": 4,
+        "uniqueSpells": true
       }
     ],
     "availableSkillIds": [
@@ -995,8 +996,8 @@
         "status": "Gotowe — DnD-Lite / D&D 2024"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "Podstawy gotowe — D&D 2024; przysięgi robocze",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "wisdom",
@@ -1008,9 +1009,8 @@
       8,
       9
     ],
-    "rulesText": "Paladyn DnD-Lite: HP 22 + 3 × modyfikator Kondycji; obrona Mądrość i Charyzma. 2 umiejętności z listy klasy, 1 z 6 wspólnych stylów, mistrzostwo 2 rodzajów broni. Broń prosta i bojowa, wszystkie pancerze i tarcze. 4 wybrane zaklęcia 1. kręgu plus Boskie uderzenie, 3 komórki, cecha magii Charyzma. Oddzielnie: 15 punktów Nałożenia rąk, 2 użycia Kanalizowania, 1 darmowe Boskie uderzenie. Przysięgi i ich zaklęcia pozostają do zatwierdzenia, bez automatycznych efektów. Nie przyznajemy wspólnej Aury ochrony z poziomu 6 ani automatycznej zmiany klasy po złamaniu przysięgi. Zachowano wspólne style DnD-Lite; Błogosławiony wojownik nie został przyjęty.",
+    "rulesText": "Paladyn DnD-Lite: HP 22 + 3 × modyfikator Kondycji; obrona Mądrość i Charyzma. 2 umiejętności z listy klasy, 1 z 6 wspólnych stylów, mistrzostwo 2 rodzajów broni. Broń prosta i bojowa, wszystkie pancerze i tarcze. 4 wybrane zaklęcia 1. kręgu plus Boskie uderzenie, 3 komórki, cecha magii Charyzma. Oddzielnie: 15 punktów Nałożenia rąk, 2 użycia Kanalizowania, 1 darmowe Boskie uderzenie. Przysięga zapewnia dwa dodatkowe zaklęcia poza limitem czterech. Używają zwykłych komórek. Nie przyznajemy wspólnej Aury ochrony z poziomu 6 ani automatycznej zmiany klasy po złamaniu przysięgi. Zachowano wspólne style DnD-Lite; Błogosławiony wojownik nie został przyjęty.",
     "pendingChoices": [],
-    "completionIssues": [],
     "spellcasting": {
       "attributeId": "charisma",
       "cantripCount": 0,
@@ -1019,7 +1019,7 @@
       "allowedLevels": [
         1
       ],
-      "rules": "4 wybrane zaklęcia 1. kręgu plus Boskie uderzenie poza limitem; 3 komórki; Charyzma. Po długim odpoczynku można wymienić jedno wybrane zaklęcie. Zaklęcia przysięgi oczekują zatwierdzenia. Rytuały: dodatkowe 10 minut bez komórki.",
+      "rules": "4 wybrane zaklęcia 1. kręgu plus Boskie uderzenie poza limitem; 3 komórki; Charyzma. Po długim odpoczynku można wymienić jedno wybrane zaklęcie. Przysięga zapewnia dwa dodatkowe zaklęcia poza limitem czterech. Używają zwykłych komórek. Rytuały: dodatkowe 10 minut bez komórki.",
       "enabled": true
     },
     "equipmentProficiencies": "Broń prosta i bojowa; wszystkie pancerze i tarcze."
@@ -1029,7 +1029,7 @@
     "name": "Bard",
     "image": null,
     "storyDescription": "Łączy opowieść, wsparcie i magię.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Inspirator, Manipulator, Bard bojowy. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz specjalizację, 2 sztuczki i 6 zaklęć. Sztuczki są bez limitu, silniejsze zaklęcia zużywają komórki. Następnie wybierz 3 umiejętności, cechy i zestaw. Dodatkowe wybory specjalizacji pokażą się automatycznie.",
     "playStyle": "Inspiracja, emocje, wszechstronność • Trudność 3/5",
     "difficulty": "3/5",
     "baseHealth": 18,
@@ -1058,8 +1058,156 @@
         "maximumCount": 1
       }
     ],
-    "availableSpellIds": [],
-    "spellChoicePools": [],
+    "availableSpellIds": [
+      "light",
+      "suggestion",
+      "charm-person",
+      "faerie-fire",
+      "invisibility",
+      "dissonant-whispers",
+      "detect-thoughts",
+      "phantasmal-force",
+      "longstrider",
+      "enhance-ability",
+      "cure-wounds",
+      "lesser-restoration",
+      "aid",
+      "healing-word",
+      "thunderwave",
+      "speak-with-animals",
+      "mending",
+      "animal-friendship",
+      "detect-magic",
+      "command",
+      "heroism",
+      "animal-messenger",
+      "bane",
+      "blindness-deafness",
+      "calm-emotions",
+      "color-spray",
+      "comprehend-languages",
+      "dancing-lights",
+      "disguise-self",
+      "enlarge-reduce",
+      "enthrall",
+      "feather-fall",
+      "heat-metal",
+      "hideous-laughter",
+      "hold-person",
+      "identify",
+      "illusory-script",
+      "knock",
+      "locate-animals-or-plants",
+      "locate-object",
+      "mage-hand",
+      "magic-mouth",
+      "message",
+      "minor-illusion",
+      "mirror-image",
+      "prestidigitation",
+      "see-invisibility",
+      "shatter",
+      "silence",
+      "silent-image",
+      "sleep",
+      "starry-wisp",
+      "true-strike",
+      "unseen-servant",
+      "vicious-mockery",
+      "zone-of-truth",
+      "blade-ward",
+      "friends",
+      "thunderclap",
+      "cloud-of-daggers",
+      "crown-of-madness"
+    ],
+    "spellChoicePools": [
+      {
+        "id": "cantrips",
+        "label": "Sztuczki — magia bez zużywania komórek",
+        "kind": "cantrip",
+        "spellIds": [
+          "light",
+          "mending",
+          "dancing-lights",
+          "mage-hand",
+          "message",
+          "minor-illusion",
+          "prestidigitation",
+          "starry-wisp",
+          "true-strike",
+          "vicious-mockery",
+          "blade-ward",
+          "friends",
+          "thunderclap"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "uniqueSpells": true
+      },
+      {
+        "id": "spells",
+        "label": "Znane zaklęcia 1. i 2. kręgu — dodatkowe dary otrzymujesz osobno",
+        "kind": "spell",
+        "spellIds": [
+          "suggestion",
+          "charm-person",
+          "faerie-fire",
+          "invisibility",
+          "dissonant-whispers",
+          "detect-thoughts",
+          "phantasmal-force",
+          "longstrider",
+          "enhance-ability",
+          "cure-wounds",
+          "lesser-restoration",
+          "aid",
+          "healing-word",
+          "thunderwave",
+          "speak-with-animals",
+          "animal-friendship",
+          "detect-magic",
+          "command",
+          "heroism",
+          "animal-messenger",
+          "bane",
+          "blindness-deafness",
+          "calm-emotions",
+          "color-spray",
+          "comprehend-languages",
+          "disguise-self",
+          "enlarge-reduce",
+          "enthrall",
+          "feather-fall",
+          "heat-metal",
+          "hideous-laughter",
+          "hold-person",
+          "identify",
+          "illusory-script",
+          "knock",
+          "locate-animals-or-plants",
+          "locate-object",
+          "magic-mouth",
+          "mirror-image",
+          "see-invisibility",
+          "shatter",
+          "silence",
+          "silent-image",
+          "sleep",
+          "unseen-servant",
+          "zone-of-truth",
+          "cloud-of-daggers",
+          "crown-of-madness"
+        ],
+        "allowedLevels": [
+          1,
+          2
+        ],
+        "requiredCount": 6,
+        "maximumCount": 6,
+        "uniqueSpells": true
+      }
+    ],
     "availableSkillIds": [
       "athletics",
       "stealth",
@@ -1082,7 +1230,8 @@
     ],
     "skillChoiceCount": 3,
     "equipmentSetIds": [
-      "bard-kit"
+      "bard-kit",
+      "bard-gold-kit"
     ],
     "resources": [
       {
@@ -1091,7 +1240,7 @@
         "maximum": null,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3",
+        "status": "Przyjęte — profil DnD-Lite",
         "maximumAttribute": "charisma",
         "minimum": 1
       },
@@ -1101,7 +1250,7 @@
         "maximum": 4,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "spell-slots-2",
@@ -1109,11 +1258,19 @@
         "maximum": 2,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
+      },
+      {
+        "id": "hit-dice",
+        "name": "Kości zdrowia (k8)",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "D&D 2024 — trzy kości profilu startowego; rzut i leczenie rozlicz przy stole"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Podstawa gotowa — DnD-Lite i D&D 2024; sprawdź status specjalizacji.",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "dexterity",
@@ -1125,7 +1282,7 @@
       14,
       15
     ],
-    "rulesText": "09 / KLASA ŚREDNIOZAAWANSOWANA Bard Inspiracja, emocje, wszechstronność • Trudność 3/5 Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; CHA, następnie ZRĘ/KON Rzuty obronne ZRĘ, CHA Biegłości i sprzęt 3 dowolne umiejętności; 2 ekspertyzy; 3 instrumenty; broń prosta, lekkie pancerze Magia 2 sztuczki, 6 zaklęć; 4 komórki 1. kręgu, 2 komórki 2. kręgu; CHA Inspiracja k6; liczba użyć = mod. CHA (min. 1), długi odpoczynek Zdolności wspólne Bardowska inspiracja — akcja dodatkowa. Inne stworzenie do 18 m, które widzi lub słyszy barda, otrzymuje k6 inspiracji na godzinę. Po nieudanym rzucie ataku, rzucie obronnym lub teście atrybutu może dodać wynik k6 do k20, aby spróbować uzyskać sukces. Jednorazowe wykorzystanie kości; nie sumują się. Ekspertyza — wybierz 2 umiejętności z posiadaną biegłością; podwój ich premię z biegłości (+4 zamiast +2). Człowiek wielu talentów — +1 do testów umiejętności, w których nie posiadasz biegłości i nie dodajesz już premii z biegłości. Kreator oblicza automatycznie. Magia bardowska — 2 sztuczki i 6 zaklęć, komórki 4/2 na długi odpoczynek. Magia emocji, zmysłów, umysłu oraz wsparcia. Przykłady: Vicious Mockery, Minor Illusion, Healing Word, Charm Person, Dissonant Whispers, Faerie Fire, Heroism, Suggestion, Enhance Ability, Invisibility, Silence. Kreator barda Wybierz 3 dowolne biegłości i 2 ekspertyzy w posiadanych biegłościach, 1 specjalizację, 2 sztuczki, 6 zaklęć oraz instrumenty. Określ formę ekspresji (muzyka, poezja, taniec, aktorstwo, przemowy itd.); nie ograniczaj klasy do grania na instrumencie. OTWARTE: kompletna lista zaklęć, szczegóły wykorzystania formy ekspresji i instrumentów oraz wspólne reguły czarowania. Zasoby pozostają robocze do testów.\n\n09 / KONTYNUACJA Bard — specjalizacje Inspirator wspiera, Manipulator osłabia, Bard bojowy wykorzystuje inspirację w walce Inspirator Inspirująca pieśń — za 1 użycie Bardowskiej inspiracji wybierz dwóch sojuszników zamiast jednego; każdy otrzymuje k4 zamiast k6. Pozostałe warunki standardowej inspiracji. Pokrzepienie — raz na długi odpoczynek podczas krótkiego odpoczynku każdy sojusznik otrzymuje k4 do następnego testu umiejętności w ciągu godziny. Kości inspiracji nie sumują się. Manipulator Cięty język — reakcja, 1 inspiracja. Gdy widoczny przeciwnik w promieniu 18 m wykonuje atak, test umiejętności lub rzut obrażeń, odejmij od wyniku 1k6. Kontrola emocji — akcja, 1 inspiracja. Stworzenie do 9 m wykonuje rzut obronny MĄD. Przy porażce wybierz jeden z efektów: Przerażony, Zauroczony lub utrudnienie przy następnym rzucie ataku. Do końca następnej tury celu; poza walką ok. 6 sekund. Nie jest pełną kontrolą umysłu. Bard bojowy Wykształcenie bojowe — biegłość w broni bojowej, średnich pancerzach oraz tarczach. Bojowa inspiracja — bard może zużyć własną inspirację na jeden z poniższych efektów; każdy kosztuje 1 użycie. Rozkwit Efekt Aktywacja Ofensywny +1k6 obrażeń po trafieniu. Bez dodatkowej akcji Defensywny Po trafieniu przez przeciwnika +1k6 KP na czas tego ataku (może zapobiec trafieniu). Reakcja Mobilny Po wykonaniu ataku dodatkowe 4,5 m ruchu bez ataków okazyjnych. Bez dodatkowej akcji Bard bojowy zachowuje pełny dostęp do magii i standardowej inspiracji. Nie dodajemy osobnej puli zasobów dla rozkwitów. OTWARTE: dokładny moment użycia Ciętego języka względem rozstrzygnięcia rzutu, limity łączenia rozkwitów z jednym atakiem, reguły końca utrudnienia i zasady Pokrzepienia przy kolejnych inspiracjach. Sprawdzić wspólną pulę inspiracji w każdej specjalizacji.",
+    "rulesText": "09 / KLASA ŚREDNIOZAAWANSOWANA Bard Inspiracja, emocje, wszechstronność • Trudność 3/5 Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; CHA, następnie ZRĘ/KON Rzuty obronne ZRĘ, CHA Biegłości i sprzęt 3 dowolne umiejętności; 2 ekspertyzy; 3 instrumenty; broń prosta, lekkie pancerze Magia 2 sztuczki, 6 zaklęć; 4 komórki 1. kręgu, 2 komórki 2. kręgu; CHA Inspiracja k6; liczba użyć = mod. CHA (min. 1), długi odpoczynek Zdolności wspólne Bardowska inspiracja — akcja dodatkowa. Inne stworzenie do 18 m, które widzi lub słyszy barda, otrzymuje k6 inspiracji na godzinę. Po nieudanym rzucie ataku, rzucie obronnym lub teście atrybutu może dodać wynik k6 do k20, aby spróbować uzyskać sukces. Jednorazowe wykorzystanie kości; nie sumują się. Ekspertyza — wybierz 2 umiejętności z posiadaną biegłością; podwój ich premię z biegłości (+4 zamiast +2). Człowiek wielu talentów — +1 do testów umiejętności, w których nie posiadasz biegłości i nie dodajesz już premii z biegłości. Kreator oblicza automatycznie. Magia bardowska — 2 sztuczki i 6 zaklęć, komórki 4/2 na długi odpoczynek. Magia emocji, zmysłów, umysłu oraz wsparcia. Przykłady: Vicious Mockery, Minor Illusion, Healing Word, Charm Person, Dissonant Whispers, Faerie Fire, Heroism, Suggestion, Enhance Ability, Invisibility, Silence. Kreator barda Wybierz 3 dowolne biegłości i 2 ekspertyzy w posiadanych biegłościach, 1 specjalizację, 2 sztuczki, 6 zaklęć oraz instrumenty. Określ formę ekspresji (muzyka, poezja, taniec, aktorstwo, przemowy itd.); nie ograniczaj klasy do grania na instrumencie. \n\n09 / KONTYNUACJA Bard — specjalizacje Inspirator wspiera, Manipulator osłabia, Bard bojowy wykorzystuje inspirację w walce Inspirator Inspirująca pieśń — za 1 użycie Bardowskiej inspiracji wybierz dwóch sojuszników zamiast jednego; każdy otrzymuje k4 zamiast k6. Pozostałe warunki standardowej inspiracji. Pokrzepienie — raz na długi odpoczynek podczas krótkiego odpoczynku każdy sojusznik otrzymuje k4 do następnego testu umiejętności w ciągu godziny. Kości inspiracji nie sumują się. Manipulator Cięty język — reakcja, 1 inspiracja. Gdy widoczny przeciwnik w promieniu 18 m wykonuje atak, test umiejętności lub rzut obrażeń, odejmij od wyniku 1k6. Kontrola emocji — akcja, 1 inspiracja. Stworzenie do 9 m wykonuje rzut obronny MĄD. Przy porażce wybierz jeden z efektów: Przerażony, Zauroczony lub utrudnienie przy następnym rzucie ataku. Do końca następnej tury celu; poza walką ok. 6 sekund. Nie jest pełną kontrolą umysłu. Bard bojowy Wykształcenie bojowe — biegłość w broni bojowej, średnich pancerzach oraz tarczach. Bojowa inspiracja — bard może zużyć własną inspirację na jeden z poniższych efektów; każdy kosztuje 1 użycie. Rozkwit Efekt Aktywacja Ofensywny +1k6 obrażeń po trafieniu. Bez dodatkowej akcji Defensywny Po trafieniu przez przeciwnika +1k6 KP na czas tego ataku (może zapobiec trafieniu). Reakcja Mobilny Po wykonaniu ataku dodatkowe 4,5 m ruchu bez ataków okazyjnych. Bez dodatkowej akcji Bard bojowy zachowuje pełny dostęp do magii i standardowej inspiracji. Nie dodajemy osobnej puli zasobów dla rozkwitów.\nAktualne parametry znajdziesz na kartach wybranych zdolności i zaklęć.",
     "pendingChoices": [
       {
         "id": "expertise",
@@ -1155,31 +1312,54 @@
         "optionsSource": "skills",
         "type": "skill_expertise",
         "step": "skills"
+      },
+      {
+        "id": "instruments",
+        "label": "Biegłość w trzech instrumentach",
+        "optionIds": [
+          "bard-instrument-bagpipes",
+          "bard-instrument-drum",
+          "bard-instrument-dulcimer",
+          "bard-instrument-flute",
+          "bard-instrument-horn",
+          "bard-instrument-lute",
+          "bard-instrument-lyre",
+          "bard-instrument-pan-flute",
+          "bard-instrument-shawm",
+          "bard-instrument-viol"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "abilities"
       }
     ],
-    "completionIssues": [
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe.",
-      "Katalog magii nie jest kompletny: 2 sztuczek i 6 zaklęć oraz dodatkowe wybory opisane w klasie/specjalizacji."
-    ],
+    "completionIssues": [],
     "spellcasting": {
       "attributeId": "charisma",
       "cantripCount": 2,
       "spellCount": 6,
-      "catalogPending": true,
+      "catalogPending": false,
       "allowedLevels": [
+        0,
         1,
         2
       ],
-      "rules": "Wspólny katalog i pełne reguły magii pozostają otwarte."
+      "rules": "Sztuczki bez komórek. Zaklęcia 1.–2. kręgu z aktualnego katalogu D&D 2024. Wybory i liczby zgodne z profilem DnD-Lite. Bonusy specjalizacji są dodatkowe. Składniki, akcje i skutki rozlicz przy stole.",
+      "enabled": true
     },
-    "equipmentProficiencies": "Broń prosta, lekkie pancerze; 3 instrumenty (wybór zapisz w notatkach)."
+    "equipmentProficiencies": "Broń prosta, lekkie pancerze; trzy wybrane instrumenty. Instrument w zestawie wybierasz spośród swoich biegłości.",
+    "armorTraining": [
+      "light"
+    ]
   },
   {
     "id": "cleric",
     "name": "Kapłan",
     "image": null,
     "storyDescription": "Domena życia i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Domena życia, Domena światła, Domena cienia. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz specjalizację, 3 sztuczki i 6 zaklęć. Sztuczki są bez limitu, silniejsze zaklęcia zużywają komórki. Następnie wybierz 2 umiejętności, cechy i zestaw. Dodatkowe wybory specjalizacji pokażą się automatycznie.",
     "playStyle": "Boska magia, wsparcie i cień • Trudność 3/5 • Powołanie + domena",
     "difficulty": "3/5",
     "baseHealth": 18,
@@ -1208,11 +1388,131 @@
         "maximumCount": 1
       }
     ],
-    "availableSpellIds": [],
-    "spellChoicePools": [],
-    "availableSkillIds": [],
+    "availableSpellIds": [
+      "light",
+      "enhance-ability",
+      "guiding-bolt",
+      "cure-wounds",
+      "lesser-restoration",
+      "aid",
+      "healing-word",
+      "mending",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "bless",
+      "command",
+      "detect-evil-and-good",
+      "protection-from-evil-and-good",
+      "purify-food-and-drink",
+      "shield-of-faith",
+      "augury",
+      "bane",
+      "blindness-deafness",
+      "calm-emotions",
+      "continual-flame",
+      "create-or-destroy-water",
+      "find-traps",
+      "gentle-repose",
+      "guidance",
+      "hold-person",
+      "inflict-wounds",
+      "locate-object",
+      "prayer-of-healing",
+      "protection-from-poison",
+      "resistance",
+      "sacred-flame",
+      "sanctuary",
+      "silence",
+      "spare-the-dying",
+      "spiritual-weapon",
+      "thaumaturgy",
+      "warding-bond",
+      "zone-of-truth",
+      "toll-the-dead",
+      "word-of-radiance"
+    ],
+    "spellChoicePools": [
+      {
+        "id": "cantrips",
+        "label": "Sztuczki — magia bez zużywania komórek",
+        "kind": "cantrip",
+        "spellIds": [
+          "light",
+          "mending",
+          "guidance",
+          "resistance",
+          "sacred-flame",
+          "spare-the-dying",
+          "thaumaturgy",
+          "toll-the-dead",
+          "word-of-radiance"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3,
+        "uniqueSpells": true,
+        "countOverrides": {
+          "cleric-calling-taumaturg": 4
+        }
+      },
+      {
+        "id": "spells",
+        "label": "Znane zaklęcia 1. i 2. kręgu — dodatkowe dary otrzymujesz osobno",
+        "kind": "spell",
+        "spellIds": [
+          "enhance-ability",
+          "guiding-bolt",
+          "cure-wounds",
+          "lesser-restoration",
+          "aid",
+          "healing-word",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "bless",
+          "command",
+          "detect-evil-and-good",
+          "protection-from-evil-and-good",
+          "purify-food-and-drink",
+          "shield-of-faith",
+          "augury",
+          "bane",
+          "blindness-deafness",
+          "calm-emotions",
+          "continual-flame",
+          "create-or-destroy-water",
+          "find-traps",
+          "gentle-repose",
+          "hold-person",
+          "inflict-wounds",
+          "locate-object",
+          "prayer-of-healing",
+          "protection-from-poison",
+          "sanctuary",
+          "silence",
+          "spiritual-weapon",
+          "warding-bond",
+          "zone-of-truth"
+        ],
+        "allowedLevels": [
+          1,
+          2
+        ],
+        "requiredCount": 6,
+        "maximumCount": 6,
+        "uniqueSpells": true
+      }
+    ],
+    "availableSkillIds": [
+      "history",
+      "insight",
+      "medicine",
+      "persuasion",
+      "religion"
+    ],
     "skillChoiceCount": 2,
-    "equipmentSetIds": [],
+    "equipmentSetIds": [
+      "cleric-kit",
+      "cleric-gold-kit"
+    ],
     "resources": [
       {
         "id": "divine-power",
@@ -1220,7 +1520,7 @@
         "maximum": 2,
         "recharge": "long_rest",
         "shortRestRecovery": 1,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "spell-slots-1",
@@ -1228,7 +1528,7 @@
         "maximum": 4,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "spell-slots-2",
@@ -1236,23 +1536,31 @@
         "maximum": 2,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
+      },
+      {
+        "id": "hit-dice",
+        "name": "Kości zdrowia (k8)",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "D&D 2024 — trzy kości profilu startowego; rzut i leczenie rozlicz przy stole"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Podstawa gotowa — DnD-Lite i D&D 2024; sprawdź status specjalizacji.",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "wisdom",
       "charisma"
     ],
-    "skillsPending": true,
+    "skillsPending": false,
     "rulesVersion": "classes-0.3",
     "rulesPages": [
       10,
       11
     ],
-    "rulesText": "07 / KLASA ŚREDNIOZAAWANSOWANA Kleryk Boska magia, wsparcie i cień • Trudność 3/5 • Powołanie + domena Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; MĄD, następnie KON i SIŁ lub ZRĘ Rzuty obronne MĄD, CHA Biegłości i sprzęt 2 biegłości; broń prosta, lekkie i średnie pancerze, tarcze Magia 3 sztuczki, 6 zaklęć + domenowe; komórki 4 × 1. krąg, 2 × 2. krąg; MĄD Boska moc 2 użycia; krótki odpoczynek +1, długi całość Boskie powołanie — wybierz 1 z 2 Obrońca — biegłość w broni bojowej i ciężkich pancerzach. Taumaturg — 1 dodatkowa sztuczka kleryka; do testów Religii i Wiedzy tajemnej dodaje mod. MĄD (min. +1). Zdolności wspólne Boska iskra — akcja, 1 Boska moc. Inne stworzenie do 9 m: leczenie 1k8 + mod. MĄD albo tyle samo obrażeń promienistych lub nekrotycznych. Udany rzut obronny KON = połowa obrażeń. Odpędzenie nieumarłych — akcja, 1 Boska moc. Wybrani nieumarli do 9 m wykonują rzut obronny MĄD; porażka = ucieczka i brak akcji do 1 minuty, otrzymanie obrażeń kończy efekt na danym celu. Magia boska — leczenie, wsparcie, ochrona i ofensywa; komórki odnawiają się po długim odpoczynku. Przykłady: Guidance, Sacred Flame, Toll the Dead, Healing Word, Cure Wounds, Bless, Command, Inflict Wounds, Aid, Lesser Restoration, Spiritual Weapon, Silence, Hold Person. Kreator kleryka Wybierz 2 biegłości, powołanie (Obrońca lub Taumaturg), 1 domenę oraz sztuczki i zaklęcia. Powołanie jest niezależne od domeny; Taumaturg ma łącznie 4 sztuczki. OTWARTE: dokładne listy biegłości i zaklęć domen życia/światła; wspólne reguły magii i statusów. Wszystkie wartości autorskie do testów.\n\n07 / KONTYNUACJA Kleryk — domeny Trzy role: przywracanie zdrowia, zapobieganie obrażeniom i ofensywa magiczna Domena życia Uczeń życia — zaklęcie lecznicze zużywające komórkę przywraca dodatkowo 2 + krąg komórki HP (+3 / +4). Przypływ życia — akcja, 1 Boska moc. Rozdziel 15 HP pomiędzy wybrane stworzenia w promieniu 9 m, wliczając siebie. Nie można podnieść HP celu ponad połowę jego maksymalnego HP. Domena światła Błogosławiona ochrona — po rzuceniu zaklęcia zużywającego komórkę, które leczy lub wzmacnia sojusznika, jeden z celów otrzymuje 3 tymczasowe HP; nie sumują się; bez dodatkowej akcji. Boska bariera — reakcja, 1 Boska moc. Gdy Ty lub sojusznik do 9 m otrzymuje obrażenia, zmniejsz je o 1k8 + mod. MĄD. Światło przewodnie — święty symbol emituje jasne światło do 6 m i słabe przez kolejne 6 m; bez limitu; można zgasić w dowolnym momencie. Domena cienia — wersja aktualna, inspirowana WoW Forma cienia — akcja dodatkowa, 1 Boska moc, 1 minuta. Raz na własną turę +1k6 obrażeń przy zadaniu zaklęciem obrażeń psychicznych lub nekrotycznych; ukrywanie jako akcja dodatkowa w półmroku lub ciemności; widmowa postać. Pożerająca zaraza — 3 użycia na długi odpoczynek, bez dodatkowej akcji. Gdy widoczny przeciwnik w promieniu 9 m nie zda rzutu obronnego, możesz zadać +1k8 nekrotycznych; odzyskujesz HP równe rzeczywiście zadanym obrażeniom tej zdolności. Wzrok cienia — widzenie w ciemności 18 m; jeśli już posiadasz, zwiększ zasięg o 9 m. Zaklęcia domenowe (robocze) Krąg / charakter Słowo cienia: Ból 1 / obrażenia psychiczne w czasie Eksplozja umysłu 1 / bezpośrednie obrażenia psychiczne Wampiryczne objęcie 2 / obrażenia i regeneracja Psychiczny horror 2 / strach OTWARTE: dokładne parametry czterech zaklęć, rodzaj dodatkowych obrażeń Formy cienia i warunek źródła rzutu obronnego dla Zarazy. Forma i Zaraza zastępują wcześniejszy Dotyk cienia oraz Erupcję cienia. Nie dodawać poprzednich zdolności.",
+    "rulesText": "07 / KLASA ŚREDNIOZAAWANSOWANA Kleryk Boska magia, wsparcie i cień • Trudność 3/5 • Powołanie + domena Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; MĄD, następnie KON i SIŁ lub ZRĘ Rzuty obronne MĄD, CHA Biegłości i sprzęt 2 biegłości; broń prosta, lekkie i średnie pancerze, tarcze Magia 3 sztuczki, 6 zaklęć + domenowe; komórki 4 × 1. krąg, 2 × 2. krąg; MĄD Boska moc 2 użycia; krótki odpoczynek +1, długi całość Boskie powołanie — wybierz 1 z 2 Obrońca — biegłość w broni bojowej i ciężkich pancerzach. Taumaturg — 1 dodatkowa sztuczka kleryka; do testów Religii i Wiedzy tajemnej dodaje mod. MĄD (min. +1). Zdolności wspólne Boska iskra — akcja, 1 Boska moc. Inne stworzenie do 9 m: leczenie 1k8 + mod. MĄD albo tyle samo obrażeń promienistych lub nekrotycznych. Udany rzut obronny KON = połowa obrażeń. Odpędzenie nieumarłych — akcja, 1 Boska moc. Wybrani nieumarli do 9 m wykonują rzut obronny MĄD; porażka = ucieczka i brak akcji do 1 minuty, otrzymanie obrażeń kończy efekt na danym celu. Magia boska — leczenie, wsparcie, ochrona i ofensywa; komórki odnawiają się po długim odpoczynku. Przykłady: Guidance, Sacred Flame, Toll the Dead, Healing Word, Cure Wounds, Bless, Command, Inflict Wounds, Aid, Lesser Restoration, Spiritual Weapon, Silence, Hold Person. Kreator kleryka Wybierz 2 biegłości, powołanie (Obrońca lub Taumaturg), 1 domenę oraz sztuczki i zaklęcia. Powołanie jest niezależne od domeny; Taumaturg ma łącznie 4 sztuczki. \n\n07 / KONTYNUACJA Kleryk — domeny Trzy role: przywracanie zdrowia, zapobieganie obrażeniom i ofensywa magiczna Domena życia Uczeń życia — zaklęcie lecznicze zużywające komórkę przywraca dodatkowo 2 + krąg komórki HP (+3 / +4). Przypływ życia — akcja, 1 Boska moc. Rozdziel 15 HP pomiędzy wybrane stworzenia w promieniu 9 m, wliczając siebie. Nie można podnieść HP celu ponad połowę jego maksymalnego HP. Domena światła Błogosławiona ochrona — po rzuceniu zaklęcia zużywającego komórkę, które leczy lub wzmacnia sojusznika, jeden z celów otrzymuje 3 tymczasowe HP; nie sumują się; bez dodatkowej akcji. Boska bariera — reakcja, 1 Boska moc. Gdy Ty lub sojusznik do 9 m otrzymuje obrażenia, zmniejsz je o 1k8 + mod. MĄD. Światło przewodnie — święty symbol emituje jasne światło do 6 m i słabe przez kolejne 6 m; bez limitu; można zgasić w dowolnym momencie. Domena cienia — wersja aktualna, inspirowana WoW Forma cienia — akcja dodatkowa, 1 Boska moc, 1 minuta. Raz na własną turę +1k6 obrażeń przy zadaniu zaklęciem obrażeń psychicznych lub nekrotycznych; ukrywanie jako akcja dodatkowa w półmroku lub ciemności; widmowa postać. Pożerająca zaraza — 3 użycia na długi odpoczynek, bez dodatkowej akcji. Gdy widoczny przeciwnik w promieniu 9 m nie zda rzutu obronnego, możesz zadać +1k8 nekrotycznych; odzyskujesz HP równe rzeczywiście zadanym obrażeniom tej zdolności. Wzrok cienia — widzenie w ciemności 18 m; jeśli już posiadasz, zwiększ zasięg o 9 m. Zaklęcia domenowe  Krąg / charakter Słowo cienia: Ból 1 / obrażenia psychiczne w czasie Eksplozja umysłu 1 / bezpośrednie obrażenia psychiczne Wampiryczne objęcie 2 / obrażenia i regeneracja Psychiczny horror 2 / strach\nAktualne parametry znajdziesz na kartach wybranych zdolności i zaklęć.",
     "pendingChoices": [
       {
         "id": "calling",
@@ -1268,30 +1576,33 @@
         "step": "abilities"
       }
     ],
-    "completionIssues": [
-      "Lista biegłości klasowych nie została ustalona w raporcie (wymagane: 2).",
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe.",
-      "Katalog magii nie jest kompletny: 3 sztuczek i 6 zaklęć oraz dodatkowe wybory opisane w klasie/specjalizacji."
-    ],
+    "completionIssues": [],
     "spellcasting": {
       "attributeId": "wisdom",
       "cantripCount": 3,
       "spellCount": 6,
-      "catalogPending": true,
+      "catalogPending": false,
       "allowedLevels": [
+        0,
         1,
         2
       ],
-      "rules": "Wspólny katalog i pełne reguły magii pozostają otwarte."
+      "rules": "Sztuczki bez komórek. Zaklęcia 1.–2. kręgu z aktualnego katalogu D&D 2024. Wybory i liczby zgodne z profilem DnD-Lite. Bonusy specjalizacji są dodatkowe. Składniki, akcje i skutki rozlicz przy stole.",
+      "enabled": true
     },
-    "equipmentProficiencies": "Broń prosta; lekkie i średnie pancerze, tarcze."
+    "equipmentProficiencies": "Broń prosta; lekkie i średnie pancerze, tarcze.",
+    "armorTraining": [
+      "light",
+      "medium",
+      "shield"
+    ]
   },
   {
     "id": "warlock",
     "name": "Czarnoksiężnik",
     "image": null,
     "storyDescription": "Czerpie moc z tajemniczego źródła.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Piekielny patron, Patron Fey, Wielki Przedwieczny. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz specjalizację, 2 sztuczki (Czarnoksiężnik zna już Nadnaturalny pocisk) i 4 zaklęć. Sztuczki są bez limitu, silniejsze zaklęcia zużywają komórki. Następnie wybierz 2 umiejętności, cechy i zestaw. Dodatkowe wybory specjalizacji pokażą się automatycznie.",
     "playStyle": "Magia paktu • Trudność 4–5/5 • Patron niezależny od paktu",
     "difficulty": "4–5/5",
     "baseHealth": 18,
@@ -1319,12 +1630,124 @@
         "maximumCount": 1
       }
     ],
-    "availableSpellIds": [],
-    "spellChoicePools": [],
-    "availableSkillIds": [],
+    "availableSpellIds": [
+      "eldritch-blast",
+      "hellish-rebuke",
+      "suggestion",
+      "charm-person",
+      "misty-step",
+      "invisibility",
+      "arms-of-hadar",
+      "speak-with-animals",
+      "detect-magic",
+      "protection-from-evil-and-good",
+      "bane",
+      "chill-touch",
+      "comprehend-languages",
+      "darkness",
+      "enthrall",
+      "expeditious-retreat",
+      "hex",
+      "hideous-laughter",
+      "hold-person",
+      "illusory-script",
+      "mage-hand",
+      "mind-spike",
+      "minor-illusion",
+      "mirror-image",
+      "poison-spray",
+      "prestidigitation",
+      "ray-of-enfeeblement",
+      "spider-climb",
+      "true-strike",
+      "unseen-servant",
+      "blade-ward",
+      "friends",
+      "mind-sliver",
+      "toll-the-dead",
+      "thunderclap",
+      "armor-of-agathys",
+      "witch-bolt",
+      "cloud-of-daggers",
+      "crown-of-madness"
+    ],
+    "spellChoicePools": [
+      {
+        "id": "cantrips",
+        "label": "Sztuczki — magia bez zużywania komórek",
+        "kind": "cantrip",
+        "spellIds": [
+          "chill-touch",
+          "mage-hand",
+          "minor-illusion",
+          "poison-spray",
+          "prestidigitation",
+          "true-strike",
+          "blade-ward",
+          "friends",
+          "mind-sliver",
+          "toll-the-dead",
+          "thunderclap"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "uniqueSpells": true
+      },
+      {
+        "id": "spells",
+        "label": "Znane zaklęcia 1. i 2. kręgu — dodatkowe dary otrzymujesz osobno",
+        "kind": "spell",
+        "spellIds": [
+          "hellish-rebuke",
+          "suggestion",
+          "charm-person",
+          "misty-step",
+          "invisibility",
+          "arms-of-hadar",
+          "speak-with-animals",
+          "detect-magic",
+          "protection-from-evil-and-good",
+          "bane",
+          "comprehend-languages",
+          "darkness",
+          "enthrall",
+          "expeditious-retreat",
+          "hex",
+          "hideous-laughter",
+          "hold-person",
+          "illusory-script",
+          "mind-spike",
+          "mirror-image",
+          "ray-of-enfeeblement",
+          "spider-climb",
+          "unseen-servant",
+          "armor-of-agathys",
+          "witch-bolt",
+          "cloud-of-daggers",
+          "crown-of-madness"
+        ],
+        "allowedLevels": [
+          1,
+          2
+        ],
+        "requiredCount": 4,
+        "maximumCount": 4,
+        "uniqueSpells": true
+      }
+    ],
+    "availableSkillIds": [
+      "arcana",
+      "deception",
+      "history",
+      "intimidation",
+      "investigation",
+      "nature",
+      "religion"
+    ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "warlock-kit"
+      "warlock-kit",
+      "warlock-gold-kit"
     ],
     "resources": [
       {
@@ -1333,7 +1756,7 @@
         "maximum": 1,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "spell-slots-2",
@@ -1341,23 +1764,31 @@
         "maximum": 2,
         "recharge": "short_rest",
         "shortRestRecovery": "all",
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
+      },
+      {
+        "id": "hit-dice",
+        "name": "Kości zdrowia (k8)",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "D&D 2024 — trzy kości profilu startowego; rzut i leczenie rozlicz przy stole"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Podstawa gotowa — DnD-Lite i D&D 2024; sprawdź status specjalizacji.",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "wisdom",
       "charisma"
     ],
-    "skillsPending": true,
+    "skillsPending": false,
     "rulesVersion": "classes-0.3",
     "rulesPages": [
       21,
       22
     ],
-    "rulesText": "12 / KLASA ZAAWANSOWANA Czarnoksiężnik Magia paktu • Trudność 4–5/5 • Patron niezależny od paktu 21 Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; CHA; następnie KON, ZRĘ Rzuty obronne MĄD, CHA Biegłości 2 klasowe Wyposażenie Broń prosta; lekkie pancerze Magia 2 sztuczki (w tym Eldritch Blast), 4 zaklęcia + 4 patrona; 2 komórki II kręgu; CHA Magia paktu — Wszystkie zaklęcia z komórki rzucane na II kręgu. Obie komórki odnawiają się po krótkim lub długim odpoczynku. Magiczna przebiegłość — Raz na długi odpoczynek, rytuał 1 minuta, przywraca jedną zużytą komórkę. Nadnaturalny pocisk — Eldritch Blast: obowiązkowa sztuczka, akcja, 36 m, rzut ataku zaklęciem, 1k10 obrażeń od mocy. Jeden pakt — niezależnie od patrona Ostrza — Przywołaj magiczną broń białą; CHA zamiast SIŁ/ZRĘ do ataku i możliwość typu nekrotycznego, psychicznego lub promienistego. Łańcucha — Nadnaturalny chowaniec do zwiadu, eksploracji, pomocy i wsparcia bojowego; statystyki otwarte. Zakazanej wiedzy — 3 dodatkowe sztuczki oraz 2 rytuały I kręgu z dowolnej listy. Bez księgi. Dwie dodatkowe inwokacje z dziesięciu Inwokacja Efekt Bolesny pocisk Eldritch Blast: +mod. CHA do obrażeń. Odpychający pocisk Trafienie Eldritch Blast: przesunięcie do 3 m; cel Duży lub mniejszy. Diabelski wzrok Widzi w zwykłej i magicznej ciemności do 36 m. Pancerz cieni / Maska wielu twarzy Mage Armor na siebie / Disguise Self bez komórki (dwa osobne wybory). Mistyczne wizje Silent Image bez komórki. Nadnaturalny umysł Przewaga na utrzymanie koncentracji. Nadnaturalny skok / Diabelska wytrzymałość Jump / False Life na siebie bez komórki (dwa osobne wybory). Dar pradawnych Dodatkowy talent ogólny z odpowiedniej listy.\n\n12 / KONTYNUACJA Czarnoksiężnik — patroni Trzy źródła mocy • wybierz jedno 22 Piekielny patron Piekielne błogosławieństwo — Po pokonaniu przeciwnika lub pokonaniu go w promieniu 3 m otrzymujesz 3 + mod. CHA tymczasowych HP (min. 1), nie sumują się. Piekielny ogień — Raz na własną turę po trafieniu Eldritch Blast lub bronią paktu dodatkowe 1k4 ognia. Dar piekieł — Burning Hands, Hellish Rebuke (I); Scorching Ray, Suggestion (II). Patron Fey Krok Fey — Akcja dodatkowa, 3 użycia na długi odpoczynek. Teleportacja do widocznego, niezajętego miejsca w promieniu 9 m bez komórki. Wybierz jeden efekt: Efekt Mechanika Kojący krok Ty lub sojusznik w promieniu 3 m otrzymuje 1k6 tymczasowych HP. Zwodniczy krok Przeciwnik w 3 m: utrudnienie następnego ataku przed początkiem Twojej kolejnej tury. Wspólny krok Zamiast siebie teleportuj sąsiadującego chętnego sojusznika; sam pozostajesz na miejscu. Dar Feywild — Charm Person, Faerie Fire (I); Misty Step, Invisibility (II). Wielki Przedwieczny Piętno Przedwiecznego — Akcja dodatkowa, 3 użycia na długi odpoczynek; widoczny przeciwnik do 18 m, początkowy rzut obronny MĄD; porażka = wybrana klątwa do 1 minuty, koncentracja, jedna naraz. Klątwa Efekt Cierpienia 1k4 psychicznych na początku każdej tury celu. Słabości −2 obrażeń przy każdym trafionym ataku celu, min. 0. Zwątpienia −1k4 do każdego rzutu obronnego INT, MĄD i CHA. Szepty zza zasłony — Telepatia z widocznym stworzeniem do 18 m, wspólny język; cel może odpowiadać. Zakazana magia — Dissonant Whispers, Arms of Hadar (I); Detect Thoughts, Phantasmal Force (II). Kreator: 1 pakt, 1 patron, 2 inwokacje, 1 dowolna sztuczka obok Eldritch Blast, 4 zaklęcia + patrona. OTWARTE: chowaniec, aktywacja paktu ostrza, talent, punkty odniesienia zasięgu Fey, odpoczynki i balans klątw.",
+    "rulesText": "12 / KLASA ZAAWANSOWANA Czarnoksiężnik Magia paktu • Trudność 4–5/5 • Patron niezależny od paktu 21 Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; CHA; następnie KON, ZRĘ Rzuty obronne MĄD, CHA Biegłości 2 klasowe Wyposażenie Broń prosta; lekkie pancerze Magia 2 sztuczki (w tym Eldritch Blast), 4 zaklęcia + 4 patrona; 2 komórki II kręgu; CHA Magia paktu — Wszystkie zaklęcia z komórki rzucane na II kręgu. Obie komórki odnawiają się po krótkim lub długim odpoczynku. Magiczna przebiegłość — Raz na długi odpoczynek, rytuał 1 minuta, przywraca jedną zużytą komórkę. Nadnaturalny pocisk — Eldritch Blast: obowiązkowa sztuczka, akcja, 36 m, rzut ataku zaklęciem, 1k10 obrażeń od mocy. Jeden pakt — niezależnie od patrona Ostrza — Przywołaj magiczną broń białą; CHA zamiast SIŁ/ZRĘ do ataku i możliwość typu nekrotycznego, psychicznego lub promienistego. Łańcucha — Nadnaturalny chowaniec do zwiadu, eksploracji, pomocy i wsparcia bojowego; KP 13, 7 HP, lot 12 m. Zakazanej wiedzy — 3 dodatkowe sztuczki oraz 2 rytuały I kręgu z dowolnej listy. Bez księgi. Dwie dodatkowe inwokacje z dziesięciu Inwokacja Efekt Bolesny pocisk Eldritch Blast: +mod. CHA do obrażeń. Odpychający pocisk Trafienie Eldritch Blast: przesunięcie do 3 m; cel Duży lub mniejszy. Diabelski wzrok Widzi w zwykłej i magicznej ciemności do 36 m. Pancerz cieni / Maska wielu twarzy Mage Armor na siebie / Disguise Self bez komórki (dwa osobne wybory). Mistyczne wizje Silent Image bez komórki. Nadnaturalny umysł Przewaga na utrzymanie koncentracji. Nadnaturalny skok / Diabelska wytrzymałość Jump / False Life na siebie bez komórki (dwa osobne wybory). Dar pradawnych Dodatkowy talent ogólny z odpowiedniej listy.\n\n12 / KONTYNUACJA Czarnoksiężnik — patroni Trzy źródła mocy • wybierz jedno 22 Piekielny patron Piekielne błogosławieństwo — Po pokonaniu przeciwnika lub pokonaniu go w promieniu 3 m otrzymujesz 3 + mod. CHA tymczasowych HP (min. 1), nie sumują się. Piekielny ogień — Raz na własną turę po trafieniu Eldritch Blast lub bronią paktu dodatkowe 1k4 ognia. Dar piekieł — Burning Hands, Hellish Rebuke (I); Scorching Ray, Suggestion (II). Patron Fey Krok Fey — Akcja dodatkowa, 3 użycia na długi odpoczynek. Teleportacja do widocznego, niezajętego miejsca w promieniu 9 m bez komórki. Wybierz jeden efekt: Efekt Mechanika Kojący krok Ty lub sojusznik w promieniu 3 m otrzymuje 1k6 tymczasowych HP. Zwodniczy krok Przeciwnik w 3 m: utrudnienie następnego ataku przed początkiem Twojej kolejnej tury. Wspólny krok Zamiast siebie teleportuj sąsiadującego chętnego sojusznika; sam pozostajesz na miejscu. Dar Feywild — Charm Person, Faerie Fire (I); Misty Step, Invisibility (II). Wielki Przedwieczny Piętno Przedwiecznego — Akcja dodatkowa, 3 użycia na długi odpoczynek; widoczny przeciwnik do 18 m, początkowy rzut obronny MĄD; porażka = wybrana klątwa do 1 minuty, koncentracja, jedna naraz. Klątwa Efekt Cierpienia 1k4 psychicznych na początku każdej tury celu. Słabości −2 obrażeń przy każdym trafionym ataku celu, min. 0. Zwątpienia −1k4 do każdego rzutu obronnego INT, MĄD i CHA. Szepty zza zasłony — Telepatia z widocznym stworzeniem do 18 m, wspólny język; cel może odpowiadać. Zakazana magia — Dissonant Whispers, Arms of Hadar (I); Detect Thoughts, Phantasmal Force (II). Kreator: 1 pakt, 1 patron, 2 inwokacje, 1 dowolna sztuczka obok Eldritch Blast, 4 zaklęcia + patrona.\nAktualne parametry znajdziesz na kartach wybranych zdolności i zaklęć.",
     "pendingChoices": [
       {
         "id": "pact",
@@ -1395,33 +1826,43 @@
         "step": "abilities"
       }
     ],
-    "completionIssues": [
-      "Lista biegłości klasowych nie została ustalona w raporcie (wymagane: 2).",
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe.",
-      "Katalog magii nie jest kompletny: 2 sztuczek i 4 zaklęć oraz dodatkowe wybory opisane w klasie/specjalizacji."
-    ],
+    "completionIssues": [],
     "spellcasting": {
       "attributeId": "charisma",
       "cantripCount": 2,
       "spellCount": 4,
-      "catalogPending": true,
+      "catalogPending": false,
       "allowedLevels": [
+        0,
         1,
         2
       ],
-      "rules": "Wspólny katalog i pełne reguły magii pozostają otwarte."
+      "rules": "Sztuczki bez komórek. Zaklęcia 1.–2. kręgu z aktualnego katalogu D&D 2024. Wybory i liczby zgodne z profilem DnD-Lite. Bonusy specjalizacji są dodatkowe. Składniki, akcje i skutki rozlicz przy stole.",
+      "enabled": true,
+      "pactSlotLevel": 2,
+      "recovery": {
+        "resourceId": "magical-cunning",
+        "slotLevels": [
+          2
+        ],
+        "levelBudget": 2,
+        "description": "Magiczna przebiegłość: po wykonaniu 1-minutowego obrzędu odzyskaj jedną zużytą komórkę paktu; raz na długi odpoczynek."
+      }
     },
     "spellIds": [
       "eldritch-blast"
     ],
-    "equipmentProficiencies": "Broń prosta; lekkie pancerze."
+    "equipmentProficiencies": "Broń prosta; lekkie pancerze.",
+    "armorTraining": [
+      "light"
+    ]
   },
   {
     "id": "druid",
     "name": "Druid",
     "image": null,
     "storyDescription": "Krąg dzikości i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Krąg dzikości, Krąg równowagi, Krąg odnowienia. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz specjalizację, 2 sztuczki i 6 zaklęć. Sztuczki są bez limitu, silniejsze zaklęcia zużywają komórki. Następnie wybierz 2 umiejętności, cechy i zestaw. Dodatkowe wybory specjalizacji pokażą się automatycznie.",
     "playStyle": "Przemiany, magia natury i role • Trudność 4–5/5",
     "difficulty": "4–5/5",
     "baseHealth": 18,
@@ -1449,11 +1890,158 @@
         "maximumCount": 1
       }
     ],
-    "availableSpellIds": [],
-    "spellChoicePools": [],
-    "availableSkillIds": [],
+    "availableSpellIds": [
+      "charm-person",
+      "faerie-fire",
+      "jump",
+      "longstrider",
+      "barkskin",
+      "enhance-ability",
+      "moonbeam",
+      "flaming-sphere",
+      "cure-wounds",
+      "goodberry",
+      "lesser-restoration",
+      "aid",
+      "healing-word",
+      "thunderwave",
+      "speak-with-animals",
+      "mending",
+      "animal-friendship",
+      "detect-magic",
+      "detect-poison-and-disease",
+      "entangle",
+      "fog-cloud",
+      "protection-from-evil-and-good",
+      "purify-food-and-drink",
+      "animal-messenger",
+      "augury",
+      "continual-flame",
+      "create-or-destroy-water",
+      "darkvision",
+      "druidcraft",
+      "elementalism",
+      "enlarge-reduce",
+      "find-traps",
+      "flame-blade",
+      "guidance",
+      "gust-of-wind",
+      "heat-metal",
+      "hold-person",
+      "ice-knife",
+      "locate-animals-or-plants",
+      "locate-object",
+      "message",
+      "pass-without-trace",
+      "poison-spray",
+      "produce-flame",
+      "protection-from-poison",
+      "resistance",
+      "shillelagh",
+      "spare-the-dying",
+      "spike-growth",
+      "starry-wisp",
+      "thorn-whip",
+      "thunderclap",
+      "beast-sense"
+    ],
+    "spellChoicePools": [
+      {
+        "id": "cantrips",
+        "label": "Sztuczki — magia bez zużywania komórek",
+        "kind": "cantrip",
+        "spellIds": [
+          "mending",
+          "druidcraft",
+          "elementalism",
+          "guidance",
+          "message",
+          "poison-spray",
+          "produce-flame",
+          "resistance",
+          "shillelagh",
+          "spare-the-dying",
+          "starry-wisp",
+          "thorn-whip",
+          "thunderclap"
+        ],
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "uniqueSpells": true,
+        "countOverrides": {
+          "druid-calling-mistyk-natury": 3
+        }
+      },
+      {
+        "id": "spells",
+        "label": "Znane zaklęcia 1. i 2. kręgu — dodatkowe dary otrzymujesz osobno",
+        "kind": "spell",
+        "spellIds": [
+          "charm-person",
+          "faerie-fire",
+          "jump",
+          "longstrider",
+          "barkskin",
+          "enhance-ability",
+          "moonbeam",
+          "flaming-sphere",
+          "cure-wounds",
+          "goodberry",
+          "lesser-restoration",
+          "aid",
+          "healing-word",
+          "thunderwave",
+          "speak-with-animals",
+          "animal-friendship",
+          "detect-magic",
+          "detect-poison-and-disease",
+          "entangle",
+          "fog-cloud",
+          "protection-from-evil-and-good",
+          "purify-food-and-drink",
+          "animal-messenger",
+          "augury",
+          "continual-flame",
+          "create-or-destroy-water",
+          "darkvision",
+          "enlarge-reduce",
+          "find-traps",
+          "flame-blade",
+          "gust-of-wind",
+          "heat-metal",
+          "hold-person",
+          "ice-knife",
+          "locate-animals-or-plants",
+          "locate-object",
+          "pass-without-trace",
+          "protection-from-poison",
+          "spike-growth",
+          "beast-sense"
+        ],
+        "allowedLevels": [
+          1,
+          2
+        ],
+        "requiredCount": 6,
+        "maximumCount": 6,
+        "uniqueSpells": true
+      }
+    ],
+    "availableSkillIds": [
+      "arcana",
+      "animal-handling",
+      "insight",
+      "medicine",
+      "nature",
+      "perception",
+      "religion",
+      "survival"
+    ],
     "skillChoiceCount": 2,
-    "equipmentSetIds": [],
+    "equipmentSetIds": [
+      "druid-kit",
+      "druid-gold-kit"
+    ],
     "resources": [
       {
         "id": "wild-shape",
@@ -1461,7 +2049,7 @@
         "maximum": 2,
         "recharge": "long_rest",
         "shortRestRecovery": 1,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "spell-slots-1",
@@ -1469,7 +2057,7 @@
         "maximum": 4,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "spell-slots-2",
@@ -1477,24 +2065,32 @@
         "maximum": 2,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
+      },
+      {
+        "id": "hit-dice",
+        "name": "Kości zdrowia (k8)",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "D&D 2024 — trzy kości profilu startowego; rzut i leczenie rozlicz przy stole"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "intelligence",
       "wisdom"
     ],
-    "skillsPending": true,
+    "skillsPending": false,
     "rulesVersion": "classes-0.3",
     "rulesPages": [
       23,
       24,
       25
     ],
-    "rulesText": "13 / KLASA ZAAWANSOWANA Druid Przemiany, magia natury i role • Trudność 4–5/5 23 Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; MĄD; następnie KON, ZRĘ Rzuty obronne INT, MĄD Biegłości 2 klasowe Wyposażenie Broń prosta; lekkie pancerze i tarcze Magia 2 sztuczki; 6 zaklęć + krąg; 4 komórki I i 2 II kręgu; MĄD Pierwotne powołanie — wybierz jedno Strażnik natury — Biegłość w broni bojowej i średnich pancerzach. Mistyk natury — Dodatkowa sztuczka; +mod. MĄD (min. +1) do Natury i Wiedzy tajemnej. Język druidów — Tajny język i ukryte wiadomości. Speak with Animals automatycznie, poza limitem sześciu zaklęć; można rzucać jako rytuał. Dzika przemiana 2 użycia; akcja dodatkowa do przyjęcia lub dobrowolnego zakończenia formy; maks. 1 godzina. Krótki odpoczynek odnawia 1 użycie, długi całość. Zachowaj własne HP, świadomość, osobowość, INT, MĄD, CHA; otrzymaj 3 tymczasowe HP. Forma zastępuje KP, ruch, ataki; wyposażenie nie daje zwykłych premii. Nie rzucasz nowych zaklęć, ale utrzymujesz wcześniejszą koncentrację. Utrata zdolności do działania lub śmierć kończy przemianę; utrata tymczasowych HP nie. Jedna aktywna forma naraz. Formy — wybierz 4 z 6 (Dzikość: wszystkie) Forma KP / ruch Atak / obr. Cecha Drapieżnik 13 / 12 m +4 / 1k8+2 Przewaga tropienia węchem. Obrońca 14 / 9 m +4 / 1k6+2 +3 tymczasowe HP. Zwiadowca 13 / 9 m +4 / 1k4+2 Mały; przewaga Skradania. Wędrowiec 12 / 18 m +4 / 1k6+2 Przewozi odpowiednio małego sojusznika. Pływak 12 / 6 m +4 / 1k4+2 Pływa 12 m; oddech 30 min. Wspinacz 13 / 9 m +4 / 1k4+2 Wspinanie z normalną prędkością. Wygląd form jest fabularny w granicach archetypu. Brak form latających. OTWARTE: fizyczne atrybuty form, wielkości, biegłości, interakcje tymczasowych HP Obrońcy z Kręgiem dzikości. Nie ma zatwierdzonej konwersji komórek na przemiany.\n\n13 / KONTYNUACJA Druid — kręgi Dziki towarzysz oraz specjalizacje dzikości i równowagi 24 Dziki towarzysz — Akcja i komórka zaklęcia lub użycie Dzikiej przemiany. Przywołaj jednego ducha natury do zwiadu, pomocy i przekazywania informacji; nie atakuje. Znika po długim odpoczynku albo utracie wszystkich HP. Maks. jeden naraz. Krąg dzikości Mistrz przemian — 3 użycia przemiany, wszystkie 6 podstawowych archetypów, 9 tymczasowych HP zamiast 3. KP w formie minimum 13 + mod. MĄD. Pierwotne formy bojowe — Dwie dodatkowe formy do wyboru przy przemianie. Zmiana formy kosztuje akcję dodatkową i kolejne użycie. Forma Ruch Atak / obrażenia Dodatkowy efekt Drapieżnik 12 m Biegłość + MĄD / 1k10+MĄD +1k4 po trafieniu, raz na turę. Niedźwiedź 9 m Biegłość + MĄD / 1k8+MĄD −2 otrzymywanych obrażeń fizycznych, min. 0. Instynkt natury — Przewaga w Percepcji opartej na słuchu lub węchu w zwierzęcej formie. Zaklęcia kręgu — Jump, Longstrider (I); Barkskin, Enhance Ability (II). Krąg równowagi Forma astralna — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji. Zachowuje statystyki, sprzęt i możliwość rzucania zaklęć. Cykl zaćmień — Przy aktywacji wybierz aspekt; zmienia się automatycznie na końcu każdej własnej tury. Aspekt Efekt Słońce Raz na turę +1k6 promienistych do obrażeń zaklęcia wobec jednego celu. Księżyc Raz na turę cel, któremu zadasz obrażenia zaklęciem, traci 3 m ruchu do początku Twojej następnej tury. Astralne skupienie — Przewaga przy utrzymaniu koncentracji w Formie astralnej. Zaklęcia kręgu — Guiding Bolt, Faerie Fire (I); Moonbeam, Flaming Sphere (II). OTWARTE: statystyki ducha i koszt komórki; szczegóły przemian oraz premii poza inicjatywą. Nie dodawać osobnych punktów astralnych.\n\n13 / KONTYNUACJA Druid — krąg odnowienia Leczenie w czasie i kreatywna kontrola roślinności 25 Krąg odnowienia Forma drzewa życia — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji; zachowaj statystyki i czarowanie, otrzymaj 5 tymczasowych HP. Raz na własną turę przy zaklęciu leczniczym zużywającym komórkę nałóż Odmłodzenie na jeden cel bez zużywania jego osobnego użycia. Odmłodzenie — Akcja dodatkowa, 3 użycia na długi odpoczynek, cel do 9 m. Na początku każdej z jego trzech kolejnych tur odzyskuje 1k4 HP. Bez koncentracji, nie sumuje się; ponowne nałożenie odświeża czas. Rozkwit życia — Akcja, 1 użycie na długi odpoczynek, koncentracja do minuty. Stwórz nieruchomy obszar roślinności o promieniu 3 m w widocznym miejscu do 9 m. Wybrani sojusznicy rozpoczynający turę w obszarze odzyskują 1k4 HP; dla przeciwników trudny teren. Władza nad naturą — ostatnia zmiana — Wpływaj na wzrost, kształt i ruch żywych roślin w promieniu 9 m. Drobne manipulacje bez limitu; większe mogą wymagać testu MĄD, komórki zaklęcia lub odpowiednich warunków według MG. Nie gwarantuje sukcesu i nie zastępuje automatycznie pełnych zaklęć. Przykłady: kwitnienie, kształtowanie pnączy i gałęzi, roślinne dekoracje, odsłanianie przedmiotów, pomoc w pokonaniu przeszkody lub wpływ na teren gry. To inspiracje, nie zamknięta lista. Zaklęcia kręgu — Cure Wounds, Goodberry (I); Lesser Restoration, Aid (II). Kreator i karta druida Wybór powołania, kręgu, czterech archetypów (Dzikość: wszystkie sześć), wyglądu form, dwóch sztuczek (+1 dla Mistyka), sześciu zaklęć oraz automatycznych zaklęć kręgu i Speak with Animals. Karta pokazuje aktualną formę, własne HP, tymczasowe HP, pozostałe przemiany, komórki oraz osobne liczniki Odmłodzenia i Rozkwitu. OTWARTE: leczenie poza turami i przy 0 HP, interakcje z innymi efektami leczenia, szczegóły kosztu i czasu Władzy nad naturą. Balans: Rozkwit w długim starciu, wytrzymałość form, dostępność odpoczynków. Władza nad naturą jest zatwierdzonym dodatkiem; MG ustala szczegóły zastosowań.",
+    "rulesText": "13 / KLASA ZAAWANSOWANA Druid Przemiany, magia natury i role • Trudność 4–5/5 23 Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; MĄD; następnie KON, ZRĘ Rzuty obronne INT, MĄD Biegłości 2 klasowe Wyposażenie Broń prosta; lekkie pancerze i tarcze Magia 2 sztuczki; 6 zaklęć + krąg; 4 komórki I i 2 II kręgu; MĄD Pierwotne powołanie — wybierz jedno Strażnik natury — Biegłość w broni bojowej i średnich pancerzach. Mistyk natury — Dodatkowa sztuczka; +mod. MĄD (min. +1) do Natury i Wiedzy tajemnej. Język druidów — Tajny język i ukryte wiadomości. Speak with Animals automatycznie, poza limitem sześciu zaklęć; można rzucać jako rytuał. Dzika przemiana 2 użycia; akcja dodatkowa do przyjęcia lub dobrowolnego zakończenia formy; maks. 1 godzina. Krótki odpoczynek odnawia 1 użycie, długi całość. Zachowaj własne HP, świadomość, osobowość, INT, MĄD, CHA; otrzymaj 3 tymczasowe HP. Forma zastępuje KP, ruch, ataki; wyposażenie nie daje zwykłych premii. Nie rzucasz nowych zaklęć, ale utrzymujesz wcześniejszą koncentrację. Utrata zdolności do działania lub śmierć kończy przemianę; utrata tymczasowych HP nie. Jedna aktywna forma naraz. Formy — wybierz 4 z 6 (Dzikość: wszystkie) Forma KP / ruch Atak / obr. Cecha Drapieżnik 13 / 12 m +4 / 1k8+2 Przewaga tropienia węchem. Obrońca 14 / 9 m +4 / 1k6+2 +3 tymczasowe HP. Zwiadowca 13 / 9 m +4 / 1k4+2 Mały; przewaga Skradania. Wędrowiec 12 / 18 m +4 / 1k6+2 Przewozi odpowiednio małego sojusznika. Pływak 12 / 6 m +4 / 1k4+2 Pływa 12 m; oddech 30 min. Wspinacz 13 / 9 m +4 / 1k4+2 Wspinanie z normalną prędkością. Wygląd form jest fabularny w granicach archetypu. Brak form latających. \n\n13 / KONTYNUACJA Druid — kręgi Dziki towarzysz oraz specjalizacje dzikości i równowagi 24 Dziki towarzysz — Akcja i komórka zaklęcia lub użycie Dzikiej przemiany. Przywołaj jednego ducha natury do zwiadu, pomocy i przekazywania informacji; nie atakuje. Znika po długim odpoczynku albo utracie wszystkich HP. Maks. jeden naraz. Krąg dzikości Mistrz przemian — 3 użycia przemiany, wszystkie 6 podstawowych archetypów, 9 tymczasowych HP zamiast 3. KP w formie minimum 13 + mod. MĄD. Pierwotne formy bojowe — Dwie dodatkowe formy do wyboru przy przemianie. Zmiana formy kosztuje akcję dodatkową i kolejne użycie. Forma Ruch Atak / obrażenia Dodatkowy efekt Drapieżnik 12 m Biegłość + MĄD / 1k10+MĄD +1k4 po trafieniu, raz na turę. Niedźwiedź 9 m Biegłość + MĄD / 1k8+MĄD −2 otrzymywanych obrażeń fizycznych, min. 0. Instynkt natury — Przewaga w Percepcji opartej na słuchu lub węchu w zwierzęcej formie. Zaklęcia kręgu — Jump, Longstrider (I); Barkskin, Enhance Ability (II). Krąg równowagi Forma astralna — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji. Zachowuje statystyki, sprzęt i możliwość rzucania zaklęć. Cykl zaćmień — Przy aktywacji wybierz aspekt; zmienia się automatycznie na końcu każdej własnej tury. Aspekt Efekt Słońce Raz na turę +1k6 promienistych do obrażeń zaklęcia wobec jednego celu. Księżyc Raz na turę cel, któremu zadasz obrażenia zaklęciem, traci 3 m ruchu do początku Twojej następnej tury. Astralne skupienie — Przewaga przy utrzymaniu koncentracji w Formie astralnej. Zaklęcia kręgu — Guiding Bolt, Faerie Fire (I); Moonbeam, Flaming Sphere (II). \n\n13 / KONTYNUACJA Druid — krąg odnowienia Leczenie w czasie i kreatywna kontrola roślinności 25 Krąg odnowienia Forma drzewa życia — 1 użycie Dzikiej przemiany, akcja dodatkowa, 1 minuta, bez koncentracji; zachowaj statystyki i czarowanie, otrzymaj 5 tymczasowych HP. Raz na własną turę przy zaklęciu leczniczym zużywającym komórkę nałóż Odmłodzenie na jeden cel bez zużywania jego osobnego użycia. Odmłodzenie — Akcja dodatkowa, 3 użycia na długi odpoczynek, cel do 9 m. Na początku każdej z jego trzech kolejnych tur odzyskuje 1k4 HP. Bez koncentracji, nie sumuje się; ponowne nałożenie odświeża czas. Rozkwit życia — Akcja, 1 użycie na długi odpoczynek, koncentracja do minuty. Stwórz nieruchomy obszar roślinności o promieniu 3 m w widocznym miejscu do 9 m. Wybrani sojusznicy rozpoczynający turę w obszarze odzyskują 1k4 HP; dla przeciwników trudny teren. Władza nad naturą — ostatnia zmiana — Wpływaj na wzrost, kształt i ruch żywych roślin w promieniu 9 m. Drobne manipulacje bez limitu; większe mogą wymagać testu MĄD, komórki zaklęcia lub odpowiednich warunków według MG. Nie gwarantuje sukcesu i nie zastępuje automatycznie pełnych zaklęć. Przykłady: kwitnienie, kształtowanie pnączy i gałęzi, roślinne dekoracje, odsłanianie przedmiotów, pomoc w pokonaniu przeszkody lub wpływ na teren gry. To inspiracje, nie zamknięta lista. Zaklęcia kręgu — Cure Wounds, Goodberry (I); Lesser Restoration, Aid (II). Kreator i karta druida Wybór powołania, kręgu, czterech archetypów (Dzikość: wszystkie sześć), wyglądu form, dwóch sztuczek (+1 dla Mistyka), sześciu zaklęć oraz automatycznych zaklęć kręgu i Speak with Animals. Karta pokazuje aktualną formę, własne HP, tymczasowe HP, pozostałe przemiany, komórki oraz osobne liczniki Odmłodzenia i Rozkwitu.\nAktualne parametry znajdziesz na kartach wybranych zdolności i zaklęć.",
     "pendingChoices": [
       {
         "id": "calling",
@@ -1530,33 +2126,34 @@
         }
       }
     ],
-    "completionIssues": [
-      "Lista biegłości klasowych nie została ustalona w raporcie (wymagane: 2).",
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe.",
-      "Katalog magii nie jest kompletny: 2 sztuczek i 6 zaklęć oraz dodatkowe wybory opisane w klasie/specjalizacji."
-    ],
     "spellcasting": {
       "attributeId": "wisdom",
       "cantripCount": 2,
       "spellCount": 6,
-      "catalogPending": true,
+      "catalogPending": false,
       "allowedLevels": [
+        0,
         1,
         2
       ],
-      "rules": "Wspólny katalog i pełne reguły magii pozostają otwarte."
+      "rules": "Sztuczki bez komórek. Zaklęcia 1.–2. kręgu z aktualnego katalogu D&D 2024. Wybory i liczby zgodne z profilem DnD-Lite. Bonusy specjalizacji są dodatkowe. Składniki, akcje i skutki rozlicz przy stole.",
+      "enabled": true
     },
     "spellIds": [
       "speak-with-animals"
     ],
-    "equipmentProficiencies": "Broń prosta; lekkie pancerze i tarcze."
+    "equipmentProficiencies": "Broń prosta; lekkie pancerze i tarcze. Zestaw zielarski.",
+    "armorTraining": [
+      "light",
+      "shield"
+    ]
   },
   {
     "id": "wizard",
     "name": "Mag",
     "image": null,
     "storyDescription": "Uczy się magii przez badanie i praktykę.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Mistrz żywiołów, Arkanista, Nekromanta. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz specjalizację, 3 sztuczki i 8 zaklęć. Sztuczki są bez limitu, silniejsze zaklęcia zużywają komórki. Następnie wybierz 2 umiejętności, cechy i zestaw. Dodatkowe wybory specjalizacji pokażą się automatycznie.",
     "playStyle": "Wiedza i elastyczność • Trudność 4–5/5 • Bez księgi zaklęć",
     "difficulty": "4–5/5",
     "baseHealth": 14,
@@ -1586,12 +2183,227 @@
         "maximumCount": 1
       }
     ],
-    "availableSpellIds": [],
-    "spellChoicePools": [],
-    "availableSkillIds": [],
+    "availableSpellIds": [
+      "light",
+      "burning-hands",
+      "scorching-ray",
+      "suggestion",
+      "charm-person",
+      "misty-step",
+      "invisibility",
+      "detect-thoughts",
+      "phantasmal-force",
+      "jump",
+      "longstrider",
+      "enhance-ability",
+      "flaming-sphere",
+      "ray-of-sickness",
+      "shield",
+      "grease",
+      "thunderwave",
+      "mending",
+      "alarm",
+      "detect-magic",
+      "fog-cloud",
+      "protection-from-evil-and-good",
+      "acid-arrow",
+      "acid-splash",
+      "alter-self",
+      "arcane-lock",
+      "arcanists-magic-aura",
+      "augury",
+      "blindness-deafness",
+      "blur",
+      "chill-touch",
+      "chromatic-orb",
+      "color-spray",
+      "comprehend-languages",
+      "continual-flame",
+      "dancing-lights",
+      "darkness",
+      "darkvision",
+      "disguise-self",
+      "dragons-breath",
+      "elementalism",
+      "enlarge-reduce",
+      "expeditious-retreat",
+      "false-life",
+      "feather-fall",
+      "find-familiar",
+      "fire-bolt",
+      "floating-disk",
+      "gentle-repose",
+      "gust-of-wind",
+      "hideous-laughter",
+      "hold-person",
+      "ice-knife",
+      "identify",
+      "illusory-script",
+      "knock",
+      "levitate",
+      "locate-object",
+      "mage-armor",
+      "mage-hand",
+      "magic-missile",
+      "magic-mouth",
+      "magic-weapon",
+      "message",
+      "mind-spike",
+      "minor-illusion",
+      "mirror-image",
+      "poison-spray",
+      "prestidigitation",
+      "ray-of-enfeeblement",
+      "ray-of-frost",
+      "rope-trick",
+      "see-invisibility",
+      "shatter",
+      "shocking-grasp",
+      "silent-image",
+      "sleep",
+      "spider-climb",
+      "true-strike",
+      "unseen-servant",
+      "web",
+      "blade-ward",
+      "friends",
+      "mind-sliver",
+      "toll-the-dead",
+      "thunderclap",
+      "witch-bolt",
+      "arcane-vigor",
+      "cloud-of-daggers",
+      "crown-of-madness"
+    ],
+    "spellChoicePools": [
+      {
+        "id": "cantrips",
+        "label": "Sztuczki — magia bez zużywania komórek",
+        "kind": "cantrip",
+        "spellIds": [
+          "light",
+          "mending",
+          "acid-splash",
+          "chill-touch",
+          "dancing-lights",
+          "elementalism",
+          "fire-bolt",
+          "mage-hand",
+          "message",
+          "minor-illusion",
+          "poison-spray",
+          "prestidigitation",
+          "ray-of-frost",
+          "shocking-grasp",
+          "true-strike",
+          "blade-ward",
+          "friends",
+          "mind-sliver",
+          "toll-the-dead",
+          "thunderclap"
+        ],
+        "requiredCount": 3,
+        "maximumCount": 3,
+        "uniqueSpells": true
+      },
+      {
+        "id": "spells",
+        "label": "Znane zaklęcia 1. i 2. kręgu — dodatkowe dary otrzymujesz osobno",
+        "kind": "spell",
+        "spellIds": [
+          "burning-hands",
+          "scorching-ray",
+          "suggestion",
+          "charm-person",
+          "misty-step",
+          "invisibility",
+          "detect-thoughts",
+          "phantasmal-force",
+          "jump",
+          "longstrider",
+          "enhance-ability",
+          "flaming-sphere",
+          "ray-of-sickness",
+          "shield",
+          "grease",
+          "thunderwave",
+          "alarm",
+          "detect-magic",
+          "fog-cloud",
+          "protection-from-evil-and-good",
+          "acid-arrow",
+          "alter-self",
+          "arcane-lock",
+          "arcanists-magic-aura",
+          "augury",
+          "blindness-deafness",
+          "blur",
+          "chromatic-orb",
+          "color-spray",
+          "comprehend-languages",
+          "continual-flame",
+          "darkness",
+          "darkvision",
+          "disguise-self",
+          "dragons-breath",
+          "enlarge-reduce",
+          "expeditious-retreat",
+          "false-life",
+          "feather-fall",
+          "find-familiar",
+          "floating-disk",
+          "gentle-repose",
+          "gust-of-wind",
+          "hideous-laughter",
+          "hold-person",
+          "ice-knife",
+          "identify",
+          "illusory-script",
+          "knock",
+          "levitate",
+          "locate-object",
+          "mage-armor",
+          "magic-missile",
+          "magic-mouth",
+          "magic-weapon",
+          "mind-spike",
+          "mirror-image",
+          "ray-of-enfeeblement",
+          "rope-trick",
+          "see-invisibility",
+          "shatter",
+          "silent-image",
+          "sleep",
+          "spider-climb",
+          "unseen-servant",
+          "web",
+          "witch-bolt",
+          "arcane-vigor",
+          "cloud-of-daggers",
+          "crown-of-madness"
+        ],
+        "allowedLevels": [
+          1,
+          2
+        ],
+        "requiredCount": 8,
+        "maximumCount": 8,
+        "uniqueSpells": true
+      }
+    ],
+    "availableSkillIds": [
+      "arcana",
+      "history",
+      "insight",
+      "investigation",
+      "medicine",
+      "nature",
+      "religion"
+    ],
     "skillChoiceCount": 2,
     "equipmentSetIds": [
-      "wizard-kit"
+      "wizard-kit",
+      "wizard-gold-kit"
     ],
     "resources": [
       {
@@ -1600,7 +2412,7 @@
         "maximum": 1,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "arcane-recovery",
@@ -1608,7 +2420,7 @@
         "maximum": 1,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "spell-slots-1",
@@ -1616,7 +2428,7 @@
         "maximum": 4,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "spell-slots-2",
@@ -1624,23 +2436,31 @@
         "maximum": 2,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
+      },
+      {
+        "id": "hit-dice",
+        "name": "Kości zdrowia (k6)",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "D&D 2024 — trzy kości profilu startowego; rzut i leczenie rozlicz przy stole"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Podstawa gotowa — DnD-Lite i D&D 2024; sprawdź status specjalizacji.",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "intelligence",
       "wisdom"
     ],
-    "skillsPending": true,
+    "skillsPending": false,
     "rulesVersion": "classes-0.3",
     "rulesPages": [
       16,
       17
     ],
-    "rulesText": "10 / KLASA ZAAWANSOWANA Mag Wiedza i elastyczność • Trudność 4–5/5 • Bez księgi zaklęć 16 Parametr Ustalenie HP / atrybuty 14 + 3 × mod. KON; INT; następnie KON, ZRĘ Rzuty obronne INT, MĄD Biegłości 2 klasowe; 1 ekspertyza (Uczony) Wyposażenie Broń prosta; brak pancerza Magia 3 sztuczki; 8 zaklęć + specjalizacja; 4 komórki I i 2 II kręgu; INT Zdolności wspólne — aktualna wersja Magiczny arsenał — 8 wybranych zaklęć maga I–II kręgu oraz dodatkowe zaklęcia specjalizacji. Wszystkie są dostępne od razu; nie istnieje księga ani etap przygotowywania zaklęć. Dostęp do wszystkich ośmiu szkół niezależnie od specjalizacji. Improwizacja magiczna — 1 użycie na długi odpoczynek: rzuć dowolne niepoznane zaklęcie I–II kręgu z listy maga. Zużyj właściwą komórkę, zachowaj zwykły czas rzucania i wymagania. Nie jest to trwałe poznanie zaklęcia. Odnowienie magiczne — Raz na długi odpoczynek, po krótkim odpoczynku, odzyskaj dwie komórki I kręgu albo jedną II kręgu, do normalnego maksimum. Mistrz rytuałów — Poznane zaklęcia z oznaczeniem rytuału można rzucać bez komórki, z dodatkowym czasem 10 minut. Uczony — Ekspertyza w jednej posiadanej biegłości spośród Wiedzy tajemnej, Historii, Śledztwa, Medycyny, Natury, Religii. Kreator Wybierz dwie biegłości, jedną kwalifikującą się ekspertyzę, specjalizację i trzy sztuczki. Następnie wybierz osiem zaklęć oraz dodatkowe z odpowiedniej puli. Nekromanta wybiera również typ sługi. Nie dodawać ekranu księgi ani przygotowania. OTWARTE: listy biegłości i zaklęć; sposób rozstrzygania rytuałów i improwizacji, gdy przygoda nie daje czasu na odpoczynki. Liczby zaklęć i komórek są bazą do testów.\n\n10 / KONTYNUACJA Mag — specjalizacje Ofensywa / przeznaczenie / przywołania 17 Mistrz żywiołów — 10 zaklęć Potężna magia — Jeżeli ofensywna sztuczka nie trafi albo cel zda rzut obronny, otrzymuje połowę obrażeń bez dodatkowych efektów. Kształtowanie zaklęć — Przy obszarowej ewokacji wybierz do dwóch sojuszników. Jeżeli udana obrona normalnie oznacza połowę obrażeń, wybrani automatycznie zdają rzut i nie otrzymują obrażeń. Wiedza o żywiołach — Dwa dodatkowe zaklęcia ewokacji. Arkanista — 12 zaklęć Wizje przyszłości — Po długim odpoczynku zapisz dwa wyniki k20. Każdy może raz zastąpić test k20 maga lub widocznego stworzenia; decyzja przed rzutem, maks. raz na turę. Rozległa wiedza — Cztery dodatkowe zaklęcia dowolnej szkoły. Magiczna adaptacja — Dwa użycia Improwizacji magicznej na długi odpoczynek zamiast jednego. Nie ma zmiany przygotowanych zaklęć. Nekromanta — 10 zaklęć Przywołanie nieumarłego — Raz na długi odpoczynek, akcja, maks. 1 minuta, koncentracja. Nie wymaga zwłok; sługa działa w turze maga, polecenie akcji wymaga akcji dodatkowej. Wybierz jeden archetyp przy tworzeniu postaci. Sługa HP / KP Atak / obrażenia Ruch Szkielet 12 / 13 +4 / 1k6+2 9 m Zombie 18 / 10 +4 / 1k4+2 6 m Widmo 8 / 12 +4 / 1k4+2 12 m Energia śmierci — Po pokonaniu przeciwnika w rzeczywistej walce zaklęciem zużywającym komórkę odzyskaj 1k4 HP, maks. raz na turę. Zakazana wiedza — Dwa dodatkowe zaklęcia nekromancji. OTWARTE: indywidualne zdolności i zachowanie sług bez poleceń, szczegóły ich stanów i koncentracji. Statystyki sług są robocze.",
+    "rulesText": "10 / KLASA ZAAWANSOWANA Mag Wiedza i elastyczność • Trudność 4–5/5 • Bez księgi zaklęć 16 Parametr Ustalenie HP / atrybuty 14 + 3 × mod. KON; INT; następnie KON, ZRĘ Rzuty obronne INT, MĄD Biegłości 2 klasowe; 1 ekspertyza (Uczony) Wyposażenie Broń prosta; brak pancerza Magia 3 sztuczki; 8 zaklęć + specjalizacja; 4 komórki I i 2 II kręgu; INT Zdolności wspólne — aktualna wersja Magiczny arsenał — 8 wybranych zaklęć maga I–II kręgu oraz dodatkowe zaklęcia specjalizacji. Wszystkie są dostępne od razu; nie istnieje księga ani etap przygotowywania zaklęć. Dostęp do wszystkich ośmiu szkół niezależnie od specjalizacji. Improwizacja magiczna — 1 użycie na długi odpoczynek: rzuć dowolne niepoznane zaklęcie I–II kręgu z listy maga. Zużyj właściwą komórkę, zachowaj zwykły czas rzucania i wymagania. Nie jest to trwałe poznanie zaklęcia. Odnowienie magiczne — Raz na długi odpoczynek, po krótkim odpoczynku, odzyskaj dwie komórki I kręgu albo jedną II kręgu, do normalnego maksimum. Mistrz rytuałów — Poznane zaklęcia z oznaczeniem rytuału można rzucać bez komórki, z dodatkowym czasem 10 minut. Uczony — Ekspertyza w jednej posiadanej biegłości spośród Wiedzy tajemnej, Historii, Śledztwa, Medycyny, Natury, Religii. Kreator Wybierz dwie biegłości, jedną kwalifikującą się ekspertyzę, specjalizację i trzy sztuczki. Następnie wybierz osiem zaklęć oraz dodatkowe z odpowiedniej puli. Nekromanta wybiera również typ sługi. Nie dodawać ekranu księgi ani przygotowania. \n\n10 / KONTYNUACJA Mag — specjalizacje Ofensywa / przeznaczenie / przywołania 17 Mistrz żywiołów — 10 zaklęć Potężna magia — Jeżeli ofensywna sztuczka nie trafi albo cel zda rzut obronny, otrzymuje połowę obrażeń bez dodatkowych efektów. Kształtowanie zaklęć — Przy obszarowej ewokacji wybierz do dwóch sojuszników. Jeżeli udana obrona normalnie oznacza połowę obrażeń, wybrani automatycznie zdają rzut i nie otrzymują obrażeń. Wiedza o żywiołach — Dwa dodatkowe zaklęcia ewokacji. Arkanista — 12 zaklęć Wizje przyszłości — Po długim odpoczynku zapisz dwa wyniki k20. Każdy może raz zastąpić test k20 maga lub widocznego stworzenia; decyzja przed rzutem, maks. raz na turę. Rozległa wiedza — Cztery dodatkowe zaklęcia dowolnej szkoły. Magiczna adaptacja — Dwa użycia Improwizacji magicznej na długi odpoczynek zamiast jednego. Nie ma zmiany przygotowanych zaklęć. Nekromanta — 10 zaklęć Przywołanie nieumarłego — Raz na długi odpoczynek, akcja, maks. 1 minuta, koncentracja. Nie wymaga zwłok; sługa działa w turze maga, polecenie akcji wymaga akcji dodatkowej. Wybierz jeden archetyp przy tworzeniu postaci. Sługa HP / KP Atak / obrażenia Ruch Szkielet 12 / 13 +4 / 1k6+2 9 m Zombie 18 / 10 +4 / 1k4+2 6 m Widmo 8 / 12 +4 / 1k4+2 12 m Energia śmierci — Po pokonaniu przeciwnika w rzeczywistej walce zaklęciem zużywającym komórkę odzyskaj 1k4 HP, maks. raz na turę. Zakazana wiedza — Dwa dodatkowe zaklęcia nekromancji.\nAktualne parametry znajdziesz na kartach wybranych zdolności i zaklęć.",
     "pendingChoices": [
       {
         "id": "expertise",
@@ -1660,30 +2480,39 @@
         "step": "skills"
       }
     ],
-    "completionIssues": [
-      "Lista biegłości klasowych nie została ustalona w raporcie (wymagane: 2).",
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe.",
-      "Katalog magii nie jest kompletny: 3 sztuczek i 8 zaklęć oraz dodatkowe wybory opisane w klasie/specjalizacji."
-    ],
+    "completionIssues": [],
     "spellcasting": {
       "attributeId": "intelligence",
       "cantripCount": 3,
       "spellCount": 8,
-      "catalogPending": true,
+      "catalogPending": false,
       "allowedLevels": [
+        0,
         1,
         2
       ],
-      "rules": "Wspólny katalog i pełne reguły magii pozostają otwarte."
+      "rules": "Sztuczki bez komórek. Zaklęcia 1.–2. kręgu z aktualnego katalogu D&D 2024. Wybory i liczby zgodne z profilem DnD-Lite. Bonusy specjalizacji są dodatkowe. Składniki, akcje i skutki rozlicz przy stole.",
+      "enabled": true,
+      "improvisationResourceId": "magic-improvisation",
+      "recovery": {
+        "resourceId": "arcane-recovery",
+        "slotLevels": [
+          1,
+          2
+        ],
+        "levelBudget": 2,
+        "description": "Odnowienie magiczne: po krótkim odpoczynku odzyskaj do dwóch komórek 1. kręgu albo jedną 2. kręgu. Raz na długi odpoczynek; przycisk nie rozpoczyna odpoczynku automatycznie."
+      }
     },
-    "equipmentProficiencies": "Broń prosta; brak pancerza."
+    "equipmentProficiencies": "Broń prosta; brak pancerza.",
+    "armorTraining": []
   },
   {
     "id": "sorcerer",
     "name": "Zaklinacz",
     "image": null,
     "storyDescription": "Smoczy dziedzic i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Smoczy dziedzic, Tkacz chaosu, Psionik. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz specjalizację, 4 sztuczki i 6 zaklęć. Sztuczki są bez limitu, silniejsze zaklęcia zużywają komórki. Następnie wybierz 2 umiejętności, cechy i zestaw. Dodatkowe wybory specjalizacji pokażą się automatycznie.",
     "playStyle": "Wrodzona magia i modyfikowanie zaklęć • Trudność 4–5/5",
     "difficulty": "4–5/5",
     "baseHealth": 14,
@@ -1710,11 +2539,191 @@
         "maximumCount": 1
       }
     ],
-    "availableSpellIds": [],
-    "spellChoicePools": [],
-    "availableSkillIds": [],
+    "availableSpellIds": [
+      "light",
+      "burning-hands",
+      "scorching-ray",
+      "suggestion",
+      "charm-person",
+      "misty-step",
+      "invisibility",
+      "detect-thoughts",
+      "phantasmal-force",
+      "jump",
+      "enhance-ability",
+      "flaming-sphere",
+      "ray-of-sickness",
+      "shield",
+      "grease",
+      "thunderwave",
+      "mending",
+      "detect-magic",
+      "fog-cloud",
+      "acid-splash",
+      "alter-self",
+      "blindness-deafness",
+      "blur",
+      "chill-touch",
+      "chromatic-orb",
+      "color-spray",
+      "comprehend-languages",
+      "dancing-lights",
+      "darkness",
+      "darkvision",
+      "disguise-self",
+      "dragons-breath",
+      "elementalism",
+      "enlarge-reduce",
+      "expeditious-retreat",
+      "false-life",
+      "feather-fall",
+      "fire-bolt",
+      "flame-blade",
+      "gust-of-wind",
+      "hold-person",
+      "ice-knife",
+      "knock",
+      "levitate",
+      "mage-armor",
+      "mage-hand",
+      "magic-missile",
+      "magic-weapon",
+      "message",
+      "mind-spike",
+      "minor-illusion",
+      "mirror-image",
+      "poison-spray",
+      "prestidigitation",
+      "ray-of-frost",
+      "see-invisibility",
+      "shatter",
+      "shocking-grasp",
+      "silent-image",
+      "sleep",
+      "sorcerous-burst",
+      "spider-climb",
+      "true-strike",
+      "web",
+      "blade-ward",
+      "friends",
+      "mind-sliver",
+      "thunderclap",
+      "witch-bolt",
+      "arcane-vigor",
+      "cloud-of-daggers",
+      "crown-of-madness"
+    ],
+    "spellChoicePools": [
+      {
+        "id": "cantrips",
+        "label": "Sztuczki — magia bez zużywania komórek",
+        "kind": "cantrip",
+        "spellIds": [
+          "light",
+          "mending",
+          "acid-splash",
+          "chill-touch",
+          "dancing-lights",
+          "elementalism",
+          "fire-bolt",
+          "mage-hand",
+          "message",
+          "minor-illusion",
+          "poison-spray",
+          "prestidigitation",
+          "ray-of-frost",
+          "shocking-grasp",
+          "sorcerous-burst",
+          "true-strike",
+          "blade-ward",
+          "friends",
+          "mind-sliver",
+          "thunderclap"
+        ],
+        "requiredCount": 4,
+        "maximumCount": 4,
+        "uniqueSpells": true
+      },
+      {
+        "id": "spells",
+        "label": "Znane zaklęcia 1. i 2. kręgu — dodatkowe dary otrzymujesz osobno",
+        "kind": "spell",
+        "spellIds": [
+          "burning-hands",
+          "scorching-ray",
+          "suggestion",
+          "charm-person",
+          "misty-step",
+          "invisibility",
+          "detect-thoughts",
+          "phantasmal-force",
+          "jump",
+          "enhance-ability",
+          "flaming-sphere",
+          "ray-of-sickness",
+          "shield",
+          "grease",
+          "thunderwave",
+          "detect-magic",
+          "fog-cloud",
+          "alter-self",
+          "blindness-deafness",
+          "blur",
+          "chromatic-orb",
+          "color-spray",
+          "comprehend-languages",
+          "darkness",
+          "darkvision",
+          "disguise-self",
+          "dragons-breath",
+          "enlarge-reduce",
+          "expeditious-retreat",
+          "false-life",
+          "feather-fall",
+          "flame-blade",
+          "gust-of-wind",
+          "hold-person",
+          "ice-knife",
+          "knock",
+          "levitate",
+          "mage-armor",
+          "magic-missile",
+          "magic-weapon",
+          "mind-spike",
+          "mirror-image",
+          "see-invisibility",
+          "shatter",
+          "silent-image",
+          "sleep",
+          "spider-climb",
+          "web",
+          "witch-bolt",
+          "arcane-vigor",
+          "cloud-of-daggers",
+          "crown-of-madness"
+        ],
+        "allowedLevels": [
+          1,
+          2
+        ],
+        "requiredCount": 6,
+        "maximumCount": 6,
+        "uniqueSpells": true
+      }
+    ],
+    "availableSkillIds": [
+      "arcana",
+      "deception",
+      "insight",
+      "intimidation",
+      "persuasion",
+      "religion"
+    ],
     "skillChoiceCount": 2,
-    "equipmentSetIds": [],
+    "equipmentSetIds": [
+      "sorcerer-kit",
+      "sorcerer-gold-kit"
+    ],
     "resources": [
       {
         "id": "sorcery-points",
@@ -1722,7 +2731,7 @@
         "maximum": 3,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "innate-magic",
@@ -1730,7 +2739,7 @@
         "maximum": 2,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "spell-slots-1",
@@ -1738,7 +2747,7 @@
         "maximum": 4,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
       },
       {
         "id": "spell-slots-2",
@@ -1746,24 +2755,32 @@
         "maximum": 2,
         "recharge": "long_rest",
         "shortRestRecovery": 0,
-        "status": "robocza — raport 0.3"
+        "status": "Przyjęte — profil DnD-Lite"
+      },
+      {
+        "id": "hit-dice",
+        "name": "Kości zdrowia (k6)",
+        "maximum": 3,
+        "recharge": "long_rest",
+        "shortRestRecovery": 0,
+        "status": "D&D 2024 — trzy kości profilu startowego; rzut i leczenie rozlicz przy stole"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "Podstawa gotowa — DnD-Lite i D&D 2024; sprawdź status specjalizacji.",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "constitution",
       "charisma"
     ],
-    "skillsPending": true,
+    "skillsPending": false,
     "rulesVersion": "classes-0.3",
     "rulesPages": [
       18,
       19,
       20
     ],
-    "rulesText": "11 / KLASA ZAAWANSOWANA Zaklinacz Wrodzona magia i modyfikowanie zaklęć • Trudność 4–5/5 18 Parametr Ustalenie HP / atrybuty 14 + 3 × mod. KON; CHA; następnie KON, ZRĘ Rzuty obronne KON, CHA Biegłości 2 klasowe Wyposażenie Broń prosta; brak pancerza Magia 4 sztuczki, 6 zaklęć + specjalizacja; 4 komórki I i 2 II kręgu; CHA Zdolności wspólne Wrodzona magia — Akcja dodatkowa, 2 użycia na długi odpoczynek, 1 minuta, bez koncentracji. +1 do ST własnych zaklęć i przewaga przy rzutach ataku zaklęciami. Źródło magii — 3 punkty magii; wszystkie odnawiane na długi odpoczynek. Można przechowywać maks. 3 punkty. Punkty służą konwersji i Metamagii. Konwersja Koszt / efekt Aktywacja Komórka I → punkty 1 punkt Bez akcji Komórka II → punkty 2 punkty Bez akcji Punkty → komórka I 2 punkty Akcja dodatkowa Punkty → komórka II 3 punkty Akcja dodatkowa Metamagia — wybierz 2 opcje Opcja Pkt Efekt Dalekie 1 Podwój zasięg lub zamień dotyk na 9 m. Wzmocnione 1 Przerzuć do mod. CHA kości obrażeń (min. 1). Przedłużone 1 Podwój czas zaklęcia trwającego ≥1 min; ułatwia utrzymanie koncentracji. Subtelne 1 Bez słów, gestów i zwykłych komponentów. Transmutowane 1 Zmień typ obrażeń żywiołowych. Dalsze opcje na str. 19. Szczegóły metamagii i konwersji do ujednolicenia w module magii; zachować kosztowne komponenty i ograniczenia ekonomii akcji. Nie zakładać możliwości dowolnego łączenia kilku modyfikacji.\n\n11 / KONTYNUACJA Zaklinacz — specjalizacje Dalsze opcje Metamagii i pochodzenie mocy 19 Opcja Pkt Efekt Precyzyjne 1 Przerzuć k20 po nieudanym ataku zaklęciem. Bezpieczne 1 Chroń wybrane stworzenia przed własnym zaklęciem z rzutem obronnym. Podwójne 1 Dodaj cel, jeśli zaklęcie pozwala na to przy wyższej komórce. Przyspieszone 2 Zamień akcję rzucania na akcję dodatkową. Nieuchronne 2 Wybrany cel ma utrudnienie w obronie przeciw zaklęciu. Smoczy dziedzic Smocza wytrzymałość — +3 maks. HP; bez pancerza KP = 10 + mod. ZRĘ + mod. CHA. Smocze przebudzenie — W czasie Wrodzonej magii odporność na typ związany z dziedzictwem; raz na własną turę +1k4 obrażeń zaklęcia tego typu. Smocze dziedzictwo — Dwa dodatkowe zaklęcia smocze lub żywiołowe. Wybierz: czerwony/złoty — ogień; biały/srebrny — zimno; niebieski/brązowy — błyskawice; czarny/miedziany — kwas; zielony — trucizna. Tkacz chaosu Erupcja dzikiej magii — Po rzuceniu zaklęcia z komórki rzuć k20 (maks. raz na turę). Wynik 20 wywołuje erupcję; podczas Wrodzonej magii 18–20. Następnie rzuć k20 na efekt (str. 20). Fala chaosu — Zapewnij sobie przewagę na dowolny test k20. Początkowo 1 użycie na długi odpoczynek; następne zaklęcie z komórki wywołuje erupcję automatycznie i odnawia użycie Fali. Psionik Telepatyczna więź — Komunikacja z jednym chętnym stworzeniem do 18 m, wspólny język, bez punktów. Telekineza — Manipuluj niezajętym przedmiotem do 10 kg w 9 m; 1 pkt zwiększa limit do 50 kg na jedną akcję. Nie zadaje bezpośrednio obrażeń ani nie przejmuje trzymanych przedmiotów. Psioniczna dominacja — Podczas Wrodzonej magii raz na własną turę za 1 pkt: cel trafiony zaklęciem lub po nieudanej obronie otrzymuje +1k6 psychicznych albo utrudnienie następnego ataku przed początkiem kolejnej tury zaklinacza. Wiedza psioniczna — Dwa dodatkowe zaklęcia związane z umysłem, emocjami lub telekinezą. OTWARTE: wybór konkretnych zaklęć specjalizacji, szczegółowe warunki Metamagii, telekinezy i dodatkowych komórek. Tkacz chaosu nie otrzymał ustalonych dodatkowych zaklęć.\n\n11 / KONTYNUACJA Tabela dzikiej magii Tkacz chaosu • drugi rzut k20 po aktywacji erupcji 20 k20 Efekt 1 Tracisz 1k4 HP. 2 Prędkość spada o połowę do końca następnej tury. 3 Włosy zmieniają kolor na godzinę. 4 Głos staje się nienaturalnie wysoki przez minutę. 5 Wokół Ciebie pojawiają się iluzoryczne motyle. 6 Skóra zaczyna świecić przez minutę. 7 W pobliżu rozlega się tajemnicza muzyka. 8 Przez minutę pozostawiasz kolorowe ślady. 9 Otrzymujesz 1k4 tymczasowych HP. 10 Odzyskujesz 1k4 HP. 11 Prędkość wzrasta o 3 m na minutę. 12 Możesz natychmiast magicznie przemieścić się o 3 m na wolne pole. 13 +1 KP do początku następnej tury. 14 Przewaga w następnym teście umiejętności w ciągu minuty. 15 Przewaga w następnym rzucie obronnym w ciągu minuty. 16 Najbliższy sojusznik odzyskuje 1k4 HP. 17 Odzyskujesz 1 punkt magii. 18 Następne zaklęcie z obrażeniami w ciągu minuty zada dodatkowe 1k6. 19 Odzyskujesz jedną wykorzystaną komórkę I kręgu. 20 Odzyskujesz wszystkie punkty magii. Tabela zaakceptowana jako baza. Negatywne efekty mają być lekkie; humor i nieprzewidywalność nie powinny odbierać całej drużynie możliwości działania. OTWARTE: efekty bez wskazanego czasu, wybór najbliższego sojusznika przy remisie, zbieżność automatycznej i losowej erupcji, zasady aktywacji poza walką.",
+    "rulesText": "11 / KLASA ZAAWANSOWANA Zaklinacz Wrodzona magia i modyfikowanie zaklęć • Trudność 4–5/5 18 Parametr Ustalenie HP / atrybuty 14 + 3 × mod. KON; CHA; następnie KON, ZRĘ Rzuty obronne KON, CHA Biegłości 2 klasowe Wyposażenie Broń prosta; brak pancerza Magia 4 sztuczki, 6 zaklęć + specjalizacja; 4 komórki I i 2 II kręgu; CHA Zdolności wspólne Wrodzona magia — Akcja dodatkowa, 2 użycia na długi odpoczynek, 1 minuta, bez koncentracji. +1 do ST własnych zaklęć i przewaga przy rzutach ataku zaklęciami. Źródło magii — 3 punkty magii; wszystkie odnawiane na długi odpoczynek. Można przechowywać maks. 3 punkty. Punkty służą konwersji i Metamagii. Konwersja Koszt / efekt Aktywacja Komórka I → punkty 1 punkt Bez akcji Komórka II → punkty 2 punkty Bez akcji Punkty → komórka I 2 punkty Akcja dodatkowa Punkty → komórka II 3 punkty Akcja dodatkowa Metamagia — wybierz 2 opcje Opcja Pkt Efekt Dalekie 1 Podwój zasięg lub zamień dotyk na 9 m. Wzmocnione 1 Przerzuć do mod. CHA kości obrażeń (min. 1). Przedłużone 1 Podwój czas zaklęcia trwającego ≥1 min; ułatwia utrzymanie koncentracji. Subtelne 1 Bez słów, gestów i zwykłych komponentów. Transmutowane 1 Zmień typ obrażeń żywiołowych. Dalsze opcje na str. 19. Szczegóły metamagii i konwersji do ujednolicenia w module magii; zachować kosztowne komponenty i ograniczenia ekonomii akcji. Nie zakładać możliwości dowolnego łączenia kilku modyfikacji.\n\n11 / KONTYNUACJA Zaklinacz — specjalizacje Dalsze opcje Metamagii i pochodzenie mocy 19 Opcja Pkt Efekt Precyzyjne 1 Przerzuć k20 po nieudanym ataku zaklęciem. Bezpieczne 1 Chroń wybrane stworzenia przed własnym zaklęciem z rzutem obronnym. Podwójne 1 Dodaj cel, jeśli zaklęcie pozwala na to przy wyższej komórce. Przyspieszone 2 Zamień akcję rzucania na akcję dodatkową. Nieuchronne 2 Wybrany cel ma utrudnienie w obronie przeciw zaklęciu. Smoczy dziedzic Smocza wytrzymałość — +3 maks. HP; bez pancerza KP = 10 + mod. ZRĘ + mod. CHA. Smocze przebudzenie — W czasie Wrodzonej magii odporność na typ związany z dziedzictwem; raz na własną turę +1k4 obrażeń zaklęcia tego typu. Smocze dziedzictwo — Dwa dodatkowe zaklęcia smocze lub żywiołowe. Wybierz: czerwony/złoty — ogień; biały/srebrny — zimno; niebieski/brązowy — błyskawice; czarny/miedziany — kwas; zielony — trucizna. Tkacz chaosu Erupcja dzikiej magii — Po rzuceniu zaklęcia z komórki rzuć k20 (maks. raz na turę). Wynik 20 wywołuje erupcję; podczas Wrodzonej magii 18–20. Następnie rzuć k20 na efekt (str. 20). Fala chaosu — Zapewnij sobie przewagę na dowolny test k20. Początkowo 1 użycie na długi odpoczynek; następne zaklęcie z komórki wywołuje erupcję automatycznie i odnawia użycie Fali. Psionik Telepatyczna więź — Komunikacja z jednym chętnym stworzeniem do 18 m, wspólny język, bez punktów. Telekineza — Manipuluj niezajętym przedmiotem do 10 kg w 9 m; 1 pkt zwiększa limit do 50 kg na jedną akcję. Nie zadaje bezpośrednio obrażeń ani nie przejmuje trzymanych przedmiotów. Psioniczna dominacja — Podczas Wrodzonej magii raz na własną turę za 1 pkt: cel trafiony zaklęciem lub po nieudanej obronie otrzymuje +1k6 psychicznych albo utrudnienie następnego ataku przed początkiem kolejnej tury zaklinacza. Wiedza psioniczna — Dwa dodatkowe zaklęcia związane z umysłem, emocjami lub telekinezą. \n\n11 / KONTYNUACJA Tabela dzikiej magii Tkacz chaosu • drugi rzut k20 po aktywacji erupcji 20 k20 Efekt 1 Tracisz 1k4 HP. 2 Prędkość spada o połowę do końca następnej tury. 3 Włosy zmieniają kolor na godzinę. 4 Głos staje się nienaturalnie wysoki przez minutę. 5 Wokół Ciebie pojawiają się iluzoryczne motyle. 6 Skóra zaczyna świecić przez minutę. 7 W pobliżu rozlega się tajemnicza muzyka. 8 Przez minutę pozostawiasz kolorowe ślady. 9 Otrzymujesz 1k4 tymczasowych HP. 10 Odzyskujesz 1k4 HP. 11 Prędkość wzrasta o 3 m na minutę. 12 Możesz natychmiast magicznie przemieścić się o 3 m na wolne pole. 13 +1 KP do początku następnej tury. 14 Przewaga w następnym teście umiejętności w ciągu minuty. 15 Przewaga w następnym rzucie obronnym w ciągu minuty. 16 Najbliższy sojusznik odzyskuje 1k4 HP. 17 Odzyskujesz 1 punkt magii. 18 Następne zaklęcie z obrażeniami w ciągu minuty zada dodatkowe 1k6. 19 Odzyskujesz jedną wykorzystaną komórkę I kręgu. 20 Odzyskujesz wszystkie punkty magii. Tabela zaakceptowana jako baza. Negatywne efekty mają być lekkie; humor i nieprzewidywalność nie powinny odbierać całej drużynie możliwości działania.\nAktualne parametry znajdziesz na kartach wybranych zdolności i zaklęć.",
     "pendingChoices": [
       {
         "id": "metamagic",
@@ -1787,30 +2804,31 @@
         "step": "abilities"
       }
     ],
-    "completionIssues": [
-      "Lista biegłości klasowych nie została ustalona w raporcie (wymagane: 2).",
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe.",
-      "Katalog magii nie jest kompletny: 4 sztuczek i 6 zaklęć oraz dodatkowe wybory opisane w klasie/specjalizacji."
-    ],
+    "completionIssues": [],
     "spellcasting": {
       "attributeId": "charisma",
       "cantripCount": 4,
       "spellCount": 6,
-      "catalogPending": true,
+      "catalogPending": false,
       "allowedLevels": [
+        0,
         1,
         2
       ],
-      "rules": "Wspólny katalog i pełne reguły magii pozostają otwarte."
+      "rules": "Sztuczki bez komórek. Zaklęcia 1.–2. kręgu z aktualnego katalogu D&D 2024. Wybory i liczby zgodne z profilem DnD-Lite. Bonusy specjalizacji są dodatkowe. Składniki, akcje i skutki rozlicz przy stole.",
+      "enabled": true,
+      "innateResourceId": "innate-magic",
+      "createExtraSlots": true
     },
-    "equipmentProficiencies": "Broń prosta; brak pancerza."
+    "equipmentProficiencies": "Broń prosta; brak pancerza.",
+    "armorTraining": []
   },
   {
     "id": "artificer",
     "name": "Artificer",
     "image": null,
     "storyDescription": "Alchemik i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Alchemik, Konstruktor, Mistrz technomagii. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz specjalizację, dwie umiejętności, dwie sztuczki, cztery zaklęcia i schematy. Naprawę i czary specjalizacji otrzymujesz dodatkowo. Wybierz aktywne wynalazki spośród poznanych.",
     "playStyle": "Wynalazca terenowy • Trudność 5/5 • Wersja na przyjęcie",
     "difficulty": "4–5/5",
     "baseHealth": 18,
@@ -1841,11 +2859,91 @@
         "maximumCount": 1
       }
     ],
-    "availableSpellIds": [],
-    "spellChoicePools": [],
-    "availableSkillIds": [],
+    "availableSpellIds": [
+      "light",
+      "mage-hand",
+      "guidance",
+      "fire-bolt",
+      "acid-splash",
+      "message",
+      "prestidigitation",
+      "ray-of-frost",
+      "spare-the-dying",
+      "thorn-whip",
+      "alarm",
+      "cure-wounds",
+      "detect-magic",
+      "faerie-fire",
+      "grease",
+      "identify",
+      "disguise-self",
+      "expeditious-retreat",
+      "false-life",
+      "feather-fall",
+      "jump",
+      "longstrider",
+      "purify-food-and-drink",
+      "sanctuary"
+    ],
+    "spellChoicePools": [
+      {
+        "id": "cantrips",
+        "label": "Sztuczki wynalazcy",
+        "kind": "cantrip",
+        "requiredCount": 2,
+        "maximumCount": 2,
+        "uniqueSpells": true,
+        "spellIds": [
+          "light",
+          "mage-hand",
+          "guidance",
+          "fire-bolt",
+          "acid-splash",
+          "message",
+          "prestidigitation",
+          "ray-of-frost",
+          "spare-the-dying",
+          "thorn-whip"
+        ]
+      },
+      {
+        "id": "spells",
+        "label": "Zaklęcia wynalazcy",
+        "kind": "spell",
+        "requiredCount": 4,
+        "maximumCount": 4,
+        "uniqueSpells": true,
+        "spellIds": [
+          "alarm",
+          "cure-wounds",
+          "detect-magic",
+          "faerie-fire",
+          "grease",
+          "identify",
+          "disguise-self",
+          "expeditious-retreat",
+          "false-life",
+          "feather-fall",
+          "jump",
+          "longstrider",
+          "purify-food-and-drink",
+          "sanctuary"
+        ]
+      }
+    ],
+    "availableSkillIds": [
+      "investigation",
+      "arcana",
+      "history",
+      "medicine",
+      "nature",
+      "sleight-of-hand",
+      "perception"
+    ],
     "skillChoiceCount": 2,
-    "equipmentSetIds": [],
+    "equipmentSetIds": [
+      "artificer-kit"
+    ],
     "resources": [
       {
         "id": "engineering",
@@ -1872,21 +2970,21 @@
         "status": "robocza — raport 0.3"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "constitution",
       "intelligence"
     ],
-    "skillsPending": true,
+    "skillsPending": false,
     "rulesVersion": "classes-0.3",
     "rulesPages": [
       26,
       27,
       28
     ],
-    "rulesText": "14 / KLASA ZAAWANSOWANA Artificer Wynalazca terenowy • Trudność 5/5 • Wersja na przyjęcie 26 Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; INT; następnie KON, ZRĘ Rzuty obronne KON, INT Biegłości 2 klasowe; narzędzia złodziejskie, majsterkowicza i 1 rzemieślnicze Wyposażenie Broń prosta; lekkie, średnie pancerze i tarcze Magia 2 sztuczki + Mending; 4 zaklęcia + specjalizacja; 3 komórki I; INT Przenośny warsztat — Torba, rękawica, pas lub walizka — wybór wyglądu. Zawiera podstawowe komponenty, bez ewidencji pojedynczych materiałów i wymogu stacjonarnego warsztatu. Magiczne majsterkowanie — Drobne efekty użytkowe, naprawy i proste przedmioty za pomocą narzędzi; bez kosztu, maks. trzy drobne magiczne modyfikacje jednocześnie. Punkty inżynierii — 3 punkty, krótki odpoczynek +1, długi wszystkie. Osobne od komórek. Geniusz wynalazcy — Reakcja po nieudanym teście atrybutu lub rzucie obronnym siebie albo widocznego sojusznika do 9 m. Dodaj mod. INT (min. +1). 2 użycia na długi odpoczynek. Improwizowany wynalazek — aktualna wersja Złożoność Koszt Czas Drobny efekt użytkowy 0 Akcja Proste urządzenie 1 pkt Akcja Skomplikowane urządzenie 2 pkt 1 minuta Zaawansowany wynalazek 3 pkt 5 minut MG ustala wykonalność, test, czas działania, potrzebne warunki i konsekwencje przed próbą. Improwizowane wynalazki są tymczasowe i poza limitem aktywnych schematów. Przykłady: magiczny tłumacz, pokaz iluzji, analiza magicznego przedmiotu, naprawa pozytywki. Brak warsztatu nie jest powodem automatycznego odrzucenia pomysłu. Schematy wynalazków — Poznaj 4, utrzymuj 2 aktywne (Technomag: 6/3). Start z gotowymi wynalazkami. Zmiana jednej konfiguracji: 1 minuta + 1 pkt inżynierii lub odpoczynek (pierwotnie jedna zmiana po krótkim, pełna po długim). OTWARTE: dokładny zakres jednej zmiany, czas aktywacji i trwania gadżetów, granice improwizacji. Wszystkie wynalazki są fikcyjną technomagią, bez wymogu realistycznego projektowania.\n\n14 / KONTYNUACJA Artificer — schematy i alchemia Gotowe wyposażenie, niezależne od dostępu do warsztatu 27 Schemat Efekt Koszt Wzmacniacz pancerza +1 KP Pasywny Arkaniczny wzmacniacz +1 do ataków zaklęciami Pasywny Stabilizator Przewaga koncentracji Pasywny Optyka magiczna Widzenie w ciemności 18 m Pasywny Rękawica telekinetyczna Niezajęte przedmioty do 10 kg, 9 m 0 Magnes arkaniczny Niezajęty metalowy przedmiot do 25 kg, 9 m 1 pkt Projektor iluzji Jak Silent Image 1 pkt Generator bariery 1k8+INT tymczasowych HP sobie/sąsiadowi 1 pkt Rezonator Jak Detect Magic 1 pkt Moduł komunikacyjny Dwa sparowane urządzenia do 1 km 0 Stabilizator upadku Jak Feather Fall, jeden cel 1 pkt Ekspander przestrzeni Magiczna torba o większej pojemności Pasywny Można przekazać wynalazki sojusznikom; korzystają ze wspólnej puli punktów inżynierii właściciela. Identyczne premie nie sumują się. Alchemik — podręczne laboratorium Start i każdy długi odpoczynek: 3 wybrane mikstury; Szybka synteza: akcja + 1 pkt za dodatkową. Wypicie: akcja dodatkowa; podanie innemu: akcja. Niewykorzystane tracą właściwości po następnym długim odpoczynku. Bez stanowiska alchemicznego; dodatkowe eliksiry według improwizacji. Mikstura Efekt Lecznicza / Wytrzymałości 2k4+INT HP / 1k8+INT tymczasowych HP Szybkości / Odporności +3 m przez 10 min / odporność na wybrany typ żywiołowy na 1 min Skupienia / Przemiany +1k4 do następnego testu w 10 min / jak Disguise Self na godzinę Wodnego oddechu / Oczyszczenia Oddychanie pod wodą 10 min / usuwa Zatruty Jasnego umysłu / Kociego wzroku Przewaga kolejnego Śledztwa lub Historii w 10 min / ciemność 18 m, 1 h Niezwykłego głosu / Trzeźwości Zmiana głosu 10 min / usuwa fabularne upojenie, nie obrażenia ani poważne skutki Alchemiczna specjalizacja — Raz na własną turę +mod. INT do jednego rzutu leczenia lub kwasu/ognia/trucizny z zaklęcia zużywającego komórkę. Dodatkowe zaklęcia: Healing Word i Ray of Sickness.\n\n14 / KONTYNUACJA Artificer — konstruktor i technomag Kompaktowe wyposażenie oraz tryb reprezentacyjny 28 Konstruktor Jeden stały automat; wybierz archetyp i moduł. Działa w turze właściciela; sam się porusza, akcja na polecenie wymaga akcji dodatkowej Artificera, bez niej Unik. Atak: biegłość + INT. Tryb kompaktowy: mały, przenośny, użytkowy, nie atakuje; aktywny: pełne statystyki. Przełączenie akcją dodatkową bez kosztu; wspólne HP. Automat HP / KP / ruch Obrażenia / cecha Strażnik 24 / 14 / 9 m 1k4+INT; reakcja utrudnia atak na sąsiedniego sojusznika. Egzekutor 16 / 13 / 9 m 1k8+INT; 1 pkt za +1k6 mocy po trafieniu, raz na turę. Asystent 12 / 12 / 12 m 1k4+INT; przewaga w odpowiednich testach, gdy może pomóc. Naprawa terenowa — Akcja + 1 pkt: 2k6+INT HP automatu. Mending: 1k6 HP maks. 2 razy na długi odpoczynek. Odbudowa po długim odpoczynku lub awaryjnie 1/długi odpoczynek, 2 pkt i 5 min, połowa maks. HP. Moduł — Wybierz: +4 maks. HP, +3 m ruchu, widzenie w ciemności 18 m lub biegłość w narzędziu. Zaklęcia: Shield i Grease. Mistrz technomagii Pancerz arkaniczny: ciężkie pancerze, brak wymogu SIŁ, ognisko magii, zakładanie/zdejmowanie akcją, fabularne zastąpienie kończyny. Tryb reprezentacyjny: elegancki strój, KP 10+ZRĘ, bez bojowych zdolności modelu. Tryb bojowy: pełna ochrona i cechy modelu. Przełączenie akcją dodatkową bez kosztu, widoczne. Model Zdolność Bastion +1 KP; 1 pkt + akcja dodatkowa = 1k8+INT tymczasowych HP. Szturmowiec Magiczny atak energią 9 m, 1k8+INT mocy; 1 pkt po trafieniu +1k6. Infiltrator +3 m i przewaga Skradania; 1 pkt = niewidzialność do początku następnej tury, kończy się przy ataku/czarowaniu. Rozbudowana technologia — 6 schematów, 3 aktywne; pancerz poza limitem. Model zmieniany po długim odpoczynku. Awaryjne przeciążenie — Akcja dodatkowa, 1/długi odpoczynek: odzyskaj 1 pkt. Zaklęcia: Thunderwave i Longstrider. OTWARTE: typ akcji ataku Szturmowca i niewidzialności, premie KP i trybów, sensory i statystyki kompaktowego automatu, pełna odbudowa i interakcje z Mending. Start: gotowy pancerz/automat, pełne punkty, komórki i schematy.",
+    "rulesText": "14 / KLASA ZAAWANSOWANA Artificer Wynalazca terenowy • Trudność 5/5 • Wersja na przyjęcie 26 Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; INT; następnie KON, ZRĘ Rzuty obronne KON, INT Biegłości 2 klasowe; narzędzia złodziejskie, majsterkowicza i 1 rzemieślnicze Wyposażenie Broń prosta; lekkie, średnie pancerze i tarcze Magia 2 sztuczki + Mending; 4 zaklęcia + specjalizacja; 3 komórki I; INT Przenośny warsztat — Torba, rękawica, pas lub walizka — wybór wyglądu. Zawiera podstawowe komponenty, bez ewidencji pojedynczych materiałów i wymogu stacjonarnego warsztatu. Magiczne majsterkowanie — Drobne efekty użytkowe, naprawy i proste przedmioty za pomocą narzędzi; bez kosztu, maks. trzy drobne magiczne modyfikacje jednocześnie. Punkty inżynierii — 3 punkty, krótki odpoczynek +1, długi wszystkie. Osobne od komórek. Geniusz wynalazcy — Reakcja po nieudanym teście atrybutu lub rzucie obronnym siebie albo widocznego sojusznika do 9 m. Dodaj mod. INT (min. +1). 2 użycia na długi odpoczynek. Improwizowany wynalazek — aktualna wersja Złożoność Koszt Czas Drobny efekt użytkowy 0 Akcja Proste urządzenie 1 pkt Akcja Skomplikowane urządzenie 2 pkt 1 minuta Zaawansowany wynalazek 3 pkt 5 minut MG ustala wykonalność, test, czas działania, potrzebne warunki i konsekwencje przed próbą. Improwizowane wynalazki są tymczasowe i poza limitem aktywnych schematów. Przykłady: magiczny tłumacz, pokaz iluzji, analiza magicznego przedmiotu, naprawa pozytywki. Brak warsztatu nie jest powodem automatycznego odrzucenia pomysłu. Schematy wynalazków — Poznaj 4, utrzymuj 2 aktywne (Technomag: 6/3). Start z gotowymi wynalazkami. Zmiana jednej konfiguracji: 1 minuta + 1 pkt inżynierii lub odpoczynek (pierwotnie jedna zmiana po krótkim, pełna po długim). \n\n14 / KONTYNUACJA Artificer — schematy i alchemia Gotowe wyposażenie, niezależne od dostępu do warsztatu 27 Schemat Efekt Koszt Wzmacniacz pancerza +1 KP Pasywny Arkaniczny wzmacniacz +1 do ataków zaklęciami Pasywny Stabilizator Przewaga koncentracji Pasywny Optyka magiczna Widzenie w ciemności 18 m Pasywny Rękawica telekinetyczna Niezajęte przedmioty do 10 kg, 9 m 0 Magnes arkaniczny Niezajęty metalowy przedmiot do 25 kg, 9 m 1 pkt Projektor iluzji Jak Silent Image 1 pkt Generator bariery 1k8+INT tymczasowych HP sobie/sąsiadowi 1 pkt Rezonator Jak Detect Magic 1 pkt Moduł komunikacyjny Dwa sparowane urządzenia do 1 km 0 Stabilizator upadku Jak Feather Fall, jeden cel 1 pkt Ekspander przestrzeni Magiczna torba o większej pojemności Pasywny Można przekazać wynalazki sojusznikom; korzystają ze wspólnej puli punktów inżynierii właściciela. Identyczne premie nie sumują się. Alchemik — podręczne laboratorium Start i każdy długi odpoczynek: 3 wybrane mikstury; Szybka synteza: akcja + 1 pkt za dodatkową. Wypicie: akcja dodatkowa; podanie innemu: akcja. Niewykorzystane tracą właściwości po następnym długim odpoczynku. Bez stanowiska alchemicznego; dodatkowe eliksiry według improwizacji. Mikstura Efekt Lecznicza / Wytrzymałości 2k4+INT HP / 1k8+INT tymczasowych HP Szybkości / Odporności +3 m przez 10 min / odporność na wybrany typ żywiołowy na 1 min Skupienia / Przemiany +1k4 do następnego testu w 10 min / jak Disguise Self na godzinę Wodnego oddechu / Oczyszczenia Oddychanie pod wodą 10 min / usuwa Zatruty Jasnego umysłu / Kociego wzroku Przewaga kolejnego Śledztwa lub Historii w 10 min / ciemność 18 m, 1 h Niezwykłego głosu / Trzeźwości Zmiana głosu 10 min / usuwa fabularne upojenie, nie obrażenia ani poważne skutki Alchemiczna specjalizacja — Raz na własną turę +mod. INT do jednego rzutu leczenia lub kwasu/ognia/trucizny z zaklęcia zużywającego komórkę. Dodatkowe zaklęcia: Healing Word i Ray of Sickness.\n\n14 / KONTYNUACJA Artificer — konstruktor i technomag Kompaktowe wyposażenie oraz tryb reprezentacyjny 28 Konstruktor Jeden stały automat; wybierz archetyp i moduł. Działa w turze właściciela; sam się porusza, akcja na polecenie wymaga akcji dodatkowej Artificera, bez niej Unik. Atak: biegłość + INT. Tryb kompaktowy: mały, przenośny, użytkowy, nie atakuje; aktywny: pełne statystyki. Przełączenie akcją dodatkową bez kosztu; wspólne HP. Automat HP / KP / ruch Obrażenia / cecha Strażnik 24 / 14 / 9 m 1k4+INT; reakcja utrudnia atak na sąsiedniego sojusznika. Egzekutor 16 / 13 / 9 m 1k8+INT; 1 pkt za +1k6 mocy po trafieniu, raz na turę. Asystent 12 / 12 / 12 m 1k4+INT; przewaga w odpowiednich testach, gdy może pomóc. Naprawa terenowa — Akcja + 1 pkt: 2k6+INT HP automatu. Mending: 1k6 HP maks. 2 razy na długi odpoczynek. Odbudowa po długim odpoczynku lub awaryjnie 1/długi odpoczynek, 2 pkt i 5 min, połowa maks. HP. Moduł — Wybierz: +4 maks. HP, +3 m ruchu, widzenie w ciemności 18 m lub biegłość w narzędziu. Zaklęcia: Shield i Grease. Mistrz technomagii Pancerz arkaniczny: ciężkie pancerze, brak wymogu SIŁ, ognisko magii, zakładanie/zdejmowanie akcją, fabularne zastąpienie kończyny. Tryb reprezentacyjny: elegancki strój, KP 10+ZRĘ, bez bojowych zdolności modelu. Tryb bojowy: pełna ochrona i cechy modelu. Przełączenie akcją dodatkową bez kosztu, widoczne. Model Zdolność Bastion +1 KP; 1 pkt + akcja dodatkowa = 1k8+INT tymczasowych HP. Szturmowiec Magiczny atak energią 9 m, 1k8+INT mocy; 1 pkt po trafieniu +1k6. Infiltrator +3 m i przewaga Skradania; 1 pkt = niewidzialność do początku następnej tury, kończy się przy ataku/czarowaniu. Rozbudowana technologia — 6 schematów, 3 aktywne; pancerz poza limitem. Model zmieniany po długim odpoczynku. Awaryjne przeciążenie — Akcja dodatkowa, 1/długi odpoczynek: odzyskaj 1 pkt. Zaklęcia: Thunderwave i Longstrider.\nAktualne parametry znajdziesz na kartach wybranych zdolności i zaklęć.",
     "pendingChoices": [
       {
         "id": "schemes",
@@ -1941,32 +3039,34 @@
         }
       }
     ],
-    "completionIssues": [
-      "Lista biegłości klasowych nie została ustalona w raporcie (wymagane: 2).",
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe.",
-      "Katalog magii nie jest kompletny: 2 sztuczek i 4 zaklęć oraz dodatkowe wybory opisane w klasie/specjalizacji."
-    ],
     "spellcasting": {
       "attributeId": "intelligence",
       "cantripCount": 2,
       "spellCount": 4,
-      "catalogPending": true,
+      "catalogPending": false,
       "allowedLevels": [
+        0,
         1
       ],
-      "rules": "Wspólny katalog i pełne reguły magii pozostają otwarte."
+      "rules": "Wybierz dwie sztuczki i cztery czary I kręgu. Naprawa i dwa czary specjalizacji są dodatkowe. Używasz Inteligencji i narzędzi jako ogniska.",
+      "enabled": true
     },
     "spellIds": [
       "mending"
     ],
-    "equipmentProficiencies": "Broń prosta; lekkie i średnie pancerze, tarcze; narzędzia złodziejskie, majsterkowicza i jedno rzemieślnicze (wybór zapisz w notatkach)."
+    "equipmentProficiencies": "Broń prosta; lekkie i średnie pancerze, tarcze; narzędzia złodziejskie, majsterkowicza i jedno rzemieślnicze (wybór zapisz w notatkach).",
+    "armorTraining": [
+      "light",
+      "medium",
+      "shield"
+    ]
   },
   {
     "id": "gunslinger",
     "name": "Gunslinger",
     "image": null,
     "storyDescription": "Gambler i inne drogi rozwoju wybranej klasy.",
-    "beginnerDescription": "Wybierz jedną specjalizację: Gambler, Strzelec wyborowy, Rewolwerowiec. Zasady przyjęte do testów; brakujące ustalenia są oznaczone w podsumowaniu.",
+    "beginnerDescription": "Wybierz specjalizację, trzy umiejętności i zestaw. Zimna krew pozwala poprawić nieudany rzut. Iskra eteru obsługuje wszystkie trzy specjalizacje.",
     "playStyle": "Refleks i precyzja • Trudność 2/5 • Autorska klasa D&D Lite",
     "difficulty": "2/5",
     "baseHealth": 18,
@@ -1997,9 +3097,18 @@
     ],
     "availableSpellIds": [],
     "spellChoicePools": [],
-    "availableSkillIds": [],
+    "availableSkillIds": [
+      "acrobatics",
+      "perception",
+      "investigation",
+      "sleight-of-hand",
+      "intimidation",
+      "survival"
+    ],
     "skillChoiceCount": 3,
-    "equipmentSetIds": [],
+    "equipmentSetIds": [
+      "gunslinger-kit"
+    ],
     "resources": [
       {
         "id": "cool-head",
@@ -2010,24 +3119,23 @@
         "status": "robocza — raport 0.3"
       }
     ],
-    "creationStatus": "playtest",
-    "mechanicsStatus": "przyjęte; wartości robocze — raport klas 0.3",
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego",
     "healthAttributeMultiplier": 3,
     "savingThrowProficiencies": [
       "dexterity",
       "charisma"
     ],
-    "skillsPending": true,
+    "skillsPending": false,
     "rulesVersion": "classes-0.3",
     "rulesPages": [
       5
     ],
-    "rulesText": "04 / KLASA ŁATWA Gunslinger Refleks i precyzja • Trudność 2/5 • Autorska klasa D&D Lite Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; główna ZRĘ, drugorzędna KON lub CHA Rzuty obronne ZRĘ, CHA Biegłości i sprzęt 3 biegłości klasowe; broń prosta, broń palna, ręczne kusze; lekkie pancerze Zdolności wspólne Zimna krew — po nieudanym ataku z broni palnej można dodać 1k4 do rzutu trafienia. 2 użycia, odnawiane w całości po krótkim lub długim odpoczynku; bez dodatkowej akcji. Szybki refleks — +2 do inicjatywy. Szybkie dobycie — raz na własną turę dodatkowa możliwość dobycia lub schowania broni bez zużywania akcji. Oko strzelca — przewaga w testach Percepcji dotyczących odległych obiektów, stworzeń lub szczegółów. Specjalizacje — zasady rozgrywki fikcyjnej Gambler (Hazardzista) — Szczęśliwa dziewiętnastka: krytyk przy naturalnym 19 lub 20 na k20 w atakach bronią palną. As w rękawie: zużyj Zimną krew zamiast jej standardowego efektu, aby przerzucić własne k20 (atak, test umiejętności, rzut obronny); obowiązuje nowy wynik. Strzelec wyborowy — Mistrz dalekiego dystansu: raz we własnej turze po trafieniu bronią palną w grze celu odległego o co najmniej 9 m, +1k6 obrażeń. Niezachwiana precyzja: jeśli postać nie ruszyła się w turze, nie otrzymuje utrudnienia z dalekiego zasięgu broni w grze. Rewolwerowiec — Walka w zwarciu: brak utrudnienia do ataków bronią palną wynikającego z obecności sąsiedniego przeciwnika. Nieustanny ruch: raz we własnej turze po ataku na cel do 3 m, dodatkowe 3 m ruchu bez ataku okazyjnego tego celu; trafienie niewymagane. Błyskawiczny strzał: 1 dodatkowy atak jako akcja dodatkowa na cel do 3 m, raz na krótki/długi odpoczynek. Kreator i zależności Wybór wyposażenia (proponowane: rewolwer, długi karabin, dwa rewolwery, strzelba) nie jest drugim stylem walki. Wybierz 1 z 3 specjalizacji. Archetypy mają się odróżniać na poziomie mechaniki gry, bez symulacji obsługi prawdziwego uzbrojenia. OTWARTE: statystyki fikcyjnej broni, amunicja, przeładowanie, lista biegłości i interakcje z mistrzostwem broni. Progi dystansów i limity są robocze. Nie wprowadzać skomplikowanych zacięć ani dodatkowego mikrozarządzania.",
+    "rulesText": "04 / KLASA ŁATWA Gunslinger Refleks i precyzja • Trudność 2/5 • Autorska klasa D&D Lite Parametr Ustalenie HP / atrybuty 18 + 3 × mod. KON; główna ZRĘ, drugorzędna KON lub CHA Rzuty obronne ZRĘ, CHA Biegłości i sprzęt 3 biegłości klasowe; broń prosta, broń palna, ręczne kusze; lekkie pancerze Zdolności wspólne Zimna krew — po nieudanym ataku z broni palnej można dodać 1k4 do rzutu trafienia. 2 użycia, odnawiane w całości po krótkim lub długim odpoczynku; bez dodatkowej akcji. Szybki refleks — +2 do inicjatywy. Szybkie dobycie — raz na własną turę dodatkowa możliwość dobycia lub schowania broni bez zużywania akcji. Oko strzelca — przewaga w testach Percepcji dotyczących odległych obiektów, stworzeń lub szczegółów. Specjalizacje — zasady rozgrywki fikcyjnej Gambler (Hazardzista) — Szczęśliwa dziewiętnastka: krytyk przy naturalnym 19 lub 20 na k20 w atakach bronią palną. As w rękawie: zużyj Zimną krew zamiast jej standardowego efektu, aby przerzucić własne k20 (atak, test umiejętności, rzut obronny); obowiązuje nowy wynik. Strzelec wyborowy — Mistrz dalekiego dystansu: raz we własnej turze po trafieniu bronią palną w grze celu odległego o co najmniej 9 m, +1k6 obrażeń. Niezachwiana precyzja: jeśli postać nie ruszyła się w turze, nie otrzymuje utrudnienia z dalekiego zasięgu broni w grze. Rewolwerowiec — Walka w zwarciu: brak utrudnienia do ataków bronią palną wynikającego z obecności sąsiedniego przeciwnika. Nieustanny ruch: raz we własnej turze po ataku na cel do 3 m, dodatkowe 3 m ruchu bez ataku okazyjnego tego celu; trafienie niewymagane. Błyskawiczny strzał: 1 dodatkowy atak jako akcja dodatkowa na cel do 3 m, raz na krótki/długi odpoczynek. Kreator i zależności Wybór wyposażenia (proponowane: rewolwer, długi karabin, dwa rewolwery, strzelba) nie jest drugim stylem walki. Wybierz 1 z 3 specjalizacji. Archetypy mają się odróżniać na poziomie mechaniki gry, bez symulacji obsługi prawdziwego uzbrojenia.\nAktualne parametry znajdziesz na kartach wybranych zdolności i zaklęć. Iskra eteru jest magicznym odpowiednikiem sprzętu klasy na potrzeby wszystkich jej efektów. Nie wymaga ewidencji amunicji.",
     "pendingChoices": [],
-    "completionIssues": [
-      "Lista biegłości klasowych nie została ustalona w raporcie (wymagane: 3).",
-      "Wyposażenie startowe wymaga zatwierdzenia w module wyposażenia. Dotychczasowe zestawy są testowe."
-    ],
-    "equipmentProficiencies": "Broń prosta, fikcyjna broń palna, ręczne kusze; lekkie pancerze."
+    "equipmentProficiencies": "Broń prosta, fikcyjna broń palna, ręczne kusze; lekkie pancerze.",
+    "armorTraining": [
+      "light"
+    ]
   }
 ]

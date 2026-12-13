@@ -112,7 +112,7 @@ export function reconcileCharacter(saved, catalogs) {
         for (const assignment of Object.values(model.abilities).flat()) {
             const item = lookup("abilities", assignment);
             if (!item || grantedAbilities.has(item.id)) continue;
-            if (item.abilityIds?.length || item.spellIds?.length || item.resourceGrants?.length || item.pendingChoices?.length)
+            if (item.abilityIds?.length || item.spellIds?.length || item.itemIds?.length || item.resourceGrants?.length || item.pendingChoices?.length)
                 grant({...item, statModifiers: []}, "ability");
             grantedAbilities.add(item.id); changed = true;
         }

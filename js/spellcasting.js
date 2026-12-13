@@ -16,17 +16,28 @@ export function spellcastingDetails(character, catalogs) {
     const modifier = Number.isFinite(score) ? Math.floor((score - 10) / 2) : null;
     const proficiency = catalogs.config?.proficiencyBonus?.value ?? 0;
     const saved = character.playState?.concentration;
-    const concentration = saved?.ownerClassId === cls.id && spells.some(s => s.id === saved.spellId && s.concentration) ? saved : null;
+    const concentration = saved?.ownerClassId === cls.id && (spells.some(s => s.id === saved.spellId && s.concentration) ||
+        (saved.improvised && casting.improvisationResourceId && catalogs.spells?.some(s=>s.id===saved.spellId&&s.concentration&&s.classIds?.includes(cls.id)&&casting.allowedLevels.includes(s.level))) ||
+        abilities.some(a=>a.id===saved.abilityId&&a.concentrationEffect)) ? saved : null;
     const armor = catalogs.equipment?.find(i => i.id === character.loadout?.armorId);
     const freeCasts=abilities.map(a=>a.freeSpellCast).filter(rule=>rule&&spells.some(s=>s.id===rule.spellId));
+    const atWillSpells=abilities.flatMap(a=>a.atWillSpellIds??[]).filter(id=>spells.some(s=>s.id===id));
+    const armorTraining=[...(cls.armorTraining??[]),...abilities.flatMap(a=>a.armorTraining??[])];
+    const form=abilities.find(a=>a.id===character.playState?.activeFormId);
+    const innateActive=Boolean(casting.innateResourceId&&character.playState?.innateMagicActive);
     return {spells, freeCasts, attributeId: casting.attributeId, modifier,
-        attackBonus: modifier === null ? null : proficiency + modifier,
-        saveDc: modifier === null ? null : 8 + proficiency + modifier,
+        atWillSpells, pactSlotLevel:casting.pactSlotLevel, innateActive,
+        attackAdvantage:innateActive, improvisationResourceId:casting.improvisationResourceId,
+        formBlocked:Boolean(form?.blocksSpellcasting),
+        attackBonus: modifier === null ? null : proficiency + modifier + abilities.reduce((sum,a)=>sum+(a.spellAttackBonus??0),0),
+        saveDc: modifier === null ? null : 8 + proficiency + modifier + (innateActive?1:0),
         concentration, mark, markDice: abilities.find(a => a.huntersMarkDice)?.huntersMarkDice ?? mark?.dice,
-        armorBlocked: cls.id === 'ranger' && armor?.armorCategory === 'heavy'};
+        armorBlocked: cls.armorTraining ? Boolean(armor && !armorTraining.includes(armor.armorCategory)) : cls.id === 'ranger' && armor?.armorCategory === 'heavy'};
 }
 
 export function reconcileSpellcasting(character, catalogs) {
+    const cls=catalogs.classes?.find(c=>c.id===character.class?.id);
+    if(character.playState?.innateMagicActive&&!cls?.spellcasting?.innateResourceId)character.playState.innateMagicActive=false;
     const saved = character.playState?.concentration;
     if (saved && !spellcastingDetails(character, catalogs)?.concentration) {
         character.playState.concentration = null;

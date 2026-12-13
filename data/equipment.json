@@ -725,5 +725,311 @@
     "abilityIds": [],
     "statModifiers": [],
     "creationStatus": "ready"
+  },
+  {
+    "id": "caster-daggers",
+    "name": "2 sztylety",
+    "description": "Broń prosta według D&D 2024.",
+    "type": "weapon",
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k4",
+      "type": "kłute"
+    },
+    "weaponProfile": {
+      "kind": "melee",
+      "category": "simple",
+      "hands": 1,
+      "attributeIds": [
+        "strength",
+        "dexterity"
+      ],
+      "weaponKind": "dagger",
+      "light": true,
+      "thrownRange": 6,
+      "longRange": 18
+    }
+  },
+  {
+    "id": "caster-sickle",
+    "name": "Sierp",
+    "description": "Broń prosta według D&D 2024.",
+    "type": "weapon",
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k4",
+      "type": "cięte"
+    },
+    "weaponProfile": {
+      "kind": "melee",
+      "category": "simple",
+      "hands": 1,
+      "attributeIds": [
+        "strength"
+      ],
+      "weaponKind": "sickle",
+      "light": true
+    }
+  },
+  {
+    "id": "caster-mace",
+    "name": "Buzdygan",
+    "description": "Broń prosta według D&D 2024.",
+    "type": "weapon",
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k6",
+      "type": "obuchowe"
+    },
+    "weaponProfile": {
+      "kind": "melee",
+      "category": "simple",
+      "hands": 1,
+      "attributeIds": [
+        "strength"
+      ],
+      "weaponKind": "mace"
+    }
+  },
+  {
+    "id": "caster-quarterstaff",
+    "name": "Kostur — ognisko magii",
+    "description": "Broń prosta według D&D 2024.",
+    "type": "weapon",
+    "creationStatus": "ready",
+    "damage": {
+      "dice": "1k6",
+      "type": "obuchowe"
+    },
+    "weaponProfile": {
+      "kind": "melee",
+      "category": "simple",
+      "hands": 1,
+      "attributeIds": [
+        "strength"
+      ],
+      "weaponKind": "quarterstaff",
+      "versatileDice": "1k8"
+    }
+  },
+  {
+    "id": "chain-shirt",
+    "name": "Koszulka kolcza",
+    "type": "armor",
+    "description": "Średni pancerz: klasa pancerza 13 + Zręczność (maksymalnie +2).",
+    "armorCategory": "medium",
+    "armorValue": 13,
+    "armorDexterityCap": 2,
+    "statModifiers": [
+      {
+        "target": "stats.armorClass",
+        "operation": "setBase",
+        "value": 13
+      }
+    ],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "arcane-focus-orb",
+    "name": "Ognisko magiczne — kula",
+    "description": "Zastępuje zwykłe, niezużywane składniki materialne bez podanej ceny.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "arcane-focus-crystal",
+    "name": "Ognisko magiczne — kryształ",
+    "description": "Zastępuje zwykłe, niezużywane składniki materialne bez podanej ceny.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "herbalism-kit",
+    "name": "Zestaw zielarski",
+    "description": "Przybory do pracy z ziołami. Druid ma biegłość w tym zestawie.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "scholar-pack",
+    "name": "Pakiet uczonego",
+    "description": "Plecak, książka, atrament, pióro, 10 arkuszy pergaminu, 10 fiolek oleju i krzesiwo. Lampa.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "entertainer-pack",
+    "name": "Pakiet artysty",
+    "description": "Plecak, posłanie, dzwonek, latarnia z osłoną, lustro, 8 fiolek oleju, 9 dni racji, krzesiwo i bukłak. Trzy kostiumy; latarnia kierunkowa.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "dungeoneer-pack",
+    "name": "Pakiet badacza lochów",
+    "description": "Plecak, kolce, łom, 2 fiolki oleju, 10 dni racji, lina, krzesiwo, 10 pochodni i bukłak.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "robe",
+    "name": "Szata",
+    "description": "Zwykła szata; nie daje pancerza.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "occult-book",
+    "name": "Księga wiedzy okultystycznej",
+    "description": "Książka do badań i fabuły; nie ogranicza rzucania poznanych zaklęć.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-gold",
+    "name": "19 sztuk złota",
+    "description": "Monety startowe.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "bard-gold-alternative",
+    "name": "90 sztuk złota",
+    "description": "Alternatywny budżet startowy. Zakupy i dodanie sprzętu rozlicz z MG; sam budżet nie daje pancerza ani broni.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "cleric-gold",
+    "name": "7 sztuk złota",
+    "description": "Monety startowe.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "cleric-gold-alternative",
+    "name": "110 sztuk złota",
+    "description": "Alternatywny budżet startowy. Zakupy i dodanie sprzętu rozlicz z MG; sam budżet nie daje pancerza ani broni.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "warlock-gold",
+    "name": "15 sztuk złota",
+    "description": "Monety startowe.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "warlock-gold-alternative",
+    "name": "100 sztuk złota",
+    "description": "Alternatywny budżet startowy. Zakupy i dodanie sprzętu rozlicz z MG; sam budżet nie daje pancerza ani broni.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "druid-gold",
+    "name": "9 sztuk złota",
+    "description": "Monety startowe.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "druid-gold-alternative",
+    "name": "50 sztuk złota",
+    "description": "Alternatywny budżet startowy. Zakupy i dodanie sprzętu rozlicz z MG; sam budżet nie daje pancerza ani broni.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "wizard-gold",
+    "name": "5 sztuk złota",
+    "description": "Monety startowe.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "wizard-gold-alternative",
+    "name": "55 sztuk złota",
+    "description": "Alternatywny budżet startowy. Zakupy i dodanie sprzętu rozlicz z MG; sam budżet nie daje pancerza ani broni.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "sorcerer-gold",
+    "name": "28 sztuk złota",
+    "description": "Monety startowe.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "sorcerer-gold-alternative",
+    "name": "50 sztuk złota",
+    "description": "Alternatywny budżet startowy. Zakupy i dodanie sprzętu rozlicz z MG; sam budżet nie daje pancerza ani broni.",
+    "type": "gear",
+    "abilityIds": [],
+    "statModifiers": [],
+    "creationStatus": "ready"
+  },
+  {
+    "id": "gunslinger-arcane",
+    "name": "Iskra eteru",
+    "type": "weapon",
+    "description": "Fikcyjny atak dystansowy klasy Gunslinger. Liczy się do jej zdolności. Jedna iskra na atak, odnawia się sama po ataku. Bez dodatkowego mistrzostwa.",
+    "damage": {
+      "dice": "1k8",
+      "type": "mocy"
+    },
+    "weaponProfile": {
+      "attributeIds": [
+        "dexterity"
+      ],
+      "hands": 1,
+      "kind": "ranged",
+      "range": 18,
+      "longRange": 54
+    },
+    "statModifiers": [],
+    "abilityIds": [],
+    "creationStatus": "ready",
+    "mechanicsStatus": "DnD-Lite • adaptacja do profilu startowego"
   }
 ]

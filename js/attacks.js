@@ -65,7 +65,7 @@ export function calculateAttacks(character, catalogs, attributes) {
     for(const ability of abilities.filter(a=>a.attackProfile)){
         const p=ability.attackProfile,a=best(p.attributeIds);if(!a)continue;
         rows.push({name:ability.name,attackBonus:a.modifier+proficiency,damage:`${p.dice}${p.addDamageModifier?' '+signed(a.modifier):''} ${p.damageType}`,
-            attributeId:a.id,range:p.range,notes:'Zastępuje 1 atak. Koszt: 1 punkt energii, również przy pudle. Bez premii stylów broni.'});
+            attributeId:a.id,range:p.range,notes:p.notes??'Zastępuje 1 atak. Koszt: 1 punkt energii, również przy pudle. Bez premii stylów broni.'});
     }
     const casting=spellcastingDetails(character,catalogs);
     if(casting?.mark&&casting.concentration?.spellId===casting.mark.spellId){

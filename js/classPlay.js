@@ -24,30 +24,75 @@ export function setResource(character,catalogs,id,value) {
 }
 // Called when the casting is completed. Actions, targets, components and elapsed
 // fictional time are confirmed by the player; never consume both free use and slot.
-export function castPreparedSpell(character,catalogs,id,mode='slot',target='') {
-    const info=spellcastingDetails(character,catalogs),spell=info?.spells.find(s=>s.id===id);
-    if(!spell||info.armorBlocked||!['slot','free','ritual'].includes(mode))return false;
+export function castPreparedSpell(character,catalogs,id,mode='slot',target='',slotLevel=null) {
+    const info=spellcastingDetails(character,catalogs);
+    const improvised=mode==='improvised'&&info?.improvisationResourceId;
+    const spell=info?.spells.find(s=>s.id===id) ?? (improvised ? catalogs.spells.find(s=>s.id===id&&s.creationStatus==='ready'&&s.level>0&&s.level<=2&&s.classIds?.includes(character.class?.id)) : null);
+    if(!spell||info.armorBlocked||info.formBlocked||!['slot','free','ritual','cantrip','at-will','improvised'].includes(mode))return false;
+    if(improvised&&info.spells.some(s=>s.id===id))return false;
     if(typeof target!=='string')return false;
     if(id===info.mark?.spellId&&(!target.trim()||info.concentration?.spellId===id))return false;
-    let resourceId;
-    if(mode==='ritual'){if(!spell.ritual)return false;}
+    let resourceId,castLevel=spell.level;
+    if(mode==='cantrip'){if(spell.level!==0)return false;}
+    else if(mode==='at-will'){if(!info.atWillSpells.includes(id))return false;}
+    else if(mode==='ritual'){if(!spell.ritual)return false;}
     else if(mode==='free'){
         const rule=id===info.mark?.spellId?info.mark:info.freeCasts.find(r=>r.spellId===id);
         if(!rule)return false;resourceId=rule.freeResourceId;
     }
-    else resourceId=`spell-slots-${spell.level}`;
+    else {
+        const level=slotLevel??info.pactSlotLevel??spell.level;
+        if(spell.level===0||!Number.isInteger(level)||level<spell.level||(info.pactSlotLevel&&level!==info.pactSlotLevel))return false;
+        resourceId=`spell-slots-${level}`;
+        castLevel=level;
+    }
+    const resources=calculateCharacterStats(character,catalogs).resources;
+    const improvisation=improvised?resources.find(r=>r.id===info.improvisationResourceId):null;
+    if(improvised&&(!improvisation||(remainingResource(character,improvisation)??0)<1))return false;
     if(resourceId){
         const resource=calculateCharacterStats(character,catalogs).resources.find(r=>r.id===resourceId);
         if(!resource||(remainingResource(character,resource)??0)<1)return false;
         if(!setResource(character,catalogs,resourceId,remainingResource(character,resource)-1))return false;
     }
+    if(improvised)setResource(character,catalogs,improvisation.id,remainingResource(character,improvisation)-1);
     const state=playState(character);
-    if(spell.concentration)state.concentration={spellId:id,target:target.trim(),ownerClassId:character.class.id};
-    else if(mode==='ritual'||spell.castingTime==='1 minuta')state.concentration=null;
+    if(spell.concentration)state.concentration={spellId:id,target:target.trim(),ownerClassId:character.class.id,castLevel,...(improvised?{improvised:true}:{})};
+    else if(mode==='ritual'||/^\d+ (minut|godzin)/.test(spell.castingTime))state.concentration=null;
     return true;
+}
+export function activateInnateMagic(character,catalogs){
+    const cls=catalogs.classes.find(c=>c.id===character.class?.id),id=cls?.spellcasting?.innateResourceId;
+    if(!id||character.playState?.innateMagicActive)return false;
+    const r=calculateCharacterStats(character,catalogs).resources.find(r=>r.id===id);
+    if(!r||(remainingResource(character,r)??0)<1)return false;
+    setResource(character,catalogs,id,remainingResource(character,r)-1);playState(character).innateMagicActive=true;return true;
+}
+export function recoverMagic(character,catalogs,level){
+    const cls=catalogs.classes.find(c=>c.id===character.class?.id),rule=cls?.spellcasting?.recovery;
+    if(!rule||!rule.slotLevels.includes(level))return false;
+    const resources=calculateCharacterStats(character,catalogs).resources;
+    const use=resources.find(r=>r.id===rule.resourceId),slot=resources.find(r=>r.id==='spell-slots-'+level);
+    if(!use||!slot||(remainingResource(character,use)??0)<1||remainingResource(character,slot)>=slot.maximum)return false;
+    setResource(character,catalogs,use.id,remainingResource(character,use)-1);
+    setResource(character,catalogs,slot.id,remainingResource(character,slot)+Math.floor(rule.levelBudget/level));return true;
+}
+export function activateConcentrationAbility(character,catalogs,id,target=''){
+    const a=catalogs.abilities.find(a=>a.id===id),rule=a?.concentrationEffect;
+    if(!owns(character,id)||!rule||typeof target!=='string'||(rule.requiresTarget&&!target.trim()))return false;
+    const r=calculateCharacterStats(character,catalogs).resources.find(r=>r.id===rule.resourceId);
+    if(!r||(remainingResource(character,r)??0)<1)return false;
+    setResource(character,catalogs,r.id,remainingResource(character,r)-1);
+    playState(character).concentration={abilityId:id,spellId:'',target:target.trim(),ownerClassId:character.class.id};return true;
 }
 export function endConcentration(character){playState(character).concentration=null;}
 const owns=(character,id)=>Object.values(character.abilities??{}).flat().some(a=>(typeof a==='string'?a:a.id)===id);
+export function spendAbilityResource(character,catalogs,id){
+    const ability=catalogs.abilities.find(a=>a.id===id),cost=ability?.resourceCost;
+    if(!owns(character,id)||!ability.manualUse||!cost||!Number.isInteger(cost.amount)||cost.amount<1)return false;
+    const resource=calculateCharacterStats(character,catalogs).resources.find(r=>r.id===cost.resourceId);
+    if(!resource||(remainingResource(character,resource)??0)<cost.amount)return false;
+    return setResource(character,catalogs,resource.id,remainingResource(character,resource)-cost.amount);
+}
 export function useLayOnHands(character,catalogs,amount,mode='other'){
     if(character.class?.id!=='paladin'||!owns(character,'paladin-nalozenie-rak')||!['self','other','poison'].includes(mode))return false;
     if(!Number.isInteger(amount)||amount<1||(mode==='poison'&&amount!==5))return false;
@@ -91,6 +136,7 @@ export function recoverMonk(character,catalogs,die){
 }
 export function takeRest(character,catalogs,kind) {
     if(!['short','long'].includes(kind))return;
+    if(kind==='long'&&character.class?.spellcasting?.createExtraSlots)playState(character).createdSpellSlots={};
     for(const resource of calculateCharacterStats(character,catalogs).resources){
         const remaining=remainingResource(character,resource);
         if(remaining===null)continue;
@@ -141,8 +187,11 @@ export function convertSorcery(character,catalogs,level,direction){
     }
     if(direction==='to-slot'){
         const cost=level===1?2:3;
-        // Overflow spell slots were explicitly left open in the source report.
-        if(p<cost||s>=slot.maximum)return false;
+        if(p<cost)return false;
+        if(character.class?.spellcasting?.createExtraSlots){
+            const state=playState(character);state.createdSpellSlots??={};
+            state.createdSpellSlots[slot.id]=(state.createdSpellSlots[slot.id]??0)+1;
+        }else if(s>=slot.maximum)return false;
         setResource(character,catalogs,points.id,p-cost);setResource(character,catalogs,slot.id,s+1);return true;
     }
     return false;

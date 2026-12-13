@@ -74,8 +74,10 @@ export function calculateCharacterStats(character, catalogs) {
     const activeIds = new Set(Object.values(character.abilities ?? {}).flat().map(a => typeof a === "string" ? a : a.id));
     const definitions = (catalogs.abilities ?? []).filter(a => activeIds.has(a.id));
     const loadout = character.loadout ?? {};
+    const training=[...(character.class?.armorTraining??[]),...definitions.flatMap(a=>a.armorTraining??[])];
+    const trainedShield=!character.class?.armorTraining||training.includes('shield');
     const isReport = character.class?.rulesVersion === "classes-0.3";
-    const equipped = new Set([loadout.armorId, loadout.shieldId].filter(Boolean));
+    const equipped = new Set([loadout.armorId, trainedShield?loadout.shieldId:null].filter(Boolean));
     const modifiers = (character.statModifiers ?? []).filter(m => !isReport || !m.itemId ||
         !catalogs.equipment?.some(i => i.id === m.itemId && i.type === "armor") || equipped.has(m.itemId));
     const hpFormula = formulaConfig.maxHp ?? {};
@@ -104,13 +106,20 @@ export function calculateCharacterStats(character, catalogs) {
         if (!defense || (loadout.shieldId && !defense.allowShield)) continue;
         const mods = defense.attributes.map(id => attributes[id]?.modifier);
         if (mods.every(Number.isFinite)) {
-            const shield = loadout.shieldId ? (catalogs.equipment?.find(i => i.id === loadout.shieldId)?.statModifiers ?? [])
+            const shield = loadout.shieldId && trainedShield ? (catalogs.equipment?.find(i => i.id === loadout.shieldId)?.statModifiers ?? [])
                 .filter(m => m.target === "stats.armorClass" && m.operation === "add").reduce((n,m)=>n+m.value,0) : 0;
             armorClass = Math.max(armorClass ?? 0, 10 + mods.reduce((n,x)=>n+x,0) + shield);
         }
     }
-    if (loadout.shieldId && Number.isFinite(armorClass)) armorClass += definitions.reduce((n,a)=>n+(a.shieldArmorBonus??0),0);
-    if(definitions.some(a=>a.armorModel)&&character.playState?.armorMode==='representative')armorClass=Number.isFinite(dexterityModifier)?10+dexterityModifier:null;
+    if (loadout.shieldId && trainedShield && Number.isFinite(armorClass)) armorClass += definitions.reduce((n,a)=>n+(a.shieldArmorBonus??0),0);
+    const model = definitions.find(a => a.armorModel);
+    const combatModel = model && character.playState?.armorMode !== 'representative' ? model : null;
+    if (combatModel?.combatArmorBonus && Number.isFinite(armorClass)) {
+        const enhancement = definitions.filter(a => a.role === 'active-scheme').flatMap(a => a.statModifiers ?? [])
+            .filter(m => m.target === 'stats.armorClass' && m.operation === 'add').reduce((n,m)=>n+m.value,0);
+        armorClass += Math.max(0, combatModel.combatArmorBonus - enhancement);
+    }
+    if(model && !combatModel)armorClass=Number.isFinite(dexterityModifier)?10+dexterityModifier:null;
 
     const initiativeAttribute = attributes[formulaConfig.initiative?.attributeId ?? "dexterity"]?.modifier;
     const initiative = Number.isFinite(initiativeAttribute)
@@ -126,7 +135,7 @@ export function calculateCharacterStats(character, catalogs) {
         ? character.class.baseSpeed
         : catalogs.config?.baseSpeed;
     let speed = Number.isFinite(baseSpeed)
-        ? applyModifiers(baseSpeed, modifiers, "stats.speed")
+        ? applyModifiers(baseSpeed, modifiers, "stats.speed") + (combatModel?.combatSpeedBonus ?? 0)
         : null;
     if (!loadout.armorId && !loadout.shieldId && Number.isFinite(speed)) speed += definitions.reduce((n,a)=>n+(a.unarmoredSpeedBonus??0),0);
 
@@ -164,6 +173,10 @@ export function calculateCharacterStats(character, catalogs) {
         shortRestRecovery: resource.shortRestRecovery,
         status: resource.status ?? "robocza"
     }));
+    if(character.class?.spellcasting?.createExtraSlots)for(const resource of resources){
+        const extra=character.playState?.createdSpellSlots?.[resource.id];
+        if(/^spell-slots-[12]$/.test(resource.id)&&Number.isSafeInteger(extra)&&extra>0)resource.maximum+=extra;
+    }
 
     const forms = definitions.filter(a => a.role === "form");
     const form = forms.find(a => a.id === character.playState?.activeFormId);

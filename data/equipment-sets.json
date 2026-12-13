@@ -25,43 +25,91 @@
   },
   {
     "id": "wizard-kit",
-    "name": "Zestaw Czarodzieja",
+    "name": "Mag: zestaw startowy",
     "classIds": [
       "wizard"
     ],
     "itemIds": [
-      "staff",
-      "spellbook",
-      "leather-armor"
+      "caster-daggers",
+      "caster-quarterstaff",
+      "robe",
+      "notebook",
+      "scholar-pack",
+      "wizard-gold"
     ],
-    "description": "Roboczy zestaw do testowania klasy magicznej.",
-    "mechanicsStatus": "robocza"
+    "description": "Zestaw startowy D&D 2024. W DnD-Lite księgę zaklęć zastępuje zwykły notatnik; wszystkie poznane zaklęcia są dostępne bez przygotowania.",
+    "mechanicsStatus": "D&D 2024 z zatwierdzonymi uproszczeniami DnD-Lite",
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready"
   },
   {
     "id": "bard-kit",
-    "name": "Zestaw Barda",
+    "name": "Bard: zestaw startowy",
     "classIds": [
       "bard"
     ],
     "itemIds": [
-      "sword",
-      "travel-pack"
+      "leather-armor",
+      "caster-daggers",
+      "entertainer-pack",
+      "bard-gold"
     ],
-    "description": "Roboczy zestaw klasy hybrydowej.",
-    "mechanicsStatus": "robocza"
+    "description": "Zestaw startowy D&D 2024.",
+    "mechanicsStatus": "D&D 2024 z zatwierdzonymi uproszczeniami DnD-Lite",
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "pendingChoices": [
+      {
+        "id": "instrument",
+        "label": "Jeden instrument do zestawu",
+        "optionIds": [
+          "bard-starting-instrument-bagpipes",
+          "bard-starting-instrument-drum",
+          "bard-starting-instrument-dulcimer",
+          "bard-starting-instrument-flute",
+          "bard-starting-instrument-horn",
+          "bard-starting-instrument-lute",
+          "bard-starting-instrument-lyre",
+          "bard-starting-instrument-pan-flute",
+          "bard-starting-instrument-shawm",
+          "bard-starting-instrument-viol"
+        ],
+        "requiredCount": 1,
+        "maximumCount": 1,
+        "optionsSource": "abilities",
+        "type": "ability",
+        "step": "equipment"
+      }
+    ]
   },
   {
     "id": "warlock-kit",
-    "name": "Zestaw Czarnoksiężnika",
+    "name": "Czarnoksiężnik: zestaw startowy",
     "classIds": [
       "warlock"
     ],
     "itemIds": [
-      "staff",
-      "notebook"
+      "leather-armor",
+      "caster-sickle",
+      "caster-daggers",
+      "arcane-focus-orb",
+      "occult-book",
+      "scholar-pack",
+      "warlock-gold"
     ],
-    "description": "Roboczy zestaw klasy z zasobem specjalnym.",
-    "mechanicsStatus": "robocza"
+    "description": "Zestaw startowy D&D 2024.",
+    "mechanicsStatus": "D&D 2024 z zatwierdzonymi uproszczeniami DnD-Lite",
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready"
   },
   {
     "id": "fighter-finesse-kit",
@@ -396,5 +444,205 @@
     },
     "creationStatus": "ready",
     "description": "Zestaw B: 150 sztuk złota zamiast klasowego sprzętu. Zakupy ustal z MG. Sam wybór nie przyznaje broni, pancerza ani składników zaklęć."
+  },
+  {
+    "id": "bard-gold-kit",
+    "name": "Bard: 90 sztuk złota",
+    "classIds": [
+      "bard"
+    ],
+    "itemIds": [
+      "bard-gold-alternative"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Zamiast gotowego zestawu wybierasz budżet na zakupy z MG. Nie przyznaje automatycznie sprzętu."
+  },
+  {
+    "id": "cleric-kit",
+    "name": "Kapłan: zestaw startowy",
+    "classIds": [
+      "cleric"
+    ],
+    "itemIds": [
+      "chain-shirt",
+      "shield",
+      "caster-mace",
+      "holy-symbol",
+      "priest-pack",
+      "cleric-gold"
+    ],
+    "defaultLoadout": {
+      "armorId": "chain-shirt",
+      "shieldId": "shield"
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 z zatwierdzonymi uproszczeniami DnD-Lite",
+    "description": "Zestaw startowy D&D 2024."
+  },
+  {
+    "id": "cleric-gold-kit",
+    "name": "Kapłan: 110 sztuk złota",
+    "classIds": [
+      "cleric"
+    ],
+    "itemIds": [
+      "cleric-gold-alternative"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Zamiast gotowego zestawu wybierasz budżet na zakupy z MG. Nie przyznaje automatycznie sprzętu."
+  },
+  {
+    "id": "warlock-gold-kit",
+    "name": "Czarnoksiężnik: 100 sztuk złota",
+    "classIds": [
+      "warlock"
+    ],
+    "itemIds": [
+      "warlock-gold-alternative"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Zamiast gotowego zestawu wybierasz budżet na zakupy z MG. Nie przyznaje automatycznie sprzętu."
+  },
+  {
+    "id": "druid-kit",
+    "name": "Druid: zestaw startowy",
+    "classIds": [
+      "druid"
+    ],
+    "itemIds": [
+      "leather-armor",
+      "shield",
+      "caster-sickle",
+      "caster-quarterstaff",
+      "monk-explorer-pack",
+      "herbalism-kit",
+      "druid-gold"
+    ],
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": "shield"
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 z zatwierdzonymi uproszczeniami DnD-Lite",
+    "description": "Zestaw startowy D&D 2024."
+  },
+  {
+    "id": "druid-gold-kit",
+    "name": "Druid: 50 sztuk złota",
+    "classIds": [
+      "druid"
+    ],
+    "itemIds": [
+      "druid-gold-alternative"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Zamiast gotowego zestawu wybierasz budżet na zakupy z MG. Nie przyznaje automatycznie sprzętu."
+  },
+  {
+    "id": "wizard-gold-kit",
+    "name": "Mag: 55 sztuk złota",
+    "classIds": [
+      "wizard"
+    ],
+    "itemIds": [
+      "wizard-gold-alternative"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Zamiast gotowego zestawu wybierasz budżet na zakupy z MG. Nie przyznaje automatycznie sprzętu."
+  },
+  {
+    "id": "sorcerer-kit",
+    "name": "Zaklinacz: zestaw startowy",
+    "classIds": [
+      "sorcerer"
+    ],
+    "itemIds": [
+      "monk-spear",
+      "caster-daggers",
+      "arcane-focus-crystal",
+      "dungeoneer-pack",
+      "sorcerer-gold"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "mechanicsStatus": "D&D 2024 z zatwierdzonymi uproszczeniami DnD-Lite",
+    "description": "Zestaw startowy D&D 2024."
+  },
+  {
+    "id": "sorcerer-gold-kit",
+    "name": "Zaklinacz: 50 sztuk złota",
+    "classIds": [
+      "sorcerer"
+    ],
+    "itemIds": [
+      "sorcerer-gold-alternative"
+    ],
+    "defaultLoadout": {
+      "armorId": null,
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Zamiast gotowego zestawu wybierasz budżet na zakupy z MG. Nie przyznaje automatycznie sprzętu."
+  },
+  {
+    "id": "artificer-kit",
+    "name": "Artificer — pakiet wyprawowy",
+    "classIds": [
+      "artificer"
+    ],
+    "itemIds": [
+      "leather-armor",
+      "travel-pack",
+      "monk-tool-tinker",
+      "thieves-tools",
+      "staff"
+    ],
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Lekki pancerz, kostur, narzędzia i pakiet podróżny."
+  },
+  {
+    "id": "gunslinger-kit",
+    "name": "Gunslinger — pakiet wyprawowy",
+    "classIds": [
+      "gunslinger"
+    ],
+    "itemIds": [
+      "leather-armor",
+      "travel-pack",
+      "gunslinger-arcane"
+    ],
+    "defaultLoadout": {
+      "armorId": "leather-armor",
+      "shieldId": null
+    },
+    "creationStatus": "ready",
+    "description": "Lekki pancerz, Iskra eteru i pakiet podróżny."
   }
 ]

@@ -1,6 +1,6 @@
 import {calculateCharacterStats} from './statCalculator.js';
 import {reconcileRage} from './rage.js';
-import {spendMonkKi,activateMonkElement,recoverMonk} from './classPlay.js';
+import {spendMonkKi,activateMonkElement,recoverMonk,spendAbilityResource} from './classPlay.js';
 import {renderSpellcasting} from './spellcastingView.js';
 import {renderPaladinPlay} from './paladinView.js';
 import {playState,remainingResource,setResource,takeRest,grantTemporaryHp,activateForm,convertSorcery,startRage,endRage,recordRageAttack} from './classPlay.js';
@@ -71,14 +71,22 @@ export function renderClassPlay(parent,character,catalogs,onChange){
   action('Krótki odpoczynek — odnów zasoby',()=>{if(confirm('Odnowić zasoby zgodnie z krótkim odpoczynkiem? Zdrowie i inne efekty rozstrzyga MG.'))takeRest(character,catalogs,'short');});
   action('Długi odpoczynek — odnów zasoby',()=>{if(confirm('Odnowić wszystkie zasoby? Zdrowie i pozostałe skutki odpoczynku ustalcie z MG.'))takeRest(character,catalogs,'long');});
   if(character.class?.id==='sorcerer'){
-   node('h3','Konwersja wspólnej puli magii');node('p','Maksymalnie 3 punkty. Tworzenie dodatkowych komórek ponad pulę pozostaje otwarte; tutaj można odzyskać zużytą komórkę.');
+   node('h3','Konwersja wspólnej puli magii');node('p','Maksymalnie 3 punkty magii. Według D&D 2024 możesz tworzyć dodatkowe komórki ponad zwykłą pulę; znikają po długim odpoczynku. Odpoczynek wykonujesz tylko własnym przyciskiem.');
    for(const rank of [1,2]){
     action(`Komórka ${rank}. kręgu → ${rank} pkt (bez akcji)`,()=>{if(!convertSorcery(character,catalogs,rank,'to-points'))alert('Brak komórki lub przekroczenie limitu 3 punktów.');});
-    action(`${rank===1?2:3} pkt → komórka ${rank}. kręgu (akcja dodatkowa)`,()=>{if(!convertSorcery(character,catalogs,rank,'to-slot'))alert('Brak punktów lub komórki są już pełne.');});
+    action(`${rank===1?2:3} pkt → komórka ${rank}. kręgu (akcja dodatkowa)`,()=>{if(!convertSorcery(character,catalogs,rank,'to-slot'))alert('Brak punktów magii.');});
    }
   }
   const ids=new Set(Object.values(character.abilities).flat().map(a=>a.id));
   const owned=catalogs.abilities.filter(a=>ids.has(a.id));
+  const manual=owned.filter(a=>a.manualUse&&a.resourceCost?.amount>0);
+  if(manual.length){
+   node('h3','Rozlicz koszt zdolności');node('p','Najpierw potwierdź przy stole warunki, cel i dostępność akcji. Przycisk odejmuje koszt; rzuty i skutki rozliczasz według opisu.');
+   const label=node('label','Zdolność do rozliczenia'),select=document.createElement('select');label.append(select);
+   for(const a of manual){const o=node('option',a.name,select);o.value=a.id;}
+   const details=node('p','');const use=action('Warunki spełnione — zużyj zasób zdolności',()=>{if(!spendAbilityResource(character,catalogs,select.value))alert('Nie ma wystarczającej liczby użyć.');});
+   const update=()=>{const a=manual.find(a=>a.id===select.value),r=computed.resources.find(r=>r.id===a.resourceCost.resourceId);details.textContent=`${a.description} Koszt: ${a.resourceCost.amount} — ${r?.name??a.resourceCost.resourceId}.`;use.disabled=!r||remainingResource(character,r)<a.resourceCost.amount;};select.onchange=update;update();
+  }
   if(owned.some(a=>a.armorModel)){
    node('h3','Tryb pancerza technomaga');node('p',state.armorMode==='representative'?'Tryb reprezentacyjny: KP 10 + Zręczność; bez bojowych cech modelu.':'Tryb bojowy: używaj cech wybranego modelu. Pełne zasady pancerzy pozostają do ustalenia.');
    action('Przełącz tryb pancerza (akcja dodatkowa, bez kosztu)',()=>state.armorMode=state.armorMode==='representative'?'combat':'representative');

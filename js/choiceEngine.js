@@ -116,6 +116,16 @@ export function getChoiceOptions(choice, catalogs, character) {
             skill.sources?.some(source => source.choiceId !== choice.id)));
     if (choice.allowedLevels) candidates = candidates.filter(item => choice.allowedLevels.includes(item.level));
     if (choice.schools) candidates = candidates.filter(item => choice.schools.includes(item.school));
+    // Automatic gifts take precedence, then earlier pools. A later bonus pool
+    // cannot consume a second choice for a spell already granted elsewhere.
+    if (choice.uniqueSpells && choice.optionsSource === 'spells') {
+        const order = new Map((character.pendingChoices ?? []).map((p,i)=>[p.id,i]));
+        const current = order.get(choice.id) ?? Infinity;
+        const elsewhere = new Set((character.spells ?? []).filter(s=>s.sources?.some(source=>
+            source.choiceId !== choice.id && (!source.choiceId || (order.get(source.choiceId) ?? -1) < current)
+        )).map(s=>s.id));
+        candidates = candidates.filter(s=>!elsewhere.has(s.id));
+    }
 
     candidates = candidates.filter(item =>
         [...(choice.requirements ?? []), ...(item.requirements ?? [])]

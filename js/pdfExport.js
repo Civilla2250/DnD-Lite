@@ -102,7 +102,11 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
     if(computed.spellcasting){
         const c=computed.spellcasting,s=c.concentration;
         content.push(paragraph(`Magia — atak zaklęciem: ${signed(c.attackBonus)}; trudność obrony: ${shown(c.saveDc)}.`));
-        content.push(paragraph(s?`Koncentracja: ${catalogs.spells.find(x=>x.id===s.spellId)?.name}${s.target?' — '+s.target:''}. Czas i zakończenie efektu rozlicz z MG.`:'Koncentracja: brak.'));
+        content.push(paragraph(s?`Koncentracja: ${(catalogs.spells.find(x=>x.id===s.spellId)??catalogs.abilities.find(x=>x.id===s.abilityId))?.name??'efekt'}${s.target?' — '+s.target:''}. Czas i zakończenie efektu rozlicz z MG.`:'Koncentracja: brak.'));
+        if(c.innateActive)content.push(paragraph('Wrodzona magia aktywna: ułatwienie ataków zaklęciami; +1 do trudności obrony uwzględniono. Czas: 1 minuta.'));
+        if(c.pactSlotLevel)content.push(paragraph(`Magia paktu: wszystkie zaklęcia z komórki ${c.pactSlotLevel}. kręgu, także zaklęcia 1. kręgu.`));
+        if(s?.castLevel)content.push(paragraph(`Koncentracja — krąg użytej komórki: ${s.castLevel}. Zastosuj odpowiednie wzmocnienie i czas z opisu zaklęcia.`));
+        if(c.armorBlocked||c.formBlocked)content.push(paragraph('Rzucanie nowych zaklęć zablokowane przez pancerz lub zwierzęcą formę.'));
         if(c.mark)content.push(paragraph(`Znak łowcy: ${c.markDice} od mocy przy Twoim trafieniu oznaczonego celu rzutem ataku; premia warunkowa.`));
     }
     if(computed.monk.martial){
@@ -183,12 +187,12 @@ export function buildPdfDefinition(character, catalogs, {draft = false} = {}) {
     if(computed.monk.martial||computed.spellcasting)content.push({text:'This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode. Polskie opracowanie z autorskimi zmianami DnD-Lite.',fontSize:8,color:'#555',margin:[0,12,0,0]});
     return {
         pageSize: "A4", pageMargins: [40, Math.max(48, 30 + Math.ceil((name.length + 45) / 100) * 10), 40, 42],
-        info: {title: `DnD-Lite - ${name}`, author: "DnD-Lite", subject: "Karta postaci", creator: "DnD-Lite 0.9.6"},
+        info: {title: `DnD-Lite - ${name}`, author: "DnD-Lite", subject: "Karta postaci", creator: "DnD-Lite 0.10.0"},
         defaultStyle: {font: "Roboto", fontSize: 9, lineHeight: 1.15, color: "#20231f"},
         styles: {name: {fontSize: 23, bold: true, margin: [0, 3, 0, 8]}, eyebrow: {fontSize: 11, bold: true, characterSpacing: 1.6}, section: {fontSize: 12, bold: true, margin: [0, 10, 0, 5]}},
         // Full names also appear in flowing body text; running heads wrap above the body.
         header: () => ({text: `DnD-Lite  /  ${name}${draft ? "  /  KARTA ROBOCZA" : ""}`, margin: [40, 19, 40, 0], fontSize: 8, color: "#555"}),
-        footer: (page, count) => ({columns: [{text: "DnD-Lite 0.9.6 • Zasady robocze", width: "*"}, {text: `${page} / ${count}`, alignment: "right", width: 60}], margin: [40, 14, 40, 0], fontSize: 8, color: "#555"}),
+        footer: (page, count) => ({columns: [{text: "DnD-Lite 0.10.0 • Zasady robocze", width: "*"}, {text: `${page} / ${count}`, alignment: "right", width: 60}], margin: [40, 14, 40, 0], fontSize: 8, color: "#555"}),
         // Reserve room for a heading and at least two lines of its description.
         // A node may be reported on a page even if its first text line moved on.
         pageBreakBefore: (node, following) => Boolean(node.headlineLevel &&
